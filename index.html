@@ -301,6 +301,14 @@ footer{margin-top:12px}
 .card-type--soon{background:var(--line);color:var(--muted)}
 .cert-card--soon{border:1.5px dashed var(--line);box-shadow:none;background:transparent;opacity:.75}
 .cert-card--soon .card-stripe{height:3px;opacity:.4}
+
+/* ── Niveau de difficulté ── */
+.lvl{display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding-left:8px;border-left:1px solid currentColor;cursor:help}
+.lvl i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.25;display:block}
+.lvl i.on{opacity:1}
+.lvl-key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:-8px 0 20px;font:500 .66rem var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.lvl-key .lvl{margin:0 6px 0 0;padding:0;border:0;cursor:default;color:var(--accent)}
+.lvl-key span{display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
@@ -418,13 +426,14 @@ footer{margin-top:12px}
 
   <div id="view-fam" hidden>
     <div class="fam-bar" id="famBar"><a class="back" href="#" id="famBack">← Familles</a></div>
+    <div class="lvl-key" id="lvlKey"><span><span class="lvl"><i class="on"></i><i></i><i></i></span>fondamental</span><span><span class="lvl"><i class="on"></i><i class="on"></i><i></i></span>associate</span><span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i></span>avancé ou pratique</span></div>
   <section class="family" id="fam-ws" style="--fc:#2747c9" hidden>
     <h2 class="fam-title"><span class="fam-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.5"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.5"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.5"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.5"/></svg></span> Microsoft Windows Server</h2>
     <div class="grid">
     <a href="az-802-windows-server/index.html" class="cert-card cert-card--cert" data-qkey="az-802">
       <div class="card-stripe" style="background:#2747c9"></div>
       <div class="card-body">
-        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</div>
+        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification<span class="lvl" title="Niveau : Associate" aria-label="Niveau : Associate"><i class="on"></i><i class="on"></i><i></i></span></div>
         <div class="card-badge">Microsoft · AZ-802</div>
         <div class="card-title">Windows Server Hybrid Administrator</div>
         <div class="card-desc">Active Directory, Hyper-V, Azure Arc, clustering et sécurité Windows Server.</div>
@@ -454,7 +463,7 @@ footer{margin-top:12px}
     <a href="az-900-azure-fundamentals/index.html" class="cert-card cert-card--cert" data-qkey="az-900">
       <div class="card-stripe" style="background:#0078d4"></div>
       <div class="card-body">
-        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</div>
+        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification<span class="lvl" title="Niveau : Fondamental" aria-label="Niveau : Fondamental"><i class="on"></i><i></i><i></i></span></div>
         <div class="card-badge">Microsoft Azure · AZ-900</div>
         <div class="card-title">Azure Fundamentals</div>
         <div class="card-desc">Concepts cloud, services Azure, sécurité, conformité et gouvernance.</div>
@@ -468,7 +477,7 @@ footer{margin-top:12px}
     <a href="ai-901-azure-ai-fundamentals/index.html" class="cert-card cert-card--cert" data-qkey="ai-901">
       <div class="card-stripe" style="background:#7b2d8b"></div>
       <div class="card-body">
-        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</div>
+        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification<span class="lvl" title="Niveau : Fondamental" aria-label="Niveau : Fondamental"><i class="on"></i><i></i><i></i></span></div>
         <div class="card-badge">Microsoft Azure · AI-901</div>
         <div class="card-title">Azure AI Fundamentals</div>
         <div class="card-desc">IA générative, ML, Computer Vision, NLP, Azure OpenAI et Responsible AI.</div>
@@ -482,7 +491,7 @@ footer{margin-top:12px}
     <a href="sc-900-security-compliance-identity/index.html" class="cert-card cert-card--cert" data-qkey="sc-900">
       <div class="card-stripe" style="background:#1a5c9a"></div>
       <div class="card-body">
-        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</div>
+        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification<span class="lvl" title="Niveau : Fondamental" aria-label="Niveau : Fondamental"><i class="on"></i><i></i><i></i></span></div>
         <div class="card-badge">Microsoft Security · SC-900</div>
         <div class="card-title">Security, Compliance &amp; Identity</div>
         <div class="card-desc">Zero Trust, Entra ID, Defender, Sentinel, Purview et conformité cloud.</div>
@@ -496,7 +505,7 @@ footer{margin-top:12px}
     <a href="ms-900-microsoft-365/index.html" class="cert-card cert-card--cert" data-qkey="ms-900">
       <div class="card-stripe" style="background:#54b054"></div>
       <div class="card-body">
-        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</div>
+        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification<span class="lvl" title="Niveau : Fondamental" aria-label="Niveau : Fondamental"><i class="on"></i><i></i><i></i></span></div>
         <div class="card-badge">Microsoft 365 · MS-900</div>
         <div class="card-title">Microsoft 365 Fundamentals</div>
         <div class="card-desc">Services Microsoft 365, sécurité, conformité et administration cloud.</div>
@@ -526,7 +535,7 @@ footer{margin-top:12px}
     <a href="aws-clf-c02/index.html" class="cert-card cert-card--cert" data-qkey="aws-clf-c02">
       <div class="card-stripe" style="background:#ff9900"></div>
       <div class="card-body">
-        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</div>
+        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification<span class="lvl" title="Niveau : Fondamental" aria-label="Niveau : Fondamental"><i class="on"></i><i></i><i></i></span></div>
         <div class="card-badge">Amazon Web Services · CLF-C02</div>
         <div class="card-title">AWS Cloud Practitioner</div>
         <div class="card-desc">Concepts cloud, services AWS fondamentaux, facturation et sécurité.</div>
@@ -540,7 +549,7 @@ footer{margin-top:12px}
     <a href="aws-ai-practitioner/index.html" class="cert-card cert-card--cert" data-qkey="aws-ai-practitioner">
       <div class="card-stripe" style="background:#e07b00"></div>
       <div class="card-body">
-        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</div>
+        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification<span class="lvl" title="Niveau : Fondamental" aria-label="Niveau : Fondamental"><i class="on"></i><i></i><i></i></span></div>
         <div class="card-badge">Amazon Web Services · AI Practitioner</div>
         <div class="card-title">AWS AI Practitioner</div>
         <div class="card-desc">IA/ML sur AWS, SageMaker, Bedrock, Rekognition et services IA AWS.</div>
@@ -554,7 +563,7 @@ footer{margin-top:12px}
     <a href="aws-saa-c03/index.html" class="cert-card cert-card--cert" data-qkey="aws-saa-c03">
       <div class="card-stripe" style="background:#ff9900"></div>
       <div class="card-body">
-        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</div>
+        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification<span class="lvl" title="Niveau : Associate" aria-label="Niveau : Associate"><i class="on"></i><i class="on"></i><i></i></span></div>
         <div class="card-badge">Amazon Web Services · SAA-C03</div>
         <div class="card-title">AWS Solutions Architect – Associate</div>
         <div class="card-desc">Architecture hautement disponible, services AWS avancés, coûts et sécurité à l'échelle.</div>
@@ -568,7 +577,7 @@ footer{margin-top:12px}
     <a href="aws-security-specialty/index.html" class="cert-card cert-card--cert" data-qkey="aws-security-specialty">
       <div class="card-stripe" style="background:#8b1a1a"></div>
       <div class="card-body">
-        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</div>
+        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification<span class="lvl" title="Niveau : Avancé" aria-label="Niveau : Avancé"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
         <div class="card-badge">Amazon Web Services · SCS-C02</div>
         <div class="card-title">AWS Security Specialty</div>
         <div class="card-desc">Sécurité avancée AWS : IAM, chiffrement, détection des menaces, réponse aux incidents et gouvernance.</div>
@@ -582,7 +591,7 @@ footer{margin-top:12px}
     <div class="cert-card cert-card--cert" data-qkey="aws-devops-pro" onclick="location.href='aws-devops-pro/index.html'" style="cursor:pointer">
       <div class="card-stripe" style="background:#e07e22"></div>
       <div class="card-body">
-        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</div>
+        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification<span class="lvl" title="Niveau : Avancé" aria-label="Niveau : Avancé"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
         <div class="card-badge">AWS · DOP-C02</div>
         <div class="card-title">DevOps Engineer Professional</div>
         <div class="card-desc">CI/CD, IaC, monitoring, incident response et automatisation AWS.</div>
@@ -596,7 +605,7 @@ footer{margin-top:12px}
     <div class="cert-card cert-card--cert" data-qkey="aws-soa-c03" onclick="location.href='aws-soa-c03/index.html'" style="cursor:pointer">
       <div class="card-stripe" style="background:#e07e22"></div>
       <div class="card-body">
-        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</div>
+        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification<span class="lvl" title="Niveau : Associate" aria-label="Niveau : Associate"><i class="on"></i><i class="on"></i><i></i></span></div>
         <div class="card-badge">AWS · SOA-C03</div>
         <div class="card-title">CloudOps Engineer Associate</div>
         <div class="card-desc">Monitoring, déploiement, automatisation, sécurité et réseau AWS en opérations.</div>
@@ -616,7 +625,7 @@ footer{margin-top:12px}
     <a href="google-cloud-digital-leader/index.html" class="cert-card cert-card--cert" data-qkey="google-cloud-digital-leader">
       <div class="card-stripe" style="background:#4285f4"></div>
       <div class="card-body">
-        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</div>
+        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification<span class="lvl" title="Niveau : Fondamental" aria-label="Niveau : Fondamental"><i class="on"></i><i></i><i></i></span></div>
         <div class="card-badge">Google Cloud · Digital Leader</div>
         <div class="card-title">Cloud Digital Leader</div>
         <div class="card-desc">Transformation numérique, produits Google Cloud et modèles de déploiement.</div>
@@ -646,7 +655,7 @@ footer{margin-top:12px}
     <a href="claude-ccao-f/index.html" class="cert-card cert-card--cert" data-qkey="claude-ccao-f">
       <div class="card-stripe" style="background:#c15f3c"></div>
       <div class="card-body">
-        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</div>
+        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification<span class="lvl" title="Niveau : Fondamental" aria-label="Niveau : Fondamental"><i class="on"></i><i></i><i></i></span></div>
         <div class="card-badge">Anthropic · CCAO-F</div>
         <div class="card-title">Claude Certified Associate</div>
         <div class="card-desc">Produit et modèles, prompting, évaluation des sorties, flux de travail, gouvernance et dépannage.</div>
@@ -666,7 +675,7 @@ footer{margin-top:12px}
     <a href="itil-foundation-v5/index.html" class="cert-card cert-card--cert" data-qkey="itil-foundation-v5">
       <div class="card-stripe" style="background:#1d4ed8"></div>
       <div class="card-body">
-        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</div>
+        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification<span class="lvl" title="Niveau : Fondamental" aria-label="Niveau : Fondamental"><i class="on"></i><i></i><i></i></span></div>
         <div class="card-badge">PeopleCert · ITIL 5</div>
         <div class="card-title">ITIL 5 Foundation</div>
         <div class="card-desc">Termes clés, quatre dimensions, cycle de vie, système de valeur, flux de valeur, IA et autres référentiels.</div>
@@ -686,7 +695,7 @@ footer{margin-top:12px}
     <a href="github-foundations/index.html" class="cert-card cert-card--cert" data-qkey="github-foundations">
       <div class="card-stripe" style="background:#24292f"></div>
       <div class="card-body">
-        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</div>
+        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification<span class="lvl" title="Niveau : Fondamental" aria-label="Niveau : Fondamental"><i class="on"></i><i></i><i></i></span></div>
         <div class="card-badge">GitHub · Foundations</div>
         <div class="card-title">GitHub Foundations</div>
         <div class="card-desc">Git, repositories, collaboration, Actions, Packages et sécurité GitHub.</div>
@@ -700,7 +709,7 @@ footer{margin-top:12px}
     <div class="cert-card cert-card--cert" data-qkey="terraform-associate" onclick="location.href='terraform-associate/index.html'" style="cursor:pointer">
       <div class="card-stripe" style="background:#7B42BC"></div>
       <div class="card-body">
-        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</div>
+        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification<span class="lvl" title="Niveau : Associate" aria-label="Niveau : Associate"><i class="on"></i><i class="on"></i><i></i></span></div>
         <div class="card-badge">HashiCorp · Terraform</div>
         <div class="card-title">Terraform Associate</div>
         <div class="card-desc">Infrastructure as Code, state, modules, providers et workflows HashiCorp.</div>
@@ -714,7 +723,7 @@ footer{margin-top:12px}
     <div class="cert-card cert-card--cert" data-qkey="kubernetes-cka" onclick="location.href='kubernetes-cka/index.html'" style="cursor:pointer">
       <div class="card-stripe" style="background:#326CE5"></div>
       <div class="card-body">
-        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</div>
+        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification<span class="lvl" title="Niveau : Avancé" aria-label="Niveau : Avancé"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
         <div class="card-badge">CNCF · CKA</div>
         <div class="card-title">Certified Kubernetes Administrator</div>
         <div class="card-desc">Pods, workloads, networking, stockage, sécurité et dépannage de clusters.</div>
@@ -728,7 +737,7 @@ footer{margin-top:12px}
     <div class="cert-card cert-card--cert" data-qkey="docker-dca" onclick="location.href='docker-dca/index.html'" style="cursor:pointer">
       <div class="card-stripe" style="background:#2496ED"></div>
       <div class="card-body">
-        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</div>
+        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification<span class="lvl" title="Niveau : Associate" aria-label="Niveau : Associate"><i class="on"></i><i class="on"></i><i></i></span></div>
         <div class="card-badge">Docker · DCA</div>
         <div class="card-title">Docker Certified Associate</div>
         <div class="card-desc">Conteneurs, images, networking, volumes, sécurité et orchestration Docker.</div>
@@ -1065,6 +1074,8 @@ window.__TOTALS=TOTALS;window.__STORE=STORE;
       none=document.getElementById("noRes"),fams=[].slice.call(document.querySelectorAll(".family"));
   function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
   var last="";
+  var lk=document.getElementById("lvlKey");
+  function updKey(){if(lk)lk.hidden=famv.hidden||!document.querySelector(".family:not([hidden]) .cert-card:not([hidden]) .lvl");}
   function render(){
     var term=norm(q.value.trim()),h=(location.hash||"").slice(1);
     var cards=[].slice.call(document.querySelectorAll(".cert-card"));
@@ -1078,7 +1089,7 @@ window.__TOTALS=TOTALS;window.__STORE=STORE;
         f.hidden=!n;
       });
       none.hidden=fams.some(function(f){return !f.hidden;});
-      return;
+      updKey();return;
     }
     cards.forEach(function(c){c.hidden=false;});none.hidden=true;
     var f=document.getElementById("fam-"+h);
@@ -1090,7 +1101,7 @@ window.__TOTALS=TOTALS;window.__STORE=STORE;
       famv.hidden=true;home.hidden=false;
       if(last)window.scrollTo(0,0);
     }
-    last=h;
+    last=h;updKey();
   }
   q.addEventListener("input",render);
   window.addEventListener("hashchange",render);
