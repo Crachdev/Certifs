@@ -62,7 +62,7 @@ window.QUIZ_PLAN=[
   "links": [
    [
     "Page officielle ITIL 5 Foundation",
-    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation"
+    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
    ]
   ],
   "focus": [
@@ -93,7 +93,7 @@ window.QUIZ_PLAN=[
   "links": [
    [
     "Page officielle ITIL 5 Foundation",
-    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation"
+    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
    ]
   ],
   "focus": [
@@ -129,7 +129,7 @@ window.QUIZ_PLAN=[
   "links": [
    [
     "Page officielle ITIL 5 Foundation",
-    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation"
+    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
    ]
   ],
   "focus": [
@@ -164,7 +164,7 @@ window.QUIZ_PLAN=[
   "links": [
    [
     "Page officielle ITIL 5 Foundation",
-    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation"
+    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
    ]
   ],
   "focus": [
@@ -196,7 +196,7 @@ window.QUIZ_PLAN=[
   "links": [
    [
     "Page officielle ITIL 5 Foundation",
-    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation"
+    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
    ]
   ],
   "focus": [
@@ -233,7 +233,7 @@ window.QUIZ_PLAN=[
   "links": [
    [
     "Page officielle ITIL 5 Foundation",
-    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation"
+    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
    ]
   ],
   "focus": [
@@ -263,7 +263,7 @@ window.QUIZ_PLAN=[
   "links": [
    [
     "Page officielle ITIL 5 Foundation",
-    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation"
+    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
    ]
   ],
   "focus": [
@@ -294,7 +294,7 @@ window.QUIZ_PLAN=[
   "links": [
    [
     "Page officielle ITIL 5 Foundation",
-    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation"
+    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
    ]
   ],
   "focus": [
