@@ -1135,12 +1135,18 @@ window.__TOTALS=TOTALS;window.__STORE=STORE;
         return n;
       });
     }
+    function asked(){try{return localStorage.getItem("certifs.offAsk")===new Date().toISOString().slice(0,10);}catch(e){return false;}}
     function show(n,msg){
       line.hidden=false;
-      line.innerHTML='<span>Hors ligne : <b>'+n+'/'+cards.length+'</b> contenus prêts</span>'
-        +(n<cards.length?'<button class="off-btn" id="offBtn" type="button">Tout préparer pour l\'avion</button>':'')
-        +(msg?'<span>'+msg+'</span>':'');
-      var b=document.getElementById("offBtn");if(b)b.onclick=prepare;
+      var all=n>=cards.length,html;
+      if(all)html='<span>Hors ligne : <b>'+n+'/'+cards.length+'</b> contenus synchronisés</span>';
+      else if(!asked())html='<span>Hors ligne : <b>'+n+'/'+cards.length+'</b> contenus synchronisés. Tout synchroniser ?</span><button class="off-btn" id="offYes" type="button">Oui</button><button class="off-btn" id="offNo" type="button">Non</button>';
+      else html='<span>Hors ligne : <b>'+n+'/'+cards.length+'</b> contenus synchronisés</span><button class="off-btn" id="offYes" type="button">Synchroniser</button>';
+      if(msg)html+='<span>'+msg+'</span>';
+      line.innerHTML=html;
+      var y=document.getElementById("offYes"),no=document.getElementById("offNo");
+      if(y)y.onclick=prepare;
+      if(no)no.onclick=function(){try{localStorage.setItem("certifs.offAsk",new Date().toISOString().slice(0,10));}catch(e){}show(n);};
     }
     function abs(base,u){try{return new URL(u,base).href;}catch(e){return null;}}
     function grab(pageUrl){
@@ -1155,16 +1161,16 @@ window.__TOTALS=TOTALS;window.__STORE=STORE;
     }
     function prepare(){
       if(!navigator.serviceWorker||!navigator.serviceWorker.controller){show(0,"Recharge la page une fois, puis réessaie.");return;}
-      var b=document.getElementById("offBtn");if(b)b.disabled=true;
+      var b=document.getElementById("offYes");if(b)b.disabled=true;var nb=document.getElementById("offNo");if(nb)nb.remove();
       var i=0,done=0,pool=3;
       try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
-      line.querySelector("span").innerHTML="Préparation… <b>0/"+cards.length+"</b>";
+      line.querySelector("span").innerHTML="Synchronisation… <b>0/"+cards.length+"</b>";
       function next(){
         if(i>=cards.length)return Promise.resolve();
         var c=cards[i++];
-        return grab(dirOf(c)+"index.html").then(function(){done++;line.querySelector("span").innerHTML="Préparation… <b>"+done+"/"+cards.length+"</b>";}).then(next);
+        return grab(dirOf(c)+"index.html").then(function(){done++;line.querySelector("span").innerHTML="Synchronisation… <b>"+done+"/"+cards.length+"</b>";}).then(next);
       }
-      Promise.all(Array.apply(null,Array(pool)).map(next)).then(function(){setTimeout(function(){check().then(function(n){show(n,n===cards.length?"Tout est prêt, tu peux couper le réseau.":"Certains contenus ne sont pas encore prêts.");});},400);});
+      Promise.all(Array.apply(null,Array(pool)).map(next)).then(function(){setTimeout(function(){check().then(function(n){show(n,n===cards.length?"Synchronisation terminée.":"Certains contenus n'ont pas pu être synchronisés.");});},400);});
     }
     check().then(function(n){show(n);});
     window.addEventListener("online",function(){check().then(show);});
