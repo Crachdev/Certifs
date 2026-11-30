@@ -1075,6 +1075,7 @@ function bind(){
     if(!session.isLive){
       const wasWrong=store.r[it.d+"-"+it.i]===0;
       store.r[it.d+"-"+it.i]=ok?1:0;save();
+      try{localStorage.setItem("certifs.last",JSON.stringify({k:KEY,d:it.d,t:Date.now()}))}catch(e){}
       // Firebase tracking (multi-appareils)
       const pseudo=getPseudo();
       if(!ok && typeof window.logError==="function"){

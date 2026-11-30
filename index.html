@@ -239,6 +239,20 @@ footer{margin-top:12px}
 .tile:active,.cert-card:active{transform:scale(.99)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:640px){.tile-ring{top:14px;right:12px;width:42px;height:42px}.tile-ring text{font-size:10px}}
+
+/* ── Étape C : bloc Reprendre ── */
+.resume{display:flex;align-items:center;gap:16px;padding:18px 22px;margin:0 0 24px;background:var(--sheet);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:var(--r);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:box-shadow .15s,transform .15s}
+.resume:hover,.resume:focus-visible{box-shadow:var(--shadow-up);transform:translateY(-2px)}
+.resume-ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;font-size:1.3rem;flex:none}
+.resume-ic .ico{fill:currentColor;stroke-width:1}
+.resume-txt{min-width:0;flex:1}
+.resume-eyebrow{font:600 .68rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.resume-title{font:700 1.15rem var(--f-display);letter-spacing:-.01em;line-height:1.25;margin:2px 0}
+.resume-sub{font-size:.82rem;color:var(--muted)}
+.resume-bar{height:4px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px;max-width:340px}
+.resume-bar span{display:block;height:100%;background:var(--accent);border-radius:3px}
+.resume-go{font:600 .85rem var(--f-body);color:var(--accent);white-space:nowrap}
+@media(max-width:640px){.resume{padding:14px 14px;gap:12px}.resume-go{display:none}.resume-ic{width:40px;height:40px}.resume-title{font-size:1.02rem}}
 </style>
 </head>
 <body>
@@ -269,6 +283,7 @@ footer{margin-top:12px}
   <div class="search"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span><input id="q" type="search" placeholder="Rechercher (AZ-900, Proxmox, ITIL…)" aria-label="Rechercher" autocomplete="off"></div>
 
   <div id="view-home">
+    <a class="resume" id="resume" href="#" hidden></a>
     <div class="legend"><span><b class="lg lg-cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</b> : quiz, fiche et plan d'examen</span><span><b class="lg lg-fiche"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2 2 0 0 1 6 3.5h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 5.5v15"/></svg>Fiche</b> : révision sans examen</span></div>
     <div class="tiles">
     <a class="tile" href="#ws" style="--fc:#2747c9" data-keys="az-802,ps-az040">
@@ -962,6 +977,38 @@ window.__TOTALS=TOTALS;window.__STORE=STORE;
   q.addEventListener("input",render);
   window.addEventListener("hashchange",render);
   render();
+
+  // ── Bloc « Reprendre » ──
+  (function(){
+    var T=window.__TOTALS||{},ST=window.__STORE||{};
+    try{
+      var L=JSON.parse(localStorage.getItem("certifs.last")||"null");
+      if(!L||!L.k)return;
+      var card=null;
+      [].forEach.call(document.querySelectorAll(".cert-card--cert[data-qkey]"),function(c){
+        var k=c.dataset.qkey;if((ST[k]||k)===L.k)card=c;
+      });
+      if(!card)return;
+      var k=card.dataset.qkey,tot=T[k]||350,r={};
+      try{r=JSON.parse(localStorage.getItem(L.k)||"{}").r||{};}catch(e){}
+      var ks=Object.keys(r),d=Math.min(ks.length,tot),o=ks.filter(function(x){return r[x]===1;}).length;
+      var href=(card.getAttribute("href"))||(card.getAttribute("onclick")||"").replace(/^.*'([^']+)'.*$/,"$1");
+      var title=card.querySelector(".card-title").textContent.replace(/\(retirée\)/,"").trim();
+      var mins=Math.max(0,Math.round((Date.now()-L.t)/60000)),ago;
+      if(mins<2)ago="à l'instant";else if(mins<60)ago="il y a "+mins+" min";
+      else if(mins<1440)ago="il y a "+Math.round(mins/60)+" h";
+      else{var j=Math.round(mins/1440);ago=j===1?"hier":"il y a "+j+" jours";}
+      var pct=Math.min(100,Math.round(d/tot*100)),rate=d?Math.round(o/d*100):0;
+      var a=document.getElementById("resume");a.href=href;
+      a.innerHTML='<span class="resume-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>'
+        +'<span class="resume-txt"><span class="resume-eyebrow">Reprendre</span>'
+        +'<span class="resume-title" style="display:block">'+title+'</span>'
+        +'<span class="resume-sub" style="display:block">Dernier jour travaillé : J'+L.d+' · '+ago+' · '+pct+' % couvert · '+rate+' % réussite</span>'
+        +'<span class="resume-bar" style="display:block"><span style="width:'+pct+'%"></span></span></span>'
+        +'<span class="resume-go">Continuer →</span>';
+      a.hidden=false;
+    }catch(e){}
+  })();
   // Progression par famille : jauge circulaire + pastille « prêt »
   var CHECK='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   var T=window.__TOTALS||{},ST=window.__STORE||{};
