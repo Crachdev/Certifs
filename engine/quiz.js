@@ -1076,6 +1076,10 @@ function bind(){
       const wasWrong=store.r[it.d+"-"+it.i]===0;
       store.r[it.d+"-"+it.i]=ok?1:0;save();
       try{localStorage.setItem("certifs.last",JSON.stringify({k:KEY,d:it.d,t:Date.now()}))}catch(e){}
+      try{const dk=(()=>{const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")})();
+        const A=JSON.parse(localStorage.getItem("certifs.activity")||"{}");const a=A[dk]||{n:0,ok:0};a.n++;if(ok)a.ok++;A[dk]=a;
+        const ks=Object.keys(A).sort();while(ks.length>180)delete A[ks.shift()];
+        localStorage.setItem("certifs.activity",JSON.stringify(A));}catch(e){}
       // Firebase tracking (multi-appareils)
       const pseudo=getPseudo();
       if(!ok && typeof window.logError==="function"){
