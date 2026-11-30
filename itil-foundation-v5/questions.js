@@ -1,4 +1,4 @@
-// Questions ITIL 5 Foundation — 385 questions originales, 8 jours (pondérées comme le syllabus)
+// Questions ITIL 5 Foundation — 393 questions originales, 8 jours (pondérées comme le syllabus)
 // Format: window.QDATA[jour] = [{id, q, choices, answer, exp}, ...]
 
 window.QKEY = "itil-foundation-v5";
@@ -29,7 +29,7 @@ window.QUIZ_META={
    "puis termes 30 %"
   ]
  ],
- "totalQ": 385
+ "totalQ": 393
 };
 
 window.QUIZ_PLAN=[
@@ -426,7 +426,15 @@ window.QDATA[3] = [
 {"id": "itil-j3-45", "q": "Parmi ces propositions, laquelle n'est PAS une activité du cycle de vie ITIL 5 ?", "choices": ["Découvrir", "Exploiter", "Planifier", "Construire"], "answer": 2, "exp": "« Planifier » était une activité de la chaîne de valeur d'ITIL 4. Elle n'existe plus dans le modèle à huit activités."},
 {"id": "itil-j3-46", "q": "Selon ITIL 5, les activités du cycle de vie sont-elles obligatoirement exécutées dans l'ordre ?", "choices": ["Non, elles sont combinées de façon flexible selon le contexte", "Oui, mais seulement pour les produits numériques", "Oui, toujours de « Découvrir » à « Soutenir »", "Non, elles doivent toutes être exécutées en parallèle"], "answer": 0, "exp": "Le modèle n'est ni séquentiel ni linéaire : les flux se construisent selon le contexte."},
 {"id": "itil-j3-47", "q": "Pourquoi le modèle de cycle de vie convient-il aux produits numériques modernes ?", "choices": ["Parce qu'il remplace la gouvernance", "Parce que les produits numériques ne changent jamais", "Parce que développement, mise à disposition et utilisation se chevauchent et évoluent en continu", "Parce qu'il impose un ordre unique"], "answer": 2, "exp": "Plus un produit est numérique, plus les activités se recouvrent et se répètent."},
-{"id": "itil-j3-48", "q": "Quel point distingue la chaîne de valeur d'ITIL 5 de celle d'ITIL 4 ?", "choices": ["Elle est exclusivement séquentielle", "Elle exclut les services numériques", "Elle repose sur huit activités du cycle de vie au lieu de six activités", "Elle ne comporte plus aucune activité"], "answer": 2, "exp": "ITIL 5 remplace les six activités d'ITIL 4 par les huit activités du cycle de vie."}
+{"id": "itil-j3-48", "q": "Quel point distingue la chaîne de valeur d'ITIL 5 de celle d'ITIL 4 ?", "choices": ["Elle est exclusivement séquentielle", "Elle exclut les services numériques", "Elle repose sur huit activités du cycle de vie au lieu de six activités", "Elle ne comporte plus aucune activité"], "answer": 2, "exp": "ITIL 5 remplace les six activités d'ITIL 4 par les huit activités du cycle de vie."},
+{"id": "itil-j3-49", "q": "Un comité de direction s'engage publiquement en faveur de la sécurité psychologique et de l'apprentissage continu de ses équipes. Quelle dimension est la plus directement influencée ?", "choices": ["Organisations et personnes", "Partenaires et fournisseurs", "Flux de valeur et processus", "Information et technologie"], "answer": 0, "exp": "Culture, leadership, sécurité psychologique, structures et compétences relèvent de la dimension organisations et personnes."},
+{"id": "itil-j3-50", "q": "Quelle dimension traite du flux de travail au sein de l'organisation et entre organisations, c'est-à-dire de l'enchaînement des activités qui créent de la valeur ?", "choices": ["Information et technologie", "Flux de valeur et processus", "Organisations et personnes", "Partenaires et fournisseurs"], "answer": 1, "exp": "Cette dimension décrit comment le travail circule, à l'intérieur de l'organisation et avec d'autres organisations."},
+{"id": "itil-j3-51", "q": "Quelle dimension traite des données, des connaissances et des technologies utilisées dans un produit ou service numérique ?", "choices": ["Flux de valeur et processus", "Information et technologie", "Organisations et personnes", "Partenaires et fournisseurs"], "answer": 1, "exp": "Informations, connaissances, technologies et leurs relations : information et technologie."},
+{"id": "itil-j3-52", "q": "Quelle est la définition d'un flux de valeur dans ITIL ?", "choices": ["L'exécution d'une activité de façon documentée", "Une suite d'étapes qui transforme une demande en valeur", "La description d'un résultat fourni par un service", "Un ensemble d'activités corrélées qui transforment des entrées en sorties"], "answer": 1, "exp": "La définition « activités corrélées qui transforment des entrées en sorties » décrit un processus, pas un flux de valeur : c'est un piège classique."},
+{"id": "itil-j3-53", "q": "Quelle expression décrit un processus, à ne pas confondre avec un flux de valeur ?", "choices": ["Une suite d'étapes qui transforme une demande en valeur", "Une succession d'étapes de la demande jusqu'à la valeur reçue", "Une chaîne d'étapes qui crée et fournit un produit au consommateur", "Un ensemble d'activités corrélées ou interactives qui transforment des entrées en sorties"], "answer": 3, "exp": "Le processus transforme des entrées en sorties ; le flux de valeur transforme une demande en valeur pour le consommateur."},
+{"id": "itil-j3-54", "q": "Un directeur dit : « Chez nous, chacun peut signaler une erreur sans craindre de sanction. » Quelle dimension cette culture illustre-t-elle surtout ?", "choices": ["Partenaires et fournisseurs", "Information et technologie", "Organisations et personnes", "Flux de valeur et processus"], "answer": 2, "exp": "Une culture de sécurité fait partie de la dimension organisations et personnes."},
+{"id": "itil-j3-55", "q": "Une entreprise cartographie comment une demande client circule entre son équipe commerciale, son prestataire logistique et son support. Quelle dimension est la plus concernée ?", "choices": ["Flux de valeur et processus", "Organisations et personnes", "Partenaires et fournisseurs", "Information et technologie"], "answer": 0, "exp": "Le cheminement du travail entre équipes et organisations relève des flux de valeur et processus."},
+{"id": "itil-j3-56", "q": "Une équipe choisit comment stocker et protéger ses données clients dans un nouveau produit. Quelle dimension est la plus concernée ?", "choices": ["Flux de valeur et processus", "Partenaires et fournisseurs", "Information et technologie", "Organisations et personnes"], "answer": 2, "exp": "Données, technologies et leur protection : information et technologie."}
 ];
 
 window.QDATA[4] = [
