@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan 14 jours ITIL 5</title>
+<style>
+:root{--paper:#f4f6f8;--sheet:#fff;--ink:#15202b;--muted:#5b6876;--line:#d9e0e7;--accent:#1d4ed8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f151c;--sheet:#17202a;--ink:#e5ebf1;--muted:#97a4b2;--line:#2b3744;--accent:#8ea4ff}}
+body{background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,"Segoe UI",sans-serif;margin:0}
+.w{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:20px 64px}
+h1{font-size:1.7rem;margin:6px 0 4px}h2{font-size:1.1rem;margin:26px 0 8px}
+p,li{max-width:65ch}.m{color:var(--muted)}a{color:var(--accent)}
+ul.p{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.p label{display:flex;gap:10px;align-items:flex-start;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+ul.p input{margin-top:4px;flex:none}em{color:var(--muted);font-style:normal;font-size:.85rem}
+.pr{font-weight:600}
+</style></head><body><div class="w">
+<a href="index.html">← Sprint ITIL 5</a>
+<h1>Plan 14 jours</h1>
+<p class="m">Environ 1 h 30 par jour. Les jours 1 à 8 suivent les jours du quiz ; la deuxième semaine consolide. <span id="pr" class="pr"></span></p>
+<h2>Semaine 1 et 2</h2>
+<ul class="p"><li><label><input type="checkbox" data-k="j1"><span><b>Jour 1</b> · Quiz J1 (termes clés 1) + fiche sections 1 à 3 <em>seuil 70 %</em></span></label></li><li><label><input type="checkbox" data-k="j2"><span><b>Jour 2</b> · Quiz J2 (vocabulaire technique) + fiche section 4 <em>seuil 70 %</em></span></label></li><li><label><input type="checkbox" data-k="j3"><span><b>Jour 3</b> · Quiz J3 (dimensions et huit activités) + fiche sections 5 et 6 <em>seuil 70 %</em></span></label></li><li><label><input type="checkbox" data-k="j4"><span><b>Jour 4</b> · Quiz J4 (SVS, principes, gouvernance) + fiche sections 7 et 8 <em>seuil 70 %</em></span></label></li><li><label><input type="checkbox" data-k="j5"><span><b>Jour 5</b> · Refaire le quiz J4 et ses erreurs (40 % de l'examen) <em>seuil 80 %</em></span></label></li><li><label><input type="checkbox" data-k="j6"><span><b>Jour 6</b> · Quiz J5 (chaîne de valeur, pratiques, amélioration continue) + fiche section 9 <em>seuil 70 %</em></span></label></li><li><label><input type="checkbox" data-k="j7"><span><b>Jour 7</b> · Quiz J6 (flux de valeur, IA, DevOps, PRINCE2) + fiche sections 10 et 11 <em>seuil 70 %</em></span></label></li><li><label><input type="checkbox" data-k="j8"><span><b>Jour 8</b> · Quiz J7 : examen blanc (mot manquant, liste, négation, scénario) <em>seuil 75 %</em></span></label></li><li><label><input type="checkbox" data-k="j9"><span><b>Jour 9</b> · « Mes erreurs » en entier, puis fiche des domaines faibles</span></label></li><li><label><input type="checkbox" data-k="j10"><span><b>Jour 10</b> · Session libre de 40 questions, chronométrée (60 min max) <em>seuil 75 %</em></span></label></li><li><label><input type="checkbox" data-k="j11"><span><b>Jour 11</b> · Corriger les erreurs de la session, relire les schémas de la fiche et le glossaire officiel</span></label></li><li><label><input type="checkbox" data-k="j12"><span><b>Jour 12</b> · Deuxième session libre de 40 questions, chronométrée <em>seuil 80 %</em></span></label></li><li><label><input type="checkbox" data-k="j13"><span><b>Jour 13</b> · Faire un exemple d'examen officiel en conditions réelles (40 questions, 60 min), puis relire chaque réponse avec le guide de référence</span></label></li><li><label><input type="checkbox" data-k="j14"><span><b>Jour 14</b> · Dernier passage sur « Mes erreurs », relire la section « Pièges classiques », repos le soir</span></label></li></ul>
+<h2>Règle de décision</h2>
+<ul><li>Prêt si les jours 10 et 12 sont à 80 % ou plus (sessions libres mélangées, comme l'examen).</li>
+<li>Entre 65 et 80 % : ajouter 3 à 4 jours sur le domaine le plus faible, en priorité le système de valeur (40 %).</li>
+<li>Sous 65 % : relire la fiche section par section avant de refaire des quiz.</li></ul>
+<h2>Avant de réserver</h2>
+<ul><li>Vérifier le mode de passage (en ligne surveillé ou en centre) et le délai de réservation sur le site PeopleCert.</li>
+<li>Examen en français : durée standard de 60 minutes ; 75 minutes si l'examen n'est pas dans la langue maternelle.</li>
+<li>Réserver après le jour 12, avec de la marge pour reporter.</li></ul>
+</div>
+<script>
+var K="itil5-plan14",s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+var b=document.querySelectorAll("input[data-k]");
+function u(){var n=0;b.forEach(function(x){if(x.checked)n++});document.getElementById("pr").textContent=n+" / "+b.length+" jours faits"}
+b.forEach(function(x){x.checked=!!s[x.dataset.k];x.onchange=function(){s[x.dataset.k]=x.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}u()}});u();
+</script></body></html>
