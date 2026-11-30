@@ -121,6 +121,52 @@ footer a{color:var(--accent);text-decoration:none}
   .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ── Landing par familles ─────────────────────── */
+[hidden]{display:none!important}
+.hero{margin-bottom:24px;padding-bottom:20px}
+.hero-text p{margin:8px 0 0}
+.search{position:relative;margin:0 0 20px}
+.search input{width:100%;padding:11px 14px 11px 40px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);color:var(--ink);font:inherit;font-size:.95rem}
+.search input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.search .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.78rem;color:var(--muted);margin:0 0 18px}
+.legend b{color:var(--ink);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:28px}
+.tile{--fc:var(--accent);display:flex;flex-direction:column;gap:4px;padding:16px 18px;background:var(--sheet);border:1px solid var(--line);border-left:6px solid var(--fc);border-radius:10px;text-decoration:none;color:var(--ink);transition:box-shadow .15s,border-color .15s,transform .15s}
+.tile:hover,.tile:focus-visible{border-color:var(--fc);box-shadow:0 4px 16px rgba(0,0,0,.08);transform:translateY(-1px)}
+.tile-ic{font-size:1.5rem;line-height:1}
+.tile-name{font:700 1.05rem var(--f-display);line-height:1.2;margin-top:4px}
+.tile-meta{font:500 .72rem var(--f-mono);color:var(--muted);letter-spacing:.03em}
+.tile-bar{display:block;height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px}
+.tile-bar-fill{display:block;height:100%;width:0;background:var(--fc);border-radius:3px}
+.tile-pct{font:500 .68rem var(--f-mono);color:var(--muted)}
+.arch-link{font:500 .75rem var(--f-mono);color:var(--muted);text-decoration:none;display:inline-block;margin-bottom:28px}
+.arch-link:hover{color:var(--accent)}
+.fam-bar{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);border-radius:8px;padding:7px 12px;color:var(--muted);font:500 .85rem var(--f-body);text-decoration:none;transition:border-color .15s,color .15s}
+.back:hover{border-color:var(--accent);color:var(--accent)}
+.family{margin-bottom:36px}
+.fam-title{font:700 1.35rem var(--f-display);margin:0 0 16px;padding-left:12px;border-left:6px solid var(--fc);display:flex;align-items:center;gap:8px}
+.family .grid{margin-bottom:0}
+.no-res{color:var(--muted);text-align:center;padding:40px 0}
+.card-type{align-self:flex-start;font:600 .66rem var(--f-mono);letter-spacing:.04em;padding:2px 8px;border-radius:4px;background:var(--line);color:var(--muted)}
+.card-type--cert{background:var(--accent-soft);color:var(--accent)}
+.card-type--fiche{background:var(--ok-soft);color:var(--ok)}
+.card-type--labo,.card-type--parcours{background:var(--ko-soft);color:var(--ko)}
+.cert-card--doc{background:transparent;border:1.5px dashed var(--line);box-shadow:none}
+.cert-card--doc:hover{border-style:dashed;border-color:var(--accent)}
+.cert-card--doc .card-stripe{height:3px;opacity:.55}
+.cert-card--doc .card-title{font-weight:600}
+.cert-card--cert .card-stripe{height:6px}
+@media(max-width:640px){
+  .hero{margin-bottom:16px;padding-bottom:14px}
+  .tiles{grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px}
+  .tile{padding:12px 12px 12px 14px;border-left-width:5px}
+  .tile-name{font-size:.92rem}
+  .tile-ic{font-size:1.3rem}
+  .fam-title{font-size:1.15rem}
+}
 </style>
 </head>
 <body>
@@ -129,9 +175,8 @@ footer a{color:var(--accent);text-decoration:none}
     <div class="hero-text">
       <div class="eyebrow">Crachdev / certifs</div>
       <h1>Quiz &amp; Fiches de révision</h1>
-      <p>Préparez vos certifications cloud avec des questions originales issues des documentations officielles.</p>
+      <p>Questions originales issues des documentations officielles.</p>
     </div>
-    <!-- FEATURE 1 : Bouton thème + bouton install PWA -->
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <button class="install-btn" id="pwaInstall" hidden>📲 Installer l'app</button>
       <button class="theme-btn" id="themeToggle" title="Basculer le thème">🌙</button>
@@ -149,14 +194,88 @@ footer a{color:var(--accent);text-decoration:none}
     </ol>
   </div>
 
-  <!-- FEATURE 12 : Widget rappels quotidiens -->
-  <div id="notifWidgetContainer"></div>
+  <div class="search"><span class="ic" aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Rechercher (AZ-900, Proxmox, ITIL…)" aria-label="Rechercher" autocomplete="off"></div>
 
-  <div class="section-title">Microsoft Windows Server</div>
-  <div class="grid">
-    <a href="az-802-windows-server/index.html" class="cert-card" data-qkey="az-802">
+  <div id="view-home">
+    <div class="legend"><span><b>🎓 Certification</b> : quiz, fiche et plan d'examen</span><span><b>📘 Fiche</b> : révision sans examen</span></div>
+    <div class="tiles">
+    <a class="tile" href="#ws" style="--fc:#2747c9" data-keys="az-802,ps-az040">
+      <span class="tile-ic" aria-hidden="true">🪟</span>
+      <span class="tile-name">Microsoft Windows Server</span>
+      <span class="tile-meta">1 certif · 1 fiche</span>
+      <span class="tile-bar" hidden><span class="tile-bar-fill"></span></span>
+      <span class="tile-pct" hidden></span>
+    </a>
+    <a class="tile" href="#azure" style="--fc:#0078d4" data-keys="az-900,ai-901,sc-900,ms-900">
+      <span class="tile-ic" aria-hidden="true">☁️</span>
+      <span class="tile-name">Microsoft Azure</span>
+      <span class="tile-meta">4 certifs</span>
+      <span class="tile-bar" hidden><span class="tile-bar-fill"></span></span>
+      <span class="tile-pct" hidden></span>
+    </a>
+    <a class="tile" href="#aws" style="--fc:#ff9900" data-keys="aws-clf-c02,aws-ai-practitioner,aws-saa-c03,aws-security-specialty,aws-devops-pro,aws-soa-c03">
+      <span class="tile-ic" aria-hidden="true">🟧</span>
+      <span class="tile-name">AWS</span>
+      <span class="tile-meta">6 certifs</span>
+      <span class="tile-bar" hidden><span class="tile-bar-fill"></span></span>
+      <span class="tile-pct" hidden></span>
+    </a>
+    <a class="tile" href="#gcp" style="--fc:#4285f4" data-keys="google-cloud-digital-leader">
+      <span class="tile-ic" aria-hidden="true">🌐</span>
+      <span class="tile-name">Google Cloud</span>
+      <span class="tile-meta">1 certif</span>
+      <span class="tile-bar" hidden><span class="tile-bar-fill"></span></span>
+      <span class="tile-pct" hidden></span>
+    </a>
+    <a class="tile" href="#anthropic" style="--fc:#c15f3c" data-keys="claude-ccao-f">
+      <span class="tile-ic" aria-hidden="true">🤖</span>
+      <span class="tile-name">Anthropic</span>
+      <span class="tile-meta">1 certif</span>
+      <span class="tile-bar" hidden><span class="tile-bar-fill"></span></span>
+      <span class="tile-pct" hidden></span>
+    </a>
+    <a class="tile" href="#itil" style="--fc:#1d4ed8" data-keys="itil-foundation-v5">
+      <span class="tile-ic" aria-hidden="true">📋</span>
+      <span class="tile-name">ITIL</span>
+      <span class="tile-meta">1 certif</span>
+      <span class="tile-bar" hidden><span class="tile-bar-fill"></span></span>
+      <span class="tile-pct" hidden></span>
+    </a>
+    <a class="tile" href="#devops" style="--fc:#7b42bc" data-keys="github-foundations,terraform-associate,kubernetes-cka,docker-dca">
+      <span class="tile-ic" aria-hidden="true">🧩</span>
+      <span class="tile-name">DevOps</span>
+      <span class="tile-meta">4 certifs</span>
+      <span class="tile-bar" hidden><span class="tile-bar-fill"></span></span>
+      <span class="tile-pct" hidden></span>
+    </a>
+    <a class="tile" href="#sysops" style="--fc:#e57000" data-keys="proxmox-ve,proxmox-devops,linux,kubernetes,rke2-rancher">
+      <span class="tile-ic" aria-hidden="true">🖥</span>
+      <span class="tile-name">SysOps</span>
+      <span class="tile-meta">5 fiches</span>
+      <span class="tile-bar" hidden><span class="tile-bar-fill"></span></span>
+      <span class="tile-pct" hidden></span>
+    </a>
+    <a class="tile" href="#lab" style="--fc:#2e7d32" data-keys="parcours-devops,git-cicd,supervision,labo-iac">
+      <span class="tile-ic" aria-hidden="true">🧪</span>
+      <span class="tile-name">Lab Infra SysOps</span>
+      <span class="tile-meta">4 fiches</span>
+      <span class="tile-bar" hidden><span class="tile-bar-fill"></span></span>
+      <span class="tile-pct" hidden></span>
+    </a>
+    </div>
+    <a class="arch-link" href="#archives">🗄 Archives (1)</a>
+    <div id="notifWidgetContainer"></div>
+  </div>
+
+  <div id="view-fam" hidden>
+    <div class="fam-bar" id="famBar"><a class="back" href="#" id="famBack">← Familles</a></div>
+  <section class="family" id="fam-ws" style="--fc:#2747c9" hidden>
+    <h2 class="fam-title"><span aria-hidden="true">🪟</span> Microsoft Windows Server</h2>
+    <div class="grid">
+    <a href="az-802-windows-server/index.html" class="cert-card cert-card--cert" data-qkey="az-802">
       <div class="card-stripe" style="background:#2747c9"></div>
       <div class="card-body">
+        <div class="card-type card-type--cert">🎓 Certification</div>
         <div class="card-badge">Microsoft · AZ-802</div>
         <div class="card-title">Windows Server Hybrid Administrator</div>
         <div class="card-desc">Active Directory, Hyper-V, Azure Arc, clustering et sécurité Windows Server.</div>
@@ -167,22 +286,26 @@ footer a{color:var(--accent);text-decoration:none}
       </div>
       <div class="card-foot"><span>750 questions · 15 jours</span><span class="pill" id="pill-az-802">Quiz</span></div>
     </a>
-    <a href="ps-az040/index.html" class="cert-card" data-qkey="ps-az040">
+    <a href="ps-az040/index.html" class="cert-card cert-card--doc" data-qkey="ps-az040">
       <div class="card-stripe" style="background:#0066b8"></div>
       <div class="card-body">
+        <div class="card-type card-type--fiche">📘 Fiche de révision</div>
         <div class="card-badge">Microsoft · AZ-040T00</div>
         <div class="card-title">PowerShell Administration</div>
         <div class="card-desc">Automatisation, scripts, remoting, Azure et M365 — 11 parcours, 38 modules.</div>
       </div>
       <div class="card-foot"><span>Formation 5 jours · Fiche de révision</span><span class="pill">Fiche</span></div>
     </a>
-  </div>
+    </div>
+  </section>
 
-  <div class="section-title">Microsoft Azure</div>
-  <div class="grid">
-    <a href="az-900-azure-fundamentals/index.html" class="cert-card" data-qkey="az-900">
+  <section class="family" id="fam-azure" style="--fc:#0078d4" hidden>
+    <h2 class="fam-title"><span aria-hidden="true">☁️</span> Microsoft Azure</h2>
+    <div class="grid">
+    <a href="az-900-azure-fundamentals/index.html" class="cert-card cert-card--cert" data-qkey="az-900">
       <div class="card-stripe" style="background:#0078d4"></div>
       <div class="card-body">
+        <div class="card-type card-type--cert">🎓 Certification</div>
         <div class="card-badge">Microsoft Azure · AZ-900</div>
         <div class="card-title">Azure Fundamentals</div>
         <div class="card-desc">Concepts cloud, services Azure, sécurité, conformité et gouvernance.</div>
@@ -193,9 +316,10 @@ footer a{color:var(--accent);text-decoration:none}
       </div>
       <div class="card-foot"><span>350 questions · 7 jours</span><span class="pill" id="pill-az-900">Quiz</span></div>
     </a>
-    <a href="ai-901-azure-ai-fundamentals/index.html" class="cert-card" data-qkey="ai-901">
+    <a href="ai-901-azure-ai-fundamentals/index.html" class="cert-card cert-card--cert" data-qkey="ai-901">
       <div class="card-stripe" style="background:#7b2d8b"></div>
       <div class="card-body">
+        <div class="card-type card-type--cert">🎓 Certification</div>
         <div class="card-badge">Microsoft Azure · AI-901</div>
         <div class="card-title">Azure AI Fundamentals</div>
         <div class="card-desc">IA générative, ML, Computer Vision, NLP, Azure OpenAI et Responsible AI.</div>
@@ -206,22 +330,10 @@ footer a{color:var(--accent);text-decoration:none}
       </div>
       <div class="card-foot"><span>350 questions · 7 jours</span><span class="pill" id="pill-ai-901">Quiz</span></div>
     </a>
-    <a href="ai-900-azure-ai-fundamentals/index.html" class="cert-card cert-card--retired" data-qkey="ai-900">
-      <div class="card-stripe" style="background:#7b2d8b"></div>
-      <div class="card-body">
-        <div class="card-badge card-badge--retired">Microsoft Azure · AI-900</div>
-        <div class="card-title">Azure AI Fundamentals <span style="font-size:.72rem;font-weight:400;color:var(--ko);font-family:var(--f-mono)">(retirée)</span></div>
-        <div class="card-desc">Ancienne version — remplacée par AI-901. Contenu disponible pour révision.</div>
-      </div>
-      <div class="card-progress" id="prog-ai-900" hidden>
-        <div class="card-progress-bar"><div class="card-progress-bar-fill" id="bar-ai-900" style="width:0%"></div></div>
-        <div class="card-progress-label"><span id="done-ai-900">0/350</span><span class="pct" id="pct-ai-900"></span></div>
-      </div>
-      <div class="card-foot"><span>350 questions · 7 jours</span><span class="pill pill--retired">⚠ Retirée</span></div>
-    </a>
-    <a href="sc-900-security-compliance-identity/index.html" class="cert-card" data-qkey="sc-900">
+    <a href="sc-900-security-compliance-identity/index.html" class="cert-card cert-card--cert" data-qkey="sc-900">
       <div class="card-stripe" style="background:#1a5c9a"></div>
       <div class="card-body">
+        <div class="card-type card-type--cert">🎓 Certification</div>
         <div class="card-badge">Microsoft Security · SC-900</div>
         <div class="card-title">Security, Compliance &amp; Identity</div>
         <div class="card-desc">Zero Trust, Entra ID, Defender, Sentinel, Purview et conformité cloud.</div>
@@ -232,9 +344,10 @@ footer a{color:var(--accent);text-decoration:none}
       </div>
       <div class="card-foot"><span>350 questions · 7 jours</span><span class="pill" id="pill-sc-900">Quiz</span></div>
     </a>
-    <a href="ms-900-microsoft-365/index.html" class="cert-card" data-qkey="ms-900">
+    <a href="ms-900-microsoft-365/index.html" class="cert-card cert-card--cert" data-qkey="ms-900">
       <div class="card-stripe" style="background:#54b054"></div>
       <div class="card-body">
+        <div class="card-type card-type--cert">🎓 Certification</div>
         <div class="card-badge">Microsoft 365 · MS-900</div>
         <div class="card-title">Microsoft 365 Fundamentals</div>
         <div class="card-desc">Services Microsoft 365, sécurité, conformité et administration cloud.</div>
@@ -245,13 +358,16 @@ footer a{color:var(--accent);text-decoration:none}
       </div>
       <div class="card-foot"><span>350 questions · 7 jours</span><span class="pill" id="pill-ms-900">Quiz</span></div>
     </a>
-  </div>
+    </div>
+  </section>
 
-  <div class="section-title">Amazon Web Services</div>
-  <div class="grid">
-    <a href="aws-clf-c02/index.html" class="cert-card" data-qkey="aws-clf-c02">
+  <section class="family" id="fam-aws" style="--fc:#ff9900" hidden>
+    <h2 class="fam-title"><span aria-hidden="true">🟧</span> AWS</h2>
+    <div class="grid">
+    <a href="aws-clf-c02/index.html" class="cert-card cert-card--cert" data-qkey="aws-clf-c02">
       <div class="card-stripe" style="background:#ff9900"></div>
       <div class="card-body">
+        <div class="card-type card-type--cert">🎓 Certification</div>
         <div class="card-badge">Amazon Web Services · CLF-C02</div>
         <div class="card-title">AWS Cloud Practitioner</div>
         <div class="card-desc">Concepts cloud, services AWS fondamentaux, facturation et sécurité.</div>
@@ -262,9 +378,10 @@ footer a{color:var(--accent);text-decoration:none}
       </div>
       <div class="card-foot"><span>413 questions · 7 jours</span><span class="pill" id="pill-aws-clf-c02">Quiz</span></div>
     </a>
-    <a href="aws-ai-practitioner/index.html" class="cert-card" data-qkey="aws-ai-practitioner">
+    <a href="aws-ai-practitioner/index.html" class="cert-card cert-card--cert" data-qkey="aws-ai-practitioner">
       <div class="card-stripe" style="background:#e07b00"></div>
       <div class="card-body">
+        <div class="card-type card-type--cert">🎓 Certification</div>
         <div class="card-badge">Amazon Web Services · AI Practitioner</div>
         <div class="card-title">AWS AI Practitioner</div>
         <div class="card-desc">IA/ML sur AWS, SageMaker, Bedrock, Rekognition et services IA AWS.</div>
@@ -275,9 +392,10 @@ footer a{color:var(--accent);text-decoration:none}
       </div>
       <div class="card-foot"><span>350 questions · 7 jours</span><span class="pill" id="pill-aws-ai-practitioner">Quiz</span></div>
     </a>
-    <a href="aws-saa-c03/index.html" class="cert-card" data-qkey="aws-saa-c03">
+    <a href="aws-saa-c03/index.html" class="cert-card cert-card--cert" data-qkey="aws-saa-c03">
       <div class="card-stripe" style="background:#ff9900"></div>
       <div class="card-body">
+        <div class="card-type card-type--cert">🎓 Certification</div>
         <div class="card-badge">Amazon Web Services · SAA-C03</div>
         <div class="card-title">AWS Solutions Architect – Associate</div>
         <div class="card-desc">Architecture hautement disponible, services AWS avancés, coûts et sécurité à l'échelle.</div>
@@ -288,9 +406,10 @@ footer a{color:var(--accent);text-decoration:none}
       </div>
       <div class="card-foot"><span>1500 questions · 30 jours</span><span class="pill" id="pill-aws-saa-c03">Quiz</span></div>
     </a>
-    <a href="aws-security-specialty/index.html" class="cert-card" data-qkey="aws-security-specialty">
+    <a href="aws-security-specialty/index.html" class="cert-card cert-card--cert" data-qkey="aws-security-specialty">
       <div class="card-stripe" style="background:#8b1a1a"></div>
       <div class="card-body">
+        <div class="card-type card-type--cert">🎓 Certification</div>
         <div class="card-badge">Amazon Web Services · SCS-C02</div>
         <div class="card-title">AWS Security Specialty</div>
         <div class="card-desc">Sécurité avancée AWS : IAM, chiffrement, détection des menaces, réponse aux incidents et gouvernance.</div>
@@ -301,10 +420,10 @@ footer a{color:var(--accent);text-decoration:none}
       </div>
       <div class="card-foot"><span>750 questions · 15 jours</span><span class="pill" id="pill-aws-security-specialty">Quiz</span></div>
     </a>
-
-    <div class="cert-card" data-qkey="aws-devops-pro" onclick="location.href='aws-devops-pro/index.html'" style="cursor:pointer">
+    <div class="cert-card cert-card--cert" data-qkey="aws-devops-pro" onclick="location.href='aws-devops-pro/index.html'" style="cursor:pointer">
       <div class="card-stripe" style="background:#e07e22"></div>
       <div class="card-body">
+        <div class="card-type card-type--cert">🎓 Certification</div>
         <div class="card-badge">AWS · DOP-C02</div>
         <div class="card-title">DevOps Engineer Professional</div>
         <div class="card-desc">CI/CD, IaC, monitoring, incident response et automatisation AWS.</div>
@@ -315,10 +434,10 @@ footer a{color:var(--accent);text-decoration:none}
       </div>
       <div class="card-foot"><span>327 questions · 20 jours</span><div style="display:flex;gap:6px;align-items:center"><a href="aws-devops-pro/fiche.html" class="pill-fiche" onclick="event.stopPropagation()">📋 Fiche</a><a href="aws-devops-pro/index.html" class="pill" id="pill-aws-devops-pro" onclick="event.stopPropagation()">Quiz</a></div></div>
     </div>
-
-    <div class="cert-card" data-qkey="aws-soa-c03" onclick="location.href='aws-soa-c03/index.html'" style="cursor:pointer">
+    <div class="cert-card cert-card--cert" data-qkey="aws-soa-c03" onclick="location.href='aws-soa-c03/index.html'" style="cursor:pointer">
       <div class="card-stripe" style="background:#e07e22"></div>
       <div class="card-body">
+        <div class="card-type card-type--cert">🎓 Certification</div>
         <div class="card-badge">AWS · SOA-C03</div>
         <div class="card-title">CloudOps Engineer Associate</div>
         <div class="card-desc">Monitoring, déploiement, automatisation, sécurité et réseau AWS en opérations.</div>
@@ -329,47 +448,16 @@ footer a{color:var(--accent);text-decoration:none}
       </div>
       <div class="card-foot"><span>750 questions · 15 jours</span><div style="display:flex;gap:6px;align-items:center"><a href="aws-soa-c03/fiche.html" class="pill-fiche" onclick="event.stopPropagation()">📋 Fiche</a><a href="aws-soa-c03/index.html" class="pill" id="pill-aws-soa-c03" onclick="event.stopPropagation()">Quiz</a></div></div>
     </div>
-  </div>
+    </div>
+  </section>
 
-  <div class="section-title">Anthropic &amp; IA générative</div>
-  <div class="grid">
-    <a href="claude-ccao-f/index.html" class="cert-card" data-qkey="claude-ccao-f">
-      <div class="card-stripe" style="background:#c15f3c"></div>
-      <div class="card-body">
-        <div class="card-badge">Anthropic · CCAO-F</div>
-        <div class="card-title">Claude Certified Associate</div>
-        <div class="card-desc">Produit et modèles, prompting, évaluation des sorties, flux de travail, gouvernance et dépannage.</div>
-      </div>
-      <div class="card-progress" id="prog-claude-ccao-f" hidden>
-        <div class="card-progress-bar"><div class="card-progress-bar-fill" id="bar-claude-ccao-f" style="width:0%"></div></div>
-        <div class="card-progress-label"><span id="done-claude-ccao-f">0/393</span><span class="pct" id="pct-claude-ccao-f"></span></div>
-      </div>
-      <div class="card-foot"><span>393 questions · 7 jours</span><span class="pill" id="pill-claude-ccao-f">Quiz</span></div>
-    </a>
-  </div>
-
-  <div class="section-title">Gestion des services &amp; ITIL</div>
-  <div class="grid">
-    <a href="itil-foundation-v5/index.html" class="cert-card" data-qkey="itil-foundation-v5">
-      <div class="card-stripe" style="background:#1d4ed8"></div>
-      <div class="card-body">
-        <div class="card-badge">PeopleCert · ITIL 5</div>
-        <div class="card-title">ITIL 5 Foundation</div>
-        <div class="card-desc">Termes clés, quatre dimensions, cycle de vie, système de valeur, flux de valeur, IA et autres référentiels.</div>
-      </div>
-      <div class="card-progress" id="prog-itil-foundation-v5" hidden>
-        <div class="card-progress-bar"><div class="card-progress-bar-fill" id="bar-itil-foundation-v5" style="width:0%"></div></div>
-        <div class="card-progress-label"><span id="done-itil-foundation-v5">0/393</span><span class="pct" id="pct-itil-foundation-v5"></span></div>
-      </div>
-      <div class="card-foot"><span>393 questions · 8 jours</span><span class="pill" id="pill-itil-foundation-v5">Quiz</span></div>
-    </a>
-  </div>
-
-  <div class="section-title">Google Cloud</div>
-  <div class="grid">
-    <a href="google-cloud-digital-leader/index.html" class="cert-card" data-qkey="google-cloud-digital-leader">
+  <section class="family" id="fam-gcp" style="--fc:#4285f4" hidden>
+    <h2 class="fam-title"><span aria-hidden="true">🌐</span> Google Cloud</h2>
+    <div class="grid">
+    <a href="google-cloud-digital-leader/index.html" class="cert-card cert-card--cert" data-qkey="google-cloud-digital-leader">
       <div class="card-stripe" style="background:#4285f4"></div>
       <div class="card-body">
+        <div class="card-type card-type--cert">🎓 Certification</div>
         <div class="card-badge">Google Cloud · Digital Leader</div>
         <div class="card-title">Cloud Digital Leader</div>
         <div class="card-desc">Transformation numérique, produits Google Cloud et modèles de déploiement.</div>
@@ -380,13 +468,56 @@ footer a{color:var(--accent);text-decoration:none}
       </div>
       <div class="card-foot"><span>350 questions · 7 jours</span><span class="pill" id="pill-google-cloud-digital-leader">Quiz</span></div>
     </a>
-  </div>
+    </div>
+  </section>
 
-  <div class="section-title">Développement &amp; DevOps</div>
-  <div class="grid">
-    <a href="github-foundations/index.html" class="cert-card" data-qkey="github-foundations">
+  <section class="family" id="fam-anthropic" style="--fc:#c15f3c" hidden>
+    <h2 class="fam-title"><span aria-hidden="true">🤖</span> Anthropic</h2>
+    <div class="grid">
+    <a href="claude-ccao-f/index.html" class="cert-card cert-card--cert" data-qkey="claude-ccao-f">
+      <div class="card-stripe" style="background:#c15f3c"></div>
+      <div class="card-body">
+        <div class="card-type card-type--cert">🎓 Certification</div>
+        <div class="card-badge">Anthropic · CCAO-F</div>
+        <div class="card-title">Claude Certified Associate</div>
+        <div class="card-desc">Produit et modèles, prompting, évaluation des sorties, flux de travail, gouvernance et dépannage.</div>
+      </div>
+      <div class="card-progress" id="prog-claude-ccao-f" hidden>
+        <div class="card-progress-bar"><div class="card-progress-bar-fill" id="bar-claude-ccao-f" style="width:0%"></div></div>
+        <div class="card-progress-label"><span id="done-claude-ccao-f">0/393</span><span class="pct" id="pct-claude-ccao-f"></span></div>
+      </div>
+      <div class="card-foot"><span>393 questions · 7 jours</span><span class="pill" id="pill-claude-ccao-f">Quiz</span></div>
+    </a>
+    </div>
+  </section>
+
+  <section class="family" id="fam-itil" style="--fc:#1d4ed8" hidden>
+    <h2 class="fam-title"><span aria-hidden="true">📋</span> ITIL</h2>
+    <div class="grid">
+    <a href="itil-foundation-v5/index.html" class="cert-card cert-card--cert" data-qkey="itil-foundation-v5">
+      <div class="card-stripe" style="background:#1d4ed8"></div>
+      <div class="card-body">
+        <div class="card-type card-type--cert">🎓 Certification</div>
+        <div class="card-badge">PeopleCert · ITIL 5</div>
+        <div class="card-title">ITIL 5 Foundation</div>
+        <div class="card-desc">Termes clés, quatre dimensions, cycle de vie, système de valeur, flux de valeur, IA et autres référentiels.</div>
+      </div>
+      <div class="card-progress" id="prog-itil-foundation-v5" hidden>
+        <div class="card-progress-bar"><div class="card-progress-bar-fill" id="bar-itil-foundation-v5" style="width:0%"></div></div>
+        <div class="card-progress-label"><span id="done-itil-foundation-v5">0/393</span><span class="pct" id="pct-itil-foundation-v5"></span></div>
+      </div>
+      <div class="card-foot"><span>393 questions · 8 jours</span><span class="pill" id="pill-itil-foundation-v5">Quiz</span></div>
+    </a>
+    </div>
+  </section>
+
+  <section class="family" id="fam-devops" style="--fc:#7b42bc" hidden>
+    <h2 class="fam-title"><span aria-hidden="true">🧩</span> DevOps</h2>
+    <div class="grid">
+    <a href="github-foundations/index.html" class="cert-card cert-card--cert" data-qkey="github-foundations">
       <div class="card-stripe" style="background:#24292f"></div>
       <div class="card-body">
+        <div class="card-type card-type--cert">🎓 Certification</div>
         <div class="card-badge">GitHub · Foundations</div>
         <div class="card-title">GitHub Foundations</div>
         <div class="card-desc">Git, repositories, collaboration, Actions, Packages et sécurité GitHub.</div>
@@ -397,10 +528,10 @@ footer a{color:var(--accent);text-decoration:none}
       </div>
       <div class="card-foot"><span>350 questions · 7 jours</span><span class="pill" id="pill-github-foundations">Quiz</span></div>
     </a>
-
-    <div class="cert-card" data-qkey="terraform-associate" onclick="location.href='terraform-associate/index.html'" style="cursor:pointer">
+    <div class="cert-card cert-card--cert" data-qkey="terraform-associate" onclick="location.href='terraform-associate/index.html'" style="cursor:pointer">
       <div class="card-stripe" style="background:#7B42BC"></div>
       <div class="card-body">
+        <div class="card-type card-type--cert">🎓 Certification</div>
         <div class="card-badge">HashiCorp · Terraform</div>
         <div class="card-title">Terraform Associate</div>
         <div class="card-desc">Infrastructure as Code, state, modules, providers et workflows HashiCorp.</div>
@@ -411,10 +542,10 @@ footer a{color:var(--accent);text-decoration:none}
       </div>
       <div class="card-foot"><span>250 questions · 5 jours</span><div style="display:flex;gap:6px;align-items:center"><a href="terraform-associate/fiche.html" class="pill-fiche" onclick="event.stopPropagation()">📋 Fiche</a><a href="terraform-associate/index.html" class="pill" id="pill-terraform-associate" onclick="event.stopPropagation()">Quiz</a></div></div>
     </div>
-
-    <div class="cert-card" data-qkey="kubernetes-cka" onclick="location.href='kubernetes-cka/index.html'" style="cursor:pointer">
+    <div class="cert-card cert-card--cert" data-qkey="kubernetes-cka" onclick="location.href='kubernetes-cka/index.html'" style="cursor:pointer">
       <div class="card-stripe" style="background:#326CE5"></div>
       <div class="card-body">
+        <div class="card-type card-type--cert">🎓 Certification</div>
         <div class="card-badge">CNCF · CKA</div>
         <div class="card-title">Certified Kubernetes Administrator</div>
         <div class="card-desc">Pods, workloads, networking, stockage, sécurité et dépannage de clusters.</div>
@@ -425,10 +556,10 @@ footer a{color:var(--accent);text-decoration:none}
       </div>
       <div class="card-foot"><span>250 questions · 5 jours</span><div style="display:flex;gap:6px;align-items:center"><a href="kubernetes-cka/fiche.html" class="pill-fiche" onclick="event.stopPropagation()">📋 Fiche</a><a href="kubernetes-cka/index.html" class="pill" id="pill-kubernetes-cka" onclick="event.stopPropagation()">Quiz</a></div></div>
     </div>
-
-    <div class="cert-card" data-qkey="docker-dca" onclick="location.href='docker-dca/index.html'" style="cursor:pointer">
+    <div class="cert-card cert-card--cert" data-qkey="docker-dca" onclick="location.href='docker-dca/index.html'" style="cursor:pointer">
       <div class="card-stripe" style="background:#2496ED"></div>
       <div class="card-body">
+        <div class="card-type card-type--cert">🎓 Certification</div>
         <div class="card-badge">Docker · DCA</div>
         <div class="card-title">Docker Certified Associate</div>
         <div class="card-desc">Conteneurs, images, networking, volumes, sécurité et orchestration Docker.</div>
@@ -439,99 +570,131 @@ footer a{color:var(--accent);text-decoration:none}
       </div>
       <div class="card-foot"><span>250 questions · 5 jours</span><div style="display:flex;gap:6px;align-items:center"><a href="docker-dca/fiche.html" class="pill-fiche" onclick="event.stopPropagation()">📋 Fiche</a><a href="docker-dca/index.html" class="pill" id="pill-docker-dca" onclick="event.stopPropagation()">Quiz</a></div></div>
     </div>
-  </div>
+    </div>
+  </section>
 
-  <div class="section-title">Virtualisation &amp; Systèmes</div>
-  <div class="grid">
-    <a href="proxmox-ve/index.html" class="cert-card" data-qkey="proxmox-ve">
+  <section class="family" id="fam-sysops" style="--fc:#e57000" hidden>
+    <h2 class="fam-title"><span aria-hidden="true">🖥</span> SysOps</h2>
+    <div class="grid">
+    <a href="proxmox-ve/index.html" class="cert-card cert-card--doc" data-qkey="proxmox-ve">
       <div class="card-stripe" style="background:#e57000"></div>
       <div class="card-body">
+        <div class="card-type card-type--fiche">📘 Fiche de révision</div>
         <div class="card-badge">Proxmox · VE 9</div>
         <div class="card-title">Proxmox VE</div>
         <div class="card-desc">VM KVM, conteneurs LXC, stockage, cluster, HA, sauvegardes et pare-feu.</div>
       </div>
       <div class="card-foot"><span>Fiche de révision · 84 Q/R · Labo · Migration VMware · Glossaire</span><span class="pill">Fiche</span></div>
     </a>
-    <a href="proxmox-devops/index.html" class="cert-card" data-qkey="proxmox-devops">
+    <a href="proxmox-devops/index.html" class="cert-card cert-card--doc" data-qkey="proxmox-devops">
       <div class="card-stripe" style="background:#7b42bc"></div>
       <div class="card-body">
+        <div class="card-type card-type--fiche">📘 Fiche de révision</div>
         <div class="card-badge">Proxmox · DevOps</div>
         <div class="card-title">Proxmox DevOps</div>
         <div class="card-desc">Automatiser Proxmox : API, jetons, cloud-init, Packer, Terraform, Ansible, CI/CD.</div>
       </div>
       <div class="card-foot"><span>Fiche · 18 Q/R · 6 séances de labo</span><span class="pill">Fiche</span></div>
     </a>
-    <a href="linux/index.html" class="cert-card" data-qkey="linux">
+    <a href="linux/index.html" class="cert-card cert-card--doc" data-qkey="linux">
       <div class="card-stripe" style="background:#c28a00"></div>
       <div class="card-body">
+        <div class="card-type card-type--fiche">📘 Fiche de révision</div>
         <div class="card-badge">Linux · Débutant · LFCA</div>
         <div class="card-title">Linux — débutant et boîte à outils admin</div>
         <div class="card-desc">Shell, droits, systemd, disques et LVM, réseau et SSH, sécurité, sauvegarde, scripts.</div>
       </div>
       <div class="card-foot"><span>Fiche · 32 Q/R · 8 séances de labo</span><span class="pill">Fiche</span></div>
     </a>
-    <a href="labo-iac/index.html" class="cert-card" data-qkey="labo-iac">
-      <div class="card-stripe" style="background:#5b4bb7"></div>
-      <div class="card-body">
-        <div class="card-badge">DevOps · Labo guidé</div>
-        <div class="card-title">Labo IaC — Linux et RKE2 sur Proxmox</div>
-        <div class="card-desc">Parc Linux (Terraform + Ansible), cluster RKE2 HA, puis Rancher : SSO, clusters, Fleet, sauvegarde.</div>
-      </div>
-      <div class="card-foot"><span>Labo · 21 Q/R · 8 séances</span><span class="pill">Labo</span></div>
-    </a>
-  </div>
-
-  <div class="section-title">Kubernetes &amp; Rancher</div>
-  <div class="grid">
-    <a href="kubernetes/index.html" class="cert-card" data-qkey="kubernetes">
+    <a href="kubernetes/index.html" class="cert-card cert-card--doc" data-qkey="kubernetes">
       <div class="card-stripe" style="background:#326ce5"></div>
       <div class="card-body">
+        <div class="card-type card-type--fiche">📘 Fiche de révision</div>
         <div class="card-badge">Kubernetes · Formation</div>
         <div class="card-title">Kubernetes — formation globale</div>
         <div class="card-desc">Panorama K3s / RKE2 / K9s, glossaire par analogies, workloads, réseau, RBAC, Helm, CKA.</div>
       </div>
       <div class="card-foot"><span>Fiche · 50 Q/R · 7 séances de labo</span><span class="pill">Fiche</span></div>
     </a>
-    <a href="rke2-rancher/index.html" class="cert-card" data-qkey="rke2-rancher">
+    <a href="rke2-rancher/index.html" class="cert-card cert-card--doc" data-qkey="rke2-rancher">
       <div class="card-stripe" style="background:#0b7a9e"></div>
       <div class="card-body">
+        <div class="card-type card-type--fiche">📘 Fiche de révision</div>
         <div class="card-badge">RKE2 · Rancher</div>
         <div class="card-title">RKE2 et Rancher — kit de base</div>
         <div class="card-desc">Glossaire par analogies, installation HA, sauvegarde etcd, air-gap, Rancher en Helm, Fleet.</div>
       </div>
       <div class="card-foot"><span>Fiche · 30 Q/R · 7 séances de labo</span><span class="pill">Fiche</span></div>
     </a>
-  </div>
+    </div>
+  </section>
 
-  <div class="section-title">Parcours &amp; DevOps</div>
-  <div class="grid">
-    <a href="parcours-devops/index.html" class="cert-card" data-qkey="parcours-devops">
+  <section class="family" id="fam-lab" style="--fc:#2e7d32" hidden>
+    <h2 class="fam-title"><span aria-hidden="true">🧪</span> Lab Infra SysOps</h2>
+    <div class="grid">
+    <a href="parcours-devops/index.html" class="cert-card cert-card--doc" data-qkey="parcours-devops">
       <div class="card-stripe" style="background:#3f51b5"></div>
       <div class="card-body">
+        <div class="card-type card-type--parcours">🗺 Parcours</div>
         <div class="card-badge">Parcours · Plan de progression</div>
         <div class="card-title">Parcours Admin Proxmox et DevOps</div>
         <div class="card-desc">5 phases, priorités P1/P2/P3, livrables, critères de réussite et jalons du projet de migration.</div>
       </div>
       <div class="card-foot"><span>Plan de 12 à 14 semaines · 8 Q/R</span><span class="pill">Parcours</span></div>
     </a>
-    <a href="git-cicd/index.html" class="cert-card" data-qkey="git-cicd">
+    <a href="git-cicd/index.html" class="cert-card cert-card--doc" data-qkey="git-cicd">
       <div class="card-stripe" style="background:#c2321a"></div>
       <div class="card-body">
+        <div class="card-type card-type--fiche">📘 Fiche de révision</div>
         <div class="card-badge">DevOps · Git et CI/CD</div>
         <div class="card-title">Git et CI/CD — débutant</div>
         <div class="card-desc">Commits, branches, pull requests, secrets, GitHub Actions, GitLab CI et GitOps.</div>
       </div>
       <div class="card-foot"><span>Fiche · 18 Q/R · 6 séances de labo</span><span class="pill">Fiche</span></div>
     </a>
-    <a href="supervision/index.html" class="cert-card" data-qkey="supervision">
+    <a href="supervision/index.html" class="cert-card cert-card--doc" data-qkey="supervision">
       <div class="card-stripe" style="background:#2e7d32"></div>
       <div class="card-body">
+        <div class="card-type card-type--fiche">📘 Fiche de révision</div>
         <div class="card-badge">Exploitation · Supervision</div>
         <div class="card-title">Supervision — Prometheus, Grafana, Loki</div>
         <div class="card-desc">Métriques, alertes, journaux, Proxmox, Kubernetes et tableaux de bord.</div>
       </div>
       <div class="card-foot"><span>Fiche · 18 Q/R · 6 séances de labo</span><span class="pill">Fiche</span></div>
     </a>
+    <a href="labo-iac/index.html" class="cert-card cert-card--doc" data-qkey="labo-iac">
+      <div class="card-stripe" style="background:#5b4bb7"></div>
+      <div class="card-body">
+        <div class="card-type card-type--labo">🧪 Labo guidé</div>
+        <div class="card-badge">DevOps · Labo guidé</div>
+        <div class="card-title">Labo IaC — Linux et RKE2 sur Proxmox</div>
+        <div class="card-desc">Parc Linux (Terraform + Ansible), cluster RKE2 HA, puis Rancher : SSO, clusters, Fleet, sauvegarde.</div>
+      </div>
+      <div class="card-foot"><span>Labo · 21 Q/R · 8 séances</span><span class="pill">Labo</span></div>
+    </a>
+    </div>
+  </section>
+
+  <section class="family" id="fam-archives" style="--fc:#7a8794" hidden>
+    <h2 class="fam-title"><span aria-hidden="true">🗄</span> Archives</h2>
+    <div class="grid">
+    <a href="ai-900-azure-ai-fundamentals/index.html" class="cert-card cert-card--cert cert-card--retired" data-qkey="ai-900">
+      <div class="card-stripe" style="background:#7b2d8b"></div>
+      <div class="card-body">
+        <div class="card-type card-type--cert">🎓 Certification</div>
+        <div class="card-badge card-badge--retired">Microsoft Azure · AI-900</div>
+        <div class="card-title">Azure AI Fundamentals <span style="font-size:.72rem;font-weight:400;color:var(--ko);font-family:var(--f-mono)">(retirée)</span></div>
+        <div class="card-desc">Ancienne version — remplacée par AI-901. Contenu disponible pour révision.</div>
+      </div>
+      <div class="card-progress" id="prog-ai-900" hidden>
+        <div class="card-progress-bar"><div class="card-progress-bar-fill" id="bar-ai-900" style="width:0%"></div></div>
+        <div class="card-progress-label"><span id="done-ai-900">0/350</span><span class="pct" id="pct-ai-900"></span></div>
+      </div>
+      <div class="card-foot"><span>350 questions · 7 jours</span><span class="pill pill--retired">⚠ Retirée</span></div>
+    </a>
+    </div>
+  </section>
+    <p class="no-res" id="noRes" hidden>Aucun résultat.</p>
   </div>
 
   <footer>Repo : <a href="https://github.com/Crachdev/certifs">Crachdev/certifs</a> · Questions originales issues des documentations officielles · <a href="admin/" style="opacity:.4;font-size:.75rem">admin</a></footer>
@@ -638,17 +801,19 @@ footer a{color:var(--accent);text-decoration:none}
 // Totaux par certif (nouvelle clé)
 const TOTALS={
   "az-802":750,
-  "az-900":350,"ai-901":350,"ai-900":350,"sc-900":350,"ms-900":350,
+  "az-900":350,"ai-901":350,"ai-900":351,"sc-900":350,"ms-900":350,
   "aws-clf-c02":413,"aws-ai-practitioner":350,
   "aws-saa-c03":1500,"aws-security-specialty":750,"terraform-associate":250,"kubernetes-cka":250,"docker-dca":250,
-  "google-cloud-digital-leader":350,"github-foundations":350,"claude-ccao-f":393,"itil-foundation-v5":393
+  "google-cloud-digital-leader":353,"github-foundations":400,"claude-ccao-f":393,"itil-foundation-v5":393,
+  "aws-devops-pro":327,"aws-soa-c03":750
 };
+const STORE={"terraform-associate":"terraform-assoc-004"};
 
 // La clé data-qkey correspond maintenant directement aux IDs DOM (prog-<key>, bar-<key>, etc.)
 document.querySelectorAll(".cert-card[data-qkey]").forEach(card=>{
   const key=card.dataset.qkey;
   let store={r:{}};
-  try{const raw=localStorage.getItem(key);if(raw)store=JSON.parse(raw)||{r:{}};store.r=store.r||{};}catch(e){}
+  try{const raw=localStorage.getItem(STORE[key]||key);if(raw)store=JSON.parse(raw)||{r:{}};store.r=store.r||{};}catch(e){}
   const results=store.r;
   const keys=Object.keys(results);
   if(!keys.length)return; // pas de progression : on n'affiche rien
@@ -685,6 +850,70 @@ document.querySelectorAll(".cert-card[data-qkey]").forEach(card=>{
     card.style.borderColor="var(--accent)";
   }
 });
+window.__TOTALS=TOTALS;window.__STORE=STORE;
+</script>
+<script>
+// ── Navigation par familles, recherche, stats des tuiles ──
+(function(){
+  var home=document.getElementById("view-home"),famv=document.getElementById("view-fam"),
+      back=document.getElementById("famBar"),q=document.getElementById("q"),
+      none=document.getElementById("noRes"),fams=[].slice.call(document.querySelectorAll(".family"));
+  function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+  var last="";
+  function render(){
+    var term=norm(q.value.trim()),h=(location.hash||"").slice(1);
+    var cards=[].slice.call(document.querySelectorAll(".cert-card"));
+    if(term){
+      home.hidden=true;famv.hidden=false;back.hidden=true;
+      fams.forEach(function(f){
+        var n=0;
+        [].forEach.call(f.querySelectorAll(".cert-card"),function(c){
+          var m=norm(c.textContent).indexOf(term)>-1;c.hidden=!m;if(m)n++;
+        });
+        f.hidden=!n;
+      });
+      none.hidden=fams.some(function(f){return !f.hidden;});
+      return;
+    }
+    cards.forEach(function(c){c.hidden=false;});none.hidden=true;
+    var f=document.getElementById("fam-"+h);
+    if(f&&f.classList.contains("family")){
+      home.hidden=true;famv.hidden=false;back.hidden=false;
+      fams.forEach(function(x){x.hidden=(x!==f);});
+      if(last!==h)window.scrollTo(0,0);
+    }else{
+      famv.hidden=true;home.hidden=false;
+      if(last)window.scrollTo(0,0);
+    }
+    last=h;
+  }
+  q.addEventListener("input",render);
+  window.addEventListener("hashchange",render);
+  render();
+  // Progression moyenne par famille
+  var TOT=window.__TOTALS||{};
+  [].forEach.call(document.querySelectorAll(".tile"),function(t){
+    var done=0,total=0,ok=0;
+    t.dataset.keys.split(",").forEach(function(k){
+      var c=document.querySelector('.cert-card--cert[data-qkey="'+k+'"]');
+      if(!c)return;
+      var tot=(window.__TOTALS||{})[k]||350;total+=tot;
+      try{
+        var raw=localStorage.getItem(((window.__STORE||{})[k])||k);
+        var r=(raw&&JSON.parse(raw).r)||{};var ks=Object.keys(r);
+        done+=Math.min(ks.length,tot);
+        ks.forEach(function(x){if(r[x]===1)ok++;});
+      }catch(e){}
+    });
+    if(total&&done){
+      var pct=Math.round(done/total*100);
+      t.querySelector(".tile-bar").hidden=false;
+      t.querySelector(".tile-bar-fill").style.width=Math.min(pct,100)+"%";
+      var p=t.querySelector(".tile-pct");p.hidden=false;
+      p.textContent=pct+" % couvert · "+Math.round(ok/done*100)+" % réussite";
+    }
+  });
+})();
 </script>
 </body>
 </html>
