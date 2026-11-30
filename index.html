@@ -217,6 +217,28 @@ footer{margin-top:12px}
   .card-body{padding:16px 16px}
   .card-foot,.card-progress{padding-left:16px;padding-right:16px}
 }
+
+/* ── Étape B : jauge, pastille « prêt », animations ── */
+.tile{position:relative}
+.tile-ring{position:absolute;top:18px;right:18px;width:50px;height:50px}
+.tile-ring circle{fill:none;stroke-width:4}
+.tile-ring .rg-bg{stroke:var(--line)}
+.tile-ring .rg-fg{stroke:var(--fc);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1)}
+.tile-ring text{font:600 11px var(--f-mono);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.tile.has-prog .tile-bar{display:none}
+.tile-ready{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:2px 9px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font:600 .64rem var(--f-mono);letter-spacing:.04em}
+.tile-ready .ico{width:1em;height:1em}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tile,.cert-card,.fam-title{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.tile:nth-child(2),.cert-card:nth-child(2){animation-delay:.04s}
+.tile:nth-child(3),.cert-card:nth-child(3){animation-delay:.08s}
+.tile:nth-child(4),.cert-card:nth-child(4){animation-delay:.12s}
+.tile:nth-child(5),.cert-card:nth-child(5){animation-delay:.16s}
+.tile:nth-child(6),.cert-card:nth-child(6){animation-delay:.2s}
+.tile:nth-child(n+7){animation-delay:.24s}
+.tile:active,.cert-card:active{transform:scale(.99)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:640px){.tile-ring{top:14px;right:12px;width:42px;height:42px}.tile-ring text{font-size:10px}}
 </style>
 </head>
 <body>
@@ -940,27 +962,44 @@ window.__TOTALS=TOTALS;window.__STORE=STORE;
   q.addEventListener("input",render);
   window.addEventListener("hashchange",render);
   render();
-  // Progression moyenne par famille
-  var TOT=window.__TOTALS||{};
+  // Progression par famille : jauge circulaire + pastille « prêt »
+  var CHECK='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  var T=window.__TOTALS||{},ST=window.__STORE||{};
   [].forEach.call(document.querySelectorAll(".tile"),function(t){
-    var done=0,total=0,ok=0;
+    var done=0,total=0,ok=0,ready=0;
     t.dataset.keys.split(",").forEach(function(k){
       var c=document.querySelector('.cert-card--cert[data-qkey="'+k+'"]');
       if(!c)return;
-      var tot=(window.__TOTALS||{})[k]||350;total+=tot;
+      var tot=T[k]||350;total+=tot;
       try{
-        var raw=localStorage.getItem(((window.__STORE||{})[k])||k);
+        var raw=localStorage.getItem(ST[k]||k);
         var r=(raw&&JSON.parse(raw).r)||{};var ks=Object.keys(r);
-        done+=Math.min(ks.length,tot);
-        ks.forEach(function(x){if(r[x]===1)ok++;});
+        var d=Math.min(ks.length,tot),o=ks.filter(function(x){return r[x]===1;}).length;
+        done+=d;ok+=o;
+        if(d&&o/d>=.8&&d/tot>=.6){
+          ready++;
+          var pill=document.getElementById("pill-"+k);
+          if(pill&&d/tot<1){pill.className="badge-state done";pill.textContent="✓ Prêt";}
+        }
       }catch(e){}
     });
     if(total&&done){
-      var pct=Math.round(done/total*100);
-      t.querySelector(".tile-bar").hidden=false;
-      t.querySelector(".tile-bar-fill").style.width=Math.min(pct,100)+"%";
+      var pct=Math.min(100,Math.round(done/total*100)),rate=Math.round(ok/done*100);
+      t.classList.add("has-prog");
       var p=t.querySelector(".tile-pct");p.hidden=false;
-      p.textContent=pct+" % couvert · "+Math.round(ok/done*100)+" % réussite";
+      p.textContent=pct+" % couvert · "+rate+" % réussite";
+      var C=2*Math.PI*21,ns="http://www.w3.org/2000/svg";
+      var sv=document.createElementNS(ns,"svg");sv.setAttribute("class","tile-ring");sv.setAttribute("viewBox","0 0 50 50");
+      sv.setAttribute("role","img");sv.setAttribute("aria-label",pct+" % couvert");
+      sv.innerHTML='<circle class="rg-bg" cx="25" cy="25" r="21"/><circle class="rg-fg" cx="25" cy="25" r="21" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'"/><text x="25" y="25">'+pct+'</text>';
+      t.appendChild(sv);
+      requestAnimationFrame(function(){requestAnimationFrame(function(){
+        sv.querySelector(".rg-fg").style.strokeDashoffset=C*(1-pct/100);});});
+    }
+    if(ready){
+      var rd=document.createElement("span");rd.className="tile-ready";
+      rd.innerHTML=CHECK+ready+(ready>1?" prêtes":" prête");
+      t.insertBefore(rd,t.querySelector(".tile-bar"));
     }
   });
 })();
