@@ -271,8 +271,39 @@ window.QUIZ_PLAN=[
    "Questions « liste » : deux énoncés vrais parmi quatre",
    "Éliminer d'abord les deux réponses manifestement fausses"
   ],
-  "extra": "Objectif : 80 % ou plus. Puis lance des sessions libres de 40 questions en mode chrono (60 min).",
+  "extra": "Objectif : 80 % ou plus.",
   "visual": "\n      <figure class=\"fig\"><svg viewBox=\"0 0 560 266\" role=\"img\" aria-label=\"Les sept domaines de l'examen ITIL 5 Foundation\"><defs><marker id=\"ar917\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"f-ar\" d=\"M0 0 L10 5 L0 10 z\"/></marker><marker id=\"ar917s\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"f-ar\" d=\"M10 0 L0 5 L10 10 z\"/></marker></defs><text class=\"f-t\" x=\"0\" y=\"25\" text-anchor=\"start\">Système de valeur ITIL</text><rect class=\"f-ac\" x=\"260\" y=\"8\" width=\"288.0\" height=\"26\" rx=\"7\"/><text class=\"f-tw\" x=\"404.0\" y=\"25.5\" text-anchor=\"middle\">40 %</text><text class=\"f-t\" x=\"0\" y=\"58\" text-anchor=\"start\">Termes et définitions clés</text><rect class=\"f-n\" x=\"260\" y=\"41\" width=\"216.0\" height=\"26\" rx=\"7\"/><text class=\"f-t\" x=\"368.0\" y=\"58.5\" text-anchor=\"middle\">30 %</text><text class=\"f-t\" x=\"0\" y=\"91\" text-anchor=\"start\">Cycle de vie produits et services</text><rect class=\"f-n\" x=\"260\" y=\"74\" width=\"72.0\" height=\"26\" rx=\"7\"/><text class=\"f-t\" x=\"296.0\" y=\"91.5\" text-anchor=\"middle\">10 %</text><text class=\"f-t\" x=\"0\" y=\"124\" text-anchor=\"start\">Quatre dimensions</text><rect class=\"f-n\" x=\"260\" y=\"107\" width=\"72.0\" height=\"26\" rx=\"7\"/><text class=\"f-t\" x=\"296.0\" y=\"124.5\" text-anchor=\"middle\">10 %</text><text class=\"f-t\" x=\"0\" y=\"157\" text-anchor=\"start\">Flux de valeur</text><rect class=\"f-nb\" x=\"260\" y=\"140\" width=\"48\" height=\"26\" rx=\"7\"/><text class=\"f-t\" x=\"284.0\" y=\"157.5\" text-anchor=\"middle\">5 %</text><text class=\"f-t\" x=\"0\" y=\"190\" text-anchor=\"start\">ITIL et IA</text><rect class=\"f-nb\" x=\"260\" y=\"173\" width=\"48\" height=\"26\" rx=\"7\"/><text class=\"f-t\" x=\"284.0\" y=\"190.5\" text-anchor=\"middle\">2,5 %</text><text class=\"f-t\" x=\"0\" y=\"223\" text-anchor=\"start\">Autres référentiels</text><rect class=\"f-nb\" x=\"260\" y=\"206\" width=\"48\" height=\"26\" rx=\"7\"/><text class=\"f-t\" x=\"284.0\" y=\"223.5\" text-anchor=\"middle\">2,5 %</text><text class=\"f-ts\" x=\"280\" y=\"252\" text-anchor=\"middle\">40 questions · 60 minutes · réussite à 26 sur 40 (65 %)</text></svg><figcaption>Le système de valeur pèse 40 % : environ 16 questions sur 40.</figcaption></figure>"
+ },
+ {
+  "d": 8,
+  "theme": "Examen blanc 2 : scénarios dans le style de l'examen",
+  "dom": [
+   "Tous les domaines"
+  ],
+  "time": "≈ 15 min relecture + 45 min quiz",
+  "sections": [
+   {
+    "id": "s12",
+    "titre": "⚠️ Pièges classiques et ITIL 4 → 5"
+   }
+  ],
+  "read": [
+   "Fiche : Mots-clés → réponse",
+   "Fiche : Pièges classiques"
+  ],
+  "links": [
+   [
+    "Page officielle ITIL 5 Foundation",
+    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation"
+   ]
+  ],
+  "focus": [
+   "Repère le mot-clé du scénario avant de lire les options",
+   "Élimine deux options, puis départage",
+   "Chronomètre-toi : 1 min 30 par question"
+  ],
+  "extra": "Objectif : 80 % ou plus. Puis lance des sessions libres de 40 questions en mode chrono (60 min).",
+  "visual": ""
  }
 ];
 
