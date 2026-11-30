@@ -281,6 +281,15 @@ footer{margin-top:12px}
 .tile-exam{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font:600 .66rem var(--f-mono);letter-spacing:.04em;color:var(--accent)}
 .tile-exam.soon{color:var(--ko)}.tile-exam .ico{width:1em;height:1em}
 @media(max-width:640px){.ex-item{padding:10px 12px;gap:10px}.ex-days{min-width:48px;font-size:1.1rem}}
+
+/* ── Étape E : hors ligne, discret ── */
+.off-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:-10px 0 22px;font:500 .66rem var(--f-mono);letter-spacing:.05em;color:var(--muted)}
+.off-line b{font-weight:600;color:var(--ink)}
+.off-btn{background:none;border:none;padding:0;color:var(--muted);font:inherit;letter-spacing:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.off-btn:hover{color:var(--accent)}
+.off-btn[disabled]{opacity:.5;cursor:default;text-decoration:none}
+.off-ok{margin-left:8px;font:500 .62rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);opacity:.85;white-space:nowrap}
+.off-ok::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ok);margin-right:5px;vertical-align:.1em}
 </style>
 </head>
 <body>
@@ -318,6 +327,7 @@ footer{margin-top:12px}
       <form class="ex-form" id="exForm" hidden><select id="exSel" aria-label="Certification"></select><input type="date" id="exDate" aria-label="Date de l'examen" required><button class="ex-save" type="submit">Enregistrer</button><button class="ex-cancel" type="button" id="exCancel">Annuler</button></form>
     </section>
     <div class="legend"><span><b class="lg lg-cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</b> : quiz, fiche et plan d'examen</span><span><b class="lg lg-fiche"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2 2 0 0 1 6 3.5h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 5.5v15"/></svg>Fiche</b> : révision sans examen</span></div>
+    <div class="off-line" id="offLine" hidden></div>
     <div class="tiles">
     <a class="tile" href="#ws" style="--fc:#2747c9" data-keys="az-802,ps-az040">
       <span class="tile-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.5"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.5"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.5"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.5"/></svg></span>
@@ -1089,6 +1099,66 @@ window.__TOTALS=TOTALS;window.__STORE=STORE;
     list.onclick=function(e){var b=e.target.closest("[data-del]");if(!b)return;var X=load();delete X[b.dataset.del];saveX(X);render();};
     // les tuiles sont (re)construites plus haut : on laisse la main à la fin du cycle
     setTimeout(render,0);
+  })();
+
+  // ── Étape E : disponibilité hors ligne ──
+  (function(){
+    var line=document.getElementById("offLine");
+    if(!line||!("caches" in window))return;
+    var cards=[].slice.call(document.querySelectorAll(".cert-card"));
+    function dirOf(c){
+      var h=c.getAttribute("href")||(c.getAttribute("onclick")||"").replace(/^.*'([^']+)'.*$/,"$1");
+      return new URL(h,location.href).href.replace(/index\.html$/,"");
+    }
+    function isCert(c){return c.classList.contains("cert-card--cert");}
+    function has(u){return caches.match(u).then(function(r){return !!r;}).catch(function(){return false;});}
+    function check(){
+      return Promise.all(cards.map(function(c){
+        var d=dirOf(c);
+        return Promise.all([has(d+"index.html"),isCert(c)?has(d+"questions.js"):Promise.resolve(true)]).then(function(a){return a[0]&&a[1];});
+      })).then(function(res){
+        var n=0;
+        cards.forEach(function(c,i){
+          var s=c.querySelector(".off-ok");
+          if(res[i]){n++;if(!s){var f=c.querySelector(".card-foot>span");if(f){s=document.createElement("span");s.className="off-ok";s.textContent="hors ligne";f.appendChild(s);}}}
+          else if(s)s.remove();
+        });
+        return n;
+      });
+    }
+    function show(n,msg){
+      line.hidden=false;
+      line.innerHTML='<span>Hors ligne : <b>'+n+'/'+cards.length+'</b> contenus prêts</span>'
+        +(n<cards.length?'<button class="off-btn" id="offBtn" type="button">Tout préparer pour l\'avion</button>':'')
+        +(msg?'<span>'+msg+'</span>':'');
+      var b=document.getElementById("offBtn");if(b)b.onclick=prepare;
+    }
+    function abs(base,u){try{return new URL(u,base).href;}catch(e){return null;}}
+    function grab(pageUrl){
+      return fetch(pageUrl).then(function(r){return r.ok?r.text():"";}).then(function(t){
+        var urls=[],m,re=/(?:src|href)="([^"#?]+\.(?:js|css|json|html))"/g;
+        while((m=re.exec(t)))urls.push(m[1]);
+        var base=pageUrl,dir=pageUrl.replace(/index\.html$/,"");
+        urls=urls.map(function(u){return abs(base,u);}).filter(function(u){return u&&u.indexOf(location.origin)===0;});
+        urls.push(dir+"questions.js",dir+"fiche.html");
+        return Promise.all(urls.map(function(u){return fetch(u).catch(function(){});}));
+      }).catch(function(){});
+    }
+    function prepare(){
+      if(!navigator.serviceWorker||!navigator.serviceWorker.controller){show(0,"Recharge la page une fois, puis réessaie.");return;}
+      var b=document.getElementById("offBtn");if(b)b.disabled=true;
+      var i=0,done=0,pool=3;
+      try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+      line.querySelector("span").innerHTML="Préparation… <b>0/"+cards.length+"</b>";
+      function next(){
+        if(i>=cards.length)return Promise.resolve();
+        var c=cards[i++];
+        return grab(dirOf(c)+"index.html").then(function(){done++;line.querySelector("span").innerHTML="Préparation… <b>"+done+"/"+cards.length+"</b>";}).then(next);
+      }
+      Promise.all(Array.apply(null,Array(pool)).map(next)).then(function(){setTimeout(function(){check().then(function(n){show(n,n===cards.length?"Tout est prêt, tu peux couper le réseau.":"Certains contenus ne sont pas encore prêts.");});},400);});
+    }
+    check().then(function(n){show(n);});
+    window.addEventListener("online",function(){check().then(show);});
   })();
   // Progression par famille : jauge circulaire + pastille « prêt »
   var CHECK='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
