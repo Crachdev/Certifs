@@ -253,6 +253,34 @@ footer{margin-top:12px}
 .resume-bar span{display:block;height:100%;background:var(--accent);border-radius:3px}
 .resume-go{font:600 .85rem var(--f-body);color:var(--accent);white-space:nowrap}
 @media(max-width:640px){.resume{padding:14px 14px;gap:12px}.resume-go{display:none}.resume-ic{width:40px;height:40px}.resume-title{font-size:1.02rem}}
+
+/* ── Étape D : compte à rebours d'examen ── */
+.exams{margin:0 0 22px}
+.exams-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.exams-t{font:700 .72rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.exams-add{display:inline-flex;align-items:center;gap:6px;background:none;border:1px dashed var(--line);border-radius:999px;padding:5px 12px;color:var(--muted);font:500 .8rem var(--f-body);cursor:pointer;transition:border-color .15s,color .15s}
+.exams-add:hover{border-color:var(--accent);color:var(--accent)}
+.ex-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ex-item{display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--sheet);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.ex-days{flex:none;min-width:58px;text-align:center;font:700 1.25rem var(--f-display);color:var(--accent);line-height:1}
+.ex-days small{display:block;font:500 .6rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.ex-days.soon{color:var(--ko)}.ex-days.past{color:var(--muted)}
+.ex-main{min-width:0;flex:1}
+.ex-name{font:600 .95rem var(--f-body);line-height:1.3}
+.ex-sub{font-size:.78rem;color:var(--muted)}
+.ex-del{background:none;border:none;color:var(--muted);cursor:pointer;padding:6px;border-radius:6px;font-size:1rem;line-height:1}
+.ex-del:hover{color:var(--ko)}
+.ex-form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding:12px;background:var(--sheet);border:1px solid var(--line);border-radius:12px}
+.ex-form select,.ex-form input{flex:1 1 180px;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;font-size:.88rem}
+.ex-form button{padding:9px 16px;border-radius:8px;font:600 .85rem var(--f-body);cursor:pointer}
+.ex-save{background:var(--accent);color:#fff;border:1px solid var(--accent)}
+.ex-cancel{background:none;color:var(--muted);border:1px solid var(--line)}
+.exam-chip{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding-left:8px;border-left:1px solid currentColor;font-weight:700}
+.exam-chip .ico{width:.95em;height:.95em}
+.exam-chip.soon{color:var(--ko)}
+.tile-exam{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font:600 .66rem var(--f-mono);letter-spacing:.04em;color:var(--accent)}
+.tile-exam.soon{color:var(--ko)}.tile-exam .ico{width:1em;height:1em}
+@media(max-width:640px){.ex-item{padding:10px 12px;gap:10px}.ex-days{min-width:48px;font-size:1.1rem}}
 </style>
 </head>
 <body>
@@ -284,6 +312,11 @@ footer{margin-top:12px}
 
   <div id="view-home">
     <a class="resume" id="resume" href="#" hidden></a>
+    <section class="exams" id="exams" aria-label="Mes examens">
+      <div class="exams-head"><span class="exams-t" id="exT" hidden>Mes examens</span><button class="exams-add" id="exAdd" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Ajouter une date d'examen</button></div>
+      <ul class="ex-list" id="exList"></ul>
+      <form class="ex-form" id="exForm" hidden><select id="exSel" aria-label="Certification"></select><input type="date" id="exDate" aria-label="Date de l'examen" required><button class="ex-save" type="submit">Enregistrer</button><button class="ex-cancel" type="button" id="exCancel">Annuler</button></form>
+    </section>
     <div class="legend"><span><b class="lg lg-cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification</b> : quiz, fiche et plan d'examen</span><span><b class="lg lg-fiche"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2 2 0 0 1 6 3.5h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 5.5v15"/></svg>Fiche</b> : révision sans examen</span></div>
     <div class="tiles">
     <a class="tile" href="#ws" style="--fc:#2747c9" data-keys="az-802,ps-az040">
@@ -1008,6 +1041,54 @@ window.__TOTALS=TOTALS;window.__STORE=STORE;
         +'<span class="resume-go">Continuer →</span>';
       a.hidden=false;
     }catch(e){}
+  })();
+
+  // ── Étape D : dates d'examen et compte à rebours ──
+  (function(){
+    var T=window.__TOTALS||{},ST=window.__STORE||{},CAL='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+    var list=document.getElementById("exList"),form=document.getElementById("exForm"),
+        sel=document.getElementById("exSel"),dt=document.getElementById("exDate"),
+        add=document.getElementById("exAdd"),ttl=document.getElementById("exT");
+    var certs=[].slice.call(document.querySelectorAll(".cert-card--cert[data-qkey]")).filter(function(c){return !c.classList.contains("cert-card--retired");});
+    function load(){try{return JSON.parse(localStorage.getItem("certifs.exams")||"{}")||{};}catch(e){return{};}}
+    function saveX(o){try{localStorage.setItem("certifs.exams",JSON.stringify(o));}catch(e){}}
+    function days(s){var a=s.split("-"),d=new Date(+a[0],+a[1]-1,+a[2]),n=new Date();n.setHours(0,0,0,0);return Math.round((d-n)/864e5);}
+    function fr(s){var a=s.split("-");return new Date(+a[0],+a[1]-1,+a[2]).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});}
+    function name(k){var c=certs.filter(function(x){return x.dataset.qkey===k;})[0];return c?c.querySelector(".card-title").textContent.trim():k;}
+    function cov(k){var tot=T[k]||350,r={};try{r=JSON.parse(localStorage.getItem(ST[k]||k)||"{}").r||{};}catch(e){}
+      var ks=Object.keys(r),d=Math.min(ks.length,tot);return{tot:tot,done:d,ok:ks.filter(function(x){return r[x]===1;}).length};}
+    sel.innerHTML=certs.map(function(c){return '<option value="'+c.dataset.qkey+'">'+c.querySelector(".card-title").textContent.trim()+'</option>';}).join("");
+    function render(){
+      var X=load(),keys=Object.keys(X).filter(function(k){return name(k)!==k||true;}).sort(function(a,b){return X[a]<X[b]?-1:1;});
+      ttl.hidden=!keys.length;
+      list.innerHTML=keys.map(function(k){
+        var n=days(X[k]),c=cov(k),left=Math.max(0,c.tot-c.done),big,small,sub;
+        if(n<0){big="J+"+(-n);small="passé";sub=fr(X[k]);}
+        else if(n===0){big="Jour J";small="aujourd'hui";sub=fr(X[k]);}
+        else{big="J-"+n;small="jours";
+          var pace=left?Math.ceil(left/n):0;
+          sub=fr(X[k])+" · "+c.done+"/"+c.tot+" faites"+(left?" · ≈ "+pace+" question"+(pace>1?"s":"")+" par jour pour finir":" · tout est fait");}
+        var cls=n<0?"past":n<=7?"soon":"";
+        return '<li class="ex-item"><div class="ex-days '+cls+'">'+big+'<small>'+small+'</small></div><div class="ex-main"><div class="ex-name">'+name(k)+'</div><div class="ex-sub">'+sub+'</div></div><button class="ex-del" type="button" data-del="'+k+'" aria-label="Supprimer la date">✕</button></li>';
+      }).join("");
+      // pastilles sur cartes et tuiles
+      [].forEach.call(document.querySelectorAll(".exam-chip,.tile-exam"),function(e){e.remove();});
+      keys.forEach(function(k){
+        var n=days(X[k]);if(n<0)return;
+        var c=document.querySelector('.cert-card--cert[data-qkey="'+k+'"] .card-type');
+        if(c){var s=document.createElement("span");s.className="exam-chip"+(n<=7?" soon":"");s.innerHTML=CAL+(n===0?"Jour J":"J-"+n);c.appendChild(s);}
+      });
+      [].forEach.call(document.querySelectorAll(".tile"),function(t){
+        var best=null;t.dataset.keys.split(",").forEach(function(k){if(X[k]){var n=days(X[k]);if(n>=0&&(best===null||n<best))best=n;}});
+        if(best!==null){var s=document.createElement("span");s.className="tile-exam"+(best<=7?" soon":"");s.innerHTML=CAL+"Examen "+(best===0?"aujourd'hui":"J-"+best);t.appendChild(s);}
+      });
+    }
+    add.onclick=function(){form.hidden=!form.hidden;if(!form.hidden){var n=new Date();n.setDate(n.getDate()+1);dt.min=new Date().toISOString().slice(0,10);dt.focus();}};
+    document.getElementById("exCancel").onclick=function(){form.hidden=true;};
+    form.onsubmit=function(e){e.preventDefault();if(!dt.value)return;var X=load();X[sel.value]=dt.value;saveX(X);form.hidden=true;dt.value="";render();};
+    list.onclick=function(e){var b=e.target.closest("[data-del]");if(!b)return;var X=load();delete X[b.dataset.del];saveX(X);render();};
+    // les tuiles sont (re)construites plus haut : on laisse la main à la fin du cycle
+    setTimeout(render,0);
   })();
   // Progression par famille : jauge circulaire + pastille « prêt »
   var CHECK='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
