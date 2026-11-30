@@ -298,6 +298,9 @@ footer{margin-top:12px}
 .streak{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
 .streak .ico{color:#e8590c}
 .streak small{font-weight:400;color:var(--muted)}
+.card-type--soon{background:var(--line);color:var(--muted)}
+.cert-card--soon{border:1.5px dashed var(--line);box-shadow:none;background:transparent;opacity:.75}
+.cert-card--soon .card-stripe{height:3px;opacity:.4}
 </style>
 </head>
 <body>
@@ -348,7 +351,7 @@ footer{margin-top:12px}
     <a class="tile" href="#azure" style="--fc:#0078d4" data-keys="az-900,ai-901,sc-900,ms-900">
       <span class="tile-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 18.5a4.5 4.5 0 0 1-.4-8.98A6 6 0 0 1 17.7 8.6a4.7 4.7 0 0 1-.2 9.9z"/></svg></span>
       <span class="tile-name">Microsoft Azure</span>
-      <span class="tile-meta">4 certifs</span>
+      <span class="tile-meta">4 certifs · 1 à venir</span>
       <span class="tile-bar" hidden><span class="tile-bar-fill"></span></span>
       <span class="tile-pct" hidden></span>
     </a>
@@ -383,7 +386,7 @@ footer{margin-top:12px}
     <a class="tile" href="#devops" style="--fc:#7b42bc" data-keys="github-foundations,terraform-associate,kubernetes-cka,docker-dca">
       <span class="tile-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-2-3-3.5-4-5.5-4a4 4 0 0 0 0 8c2 0 3.5-1 5.5-4z"/><path d="M12 12c2 3 3.5 4 5.5 4a4 4 0 0 0 0-8c-2 0-3.5 1-5.5 4z"/></svg></span>
       <span class="tile-name">DevOps</span>
-      <span class="tile-meta">4 certifs</span>
+      <span class="tile-meta">4 certifs · 2 à venir</span>
       <span class="tile-bar" hidden><span class="tile-bar-fill"></span></span>
       <span class="tile-pct" hidden></span>
     </a>
@@ -497,6 +500,16 @@ footer{margin-top:12px}
       </div>
       <div class="card-foot"><span>350 questions · 7 jours</span><span class="pill" id="pill-ms-900">Quiz</span></div>
     </a>
+    <div class="cert-card cert-card--soon" aria-disabled="true">
+      <div class="card-stripe" style="background:#0078d4"></div>
+      <div class="card-body">
+        <div class="card-type card-type--soon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>À venir</div>
+        <div class="card-badge">Microsoft Azure · AZ-104</div>
+        <div class="card-title">Azure Administrator</div>
+        <div class="card-desc">Identités, stockage, calcul, réseau et supervision Azure pour administrateur.</div>
+      </div>
+      <div class="card-foot"><span>Quiz et fiche prévus</span><span class="pill pill--soon">Bientôt</span></div>
+    </div>
     </div>
   </section>
 
@@ -708,6 +721,26 @@ footer{margin-top:12px}
         <div class="card-progress-label"><span id="done-docker-dca">0/250</span><span class="pct" id="pct-docker-dca"></span></div>
       </div>
       <div class="card-foot"><span>250 questions · 5 jours</span><div style="display:flex;gap:6px;align-items:center"><a href="docker-dca/fiche.html" class="pill-fiche" onclick="event.stopPropagation()">📋 Fiche</a><a href="docker-dca/index.html" class="pill" id="pill-docker-dca" onclick="event.stopPropagation()">Quiz</a></div></div>
+    </div>
+    <div class="cert-card cert-card--soon" aria-disabled="true">
+      <div class="card-stripe" style="background:#7b42bc"></div>
+      <div class="card-body">
+        <div class="card-type card-type--soon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>À venir</div>
+        <div class="card-badge">Red Hat · Ansible</div>
+        <div class="card-title">Ansible — automatisation</div>
+        <div class="card-desc">Playbooks, rôles, inventaires, variables et automatisation de parc.</div>
+      </div>
+      <div class="card-foot"><span>Quiz et fiche prévus</span><span class="pill pill--soon">Bientôt</span></div>
+    </div>
+    <div class="cert-card cert-card--soon" aria-disabled="true">
+      <div class="card-stripe" style="background:#326CE5"></div>
+      <div class="card-body">
+        <div class="card-type card-type--soon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>À venir</div>
+        <div class="card-badge">CNCF · KCNA</div>
+        <div class="card-title">Kubernetes and Cloud Native Associate</div>
+        <div class="card-desc">Concepts Kubernetes, écosystème cloud native, conteneurs et observabilité.</div>
+      </div>
+      <div class="card-foot"><span>Quiz et fiche prévus</span><span class="pill pill--soon">Bientôt</span></div>
     </div>
     </div>
   </section>
@@ -1114,7 +1147,7 @@ window.__TOTALS=TOTALS;window.__STORE=STORE;
   (function(){
     var line=document.getElementById("offLine");
     if(!line||!("caches" in window))return;
-    var cards=[].slice.call(document.querySelectorAll(".cert-card"));
+    var cards=[].slice.call(document.querySelectorAll(".cert-card:not(.cert-card--soon)"));
     function dirOf(c){
       var h=c.getAttribute("href")||(c.getAttribute("onclick")||"").replace(/^.*'([^']+)'.*$/,"$1");
       return new URL(h,location.href).href.replace(/index\.html$/,"");
