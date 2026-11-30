@@ -16,7 +16,7 @@ L'accueil regroupe le contenu en 9 familles. Deux types de cartes : **🎓 Certi
 | ITIL | 🎓 ITIL 5 Foundation (393, 8 jours) |
 | DevOps | 🎓 GitHub Foundations (400), Terraform (250), CKA (250), Docker DCA (250) · à venir : Ansible, KCNA |
 | SysOps | 📘 Proxmox VE, Proxmox DevOps, Linux, Kubernetes, RKE2 et Rancher |
-| Réseau | à venir : CCNA |
+| Réseau & sécurité | à venir : CCNA |
 | Lab Infra SysOps | 📘 Parcours Proxmox et DevOps, Git et CI/CD, Supervision, Labo IaC |
 | Archives | AI-900 (retirée, remplacée par AI-901) |
 
