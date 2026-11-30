@@ -8,7 +8,7 @@ Révision rapide de certifications éditeurs avec quiz interactifs générés de
 |---|---|---|---|
 | AWS Cloud Practitioner (CLF-C02) | `aws-clf-c02/` | 350 (7j × 50) | ✅ Prêt |
 | Claude Certified Associate (CCAO-F) | `claude-ccao-f/` | 393 (7j, un domaine par jour) | ✅ Prêt |
-| ITIL 5 Foundation | `itil-foundation-v5/` | 341 (7j) | ✅ Prêt |
+| ITIL 5 Foundation | `itil-foundation-v5/` | 385 (8j) | ✅ Prêt |
 | GitHub Foundations | `github-foundations/` | — | 🔜 À venir |
 
 ## Structure
