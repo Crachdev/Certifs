@@ -29,7 +29,7 @@ window.QUIZ_META={
    "puis termes 30 %"
   ]
  ],
- "totalQ": 393
+ "totalQ": 425
 };
 
 window.QUIZ_PLAN=[
@@ -303,6 +303,35 @@ window.QUIZ_PLAN=[
    "Chronomètre-toi : 1 min 30 par question"
   ],
   "extra": "Objectif : 80 % ou plus. Puis lance des sessions libres de 40 questions en mode chrono (60 min).",
+  "visual": ""
+ },
+ {
+  "d": 9,
+  "theme": "Compléments de la formation : jour 1",
+  "dom": [
+   "Tous les domaines"
+  ],
+  "time": "≈ 20 min lecture + 30 min quiz",
+  "sections": [
+   {
+    "id": "s13",
+    "titre": "📝 Notes de formation : jour 1"
+   }
+  ],
+  "read": [
+   "Fiche : Notes de formation, jour 1"
+  ],
+  "links": [
+   [
+    "Page officielle ITIL 5 Foundation",
+    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+   ]
+  ],
+  "focus": [
+   "Reprendre les exemples du formateur (hôtel, formation, souris)",
+   "Lean, Agile, DevOps : ce qu'ITIL 5 relie",
+   "Chaîne de valeur (huit activités sans ordre) contre flux de valeur (ordre donné)"
+  ],
   "visual": ""
  }
 ];
@@ -724,4 +753,39 @@ window.QDATA[8] = [
 {"id": "itil-j8-42", "q": "Une IA prévoit un pic de charge à partir de l'historique d'usage. Quelle aptitude est illustrée ?", "choices": ["Cognition", "Clarification", "Coordination", "Création"], "answer": 0, "exp": "Détecter des modèles et prévoir : cognition."},
 {"id": "itil-j8-43", "q": "Parmi ces énoncés sur DevOps et ITIL, lequel est correct ?", "choices": ["DevOps remplace la gouvernance d'ITIL", "Ils sont complémentaires : ITIL apporte gouvernance, DevOps apporte automatisation", "ITIL interdit la livraison continue", "Ils concernent des périmètres sans lien"], "answer": 1, "exp": "Les deux se complètent."},
 {"id": "itil-j8-44", "q": "Parmi ces énoncés sur PRINCE2 et ITIL, lequel est correct ?", "choices": ["PRINCE2 structure la mise en œuvre du changement, ITIL gère les produits et services dans la durée", "ITIL n'a aucun lien avec les projets", "PRINCE2 remplace le système de valeur", "PRINCE2 gère uniquement les incidents"], "answer": 0, "exp": "Complémentarité entre projet et gestion continue."}
+];
+
+window.QDATA[9] = [
+{"id": "itil-j9-1", "q": "D'après le formateur, quel système de production a inspiré l'approche Lean ?", "choices": ["Celui de Ford", "Celui de Siemens", "Celui de Toyota", "Celui d'IBM"], "answer": 2, "exp": "Lean est une approche d'amélioration de la performance de l'entreprise issue du système de production Toyota."},
+{"id": "itil-j9-2", "q": "Quelle approche est née dans le développement logiciel et orientée produit, en intégrant les contraintes externes qui peuvent évoluer ?", "choices": ["Agile", "Lean", "PRINCE2", "ITIL 3"], "answer": 0, "exp": "Agile, dont Scrum est un cadre, travaille par itérations courtes avec retours à chaque fin."},
+{"id": "itil-j9-3", "q": "Dans Scrum, quelle est la durée maximale d'un sprint évoquée dans la formation ?", "choices": ["Un mois", "Un trimestre", "Une semaine", "Un an"], "answer": 0, "exp": "Les sprints durent un mois au plus ; un retour d'information (feedback) est recueilli à la fin de chacun."},
+{"id": "itil-j9-4", "q": "Lequel de ces groupes de facteurs externes fait partie de PESTEL ?", "choices": ["Produits, emplois, stocks, tarifs, entrepôts, livraisons", "Processus, effectifs, services, tests, évaluations, licences", "Personnels, éthiques, stratégiques, techniques, éducatifs, logistiques", "Politiques, économiques, sociaux, technologiques, environnementaux, légaux"], "answer": 3, "exp": "Ces six familles de facteurs entourent les quatre dimensions."},
+{"id": "itil-j9-5", "q": "Comment le formateur résume-t-il DevOps ?", "choices": ["Un mouvement construit sur l'intelligence collective", "Un outil de supervision des serveurs", "Un langage de programmation de scripts", "Une norme de sécurité de l'information"], "answer": 0, "exp": "DevOps rapproche développement et exploitation, avec une culture de collaboration."},
+{"id": "itil-j9-6", "q": "Dans le schéma métiers, développement et exploitation, quelle approche porte la relation entre les métiers et le développement ?", "choices": ["DevOps", "Lean", "ITIL", "Agile / Scrum"], "answer": 3, "exp": "DevOps relie développement et exploitation ; ITIL relie métiers et exploitation par la gestion des services d'information."},
+{"id": "itil-j9-7", "q": "Quels éléments ITIL 5 ajoute-t-il, en plus du lien avec Lean, Agile et DevOps, selon le formateur ?", "choices": ["L'IA et la gestion de produits et de services", "Le modèle COBIT", "La gestion de portefeuille de projets", "Les normes ISO 9001 et 14001"], "answer": 0, "exp": "ITIL 5 étend la portée aux produits et services, avec une place pour l'intelligence artificielle."},
+{"id": "itil-j9-8", "q": "Selon le formateur, une pratique ITIL est un ensemble de...", "choices": ["Contrats de service", "Outils achetés auprès d'un seul éditeur", "Ressources organisationnelles", "Normes techniques obligatoires"], "answer": 2, "exp": "Une pratique regroupe processus, outils et technologies, bonnes pratiques, exemples de documents, rôles et responsabilités."},
+{"id": "itil-j9-9", "q": "Quels éléments décrivent une pratique comme la gestion des incidents ? (2 réponses)", "choices": ["Des commandes SQL ;; Des licences d'éditeur", "Des processus", "Des brevets ;; Des contrats de franchise", "Des rôles et responsabilités", "Des plans de bâtiment ;; Des cartes mères"], "answer": [1, 3], "exp": "Une pratique combine processus, outils, bonnes pratiques, exemples de documents, rôles et responsabilités."},
+{"id": "itil-j9-10", "q": "Dans la dimension « Organisations et personnes », que recouvre la culture ?", "choices": ["Les contrats avec les fournisseurs", "Les valeurs et les attitudes, dont la sécurité psychologique", "Uniquement l'organigramme de l'entreprise", "Les outils de supervision utilisés"], "answer": 1, "exp": "La sécurité psychologique permet de s'exprimer sans crainte de sanction."},
+{"id": "itil-j9-11", "q": "Quel outil sert à clarifier les rôles et responsabilités entre les acteurs ?", "choices": ["Le diagramme de Gantt", "La matrice RACI", "Le catalogue de services", "La matrice PESTEL"], "answer": 1, "exp": "RACI : réalisateur, responsable de la décision, consulté, informé."},
+{"id": "itil-j9-12", "q": "Dans la dimension « Information et technologie », que doit-on gérer sur tout leur cycle de vie ?", "choices": ["Uniquement les serveurs et les réseaux", "Les données, les informations et les connaissances", "Seulement les licences logicielles", "Les contrats de maintenance"], "answer": 1, "exp": "Le cycle comprend création, gestion, protection, stockage, archivage et suppression."},
+{"id": "itil-j9-13", "q": "Quelle étape ne figure PAS dans le cycle de vie des données évoqué ?", "choices": ["La protection", "La création", "La facturation", "L'archivage ou la suppression"], "answer": 2, "exp": "Le cycle couvre création, gestion, protection, stockage, archivage et suppression."},
+{"id": "itil-j9-14", "q": "Que couvre la gouvernance de l'IA et des données mise en avant dans la dimension « Information et technologie » ?", "choices": ["La formation des commerciaux", "Un usage maîtrisé de l'IA et des données sur leur cycle de vie", "La rédaction des contrats de maintenance", "Le choix du fournisseur d'accès Internet"], "answer": 1, "exp": "L'IA et les données exigent des règles de gouvernance claires."},
+{"id": "itil-j9-15", "q": "Parmi ces facteurs, lequel influence le choix de partenaires et de fournisseurs ?", "choices": ["La couleur du logo", "Le nombre de postes de travail", "La taille de l'immeuble", "La rareté des ressources"], "answer": 3, "exp": "S'ajoutent l'orientation stratégique, le coût, l'expertise, les contraintes externes, les modèles de demande et la culture."},
+{"id": "itil-j9-16", "q": "Quelle contrainte externe peut peser sur un choix de fournisseur ?", "choices": ["La couleur des locaux", "L'ancienneté du logo", "La météo du jour", "La législation"], "answer": 3, "exp": "Les contraintes externes incluent la réglementation et la législation."},
+{"id": "itil-j9-17", "q": "Un fournisseur est choisi pour sa disponibilité en haute saison. Quel facteur est en jeu ?", "choices": ["Les compétences du client", "La culture d'entreprise", "Les modèles de demande (saisonnalité)", "Le coût du matériel"], "answer": 2, "exp": "La saisonnalité est un modèle de demande."},
+{"id": "itil-j9-18", "q": "Quelle affirmation sur la chaîne de valeur et le flux de valeur est exacte ?", "choices": ["La chaîne comprend huit activités sans ordre imposé ; le flux les enchaîne dans un ordre donné", "Le flux contient huit activités fixes, la chaîne n'en a pas", "Chaîne et flux désignent la même chose", "La chaîne définit les étapes dans un ordre fixe ; le flux n'a pas d'ordre"], "answer": 0, "exp": "Chaque flux de valeur utilise les activités de la chaîne dans l'ordre adapté à la demande."},
+{"id": "itil-j9-19", "q": "Un utilisateur demande une souris et il en reçoit une dans les 72 h. Quelle activité de la chaîne est surtout concernée ?", "choices": ["Concevoir", "Fournir", "Découvrir", "Acquérir"], "answer": 1, "exp": "Fournir livre le produit ou le service demandé."},
+{"id": "itil-j9-20", "q": "Un hôtel remet une bouteille d'eau au client. À quelle composante d'une offre de service correspond cet exemple ?", "choices": ["L'accès aux ressources", "Le transfert de biens", "La garantie", "Les actions de service"], "answer": 1, "exp": "L'offre comprend biens, accès aux ressources et actions de service."},
+{"id": "itil-j9-21", "q": "Dans l'exemple de l'hôtel, que représente l'accès à la chambre ?", "choices": ["Les actions de service", "Le catalogue de services", "Le transfert de biens", "L'accès aux ressources"], "answer": 3, "exp": "La chambre reste la propriété de l'hôtel : le client y accède."},
+{"id": "itil-j9-22", "q": "Dans l'exemple de l'hôtel, que représente le ménage ?", "choices": ["Une action de service", "Un accès aux ressources", "Un transfert de biens", "Une offre de service complète"], "answer": 0, "exp": "Le fournisseur agit pour le consommateur."},
+{"id": "itil-j9-23", "q": "Comment définir un catalogue de services ?", "choices": ["L'ensemble des offres de service", "Le registre des risques", "La liste des incidents ouverts", "Le planning des changements"], "answer": 0, "exp": "Chaque offre décrit les biens, accès et actions proposés."},
+{"id": "itil-j9-24", "q": "Quelle distinction faut-il connaître entre livrable et résultat ?", "choices": ["Le résultat est produit par le fournisseur ; le livrable est obtenu par le client", "Un livrable est toujours immatériel, un résultat toujours matériel", "Les deux sont synonymes", "Le livrable est produit par le fournisseur ; le résultat est obtenu par une partie prenante"], "answer": 3, "exp": "Un livrable peut être tangible ou intangible."},
+{"id": "itil-j9-25", "q": "Dans la formation donnée en exemple, quelle est la valeur obtenue par l'apprenant ?", "choices": ["Les supports PDF", "Le contrat de l'organisme", "La salle de formation", "Les connaissances et la certification"], "answer": 3, "exp": "Le service est l'animation de formation ; la valeur est ce que l'apprenant en retire."},
+{"id": "itil-j9-26", "q": "Comment le formateur résume-t-il la valeur ?", "choices": ["Uniquement le prix payé par le client", "Des bénéfices perçus, à mettre en balance avec les coûts et les risques", "La marge réalisée par le fournisseur", "Le nombre d'heures facturées"], "answer": 1, "exp": "La valeur compare résultats, coûts et risques."},
+{"id": "itil-j9-27", "q": "Quel niveau de relation de service vise l'innovation et la croissance ?", "choices": ["La coopération", "La collaboration (partenariat)", "La relation de base", "Aucun des trois"], "answer": 1, "exp": "La base apporte soutien et efficience, la coopération amélioration et efficacité."},
+{"id": "itil-j9-28", "q": "Comment varie la bande de visibilité lorsque la relation progresse de la base vers la collaboration ?", "choices": ["Elle disparaît", "Elle reste identique", "Elle s'élargit", "Elle se réduit"], "answer": 2, "exp": "Plus la relation est étroite, plus les aspects visibles sont nombreux."},
+{"id": "itil-j9-29", "q": "Qu'est-ce qu'un parcours de service ?", "choices": ["Les interactions, non séquentielles, entre le fournisseur et le consommateur", "Un contrat de niveau de service", "Une suite d'étapes obligatoirement ordonnées", "La liste des utilisateurs"], "answer": 0, "exp": "La bande de visibilité est l'ensemble des aspects visibles par le fournisseur et le consommateur."},
+{"id": "itil-j9-30", "q": "Que désigne le formateur par « niveaux de service » ?", "choices": ["Des rôles", "Des offres", "Des catégories de qualité", "Des métriques"], "answer": 3, "exp": "La qualité regroupe des caractéristiques ; les niveaux de service les mesurent."},
+{"id": "itil-j9-31", "q": "À quelle caractéristique de la qualité le mot « RSE » est-il associé ?", "choices": ["La durabilité", "La garantie", "L'expérience utilisateur", "L'utilité"], "answer": 0, "exp": "Utilité = fonctionnalité, garantie = assurance, durabilité = RSE, expérience utilisateur = interactions émotionnelles et fonctionnelles."},
+{"id": "itil-j9-32", "q": "Quelle catégorie de qualité correspond à la fonctionnalité d'un service ?", "choices": ["L'expérience utilisateur", "L'utilité", "La garantie", "La durabilité"], "answer": 1, "exp": "La garantie correspond à l'assurance."}
 ];
