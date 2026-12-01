@@ -4,7 +4,7 @@
  * Permet l'installation PWA + notifications push (Feature 12).
  */
 
-const CACHE_NAME = "certifs-v81";
+const CACHE_NAME = "certifs-v82";
 
 // Assets à précacher au premier install (shell complet)
 const PRECACHE = [
@@ -39,6 +39,10 @@ const PRECACHE = [
   "/Certifs/itil-foundation-v5/questions.js",
   "/Certifs/itil-foundation-v5/fiche.html",
   "/Certifs/itil-foundation-v5/plan14.html",
+  "/Certifs/kcna/index.html",
+  "/Certifs/kcna/questions.js",
+  "/Certifs/kcna/fiche.html",
+  "/Certifs/kcna/plan14.html",
   // AWS CLF-C02
   "/Certifs/aws-clf-c02/index.html",
   "/Certifs/aws-clf-c02/questions.js",

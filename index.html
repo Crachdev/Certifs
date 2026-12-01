@@ -391,10 +391,10 @@ footer{margin-top:12px}
       <span class="tile-bar" hidden><span class="tile-bar-fill"></span></span>
       <span class="tile-pct" hidden></span>
     </a>
-    <a class="tile" href="#devops" style="--fc:#7b42bc" data-keys="github-foundations,terraform-associate,kubernetes-cka,docker-dca">
+    <a class="tile" href="#devops" style="--fc:#7b42bc" data-keys="github-foundations,terraform-associate,kubernetes-cka,docker-dca,kcna">
       <span class="tile-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-2-3-3.5-4-5.5-4a4 4 0 0 0 0 8c2 0 3.5-1 5.5-4z"/><path d="M12 12c2 3 3.5 4 5.5 4a4 4 0 0 0 0-8c-2 0-3.5 1-5.5 4z"/></svg></span>
       <span class="tile-name">DevOps</span>
-      <span class="tile-meta">4 certifs · 2 à venir</span>
+      <span class="tile-meta">5 certifs · 1 à venir</span>
       <span class="tile-bar" hidden><span class="tile-bar-fill"></span></span>
       <span class="tile-pct" hidden></span>
     </a>
@@ -758,16 +758,20 @@ footer{margin-top:12px}
       </div>
       <div class="card-foot"><span>Quiz et fiche prévus</span><span class="pill pill--soon">Bientôt</span></div>
     </div>
-    <div class="cert-card cert-card--soon" aria-disabled="true">
+    <a href="kcna/index.html" class="cert-card cert-card--cert" data-qkey="kcna">
       <div class="card-stripe" style="background:#326CE5"></div>
       <div class="card-body">
-        <div class="card-type card-type--soon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>À venir</div>
+        <div class="card-type card-type--cert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/></svg>Certification<span class="lvl" title="Niveau : Fondamental" aria-label="Niveau : Fondamental"><i class="on"></i><i></i><i></i></span></div>
         <div class="card-badge">CNCF · KCNA</div>
         <div class="card-title">Kubernetes and Cloud Native Associate</div>
-        <div class="card-desc">Concepts Kubernetes, écosystème cloud native, conteneurs et observabilité.</div>
+        <div class="card-desc">Concepts Kubernetes, écosystème cloud native, conteneurs, livraison et observabilité.</div>
       </div>
-      <div class="card-foot"><span>Quiz et fiche prévus</span><span class="pill pill--soon">Bientôt</span></div>
-    </div>
+      <div class="card-progress" id="prog-kcna" hidden>
+        <div class="card-progress-bar"><div class="card-progress-bar-fill" id="bar-kcna" style="width:0%"></div></div>
+        <div class="card-progress-label"><span id="done-kcna">0/360</span><span class="pct" id="pct-kcna"></span></div>
+      </div>
+      <div class="card-foot"><span>360 questions · 7 jours</span><span class="pill" id="pill-kcna">Quiz</span></div>
+    </a>
     </div>
   </section>
 
@@ -1018,7 +1022,7 @@ const TOTALS={
   "az-900":350,"ai-901":350,"ai-900":351,"sc-900":350,"ms-900":350,
   "aws-clf-c02":413,"aws-ai-practitioner":350,
   "aws-saa-c03":1500,"aws-security-specialty":750,"terraform-associate":250,"kubernetes-cka":250,"docker-dca":250,
-  "google-cloud-digital-leader":353,"github-foundations":400,"claude-ccao-f":393,"itil-foundation-v5":393,
+  "google-cloud-digital-leader":353,"github-foundations":400,"claude-ccao-f":393,"itil-foundation-v5":393,"kcna":360,
   "aws-devops-pro":327,"aws-soa-c03":750
 };
 const STORE={"terraform-associate":"terraform-assoc-004"};
