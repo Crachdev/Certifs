@@ -1,4 +1,4 @@
-// Questions ITIL 5 Foundation — 393 questions originales, 8 jours (pondérées comme le syllabus)
+// Questions ITIL 5 Foundation — 491 questions originales, 11 jours (pondérées comme le syllabus)
 // Format: window.QDATA[jour] = [{id, q, choices, answer, exp}, ...]
 
 window.QKEY = "itil-foundation-v5";
@@ -29,7 +29,7 @@ window.QUIZ_META={
    "puis termes 30 %"
   ]
  ],
- "totalQ": 425
+ "totalQ": 491
 };
 
 window.QUIZ_PLAN=[
@@ -331,6 +331,64 @@ window.QUIZ_PLAN=[
    "Reprendre les exemples du formateur (hôtel, formation, souris)",
    "Lean, Agile, DevOps : ce qu'ITIL 5 relie",
    "Chaîne de valeur (huit activités sans ordre) contre flux de valeur (ordre donné)"
+  ],
+  "visual": ""
+ },
+ {
+  "d": 10,
+  "theme": "Compléments de la formation : jour 2",
+  "dom": [
+   "Tous les domaines"
+  ],
+  "time": "≈ 20 min lecture + 30 min quiz",
+  "sections": [
+   {
+    "id": "s14",
+    "titre": "📝 Notes de formation : jour 2"
+   }
+  ],
+  "read": [
+   "Fiche : Notes de formation, jour 2"
+  ],
+  "links": [
+   [
+    "Page officielle ITIL 5 Foundation",
+    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+   ]
+  ],
+  "focus": [
+   "Les sept principes directeurs et l'idée de chacun",
+   "VA, NVAE, NVA et simplification",
+   "Test, intégration, livraison et déploiement continus"
+  ],
+  "visual": ""
+ },
+ {
+  "d": 11,
+  "theme": "Compléments de la formation : jour 3",
+  "dom": [
+   "Tous les domaines"
+  ],
+  "time": "≈ 20 min lecture + 30 min quiz",
+  "sections": [
+   {
+    "id": "s15",
+    "titre": "📝 Notes de formation : jour 3"
+   }
+  ],
+  "read": [
+   "Fiche : Notes de formation, jour 3"
+  ],
+  "links": [
+   [
+    "Page officielle ITIL 5 Foundation",
+    "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+   ]
+  ],
+  "focus": [
+   "Flux de valeur principaux contre habilitants",
+   "Les cinq étapes de la cartographie",
+   "Cartographie ponctuelle contre gestion continue du flux"
   ],
   "visual": ""
  }
@@ -788,4 +846,76 @@ window.QDATA[9] = [
 {"id": "itil-j9-30", "q": "Que désigne le formateur par « niveaux de service » ?", "choices": ["Des rôles", "Des offres", "Des catégories de qualité", "Des métriques"], "answer": 3, "exp": "La qualité regroupe des caractéristiques ; les niveaux de service les mesurent."},
 {"id": "itil-j9-31", "q": "À quelle caractéristique de la qualité le mot « RSE » est-il associé ?", "choices": ["La durabilité", "La garantie", "L'expérience utilisateur", "L'utilité"], "answer": 0, "exp": "Utilité = fonctionnalité, garantie = assurance, durabilité = RSE, expérience utilisateur = interactions émotionnelles et fonctionnelles."},
 {"id": "itil-j9-32", "q": "Quelle catégorie de qualité correspond à la fonctionnalité d'un service ?", "choices": ["L'expérience utilisateur", "L'utilité", "La garantie", "La durabilité"], "answer": 1, "exp": "La garantie correspond à l'assurance."}
+];
+
+window.QDATA[10] = [
+{"id": "itil-j10-1", "q": "Selon le formateur, quels sont les deux composants clés d'ITIL ?", "choices": ["Les pratiques de gestion et la matrice de compétences selon les décisions prises par la direction générale de l'entreprise", "Les principes directeurs et le modèle de maturité", "La chaîne de valeur et le catalogue de services", "Le système de valeur ITIL et les quatre dimensions de la gestion de produits et services"], "answer": 3, "exp": "Le système de valeur couvre cinq composants ; les quatre dimensions donnent une vision holistique des ressources."},
+{"id": "itil-j10-2", "q": "Combien de composants compte le système de valeur ITIL ?", "choices": ["Sept", "Cinq", "Huit", "Quatre"], "answer": 1, "exp": "Principes directeurs, gouvernance, chaîne de valeur, pratiques et amélioration continue."},
+{"id": "itil-j10-3", "q": "Quelle vision les quatre dimensions apportent-elles pour gérer produits et services ?", "choices": ["Une vision centrée sur le fournisseur seul", "Une vision holistique des ressources", "Une vision uniquement financière", "Une vision limitée à la technologie"], "answer": 1, "exp": "Elles invitent à considérer ensemble organisations, information, partenaires et flux de valeur."},
+{"id": "itil-j10-4", "q": "Comment la gouvernance est-elle résumée dans la formation ?", "choices": ["Mesurer le taux de satisfaction", "Exécuter les tâches quotidiennes", "Diriger et contrôler l'entreprise", "Rédiger les procédures détaillées dans tous les cas"], "answer": 2, "exp": "Dans l'entreprise, la gouvernance revient au PDG et au comité de direction."},
+{"id": "itil-j10-5", "q": "Qui assure typiquement la gouvernance dans l'entreprise selon l'exemple du formateur ?", "choices": ["Les utilisateurs finaux", "Les équipes de support", "Les fournisseurs de services sans exception", "Le PDG et le comité de direction"], "answer": 3, "exp": "Diriger et contrôler relève de la direction de l'organisation."},
+{"id": "itil-j10-6", "q": "Que devient la gouvernance lorsqu'on parle de gouvernance numérique ?", "choices": ["Diriger et contrôler le numérique", "Automatiser toutes les décisions", "Se limiter à la sécurité informatique", "Remplacer les dirigeants par des outils"], "answer": 0, "exp": "La définition reste la même, appliquée au numérique."},
+{"id": "itil-j10-7", "q": "Quelle est la nature des sept principes directeurs ?", "choices": ["Des mesures applicables uniquement en crise", "Des exigences réservées aux grands fournisseurs selon le contexte", "Des recommandations valables en toutes circonstances", "Des règles obligatoires pour certains projets"], "answer": 2, "exp": "Ce sont des recommandations universelles, pas des règles contraignantes."},
+{"id": "itil-j10-8", "q": "Quelle question se pose-t-on d'abord avec le principe « Privilégier la valeur » ?", "choices": ["Qui est le consommateur de service et comment définit-il la valeur ?", "Quelle est la durée du contrat ?", "Combien coûte le service au fournisseur ? et ce, quelle que soit la situation", "Quel outil faut-il acheter ?"], "answer": 0, "exp": "La valeur se définit du point de vue du consommateur."},
+{"id": "itil-j10-9", "q": "Lesquels de ces éléments illustrent la valeur pour une organisation ? (2 réponses)", "choices": ["Multiplier les réunions", "Satisfaire les clients", "Retenir les employés", "Le nombre de serveurs", "Allonger les délais"], "answer": [1, 2], "exp": "Revenus, clients satisfaits et employés fidélisés sont des exemples de valeur."},
+{"id": "itil-j10-10", "q": "Dans « Privilégier la valeur », que faut-il garder en tête côté expérience ?", "choices": ["Seulement l'expérience des développeurs sans exception", "Uniquement les retours des auditeurs", "L'expérience du fournisseur", "L'expérience des clients et des utilisateurs"], "answer": 3, "exp": "Le principe relie la valeur à l'expérience de ceux qui consomment le service."},
+{"id": "itil-j10-11", "q": "Que recommande le principe « Commencer là où vous êtes » ?", "choices": ["Attendre une direction claire avant d'agir", "Remplacer immédiatement les anciens outils selon le contexte", "Repartir de zéro à chaque initiative", "Observer et mesurer l'existant avant de décider"], "answer": 3, "exp": "On part de l'état actuel pour décider de ce qui est à conserver ou à changer."},
+{"id": "itil-j10-12", "q": "Quelle précaution faut-il prendre en observant et en mesurant l'existant ?", "choices": ["Éviter toute mesure chiffrée", "Se méfier des biais", "Ignorer les avis des utilisateurs", "Ne consulter que la direction"], "answer": 1, "exp": "Les biais peuvent fausser le constat de départ."},
+{"id": "itil-j10-13", "q": "Que fait-on idéalement de ce qui existe déjà et fonctionne ?", "choices": ["On le réutilise", "On le supprime systématiquement", "On le cache aux équipes", "On le facture au client"], "answer": 0, "exp": "Réutiliser l'existant évite de reconstruire inutilement."},
+{"id": "itil-j10-14", "q": "Que recommande le principe « Avancer par itérations avec des retours » ?", "choices": ["Figer le périmètre dès le départ", "Éviter tout retour avant la livraison", "Découper le travail en tâches petites et gérables", "Livrer tout en une seule fois à la fin dans tous les cas"], "answer": 2, "exp": "Chaque itération est suivie d'un retour qui oriente la suite."},
+{"id": "itil-j10-15", "q": "Dans une approche par sprints, qu'apporte la fin de chaque itération ?", "choices": ["La clôture du projet", "Un nouveau contrat", "Une validation définitive du périmètre", "Un retour d'information pour s'adapter"], "answer": 3, "exp": "Les retours permettent de s'adapter aux changements."},
+{"id": "itil-j10-16", "q": "Quel type de facteurs externes illustre la nécessité de s'adapter aux changements ?", "choices": ["Les facteurs PESTEL", "Les facteurs RACI", "Les facteurs VSM", "Les facteurs SLA"], "answer": 0, "exp": "Les contraintes politiques, économiques, sociales, technologiques, environnementales et légales évoluent."},
+{"id": "itil-j10-17", "q": "Dans l'exemple Agile du formateur, comment s'exprime la valeur métier ?", "choices": ["Bénéfices additionnés aux coûts", "Coûts moins délais", "Coûts divisés par bénéfices", "Bénéfices divisés par coûts"], "answer": 3, "exp": "La courbe de valeur monte vite aux premiers sprints puis plafonne."},
+{"id": "itil-j10-18", "q": "Que suggère la courbe de valeur qui plafonne après quelques sprints ?", "choices": ["Ne jamais livrer avant la fin", "Livrer par petits incréments et savoir s'arrêter au bon moment", "Multiplier les sprints sans limite", "Doubler l'équipe"], "answer": 1, "exp": "Les gains marginaux diminuent, d'où l'intérêt d'itérer court."},
+{"id": "itil-j10-19", "q": "Que recommande le principe « Collaborer et promouvoir la visibilité » ?", "choices": ["Cacher les problèmes pour rassurer", "Limiter l'information aux managers et ce, quelle que soit la situation", "Identifier les parties prenantes clés et rendre le travail visible", "Travailler en silos spécialisés"], "answer": 2, "exp": "La visibilité des flux de travail en cours facilite la collaboration."},
+{"id": "itil-j10-20", "q": "Que révèle une carte bloquée dans un tableau Kanban ?", "choices": ["Un goulot d'étranglement", "Un fournisseur défaillant", "Une dimension manquante", "Une tâche terminée"], "answer": 0, "exp": "Une tâche arrêtée empêche le flux de travail de continuer."},
+{"id": "itil-j10-21", "q": "Quelles sont les colonnes du tableau Kanban présenté ?", "choices": ["Découvrir, concevoir, fournir", "À faire, en cours, réalisé", "Plan, exécution, contrôle", "Entrée, traitement, sortie"], "answer": 1, "exp": "Le travail est tiré de gauche à droite à travers ces trois colonnes."},
+{"id": "itil-j10-22", "q": "À quoi sert la limite d'en-cours dans un tableau Kanban ?", "choices": ["À réduire le nombre d'utilisateurs dans la plupart des organisations", "À plafonner le budget", "À restreindre le nombre de tâches menées en même temps", "À limiter le nombre de colonnes"], "answer": 2, "exp": "Finir avant de commencer évite de s'éparpiller et fait apparaître les blocages."},
+{"id": "itil-j10-23", "q": "Que recommande le principe « Penser et travailler de manière holistique » ?", "choices": ["Se concentrer sur une seule équipe", "Prendre en compte les quatre dimensions, l'impact des changements et une vision de bout en bout", "Optimiser chaque activité séparément dans la plupart des cas, sans validation préalable des équipes concernées", "Traiter la technologie avant tout"], "answer": 1, "exp": "Les services s'appuient sur un ensemble de composants interdépendants."},
+{"id": "itil-j10-24", "q": "Quelle question résume le principe « Penser et travailler de manière holistique » ?", "choices": ["Quel est l'impact d'un changement sur l'ensemble ?", "Combien coûte cette tâche ?", "Quelle est la version du logiciel ?", "Qui est responsable de cette ligne ?"], "answer": 0, "exp": "Il faut mesurer les effets d'un changement sur l'ensemble de la chaîne."},
+{"id": "itil-j10-25", "q": "Que recommande le principe « Opter pour la simplicité et rester pratique » ?", "choices": ["Aller à l'essentiel", "Multiplier les validations", "Documenter chaque geste", "Ajouter des contrôles à chaque étape"], "answer": 0, "exp": "Supprimer ce qui n'apporte rien raccourcit les délais."},
+{"id": "itil-j10-26", "q": "Que signifie VA dans l'analyse d'un processus ?", "choices": ["Valeur ajoutée", "Version active", "Vérification annuelle", "Validation automatique"], "answer": 0, "exp": "Une étape VA apporte directement de la valeur au consommateur."},
+{"id": "itil-j10-27", "q": "Que signifie NVAE ?", "choices": ["Norme de validation des engagements", "Nouvelle version approuvée par l'exploitation", "Non-valeur ajoutée essentielle", "Niveau de valeur ajoutée escompté"], "answer": 2, "exp": "Étape sans valeur directe mais nécessaire, par exemple une obligation réglementaire."},
+{"id": "itil-j10-28", "q": "Comment traiter une étape NVA (non-valeur ajoutée) ?", "choices": ["La conserver telle quelle", "La supprimer ou la réduire", "La confier à un partenaire sans exception", "La rendre obligatoire"], "answer": 1, "exp": "Éliminer les étapes NVA raccourcit le délai de bout en bout."},
+{"id": "itil-j10-29", "q": "Quelle étape est typiquement NVAE ?", "choices": ["Une validation exigée par la réglementation", "Un double contrôle sans objectif selon le contexte", "Une attente entre deux équipes", "Une ressaisie manuelle inutile"], "answer": 0, "exp": "Elle ne crée pas de valeur directe mais ne peut pas être supprimée."},
+{"id": "itil-j10-30", "q": "Que se passe-t-il pour le délai du processus après simplification ?", "choices": ["Il diminue", "Il reste identique", "Il devient incalculable", "Il augmente"], "answer": 0, "exp": "En retirant les étapes NVA, on raccourcit le délai."},
+{"id": "itil-j10-31", "q": "Que recommande le principe « Optimiser et automatiser » ?", "choices": ["Éviter la standardisation", "Regrouper les tâches et standardiser, puis utiliser la technologie", "Automatiser en premier, optimiser plus tard dans la plupart des organisations", "Maintenir les tâches manuelles par prudence"], "answer": 1, "exp": "Optimiser avant d'automatiser évite de rendre plus rapide un processus mal conçu."},
+{"id": "itil-j10-32", "q": "Dans quel ordre appliquer optimisation et automatisation ?", "choices": ["D'abord optimiser, ensuite automatiser", "D'abord automatiser, ensuite optimiser sans exception", "Les deux ensemble sans distinction", "Aucun ordre n'a d'importance"], "answer": 0, "exp": "On fiabilise la tâche avant de la confier à la technologie."},
+{"id": "itil-j10-33", "q": "Combien d'activités compte la chaîne de valeur ITIL 5 ?", "choices": ["Huit", "Cinq", "Sept", "Six"], "answer": 0, "exp": "Découvrir, concevoir, acquérir, construire, effectuer la transition, exploiter, fournir, soutenir."},
+{"id": "itil-j10-34", "q": "Que représentent les huit activités de la chaîne de valeur ?", "choices": ["Les huit pratiques de base", "Le cycle de vie des produits et services", "Les huit étapes d'un incident", "Les huit rôles du consommateur selon le contexte"], "answer": 1, "exp": "Elles couvrent la vie d'un produit ou d'un service, de sa découverte à son soutien."},
+{"id": "itil-j10-35", "q": "Les huit activités de la chaîne de valeur suivent-elles un ordre imposé ?", "choices": ["Oui, toujours de gauche à droite", "Non, elles n'ont pas d'ordre imposé", "Oui, en commençant toujours par fournir", "Oui, dans l'ordre alphabétique"], "answer": 1, "exp": "L'ordre vient du flux de valeur, pas de la chaîne."},
+{"id": "itil-j10-36", "q": "Comment définir un flux de valeur ?", "choices": ["Le catalogue d'offres", "La liste des huit activités", "L'ensemble des pratiques", "Les étapes qui transforment une demande en valeur"], "answer": 3, "exp": "Un flux de valeur enchaîne des étapes dans un ordre donné."},
+{"id": "itil-j10-37", "q": "Dans le modèle d'ensemble, que définit le but de l'organisation ?", "choices": ["Le catalogue de services dans tous les cas", "Le contrat de service", "Les modèles opérationnels", "Les pratiques seulement"], "answer": 2, "exp": "Le but (quoi et pourquoi) définit le modèle opérationnel (comment)."},
+{"id": "itil-j10-38", "q": "Dans le schéma, les pratiques de gestion permettent surtout de...", "choices": ["Supprimer les modèles opérationnels", "Faciliter les flux de valeur et les activités", "Remplacer les activités de la chaîne sans exception", "Définir le but de l'organisation"], "answer": 1, "exp": "Les flux dépendent des pratiques, comme le centre de service ou la gestion des incidents."},
+{"id": "itil-j10-39", "q": "Quel exemple le formateur donne-t-il d'une pratique de gestion ?", "choices": ["La rédaction des appels d'offres", "Le centre de service et la gestion des incidents", "Le plan de continuité budgétaire", "La paie des employés"], "answer": 1, "exp": "Ces pratiques facilitent les flux de valeur."},
+{"id": "itil-j10-40", "q": "Dans le jargon DevOps de la formation, que signifie « continu » ?", "choices": ["Documenté", "Quotidien", "Automatisé", "Manuel"], "answer": 2, "exp": "Les pratiques continues reposent sur l'automatisation."},
+{"id": "itil-j10-41", "q": "Quelle pratique est contenue dans l'intégration continue ?", "choices": ["Le test continu", "Le déploiement continu", "La gestion des changements", "La livraison continue"], "answer": 0, "exp": "Le schéma emboîté place le test continu au cœur."},
+{"id": "itil-j10-42", "q": "Quelle est la différence entre livraison continue et déploiement continu ?", "choices": ["La livraison est automatique, le déploiement est manuel", "Le déploiement ne passe pas par des tests", "La mise en production est manuelle en livraison continue et automatique en déploiement continu", "Il n'y a aucune différence"], "answer": 2, "exp": "Le déclencheur de la mise en production est manuel dans le premier cas seulement."},
+{"id": "itil-j10-43", "q": "Quel est le dernier maillon automatique du déploiement continu ?", "choices": ["Le développement", "Le test unitaire", "La mise en production", "Le build"], "answer": 2, "exp": "Aucun déclencheur manuel n'intervient avant la production."}
+];
+
+window.QDATA[11] = [
+{"id": "itil-j11-1", "q": "Combien de pratiques de gestion ITIL le formateur mentionne-t-il ?", "choices": ["15", "34", "40", "24"], "answer": 1, "exp": "ITIL 5 conserve 34 pratiques, dont la gestion des incidents."},
+{"id": "itil-j11-2", "q": "Combien de flux de valeur une organisation peut-elle avoir ?", "choices": ["Exactement huit", "Exactement trois", "Un seul", "Plusieurs"], "answer": 3, "exp": "Plusieurs flux traversent les activités dans des ordres différents."},
+{"id": "itil-j11-3", "q": "Que représente un flux de valeur ?", "choices": ["Un registre de risques", "Un contrat de fournisseur", "Une liste de contrôles", "Des étapes qui transforment une demande en valeur"], "answer": 3, "exp": "Une demande entre, la valeur sort."},
+{"id": "itil-j11-4", "q": "Que visent les flux de valeur principaux ?", "choices": ["Uniquement la gestion des ressources humaines dans tous les cas", "Le but de l'organisation envers ses consommateurs de service", "La facturation des partenaires", "Le fonctionnement interne quotidien"], "answer": 1, "exp": "Ils concernent ce que l'organisation fait pour ses consommateurs."},
+{"id": "itil-j11-5", "q": "Que visent les flux de valeur habilitants ?", "choices": ["Les fournisseurs seulement", "Le but de l'organisation", "Les clients externes uniquement selon le contexte", "Le fonctionnement quotidien de l'organisation et de ses employés"], "answer": 3, "exp": "Ils soutiennent le fonctionnement interne."},
+{"id": "itil-j11-6", "q": "Le flux « embaucher un collaborateur » est typiquement un flux...", "choices": ["Facultatif", "Habilitant", "Externe", "Principal"], "answer": 1, "exp": "Il concerne le fonctionnement quotidien, au profit des employés."},
+{"id": "itil-j11-7", "q": "Le flux « livrer un service à un client externe » est typiquement un flux...", "choices": ["Interne", "Optionnel", "Habilitant", "Principal"], "answer": 3, "exp": "Il sert directement le but de l'organisation."},
+{"id": "itil-j11-8", "q": "Combien d'étapes compte la cartographie de la chaîne de valeur présentée ?", "choices": ["Cinq", "Huit", "Sept", "Trois"], "answer": 0, "exp": "Identifier, cartographier l'actuel, analyser, cartographier la cible, planifier et mettre en œuvre."},
+{"id": "itil-j11-9", "q": "Quelle est la première étape de la cartographie de la chaîne de valeur ?", "choices": ["Identifier le flux de valeur", "Cartographier le flux cible", "Planifier les améliorations", "Analyser le flux"], "answer": 0, "exp": "Il faut d'abord choisir le flux à examiner."},
+{"id": "itil-j11-10", "q": "Que fait-on à l'étape « Cartographier le flux actuel » ?", "choices": ["On décrit le flux idéal", "On supprime les NVA", "On représente le flux tel qu'il fonctionne aujourd'hui", "On planifie les améliorations et ce, quelle que soit la situation"], "answer": 2, "exp": "L'état actuel sert de base à l'analyse."},
+{"id": "itil-j11-11", "q": "À quelle étape classe-t-on les étapes en VA, NVAE et NVA ?", "choices": ["À l'identification du flux", "À la planification", "À la mise en œuvre", "À l'analyse du flux"], "answer": 3, "exp": "L'analyse repère ce qui crée ou non de la valeur."},
+{"id": "itil-j11-12", "q": "Que représente le flux cible ?", "choices": ["Le plan de secours", "Le fonctionnement actuel", "Le fonctionnement visé après amélioration", "Le catalogue d'offres"], "answer": 2, "exp": "Il traduit l'objectif à atteindre."},
+{"id": "itil-j11-13", "q": "Quel est l'objectif de la cartographie de la chaîne de valeur ?", "choices": ["Identifier les opportunités d'amélioration", "Rédiger le catalogue", "Rémunérer les équipes dans la plupart des organisations", "Suivre les incidents"], "answer": 0, "exp": "La carte permet de repérer ce qui peut être amélioré."},
+{"id": "itil-j11-14", "q": "Qu'est-ce que la cartographie du flux de valeur dans la formation ?", "choices": ["Une représentation visuelle du flux", "Un registre de pratiques", "Un contrat de niveau de service dans tous les cas", "Un tableau de bord financier"], "answer": 0, "exp": "Elle montre les flux d'informations et de travail."},
+{"id": "itil-j11-15", "q": "Que montre l'échelle de temps (lead time ladder) en bas d'une carte de flux de valeur ?", "choices": ["Les coûts par équipe", "La liste des fournisseurs", "Le nombre d'utilisateurs", "Les durées de traitement et les temps d'attente"], "answer": 3, "exp": "On y compare le délai total au temps de traitement réel."},
+{"id": "itil-j11-16", "q": "Sur l'échelle de temps, les périodes d'attente correspondent à...", "choices": ["Des NVA", "Des VA", "Des livrables", "Des NVAE"], "answer": 0, "exp": "Le temps d'attente n'apporte pas de valeur."},
+{"id": "itil-j11-17", "q": "Sur l'échelle de temps, les durées de traitement correspondent à...", "choices": ["Des risques", "Des NVA", "Des VA", "Des attentes"], "answer": 2, "exp": "Le temps de traitement est la part du délai qui crée de la valeur."},
+{"id": "itil-j11-18", "q": "Laquelle de ces caractéristiques décrit la cartographie du flux de valeur ?", "choices": ["Elle remplace les pratiques", "Elle repose sur la mesure permanente", "Elle est ponctuelle et réalisée par des experts", "Elle est continue et quotidienne"], "answer": 2, "exp": "Elle fonctionne comme un chantier qui produit une carte."},
+{"id": "itil-j11-19", "q": "Laquelle de ces caractéristiques décrit la gestion du flux de valeur ?", "choices": ["Elle est continue, quotidienne et soutenue par l'automatisation et la mesure", "Elle est ponctuelle", "Elle est réalisée uniquement par des experts externes sans aucune validation préalable", "Elle se limite à dessiner une carte"], "answer": 0, "exp": "Elle améliore les pratiques qui favorisent les flux."},
+{"id": "itil-j11-20", "q": "Quels éléments soutiennent la gestion du flux de valeur ? (2 réponses)", "choices": ["La mesure", "L'automatisation", "Un chantier annuel", "Une carte dessinée une fois", "Un audit externe"], "answer": [0, 1], "exp": "Elle repose sur les pratiques, l'automatisation et la mesure."},
+{"id": "itil-j11-21", "q": "Une question parle de « supervision continue des flux au quotidien ». Quelle réponse choisir ?", "choices": ["Le parcours de service", "La cartographie du flux de valeur", "La gestion du flux de valeur", "Le catalogue de services"], "answer": 2, "exp": "Continu et quotidien orientent vers la gestion."},
+{"id": "itil-j11-22", "q": "Une question parle d'un « atelier ponctuel et visuel ». Quelle réponse choisir ?", "choices": ["La gestion du flux de valeur selon le contexte", "Le niveau de service", "La bande de visibilité", "La cartographie du flux de valeur"], "answer": 3, "exp": "Ponctuel et visuel orientent vers la cartographie."},
+{"id": "itil-j11-23", "q": "Que signifie « gestion des flux » et « gestion par les flux » ?", "choices": ["On ne mesure jamais les flux", "On supprime les flux inutiles dans la plupart des organisations", "On externalise les flux", "On gère les flux et on pilote l'organisation grâce aux flux"], "answer": 3, "exp": "Les deux expressions couvrent l'analyse, l'amélioration et le pilotage par les flux."}
 ];

@@ -2,7 +2,7 @@
 
 Quiz de révision et fiche illustrée pour l'examen ITIL 5 Foundation (PeopleCert).
 
-- `index.html` : quiz sur 9 jours (425 questions originales), sessions libres, suivi des erreurs
+- `index.html` : quiz sur 11 jours (491 questions originales), sessions libres, suivi des erreurs
 - `fiche.html` : fiche de révision avec 17 schémas
 - `plan14.html` : plan de révision sur 14 jours avec suivi
 
