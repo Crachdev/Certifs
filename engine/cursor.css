@@ -1,0 +1,10 @@
+/* engine/cursor.css : curseurs "tech" (flèche circuit + cible) */
+:root{
+  --cur-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 2.5 L3.5 19.5 L8 15.3 L11.2 21.8 L14 20.5 L10.8 14.2 L17 14.2 Z' fill='%230f172a' stroke='%2322d3ee' stroke-width='1.5' stroke-linejoin='round'/%3E%3Crect x='2' y='1' width='3' height='3' fill='%23f97316'/%3E%3C/svg%3E") 3 2, default;
+  --cur-hand:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='8' fill='%2322d3ee' fill-opacity='.18' stroke='%2322d3ee' stroke-width='1.8'/%3E%3Cpath d='M14 2v6M14 20v6M2 14h6M20 14h6' stroke='%2322d3ee' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='14' r='2.2' fill='%23f97316'/%3E%3C/svg%3E") 14 14, pointer;
+}
+html,body{cursor:var(--cur-arrow)}
+a,button,summary,label,select,[role=button],[role=tab]{cursor:var(--cur-hand)}
+input[type=text],input[type=search],input[type=email],input[type=password],input[type=number],textarea{cursor:text}
+button:disabled,[disabled],[aria-disabled=true]{cursor:not-allowed}
+@media (pointer:coarse){html,body,a,button{cursor:auto}}

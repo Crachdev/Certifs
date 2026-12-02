@@ -103,7 +103,7 @@
   margin-left:6px;padding:6px 12px;
   border:1.5px solid var(--line);border-radius:20px;
   background:var(--sheet);color:var(--muted);
-  font:600 .73rem var(--f-mono);cursor:pointer;
+  font:600 .73rem var(--f-mono);cursor:var(--cur-hand,pointer);
   white-space:nowrap;transition:border-color .15s,color .15s,background .15s;
   align-self:center;flex-shrink:0;
 }

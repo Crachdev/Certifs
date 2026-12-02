@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#2b2f36">
 <link rel="manifest" href="../manifest.json">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../engine/cursor.css">
 <title>Runbook migration VMware vers Proxmox</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Ctext%20y=%2228%22%20font-size=%2228%22%3E🖥️%3C/text%3E%3C/svg%3E">
 <style>
@@ -21,7 +22,7 @@ h2{font-size:1.05rem;margin:0 0 8px}
 .muted{color:var(--muted);font-size:.85rem}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px}
 button,select,input{font:inherit;color:var(--ink)}
-button{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+button{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:var(--cur-hand,pointer)}
 button:hover{border-color:var(--accent);color:var(--accent)}
 .tabs{display:flex;gap:6px;margin:14px 0}
 .tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}

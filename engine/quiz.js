@@ -134,7 +134,7 @@ function header(){
   const pEl=document.getElementById("userPseudo");
   if(pEl){
     if(pseudo){
-      pEl.innerHTML=`👤 <b>${esc(pseudo)}</b> <button onclick="document.getElementById('changePseudo')&&document.getElementById('changePseudo').click()" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:inherit;padding:0 0 0 4px;text-decoration:underline;vertical-align:baseline">Changer</button>`;
+      pEl.innerHTML=`👤 <b>${esc(pseudo)}</b> <button onclick="document.getElementById('changePseudo')&&document.getElementById('changePseudo').click()" style="background:none;border:none;color:var(--accent);cursor:var(--cur-hand,pointer);font-size:inherit;padding:0 0 0 4px;text-decoration:underline;vertical-align:baseline">Changer</button>`;
       pEl.hidden=false;
     } else {
       pEl.hidden=true;
@@ -207,7 +207,7 @@ function initFichePanel(){
   fab.id="ficheFab";
   fab.title="Ouvrir la fiche de révision";
   fab.innerHTML="📄";
-  fab.style.cssText=`position:fixed;bottom:80px;right:16px;z-index:8000;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--sheet);border:none;font-size:1.2rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;transition:transform .15s`;
+  fab.style.cssText=`position:fixed;bottom:80px;right:16px;z-index:8000;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--sheet);border:none;font-size:1.2rem;cursor:var(--cur-hand,pointer);box-shadow:0 2px 8px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;transition:transform .15s`;
   fab.onmouseenter=()=>fab.style.transform="scale(1.1)";
   fab.onmouseleave=()=>fab.style.transform="scale(1)";
   document.body.appendChild(fab);
@@ -222,7 +222,7 @@ function initFichePanel(){
       <span style="font:700 1rem var(--f-display)">📄 Fiche de révision</span>
       <div style="display:flex;gap:8px">
         <a href="${META.fiche}" target="_blank" rel="noopener" style="font:500 .78rem var(--f-mono);color:var(--accent);text-decoration:none;padding:4px 8px;border:1px solid var(--accent);border-radius:4px">Ouvrir ↗</a>
-        <button id="fichePanelClose" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.2rem;padding:2px 6px;line-height:1" title="Fermer">✕</button>
+        <button id="fichePanelClose" style="background:none;border:none;color:var(--muted);cursor:var(--cur-hand,pointer);font-size:1.2rem;padding:2px 6px;line-height:1" title="Fermer">✕</button>
       </div>
     </div>
     <iframe src="${META.fiche}" style="flex:1;border:none;width:100%" title="Fiche de révision" loading="lazy"></iframe>`;
@@ -398,11 +398,11 @@ function chkHTML(){
 .chk-bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:flex;margin-bottom:10px}
 .chk-bar i{display:block;height:100%}
 .chk-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.chk-chip{border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:.82rem;cursor:pointer}
+.chk-chip{border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:.82rem;cursor:var(--cur-hand,pointer)}
 .chk-chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
 .chk-cat{margin:0 0 14px}
 .chk-cat h3{font:600 .78rem var(--f-mono,monospace);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px;display:flex;justify-content:space-between;gap:8px}
-.chk-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:8px;padding:9px 10px;margin:0 0 6px;cursor:pointer;font:inherit}
+.chk-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:8px;padding:9px 10px;margin:0 0 6px;cursor:var(--cur-hand,pointer);font:inherit}
 .chk-row:focus-visible,.chk-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .chk-box{flex:0 0 26px;height:26px;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
 .chk-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
@@ -453,7 +453,7 @@ function chkBind(){
   const btn=document.createElement("button");
   btn.id="themeToggle";
   btn.title="Basculer le thème";
-  btn.style.cssText="background:none;border:0;padding:8px 10px;color:var(--muted);font-size:1rem;cursor:pointer;margin-left:auto;white-space:nowrap;flex-shrink:0";
+  btn.style.cssText="background:none;border:0;padding:8px 10px;color:var(--muted);font-size:1rem;cursor:var(--cur-hand,pointer);margin-left:auto;white-space:nowrap;flex-shrink:0";
   btn.onclick=toggleTheme;
   // Insérer avant le lien fiche si présent, sinon à la fin
   const ficheLink=nav.querySelector(".tab-fiche");
@@ -474,7 +474,7 @@ function chkBind(){
   const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement)||document.body.classList.contains("focus-mode");
   const btn=document.createElement("button");
   btn.id="fsToggle";
-  btn.style.cssText="background:none;border:0;padding:8px 10px;color:var(--muted);font-size:1rem;cursor:pointer;white-space:nowrap;flex-shrink:0";
+  btn.style.cssText="background:none;border:0;padding:8px 10px;color:var(--muted);font-size:1rem;cursor:var(--cur-hand,pointer);white-space:nowrap;flex-shrink:0";
   const upd=()=>{const on=isFs();btn.textContent=on?"\u2715":"\u26F6";btn.title=on?"Quitter le plein écran":"Plein écran";btn.setAttribute("aria-label",btn.title);};
   btn.onclick=async function(){
     try{
@@ -574,7 +574,7 @@ function planHTML(){
             <label style="display:flex;align-items:center;gap:6px;min-width:0;flex:1">
               <input type="checkbox" class="fiche-cb" data-key="${lsKey}"${checked?" checked":""}> <a href="${META.fiche}#${sec.id}" target="_blank" rel="noopener">${esc(sec.titre)}</a>
             </label>
-            <button class="status-btn" data-status-key="${statusKey}" data-sec-id="${sec.id}" title="Changer le statut de compréhension" style="background:none;border:none;cursor:pointer;padding:2px 4px;font-size:1rem;border-radius:4px;flex-shrink:0;line-height:1">${ic}</button>${lbl?`<span style="font-size:.7rem;font-weight:600;color:${statusColors[status]};flex-shrink:0">${lbl}</span>`:""}
+            <button class="status-btn" data-status-key="${statusKey}" data-sec-id="${sec.id}" title="Changer le statut de compréhension" style="background:none;border:none;cursor:var(--cur-hand,pointer);padding:2px 4px;font-size:1rem;border-radius:4px;flex-shrink:0;line-height:1">${ic}</button>${lbl?`<span style="font-size:.7rem;font-weight:600;color:${statusColors[status]};flex-shrink:0">${lbl}</span>`:""}
           </div>
         </li>`;
       }).join("")}</ul></div>`:"";
@@ -591,7 +591,7 @@ function planHTML(){
     </div></li>`;
   }).join("")}</ol>
   <p class="note">Les questions sont originales, écrites à partir de la documentation officielle${examInfo?" ("+examInfo+")":""}.</p>
-  <p class="note" style="margin-top:6px">Connecté en tant que : <b id="pseudoDisplay" style="color:var(--accent)">${esc(getPseudo()||"Anonyme")}</b> — <button id="changePseudo" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:inherit;padding:0;text-decoration:underline">Changer</button></p>`;
+  <p class="note" style="margin-top:6px">Connecté en tant que : <b id="pseudoDisplay" style="color:var(--accent)">${esc(getPseudo()||"Anonyme")}</b> — <button id="changePseudo" style="background:none;border:none;color:var(--accent);cursor:var(--cur-hand,pointer);font-size:inherit;padding:0;text-decoration:underline">Changer</button></p>`;
 }
 
 /* ── QUIZ PICK ─────────────────────────────────────────── */
@@ -644,13 +644,13 @@ function freeHTML(){
       <div class="free-row" style="align-items:flex-start">
         <label style="padding-top:4px">Jours sources</label>
         <div style="display:flex;flex-wrap:wrap;gap:6px">
-          ${allDays.map(d=>`<label style="display:flex;align-items:center;gap:4px;font-size:.85rem;cursor:pointer;font-weight:400;min-width:0"><input type="checkbox" id="fd${d}" ${days.includes(d)?"checked":""} data-fd="${d}" style="accent-color:var(--accent)"> J${d}</label>`).join("")}
+          ${allDays.map(d=>`<label style="display:flex;align-items:center;gap:4px;font-size:.85rem;cursor:var(--cur-hand,pointer);font-weight:400;min-width:0"><input type="checkbox" id="fd${d}" ${days.includes(d)?"checked":""} data-fd="${d}" style="accent-color:var(--accent)"> J${d}</label>`).join("")}
         </div>
       </div>
       <!-- FEATURE 7 : Timer simulation examen -->
       <div class="free-row">
         <label>Mode simulation</label>
-        <label style="display:flex;align-items:center;gap:6px;font-weight:400;font-size:.88rem;cursor:pointer">
+        <label style="display:flex;align-items:center;gap:6px;font-weight:400;font-size:.88rem;cursor:var(--cur-hand,pointer)">
           <input type="checkbox" id="freeTimed" ${timedOn?"checked":""} style="accent-color:var(--accent)">
           Chrono ${examMins} min (comme l'examen)
         </label>
