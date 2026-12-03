@@ -4,7 +4,7 @@
  * Permet l'installation PWA + notifications push (Feature 12).
  */
 
-const CACHE_NAME = 'certifs-v87';
+const CACHE_NAME = 'certifs-v88';
 
 // Assets à précacher au premier install (shell complet)
 const PRECACHE = [
@@ -135,7 +135,7 @@ self.addEventListener("message", event => {
       body: body || "Clique pour réviser →",
       icon: "/Certifs/icons/icon-192.png",
       badge: "/Certifs/icons/icon-192.png",
-      tag: "certifs-daily",
+      tag: "certifs-daily-" + (event.data.certKey || ""),
       requireInteraction: false,
       data: { url }
     })
