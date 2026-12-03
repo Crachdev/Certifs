@@ -13,7 +13,7 @@ L'accueil regroupe le contenu en 9 familles. Deux types de cartes : **🎓 Certi
 | AWS | 🎓 CLF-C02 (413), AI Practitioner (350), SAA-C03 (1500), SCS-C02 (750), DOP-C02 (327), SOA-C03 (750) |
 | Google Cloud | 🎓 Cloud Digital Leader (353) · à venir : Generative AI Leader |
 | Anthropic | 🎓 Claude Certified Associate CCAO-F (393) |
-| ITIL | 🎓 ITIL 5 Foundation (491, 11 jours) |
+| ITIL | 🎓 ITIL 5 Foundation (507, 12 jours) |
 | DevOps | 🎓 GitHub Foundations (400), Terraform (250), CKA (250), Docker DCA (250), KCNA (360), DevOps Foundation (401) · à venir : Ansible |
 | SysOps | 📘 Proxmox VE, Proxmox DevOps, Linux, Kubernetes, RKE2 et Rancher |
 | Réseau & sécurité | à venir : CCNA |
