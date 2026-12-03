@@ -17,6 +17,28 @@ try{store=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){store={}}
 store.r=store.r||{}; // results: "day-idx" -> 1 correct / 0 wrong
 store.free=store.free||{}; // free training config persistence
 
+// ── Migration de mise en page (window.QMIGRATE) ───────────────────────────
+// Quand les questions sont redistribuées entre les jours, QMIGRATE donne la table
+// ancienne clé "jour-index" → nouvelle clé, et le déplacement des sections lues.
+const QM=window.QMIGRATE||null;
+const FKEY=QM?KEY+".l2":KEY; // clé Firestore de la nouvelle mise en page
+function remapR(r){const o={};for(const k in r){const n=QM.map[k];if(n)o[n]=r[k];}return o;}
+if(QM&&store.lv!==QM.v){
+  store.r=remapR(store.r);
+  try{
+    ["read","status"].forEach(kind=>{
+      const vals={};
+      for(const sid in QM.secs){QM.secs[sid].from.forEach(fd=>{
+        const k=`certifs.${kind}.${KEY}.${fd}.${sid}`;const v=localStorage.getItem(k);
+        if(v!==null){vals[sid]=v;localStorage.removeItem(k);}
+      });}
+      for(const sid in vals)QM.secs[sid].to.forEach(td=>localStorage.setItem(`certifs.${kind}.${KEY}.${td}.${sid}`,vals[sid]));
+    });
+  }catch(e){}
+  store.free={};store.lv=QM.v;
+  try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}
+}
+
 // Pseudo : chargé depuis la clé partagée ou depuis store (rétrocompat)
 function getPseudo(){try{return localStorage.getItem(PSEUDO_KEY)||""}catch(e){return""}}
 function setPseudo(p){try{localStorage.setItem(PSEUDO_KEY,p)}catch(e){}}
@@ -53,7 +75,7 @@ function save(){
   // Sync Firestore (best-effort, silencieux)
   const pseudo=getPseudo();
   if(typeof window.saveProgression==="function"&&pseudo&&pseudo!=="Anonyme"){
-    window.saveProgression(KEY,pseudo,store.r);
+    window.saveProgression(FKEY,pseudo,store.r);
     // Enregistrer la date de synchro (tentative optimiste)
     try{localStorage.setItem(SYNC_KEY,String(Date.now()))}catch(e){}
     updateSyncBadge();
@@ -67,7 +89,8 @@ async function syncFromFirestore(){
   if(!pseudo||pseudo==="Anonyme")return;
   if(typeof window.loadProgression!=="function")return;
   try{
-    const remoteR=await window.loadProgression(KEY,pseudo);
+    let remoteR=await window.loadProgression(FKEY,pseudo);
+    if(!remoteR&&QM){const o=await window.loadProgression(KEY,pseudo);if(o)remoteR=remapR(o);}
     if(!remoteR)return;
     const localCount=Object.keys(store.r).length;
     const remoteCount=Object.keys(remoteR).length;
