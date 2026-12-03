@@ -4,7 +4,7 @@
  * Permet l'installation PWA + notifications push (Feature 12).
  */
 
-const CACHE_NAME = 'certifs-v88';
+const CACHE_NAME = 'certifs-v89';
 
 // Assets à précacher au premier install (shell complet)
 const PRECACHE = [
@@ -13,6 +13,15 @@ const PRECACHE = [
   "/Certifs/engine/quiz.js",
   "/Certifs/engine/theme.js",
   "/Certifs/engine/cursor.css",
+  "/Certifs/engine/cursor-aws.css",
+  "/Certifs/engine/cursor-ms.css",
+  "/Certifs/engine/cursor-k8s.css",
+  "/Certifs/engine/cursor-itil.css",
+  "/Certifs/engine/cursor-devops.css",
+  "/Certifs/engine/cursor-tf.css",
+  "/Certifs/engine/cursor-gh.css",
+  "/Certifs/engine/cursor-gcp.css",
+  "/Certifs/engine/cursor-claude.css",
   "/Certifs/stats/index.html",
   "/Certifs/engine/notifications.js",
   "/Certifs/icons/icon-192.png",
