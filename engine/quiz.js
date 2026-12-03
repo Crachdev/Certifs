@@ -683,6 +683,8 @@ function freeHTML(){
         <span class="tally" id="freeTally">${Math.min(n,pool.length)} / ${pool.length} questions disponibles</span>
       </div>
     </div>
+    ${window.QMOCKS?`<div class="free-row"><label>Examens blancs</label>
+      <span style="display:flex;gap:8px;flex-wrap:wrap">${Object.keys(window.QMOCKS).map(m=>`<button class="btn ghost" data-mock="${m}">⏱ Examen blanc ${m} · ${window.QMOCKS[m].length} q · ${examMins} min</button>`).join("")}</span></div>`:""}
     <div class="row">
       <button class="btn" id="freeLaunch" ${pool.length<1?"disabled":""}>Lancer ${Math.min(n,pool.length)} questions</button>
       <button class="btn ghost" data-home>Retour au plan</button>
@@ -1168,6 +1170,11 @@ function bind(){
     PLAN.forEach(p=>{const cb=document.getElementById("fd"+p.d);if(cb)cb.onchange=syncFree});
     const timedCb=document.getElementById("freeTimed");
     if(timedCb)timedCb.onchange=syncFree;
+    document.querySelectorAll("[data-mock]").forEach(b=>b.onclick=()=>{
+      const pos={};Object.keys(window.QDATA).forEach(d=>window.QDATA[d].forEach((q,i)=>{pos[q.id]=[+d,i]}));
+      const items=window.QMOCKS[b.dataset.mock].map(id=>pos[id]).filter(Boolean);
+      start(items,"Examen blanc "+b.dataset.mock+" ("+items.length+" q)",true,true);
+    });
     const fl=document.getElementById("freeLaunch");
     if(fl)fl.onclick=()=>{
       const days=store.free.days||PLAN.map(p=>p.d);
