@@ -4,7 +4,7 @@
  * Permet l'installation PWA + notifications push (Feature 12).
  */
 
-const CACHE_NAME = 'certifs-v96';
+const CACHE_NAME = 'certifs-v97';
 
 // Assets à précacher au premier install (shell complet)
 const PRECACHE = [
@@ -25,6 +25,7 @@ const PRECACHE = [
   "/Certifs/stats/index.html",
   "/Certifs/engine/notifications.js",
   "/Certifs/icons/icon-192.png",
+  "/Certifs/icons/apple-touch-icon.png",
   "/Certifs/icons/icon-512.png",
   "/Certifs/manifest.json",
   // AI-900 (retirée)
