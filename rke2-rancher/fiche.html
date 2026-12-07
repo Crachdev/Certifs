@@ -226,6 +226,7 @@ details p{margin:4px 0 2px;font-size:.88rem;color:var(--ink)}
       <a href="#s11" class="toc-item"><span class="toc-num">11</span>Rancher : installation en HA</a>
       <a href="#s12" class="toc-item"><span class="toc-num">12</span>Rancher : clusters, SSO, Fleet</a>
       <a href="#s13" class="toc-item"><span class="toc-num">13</span>Stockage et réseau complémentaires</a>
+      <a href="#s13b" class="toc-item"><span class="toc-num">13b</span>Stockage CSI : Longhorn, Trident</a>
       <a href="#s14" class="toc-item"><span class="toc-num">14</span>Dépannage</a>
       <a href="#s15" class="toc-item"><span class="toc-num">15</span>Check-list de production</a>
       <a href="#s16" class="toc-item"><span class="toc-num">16</span>Plan de labo et Q/R</a>
@@ -530,6 +531,79 @@ helm install longhorn longhorn/longhorn -n longhorn-system --create-namespace</c
     </div>
   </div>
 
+  <!-- S13b -->
+  <div class="section" id="s13b">
+    <div class="section-header"><span class="section-num">13 bis</span><span class="section-title-text">Stockage persistant : CSI, Longhorn et NetApp Trident</span><span class="section-nb">Stockage</span></div>
+    <div class="section-body">
+      <div class="tags"><span class="tag">CSI</span><span class="tag">Longhorn</span><span class="tag">Trident</span><span class="tag">StorageClass</span><span class="tag">Snapshots</span></div>
+
+      <h3>Le principe : CSI, StorageClass, PVC</h3>
+      <p><strong>CSI</strong> (Container Storage Interface) est l'interface standard qui permet à Kubernetes de dialoguer avec un système de stockage. Un pilote CSI crée, attache, étend et sauvegarde les volumes. Côté application, on ne voit que trois objets : la <strong>StorageClass</strong> (le « catalogue » de stockage), le <strong>PVC</strong> (la demande de volume) et le <strong>PV</strong> (le volume créé automatiquement).</p>
+      <div class="code-block"><code><span class="comment"># Une application demande 20 Gio : le pilote CSI fait le reste</span>
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: donnees-app }
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: nom-de-la-storageclass
+  resources: { requests: { storage: 20Gi } }</code></div>
+
+      <h3>Deux approches : stockage dans le cluster ou baie externe</h3>
+      <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Critère</th><th>Longhorn</th><th>NetApp Trident (baie ONTAP)</th></tr></thead><tbody>
+        <tr><td>Nature</td><td>Stockage <strong>réparti sur les disques des nœuds</strong> du cluster (projet SUSE / Rancher)</td><td><strong>Orchestrateur CSI</strong> qui pilote une baie NetApp <strong>ONTAP</strong> externe ; les données restent sur la baie</td></tr>
+        <tr><td>Réplication</td><td>Réplicas entre nœuds (3 par défaut), gérés par Longhorn</td><td>Assurée par la <strong>baie</strong> (RAID, snapshots, SnapMirror, MetroCluster selon la licence et le modèle)</td></tr>
+        <tr><td>Accès</td><td>Blocs (RWO) ; RWX via un partage NFS interne</td><td><code>ontap-nas</code> : NFS (RWO et RWX) ; <code>ontap-san</code> : iSCSI ou NVMe/TCP (blocs)</td></tr>
+        <tr><td>Snapshots, clones, extension</td><td>Oui (snapshots, sauvegardes S3 / NFS)</td><td>Oui (VolumeSnapshot CSI, clones, extension à chaud)</td></tr>
+        <tr><td>Prérequis sur les nœuds</td><td><code>open-iscsi</code>, <code>nfs-common</code>, disques dédiés conseillés</td><td>Client NFS (nas) ou initiateur iSCSI + multipath (san) ; accès réseau aux interfaces logiques (LIF) de la baie</td></tr>
+        <tr><td>Performances et charge</td><td>Dépendent des disques et du réseau des nœuds ; le stockage consomme des ressources du cluster</td><td>Dépendent de la baie ; le cluster ne porte pas la charge de réplication</td></tr>
+        <tr><td>Support</td><td>Open source ; support commercial SUSE selon l'offre</td><td>Open source ; support via le <strong>contrat NetApp</strong> de la baie (à confirmer avec l'éditeur)</td></tr>
+        <tr><td>Bon choix pour</td><td>Labo, edge, petits clusters, besoin simple sans baie</td><td>Production avec baies existantes, volumes importants, besoin de réplication et d'exploitation « stockage » classique</td></tr>
+      </tbody></table></div>
+
+      <h3>Installer Trident (aperçu)</h3>
+      <div class="code-block"><code><span class="comment"># Opérateur Trident par Helm : noms et versions à vérifier dans la doc NetApp</span>
+helm repo add netapp-trident https://netapp.github.io/trident-helm-chart
+helm install trident netapp-trident/trident-operator -n trident --create-namespace
+
+<span class="comment"># 1) Un secret avec les identifiants d'un compte dédié sur la SVM</span>
+kubectl -n trident create secret generic ontap-creds --from-literal=username=trident --from-literal=password='...'
+
+<span class="comment"># 2) Un backend : où et comment Trident crée les volumes</span>
+apiVersion: trident.netapp.io/v1
+kind: TridentBackendConfig
+metadata: { name: ontap-nas-prod, namespace: trident }
+spec:
+  version: 1
+  storageDriverName: ontap-nas
+  managementLIF: 10.0.0.10
+  dataLIF: 10.0.0.11
+  svm: svm_k8s
+  credentials: { name: ontap-creds }
+
+<span class="comment"># 3) Une StorageClass qui s'appuie sur le pilote</span>
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata: { name: ontap-nas }
+provisioner: csi.trident.netapp.io
+parameters: { backendType: ontap-nas }
+allowVolumeExpansion: true
+volumeBindingMode: Immediate</code></div>
+      <div class="warn"><strong>À vérifier :</strong> les noms du chart, des CRD (<code>TridentBackendConfig</code>) et des paramètres sont donnés de mémoire. Relis la documentation Trident de ta version et la <strong>matrice d'interopérabilité NetApp (IMT)</strong> : version de Kubernetes / RKE2 supportée, version d'ONTAP, et modèle de baie (une baie vendue par un autre constructeur sous licence ONTAP doit figurer dans la matrice et son support passe parfois par ce constructeur).</div>
+
+      <h3>Points de conception à ne pas oublier</h3>
+      <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Sujet</th><th>Pourquoi c'est important</th></tr></thead><tbody>
+        <tr><td><code>reclaimPolicy</code></td><td><code>Delete</code> supprime le volume avec le PVC ; <code>Retain</code> le conserve. Choisis selon la criticité des données</td></tr>
+        <tr><td>Classe par défaut</td><td>Une seule StorageClass annotée « par défaut » : sinon les PVC sans classe échouent ou partent au mauvais endroit</td></tr>
+        <tr><td><code>volumeBindingMode</code></td><td><code>WaitForFirstConsumer</code> attend que le Pod soit placé : utile avec la topologie (zones, sites)</td></tr>
+        <tr><td>Deux sites / data-centers</td><td>Étiquettes de topologie et <code>allowedTopologies</code> ; la réplication entre sites se décide côté stockage (MetroCluster, SnapMirror) et se teste avant la production</td></tr>
+        <tr><td>Sauvegarde</td><td>Un snapshot etcd ne sauvegarde <strong>pas</strong> les volumes. Utilise les snapshots CSI + <strong>Velero</strong> (ou l'outil de protection de l'éditeur, à étudier)</td></tr>
+        <tr><td>Accès RWX</td><td>Nécessaire quand plusieurs Pods partagent des fichiers (applications monolithiques conteneurisées) : prévoir NFS (<code>ontap-nas</code>) ou un autre mode RWX</td></tr>
+        <tr><td>Réseau de stockage</td><td>VLAN dédié, MTU cohérent, multipath pour iSCSI, pare-feu ouvert vers les LIF</td></tr>
+      </tbody></table></div>
+      <div class="tip"><strong>Méthode de décision :</strong> teste d'abord Longhorn en labo (rapide, sans baie), puis Trident sur une SVM de test. Compare sur les mêmes critères : création et extension d'un volume, snapshot + restauration, panne d'un nœud, panne d'un lien de stockage, performances avec ton outil de test habituel. Le choix se fait sur ces mesures et sur le support disponible, pas sur la réputation.</div>
+    </div>
+  </div>
+
   <!-- S14 -->
   <div class="section" id="s14">
     <div class="section-header"><span class="section-num">14</span><span class="section-title-text">Dépannage RKE2 et Rancher</span><span class="section-nb">Dépannage</span></div>
@@ -559,8 +633,8 @@ journalctl -u rke2-server --since '-30min' | tail -100</code></div>
     <div class="section-body">
       <div class="tags"><span class="tag">Pratique</span><span class="tag">30 questions</span></div>
 
-      <h3>Plan de labo en 7 séances</h3>
-      <ol><li><strong>Séance 1 : un serveur RKE2.</strong> Installer, récupérer le kubeconfig, déployer une application simple, explorer <code>/var/lib/rancher/rke2</code></li><li><strong>Séance 2 : HA.</strong> 3 serveurs + 1 worker, IP virtuelle (kube-vip), couper un serveur et vérifier le quorum</li><li><strong>Séance 3 : sauvegarde.</strong> Snapshot etcd, supprimer un namespace, restaurer ; planifier + copier vers S3 / MinIO</li><li><strong>Séance 4 : Rancher.</strong> cert-manager + Rancher en Helm sur le cluster de management, accès par nom DNS</li><li><strong>Séance 5 : clusters.</strong> Importer un cluster existant, créer un cluster downstream RKE2 (custom), SSO et rôles</li><li><strong>Séance 6 : exploitation.</strong> Mise à jour d'une version mineure (drain), Longhorn, monitoring, Fleet avec un dépôt Git</li><li><strong>Séance 7 : durcissement.</strong> <code>profile: cis</code>, scan CIS, air-gap avec registre privé</li></ol>
+      <h3>Plan de labo en 8 séances</h3>
+      <ol><li><strong>Séance 1 : un serveur RKE2.</strong> Installer, récupérer le kubeconfig, déployer une application simple, explorer <code>/var/lib/rancher/rke2</code></li><li><strong>Séance 2 : HA.</strong> 3 serveurs + 1 worker, IP virtuelle (kube-vip), couper un serveur et vérifier le quorum</li><li><strong>Séance 3 : sauvegarde.</strong> Snapshot etcd, supprimer un namespace, restaurer ; planifier + copier vers S3 / MinIO</li><li><strong>Séance 4 : Rancher.</strong> cert-manager + Rancher en Helm sur le cluster de management, accès par nom DNS</li><li><strong>Séance 5 : clusters.</strong> Importer un cluster existant, créer un cluster downstream RKE2 (custom), SSO et rôles</li><li><strong>Séance 6 : exploitation.</strong> Mise à jour d'une version mineure (drain), monitoring, Fleet avec un dépôt Git</li><li><strong>Séance 7 : durcissement.</strong> <code>profile: cis</code>, scan CIS, air-gap avec registre privé</li><li><strong>Séance 8 : stockage CSI.</strong> Longhorn (PVC, snapshot, panne d'un nœud), puis NetApp Trident sur une SVM de test si une baie est disponible ; comparer sur les mêmes critères</li></ol>
 
       <h3>Auto-évaluation — clique pour voir la réponse</h3>
       <div class="qr-list">
