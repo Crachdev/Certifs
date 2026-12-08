@@ -4,7 +4,9 @@
  * Permet l'installation PWA + notifications push (Feature 12).
  */
 
-const CACHE_NAME = 'certifs-v104';
+const CACHE_NAME = 'certifs-v105';
+// Contenu synchronisé hors ligne : jamais purgé lors d'une mise à jour
+const CONTENT_CACHE = 'certifs-content';
 
 // Assets à précacher au premier install (shell complet)
 const PRECACHE = [
@@ -110,7 +112,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+      Promise.all(keys.filter(k => k !== CACHE_NAME && k !== CONTENT_CACHE).map(k => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
@@ -128,11 +130,13 @@ self.addEventListener("fetch", event => {
         // Mettre en cache si réponse valide
         if (response && response.status === 200 && response.type !== "opaque") {
           const clone = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+          caches.open(CONTENT_CACHE).then(cache => cache.put(event.request, clone));
         }
         return response;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() => caches.match(event.request).then(r => r || (event.request.mode === "navigate"
+        ? new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font:16px system-ui;padding:2rem;background:#fff;color:#111"><h2>Hors ligne</h2><p>Cette page n\'a pas été synchronisée. Reconnecte-toi, ouvre l\'accueil puis touche « Synchroniser ».</p><p><a href="/Certifs/">Retour à l\'accueil</a></p>',{headers:{"Content-Type":"text/html; charset=utf-8"}})
+        : Response.error())))
   );
 });
 
