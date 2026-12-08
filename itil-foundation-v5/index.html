@@ -127,6 +127,15 @@ nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(-
 .opt.good .bub{background:var(--ok);border-color:var(--ok);color:var(--sheet)}
 .opt.bad{border-color:var(--ko);background:var(--ko-soft)}
 .opt.bad .bub{background:var(--ko);border-color:var(--ko);color:var(--sheet)}
+.pseudo-zone{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-top:4px}
+.pseudo-chip{display:inline-flex;align-items:center;gap:8px;background:var(--sheet);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 4px;font:600 .85rem var(--f-body,inherit);color:var(--ink);cursor:pointer;max-width:100%}
+.pc-ini{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem}
+.pc-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40vw}
+.pc-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.pseudo-warn{font-size:.8rem;color:#b36b00;background:#fff4e0;border:1px solid #f0c27a;border-radius:8px;padding:6px 10px;text-align:right}
+.pseudo-warn button{background:none;border:none;color:inherit;text-decoration:underline;font:inherit;font-weight:600;padding:0;cursor:pointer}
+.retenir{margin:12px 0 4px;padding:10px 12px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:6px;font-size:.9rem;color:var(--ink)}
+.retenir b{display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
 .why{grid-column:2;font-size:.86rem;color:var(--muted);margin-top:4px}
 .opt.good .why,.opt.bad .why{color:var(--ink)}
 .verdict{margin-top:14px;font-weight:600}
@@ -229,7 +238,7 @@ nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(-
       <div class="stat"><b id="sDone" class="num">0/519</b><span>questions faites</span></div>
       <div class="stat"><b id="sRate" class="num">–</b><span>bonnes réponses</span></div>
       <div class="stat" data-pass-stat hidden><b id="sPass" class="num">–</b><span>seuil examen</span></div>
-      <div id="userPseudo" hidden style="font-size:.78rem;color:var(--muted);margin-top:2px;text-align:right;grid-column:1/-1"></div>
+      <div id="userPseudo" hidden style="grid-column:1/-1"></div>
     </div>
   </header>
   <nav class="tabs" role="tablist">

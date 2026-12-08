@@ -113,7 +113,7 @@ const Q=(d,i)=>{
   if(r.choices&&!r.o){
     r.o=r.choices.map(c=>typeof c==="string"?c.replace(/^[A-E]\.\s+/,""):c);
     r.a=Array.isArray(r.answer)?r.answer:[r.answer];
-    r.e={};r.o.forEach((_,k)=>{r.e[k]=r.exp||"";});
+    r.e={};r.o.forEach((_,k)=>{r.e[k]=(Array.isArray(r.why)&&r.why[k])?r.why[k]:(r.exp||"");});
     r.t=r.t||"";
   }
   // Format lettre: o déjà défini, a est une lettre ("A","B","C"...) → convertir en index
@@ -152,17 +152,8 @@ function header(){
     passEl.closest("[data-pass-stat]")&&(passEl.closest("[data-pass-stat]").hidden=false);
   }
 
-  // Afficher le pseudo dans l'en-tête
-  const pseudo=getPseudo();
-  const pEl=document.getElementById("userPseudo");
-  if(pEl){
-    if(pseudo){
-      pEl.innerHTML=`👤 <b>${esc(pseudo)}</b> <button onclick="document.getElementById('changePseudo')&&document.getElementById('changePseudo').click()" style="background:none;border:none;color:var(--accent);cursor:var(--cur-hand,pointer);font-size:inherit;padding:0 0 0 4px;text-decoration:underline;vertical-align:baseline">Changer</button>`;
-      pEl.hidden=false;
-    } else {
-      pEl.hidden=true;
-    }
-  }
+  // Afficher le pseudo dans l'en-tête (pastille toujours visible)
+  updatePseudoChip();
 
   // Theme button update
   updateThemeBtn();
@@ -300,7 +291,23 @@ function fmtSyncAge(ts){
   return" · il y a "+h+" h";
 }
 
+function updatePseudoChip(){
+  const pEl=document.getElementById("userPseudo");
+  if(!pEl)return;
+  const ps=getPseudo(),anon=!ps||ps==="Anonyme";
+  let lastTs=null;try{const v=localStorage.getItem(SYNC_KEY);if(v)lastTs=Number(v);}catch(e){}
+  const col=anon?"#e08a00":(lastTs?"#1d7a4f":"#8a8f98");
+  const label=anon?"Anonyme":ps;
+  const ini=anon?"?":esc(ps.trim().charAt(0).toUpperCase());
+  pEl.hidden=false;
+  pEl.className="pseudo-zone";
+  pEl.innerHTML=`<button type="button" class="pseudo-chip" id="pseudoChip" title="${anon?"Progression non sauvegardée en ligne":(lastTs?"Synchronisé":"En attente de synchronisation")} — toucher pour changer"><span class="pc-ini">${ini}</span><span class="pc-name">${esc(label)}</span><span class="pc-dot" style="background:${col}"></span></button>`+(anon?`<div class="pseudo-warn">⚠ Anonyme : progression non sauvegardée en ligne. <button type="button" id="pseudoSet">Choisir un pseudo</button></div>`:"");
+  const open=()=>{const b=document.getElementById("changePseudo");if(b)b.click();else if(typeof showPseudoModal==="function")showPseudoModal();};
+  const c=document.getElementById("pseudoChip");if(c)c.onclick=open;
+  const w=document.getElementById("pseudoSet");if(w)w.onclick=open;
+}
 function updateSyncBadge(){
+  try{updatePseudoChip()}catch(e){}
   if(!_syncBadgeEl)return;
   const pseudo=getPseudo();
   if(!pseudo||pseudo==="Anonyme"){
@@ -944,6 +951,7 @@ function qHTML(){
   <div class="qcard"><p class="qtext">${esc(q.q.replace(/ \(\d réponses\)/,""))}</p>${multi?`<div class="multi">Choisis ${need} réponses</div>`:""}
   <div class="opts">${opts}</div>
   ${session.checked?`<div class="verdict ${ok?"ok":"ko"}">${ok?"Bonne réponse.":"Raté. Relis l'explication de chaque option."}</div>`:""}
+  ${session.checked&&q.key?`<div class="retenir"><b>À retenir</b>${esc(q.key)}</div>`:""}
   <div class="qnav"><button class="btn ghost" data-quit>Arrêter</button>
   ${session.checked?`<button class="btn" data-next>${session.idx+1<session.items.length?"Question suivante":"Voir le résultat"}</button>`:`<button class="btn" data-check ${session.sel.length!==need?"disabled":""}>Valider</button>`}</div></div>`;
 }
