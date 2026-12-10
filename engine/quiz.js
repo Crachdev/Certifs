@@ -624,6 +624,47 @@ function srsBlockHTML(){
   return `<div class="srs"><h3>🔁 Révision espacée</h3>${head}${due.length&&later.length?`<p class="srsnote">Puis ${pl(later.length)} en attente pour les jours suivants.</p>`:(!due.length&&more>0?`<p class="srsnote">Puis ${pl(more)} plus tard.</p>`:"")}<p class="srsnote">Une question ratée revient le lendemain, puis après 3, 7 et 14 jours si tu la réussis. Une erreur remet le compteur à zéro.</p></div>`;
 }
 
+/* ── SCORE DE PRÉPARATION ───────────────────────────────────
+   Basé sur les examens chronométrés (≥ 30 questions, hors rejeu d'erreurs),
+   enregistrés localement. À défaut : estimation provisoire d'après les réponses. */
+const EXAM_KEY="certifs.exams."+KEY;
+function examLoad(){try{const a=JSON.parse(localStorage.getItem(EXAM_KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function examSave(a){try{localStorage.setItem(EXAM_KEY,JSON.stringify(a.slice(-20)))}catch(e){}}
+function recordExam(n,answered){
+  if(!session||!session.exam||session.recorded)return false;
+  session.recorded=true;
+  if(answered<n/2)return false;
+  const a=examLoad();a.push({t:Date.now(),n,ok:session.score,label:session.label});examSave(a);return true;
+}
+(function(){if(document.getElementById("rdyCss"))return;const st=document.createElement("style");st.id="rdyCss";
+st.textContent=".rdy{margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--sheet)}.rdy h3{margin:0 0 6px;font-size:1rem}.rdy .big{font:700 2rem/1.1 var(--f-mono,inherit);margin:4px 0}.rdy .rng{font-size:.85rem;color:var(--muted)}.rdy p{margin:6px 0 0;font-size:.88rem}.rdy .rn{font-size:.78rem;color:var(--muted)}.rdy ul{margin:8px 0 0;padding:0;list-style:none;font-size:.82rem;color:var(--muted)}";
+document.head.appendChild(st);})();
+function readinessHTML(){
+  const pass=META.passScore||70,ex=examLoad(),last=ex.slice(-3);
+  const fmtD=t=>new Date(t).toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
+  let pct=null,N=0,source="";
+  if(last.length){
+    const ok=last.reduce((a,x)=>a+x.ok,0);N=last.reduce((a,x)=>a+x.n,0);pct=ok/N*100;
+    source=last.length>1?`la moyenne de tes ${last.length} derniers examens chronométrés (${N} questions)`:`ton dernier examen chronométré (${N} questions)`;
+  }else{
+    const keys=Object.keys(store.r),done=keys.length,ok=keys.filter(k=>store.r[k]===1).length,themes=new Set(keys.map(k=>k.split("-")[0])).size;
+    if(done>=30&&themes>=2){pct=ok/done*100;N=done;source=`tes ${done} questions répondues sur ${themes} thèmes. Estimation provisoire : les questions rejouées gonflent ce chiffre, un examen chronométré sera plus fiable`;}
+  }
+  if(pct===null)return `<div class="rdy"><h3>🎯 Score de préparation</h3><p>Pas encore assez de données. Fais un examen blanc chronométré (au moins 30 questions), ou réponds à au moins 30 questions réparties sur 2 thèmes : une estimation apparaîtra ici.</p></div>`;
+  const p=pct/100,m=Math.min(25,1.96*Math.sqrt(Math.max(p*(1-p),0.01)/Math.max(N,1))*100);
+  const lo=Math.max(0,Math.round(pct-m)),hi=Math.min(100,Math.round(pct+m)),mid=Math.round(pct);
+  const col=lo>=pass?"var(--ok)":mid>=pass?"var(--accent)":"var(--ko)";
+  const verdict=lo>=pass?"Au-dessus du seuil, même dans le cas défavorable."
+    :mid>=pass?`Au-dessus du seuil mais la marge est fine : la fourchette descend sous ${pass} %. Refais un examen blanc.`
+    :hi>=pass?`Sous le seuil, mais atteignable : il manque ${pass-mid} point${pass-mid>1?"s":""}. Travaille tes thèmes les plus faibles.`
+    :`Encore loin du seuil (${pass-mid} points). Continue le plan et la révision espacée.`;
+  const hist=ex.slice(-5).reverse().map(x=>`<li>${fmtD(x.t)} · ${Math.round(x.ok/x.n*100)} % (${x.ok}/${x.n})</li>`).join("");
+  return `<div class="rdy"><h3>🎯 Score de préparation</h3><div class="big" style="color:${col}">≈ ${mid} %</div>
+  <div class="rng">Fourchette probable : ${lo} % à ${hi} % · seuil de l'examen : ${pass} %</div>
+  <p>${verdict}</p><p class="rn">Calculé d'après ${source}. C'est une estimation, pas une garantie : l'examen réel ne reprend pas ces questions.</p>
+  ${hist?`<ul aria-label="Derniers examens">${hist}</ul>`:""}</div>`;
+}
+
 /* ── PLAN ─────────────────────────────────────────────── */
 function dotClass(d,m){
   const s=modStats(d,m);
@@ -640,6 +681,7 @@ function planHTML(){
   return `<p class="intro">${dureeLabel}, un bloc de domaine par jour, pondéré comme l'examen. Chaque jour est découpé en <b>modules de ${MOD_SIZE} questions</b>. Lis ${ficheLink}, puis fais les modules un par un.</p>
   <div class="rules">${rulesHTML}</div>
   ${META.roadmap?`<div class="roadmap">${META.roadmap}</div>`:""}
+  ${readinessHTML()}
   ${themeStatsHTML()}
   <ol class="days">${PLAN.map(p=>{
     const s=dayStats(p.d),pct=s.n>0?Math.round(s.done/s.n*100):0;
@@ -983,7 +1025,8 @@ function start(items,label,timed,isLive){
     items:shuffle(items).map(([d,i])=>({d,i,order:shuffle(Q(d,i).o.map((_,k)=>k))})),
     idx:0,sel:[],checked:false,score:0,missed:[],label,done:false,
     end:timed?Date.now()+examMins*60*1000:null,
-    isLive:!!isLive
+    isLive:!!isLive,
+    exam:!!timed&&!/^Révision erreurs/.test(label||"")&&items.length>=30
   };
   clearInterval(timerId);
   if(timed)timerId=setInterval(tick,1000);
@@ -1036,13 +1079,14 @@ const isRight=(q,sel)=>sel.length===q.a.length&&sel.every(k=>q.a.includes(k));
 function resultHTML(){
   const n=session.items.length,answered=session.idx+(session.checked?1:0),pct=answered?Math.round(session.score/answered*100):0;
   const passScore=META.passScore||70;
+  const examSaved=recordExam(n,answered);
   const msg=pct>=passScore?"✅ Niveau examen atteint sur ce lot.":pct>=passScore-10?"⚠️ Juste au-dessus de la barre. Rejoue tes erreurs.":"❌ En dessous de l'objectif. Relis les sections de la fiche puis rejoue tes erreurs.";
   const liveNote=session.isLive?`<p style="font-size:.85rem;color:var(--muted)">Session libre — résultats <b>non comptabilisés</b> dans ta progression quotidienne.</p>`:"";
   const passNote=META.passScore?`<p style="font-size:.82rem;color:var(--muted)">Seuil examen : <b>${META.passScore} %</b></p>`:"";
   return `<div class="result"><span class="eyebrow">${esc(session.label)} · terminé</span>
    <div class="score num" style="color:${pct>=passScore?"var(--ok)":pct>=passScore-10?"var(--accent)":"var(--ko)"}">${pct} %</div>
    <div>${session.score} bonnes réponses sur ${answered}${answered<n?` (${n-answered} non traitées)`:""}. ${msg}</div>
-   ${passNote}${liveNote}
+   ${passNote}${liveNote}${examSaved?`<p style="font-size:.82rem;color:var(--muted)">Résultat ajouté à ton score de préparation.</p>`:""}
    ${session.missed.length?`<h3 style="font-size:1rem">À revoir</h3><ul class="missed">${session.missed.map(([d,i])=>`<li>${esc(Q(d,i).q)}</li>`).join("")}</ul>`:""}
    <div class="row">${session.missed.length&&!session.isLive?`<button class="btn" data-replay="session">Rejouer ces ${session.missed.length} erreurs</button>`:""}<button class="btn ghost" data-home>Retour au plan</button>${tab==="free"?`<button class="btn sec" data-backfree>Nouvelle session libre</button>`:""}</div></div>`;
 }
