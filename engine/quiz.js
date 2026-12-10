@@ -935,6 +935,15 @@ function tick(){
 }
 const fmt=ms=>{const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
 
+/* ── SIGNALEMENT DE QUESTIONS (stocké localement, jamais envoyé) ── */
+const RPT_KEY="certifs.reports."+KEY;
+function rptLoad(){try{return JSON.parse(localStorage.getItem(RPT_KEY)||"{}")||{}}catch(e){return{}}}
+function rptSave(m){try{localStorage.setItem(RPT_KEY,JSON.stringify(m))}catch(e){}}
+const qid=(d,i)=>{const r=window.QDATA[d]&&window.QDATA[d][i];return (r&&r.id)||(d+"-"+i)};
+(function(){if(document.getElementById("rptCss"))return;const st=document.createElement("style");st.id="rptCss";
+st.textContent=".rptbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.rptbtn{background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:600 .78rem inherit;color:var(--muted);cursor:pointer}.rptbtn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}.rptbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}";
+document.head.appendChild(st);})();
+
 /* ── Q RENDER ──────────────────────────────────────────── */
 function qHTML(){
   const it=session.items[session.idx],q=Q(it.d,it.i),need=q.a.length,multi=need>1;
@@ -953,6 +962,7 @@ function qHTML(){
   <div class="opts">${opts}</div>
   ${session.checked?`<div class="verdict ${ok?"ok":"ko"}">${ok?"Bonne réponse.":"Raté. Relis l'explication de chaque option."}</div>`:""}
   ${session.checked&&q.key?`<div class="retenir"><b>À retenir</b>${esc(q.key)}</div>`:""}
+  ${session.checked?(()=>{const R=rptLoad(),n=Object.keys(R).length,on=!!R[qid(it.d,it.i)];return `<div class="rptbar"><button class="rptbtn ${on?"on":""}" data-report aria-pressed="${on}">${on?"⚑ Signalée (annuler)":"⚑ Signaler cette question"}</button>${n?`<button class="rptbtn" data-report-copy>Copier la liste des signalées (${n})</button>`:""}</div>`})():""}
   <div class="qnav"><button class="btn ghost" data-quit>Arrêter</button>
   ${session.checked?`<button class="btn" data-next>${session.idx+1<session.items.length?"Question suivante":"Voir le résultat"}</button>`:`<button class="btn" data-check ${session.sel.length!==need?"disabled":""}>Valider</button>`}</div></div>`;
 }
@@ -1131,6 +1141,20 @@ function bind(){
       }
     }
     render();
+  };
+  // Signalement
+  const rp=document.querySelector("[data-report]");
+  if(rp)rp.onclick=()=>{
+    const it=session.items[session.idx],id=qid(it.d,it.i),R=rptLoad();
+    if(R[id])delete R[id];else R[id]={t:Date.now()};
+    rptSave(R);render();
+  };
+  const rc=document.querySelector("[data-report-copy]");
+  if(rc)rc.onclick=()=>{
+    const ids=Object.keys(rptLoad()),txt=KEY+" : "+ids.join(", ");
+    const done=()=>{rc.textContent="Copié ✓"};
+    const fb=()=>{try{const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);done()}catch(e){rc.textContent=txt}};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb();
   };
   // Next
   const nx=document.querySelector("[data-next]");
