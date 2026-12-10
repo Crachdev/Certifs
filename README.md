@@ -1,5 +1,7 @@
 # Certifs — Outil de révision certifications
 
+> **Droits réservés.** Ce projet n'est pas libre de droits : aucune autorisation n'est donnée de copier, redistribuer, modifier ou réutiliser son contenu (questions, explications, fiches, code) sans accord écrit. Voir le fichier [LICENSE](LICENSE).
+
 Révision rapide de certifications éditeurs avec quiz interactifs générés depuis la documentation officielle.
 
 ## Contenu par famille
