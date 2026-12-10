@@ -665,6 +665,32 @@ function readinessHTML(){
   ${hist?`<ul aria-label="Derniers examens">${hist}</ul>`:""}</div>`;
 }
 
+/* ── OBJECTIF QUOTIDIEN ET SÉRIE ─────────────────────────────
+   Compteur commun à toutes les certifications (certifs.activity), objectif
+   réglable (certifs.goal, 10 par défaut). Les sessions libres ne comptent pas. */
+const GOAL_KEY="certifs.goal",GOAL_CHOICES=[5,10,20,30,50];
+function dkeyOf(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function actLoad(){try{return JSON.parse(localStorage.getItem("certifs.activity")||"{}")||{}}catch(e){return{}}}
+function goalGet(){try{const g=parseInt(localStorage.getItem(GOAL_KEY),10);return g>=1&&g<=200?g:10}catch(e){return 10}}
+function goalSet(g){try{localStorage.setItem(GOAL_KEY,String(g))}catch(e){}}
+function streakInfo(){
+  const A=actLoad(),d=new Date(),today=!!(A[dkeyOf(d)]&&A[dkeyOf(d)].n);let n=0;
+  if(!today)d.setDate(d.getDate()-1);
+  while(A[dkeyOf(d)]&&A[dkeyOf(d)].n){n++;d.setDate(d.getDate()-1)}
+  return{n,today,doneToday:(A[dkeyOf(new Date())]||{}).n||0};
+}
+(function(){if(document.getElementById("goalCss"))return;const st=document.createElement("style");st.id="goalCss";
+st.textContent=".goalbar{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--sheet)}.goalbar .gtop{display:flex;justify-content:space-between;gap:10px;font-size:.95rem}.goalbar .gbar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0}.goalbar .gbar i{display:block;height:100%;background:var(--accent)}.goalbar .gbar i.full{background:var(--ok)}.goalbar .gsub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;font-size:.8rem;color:var(--muted)}.goalbar select{font:inherit;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:2px 6px}.goalhit{margin:10px 0 0;padding:8px 12px;border-radius:8px;background:var(--ok-soft);color:var(--ok);font-weight:600;font-size:.88rem}";
+document.head.appendChild(st);})();
+function dailyHTML(){
+  const g=goalGet(),S=streakInfo(),n=S.doneToday,pct=Math.min(100,Math.round(n/g*100)),full=n>=g;
+  const st=S.n?`🔥 ${S.n} jour${S.n>1?"s":""} d'affilée${S.today?"":" · réponds aujourd'hui pour la prolonger"}`:"Réponds à une question pour démarrer une série";
+  const opts=(GOAL_CHOICES.includes(g)?GOAL_CHOICES:GOAL_CHOICES.concat(g).sort((a,b)=>a-b)).map(x=>`<option value="${x}" ${x===g?"selected":""}>${x} questions</option>`).join("");
+  return `<div class="goalbar"><div class="gtop"><b>Objectif du jour</b><span>${full?"✓ ":""}${n} / ${g}</span></div>
+  <div class="gbar" role="img" aria-label="${n} questions sur ${g}"><i class="${full?"full":""}" style="width:${pct}%"></i></div>
+  <div class="gsub"><span>${st}</span><label>Objectif : <select id="goalSel" aria-label="Objectif quotidien">${opts}</select></label></div></div>`;
+}
+
 /* ── PLAN ─────────────────────────────────────────────── */
 function dotClass(d,m){
   const s=modStats(d,m);
@@ -681,6 +707,7 @@ function planHTML(){
   return `<p class="intro">${dureeLabel}, un bloc de domaine par jour, pondéré comme l'examen. Chaque jour est découpé en <b>modules de ${MOD_SIZE} questions</b>. Lis ${ficheLink}, puis fais les modules un par un.</p>
   <div class="rules">${rulesHTML}</div>
   ${META.roadmap?`<div class="roadmap">${META.roadmap}</div>`:""}
+  ${dailyHTML()}
   ${readinessHTML()}
   ${themeStatsHTML()}
   <ol class="days">${PLAN.map(p=>{
@@ -1069,6 +1096,7 @@ function qHTML(){
   <div class="opts">${opts}</div>
   ${session.checked?`<div class="verdict ${ok?"ok":"ko"}">${ok?"Bonne réponse.":"Raté. Relis l'explication de chaque option."}</div>`:""}
   ${session.checked&&q.key?`<div class="retenir"><b>À retenir</b>${esc(q.key)}</div>`:""}
+  ${session.checked&&session.goalHit===session.idx?`<div class="goalhit">🎉 Objectif du jour atteint : ${goalGet()} questions !</div>`:""}
   ${session.checked?(()=>{const R=rptLoad(),n=Object.keys(R).length,on=!!R[qid(it.d,it.i)];return `<div class="rptbar"><button class="rptbtn ${on?"on":""}" data-report aria-pressed="${on}">${on?"⚑ Signalée (annuler)":"⚑ Signaler cette question"}</button>${n?`<button class="rptbtn" data-report-copy>Copier la liste des signalées (${n})</button>`:""}</div>`})():""}
   <div class="qnav"><button class="btn ghost" data-quit>Arrêter</button>
   ${session.checked?`<button class="btn" data-next>${session.idx+1<session.items.length?"Question suivante":"Voir le résultat"}</button>`:`<button class="btn" data-check ${session.sel.length!==need?"disabled":""}>Valider</button>`}</div></div>`;
@@ -1204,6 +1232,8 @@ function bind(){
     const items=b.dataset.replay==="all"?shuffle(errors()):session.missed.slice();
     start(items,"Rejeu des erreurs");
   });
+  const goalSel=document.getElementById("goalSel");
+  if(goalSel)goalSel.onchange=()=>{goalSet(parseInt(goalSel.value,10));render()};
   const srsBtn=document.querySelector("[data-srs]");
   if(srsBtn)srsBtn.onclick=()=>{const it=srsState().due.map(x=>[x.d,x.i]);if(it.length)start(it,"Révision espacée");};
   // FEATURE 6 : Mode examen sur erreurs uniquement
@@ -1232,7 +1262,7 @@ function bind(){
       srsUpdate(it.d,it.i,ok,wasWrong);
       try{localStorage.setItem("certifs.last",JSON.stringify({k:KEY,d:it.d,t:Date.now()}))}catch(e){}
       try{const dk=(()=>{const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")})();
-        const A=JSON.parse(localStorage.getItem("certifs.activity")||"{}");const a=A[dk]||{n:0,ok:0};a.n++;if(ok)a.ok++;A[dk]=a;
+        const A=JSON.parse(localStorage.getItem("certifs.activity")||"{}");const a=A[dk]||{n:0,ok:0};a.n++;if(ok)a.ok++;A[dk]=a;if(a.n===goalGet())session.goalHit=session.idx;
         const ks=Object.keys(A).sort();while(ks.length>180)delete A[ks.shift()];
         localStorage.setItem("certifs.activity",JSON.stringify(A));}catch(e){}
       // Firebase tracking (multi-appareils)
