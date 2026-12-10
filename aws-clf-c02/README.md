@@ -1,6 +1,6 @@
 # AWS Certified Cloud Practitioner (CLF-C02)
 
-Quiz de révision — 413 questions originales réparties sur 7 jours.
+Quiz de révision — 419 questions originales réparties sur 7 jours.
 
 ## Format
 - 7 jours × 5 modules × 10 questions
