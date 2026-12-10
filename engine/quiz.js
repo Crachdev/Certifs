@@ -561,6 +561,29 @@ function render(){
   bind();
 }
 
+/* ── STATISTIQUES PAR THÈME ─────────────────────────────── */
+(function(){if(document.getElementById("tstatCss"))return;const st=document.createElement("style");st.id="tstatCss";
+st.textContent=".tstats{margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--sheet);padding:0 14px}.tstats>summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:.95rem}.tstats ul{list-style:none;margin:0;padding:0 0 12px;display:grid;gap:12px}.tstats li{display:grid;gap:4px;min-width:0}.tstats .tt{display:flex;justify-content:space-between;gap:10px;font-size:.86rem;min-width:0}.tstats .tt span:first-child{min-width:0;overflow-wrap:anywhere}.tstats .tt b{white-space:nowrap}.tstats .tbar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.tstats .tbar i{display:block;height:100%}.tstats .tsub{font-size:.76rem;color:var(--muted)}.tstats .tnote{font-size:.85rem;padding:0 0 12px;margin:0;color:var(--muted)}.tstats .tnote b{color:var(--ink)}";
+document.head.appendChild(st);})();
+function themeStatsHTML(){
+  const pass=META.passScore||70;
+  const rows=PLAN.filter(p=>!/examen blanc/i.test(p.theme||"")).map(p=>{const s=dayStats(p.d);return{p,s,pct:s.done?Math.round(s.ok/s.done*100):null}});
+  const withData=rows.filter(r=>r.s.done>0);
+  if(!withData.length)return `<details class="tstats"><summary>📊 Mes résultats par thème</summary><p class="tnote">Réponds à quelques questions : tes résultats par thème apparaîtront ici, du plus faible au plus solide.</p></details>`;
+  const reliable=withData.filter(r=>r.s.done>=5);
+  const weakest=reliable.slice().sort((a,b)=>a.pct-b.pct)[0];
+  const order=withData.slice().sort((a,b)=>(a.pct-b.pct)||a.p.d-b.p.d),notStarted=rows.filter(r=>r.pct===null);
+  const col=r=>r.pct===null?"var(--line)":r.s.done<5?"var(--muted)":r.pct>=pass?"var(--ok)":r.pct>=pass-10?"var(--accent)":"var(--ko)";
+  const lab=r=>r.pct===null?"pas encore commencé":r.s.done<5?"trop peu de réponses pour juger":r.pct>=pass?"solide":r.pct>=pass-10?"presque":"à travailler";
+  return `<details class="tstats" open><summary>📊 Mes résultats par thème</summary>
+  ${weakest&&weakest.pct<pass?`<p class="tnote">Thème le plus faible : <b>J${weakest.p.d} · ${esc(weakest.p.theme)}</b> (${weakest.pct} %).</p>`:""}
+  <ul>${order.map(r=>`<li><div class="tt"><span>J${r.p.d} · ${esc(r.p.theme)}</span><b style="color:${col(r)}">${r.pct===null?"–":r.pct+" %"}</b></div>
+   <div class="tbar" role="img" aria-label="${r.pct===null?"pas commencé":r.pct+" % de réussite"}"><i style="width:${r.pct||0}%;background:${col(r)}"></i></div>
+   <div class="tsub">${r.s.done?`${r.s.ok} juste${r.s.ok>1?"s":""} sur ${r.s.done} répondue${r.s.done>1?"s":""} (${r.s.n} au total) · ${lab(r)}`:`${r.s.n} questions · ${lab(r)}`}</div></li>`).join("")}</ul>
+  ${notStarted.length?`<p class="tnote">Pas encore commencés : ${notStarted.map(r=>"J"+r.p.d).join(", ")}.</p>`:""}
+  <p class="tnote">Seuil de réussite : ${pass} %. Les examens blancs ne sont pas comptés ici car ils mélangent tous les thèmes.</p></details>`;
+}
+
 /* ── PLAN ─────────────────────────────────────────────── */
 function dotClass(d,m){
   const s=modStats(d,m);
@@ -577,6 +600,7 @@ function planHTML(){
   return `<p class="intro">${dureeLabel}, un bloc de domaine par jour, pondéré comme l'examen. Chaque jour est découpé en <b>modules de ${MOD_SIZE} questions</b>. Lis ${ficheLink}, puis fais les modules un par un.</p>
   <div class="rules">${rulesHTML}</div>
   ${META.roadmap?`<div class="roadmap">${META.roadmap}</div>`:""}
+  ${themeStatsHTML()}
   <ol class="days">${PLAN.map(p=>{
     const s=dayStats(p.d),pct=s.n>0?Math.round(s.done/s.n*100):0;
     const nm=dayModCount(p.d);
