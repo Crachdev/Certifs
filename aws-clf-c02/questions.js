@@ -1,4 +1,4 @@
-// Questions AWS CLF-C02 — 350 questions, 7 jours x 50
+// Questions AWS CLF-C02 — 413 questions, 7 jours
 // Format: window.QDATA[jour] = [{t, q, o, a, e}, ...]
 
 window.QKEY = "aws-clf-c02";

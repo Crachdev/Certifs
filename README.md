@@ -16,7 +16,7 @@ L'accueil regroupe le contenu en 9 familles. Deux types de cartes : **🎓 Certi
 | Google Cloud | 🎓 Cloud Digital Leader (353) · à venir : Generative AI Leader |
 | Anthropic | 🎓 Claude Certified Associate CCAO-F (393) |
 | ITIL | 🎓 ITIL 5 Foundation (519, 10 jours) |
-| DevOps | 🎓 GitHub Foundations (400), Terraform (250), CKA (250), Docker DCA (250), KCNA (360), DevOps Foundation (401) · à venir : Ansible |
+| DevOps | 🎓 GitHub Foundations (400), Terraform (250), CKA (250), Docker DCA (250), KCNA (360), DevOps Foundation (421) · à venir : Ansible |
 | SysOps | 📘 Proxmox VE, Proxmox DevOps, Linux, Kubernetes, RKE2 et Rancher |
 | Réseau & sécurité | à venir : CCNA |
 | Lab Infra SysOps | 📘 Parcours Proxmox et DevOps, Git et CI/CD, Supervision, Labo IaC |
@@ -32,3 +32,7 @@ Chaque dossier de certification contient :
 
 Ouvrir `index.html` directement dans un navigateur, ou accéder via GitHub Pages :
 👉 https://crachdev.github.io/Certifs/aws-clf-c02/
+
+## Contrôle qualité
+
+`node scripts/verifier.js` contrôle toutes les banques de questions (identifiants uniques, réponses valides, explications complètes, compteurs cohérents) ; à lancer avant chaque publication. Pour un seul dossier : `node scripts/verifier.js aws-clf-c02`.
