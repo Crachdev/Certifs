@@ -584,6 +584,46 @@ function themeStatsHTML(){
   <p class="tnote">Seuil de réussite : ${pass} %. Les examens blancs ne sont pas comptés ici car ils mélangent tous les thèmes.</p></details>`;
 }
 
+/* ── RÉPÉTITION ESPACÉE (boîtes 1 / 3 / 7 / 14 jours) ──────
+   Stockage local séparé du reste de la progression (clé certifs.srs.<cert>).
+   Question ratée → revient demain ; chaque réussite l'espace davantage ;
+   réussie après 14 jours → sortie du système. Une erreur sans entrée (ancienne
+   progression ou autre appareil) est considérée comme à réviser maintenant. */
+const SRS_KEY="certifs.srs."+KEY,SRS_DAYS=[1,3,7,14],DAY_MS=86400000;
+function srsLoad(){try{return JSON.parse(localStorage.getItem(SRS_KEY)||"{}")||{}}catch(e){return{}}}
+function srsSave(m){try{localStorage.setItem(SRS_KEY,JSON.stringify(m))}catch(e){}}
+function dayStart(t){const d=new Date(t||Date.now());d.setHours(0,0,0,0);return d.getTime()}
+function srsUpdate(d,i,ok,wasWrong){
+  const m=srsLoad(),k=d+"-"+i,e=m[k],base=dayStart();
+  if(!ok){m[k]={b:0,due:base+SRS_DAYS[0]*DAY_MS}}
+  else if(e){
+    if(e.b>=SRS_DAYS.length-1)delete m[k];
+    else m[k]={b:e.b+1,due:base+SRS_DAYS[e.b+1]*DAY_MS};
+  }else if(wasWrong){m[k]={b:1,due:base+SRS_DAYS[1]*DAY_MS}}
+  srsSave(m);
+}
+function srsState(){
+  const m=srsLoad(),now=Date.now(),due=[],later=[];
+  const exists=(d,i)=>window.QDATA[d]&&window.QDATA[d][i];
+  for(const k in m){const [d,i]=k.split("-").map(Number);if(!exists(d,i))continue;(m[k].due<=now?due:later).push({d,i,due:m[k].due});}
+  errors().forEach(([d,i])=>{if(!m[d+"-"+i])due.push({d,i,due:0});});
+  return{due,later};
+}
+(function(){if(document.getElementById("srsCss"))return;const st=document.createElement("style");st.id="srsCss";
+st.textContent=".srs{margin:0 0 18px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--accent-soft)}.srs h3{margin:0 0 4px;font-size:1rem}.srs p{margin:0 0 8px;font-size:.88rem;color:var(--ink)}.srs .srsnote{font-size:.78rem;color:var(--muted);margin:8px 0 0}";
+document.head.appendChild(st);})();
+function srsBlockHTML(){
+  const {due,later}=srsState();
+  if(!due.length&&!later.length)return "";
+  const tom=dayStart()+DAY_MS,soon=later.filter(x=>x.due<=tom).length;
+  const pl=n=>n+" question"+(n>1?"s":"");
+  const head=due.length
+    ?`<p><b>${pl(due.length)}</b> à réviser aujourd'hui.</p><div class="row"><button class="btn" data-srs>Réviser ${due.length>1?"les "+due.length:"la"} question${due.length>1?"s":""} du jour</button></div>`
+    :`<p>Rien à réviser aujourd'hui. ${soon?`Prochaine révision : <b>demain</b> (${pl(soon)}).`:`Prochaine révision dans quelques jours (${pl(later.length)} en attente).`}</p>`;
+  const more=due.length?0:(soon?later.length-soon:0);
+  return `<div class="srs"><h3>🔁 Révision espacée</h3>${head}${due.length&&later.length?`<p class="srsnote">Puis ${pl(later.length)} en attente pour les jours suivants.</p>`:(!due.length&&more>0?`<p class="srsnote">Puis ${pl(more)} plus tard.</p>`:"")}<p class="srsnote">Une question ratée revient le lendemain, puis après 3, 7 et 14 jours si tu la réussis. Une erreur remet le compteur à zéro.</p></div>`;
+}
+
 /* ── PLAN ─────────────────────────────────────────────── */
 function dotClass(d,m){
   const s=modStats(d,m);
@@ -930,7 +970,7 @@ function errHTML(){
     },2000);
   }
 
-  return baseHTML+statsHTML+histHTML;
+  return srsBlockHTML()+baseHTML+statsHTML+histHTML;
 }
 
 /* ── SESSION ───────────────────────────────────────────── */
@@ -1120,6 +1160,8 @@ function bind(){
     const items=b.dataset.replay==="all"?shuffle(errors()):session.missed.slice();
     start(items,"Rejeu des erreurs");
   });
+  const srsBtn=document.querySelector("[data-srs]");
+  if(srsBtn)srsBtn.onclick=()=>{const it=srsState().due.map(x=>[x.d,x.i]);if(it.length)start(it,"Révision espacée");};
   // FEATURE 6 : Mode examen sur erreurs uniquement
   const replayTimed=document.querySelector("[data-replay-timed]");
   if(replayTimed)replayTimed.onclick=()=>{
@@ -1143,6 +1185,7 @@ function bind(){
     if(!session.isLive){
       const wasWrong=store.r[it.d+"-"+it.i]===0;
       store.r[it.d+"-"+it.i]=ok?1:0;save();
+      srsUpdate(it.d,it.i,ok,wasWrong);
       try{localStorage.setItem("certifs.last",JSON.stringify({k:KEY,d:it.d,t:Date.now()}))}catch(e){}
       try{const dk=(()=>{const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")})();
         const A=JSON.parse(localStorage.getItem("certifs.activity")||"{}");const a=A[dk]||{n:0,ok:0};a.n++;if(ok)a.ok++;A[dk]=a;
