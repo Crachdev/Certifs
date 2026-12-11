@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Ctext%20y=%2228%22%20font-size=%2228%22%3E🧠%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../engine/cursor-itil.css">
+<title>ITIL 5 Foundation — Cartes mentales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f6f2; --sheet:#ffffff; --ink:#1a1a1a; --muted:#5f6068; --line:#d9d7cf; --accent:#1d4ed8;
+  --c1:#1d4ed8; --c2:#0f766e; --c3:#b45309; --c4:#7c3aed; --c5:#be123c; --c6:#4d7c0f; --c7:#0e7490; --c8:#a21caf;
+  --ok:#15803d; --ok-soft:#e3f3ea;
+  --f-head:"Bricolage Grotesque",system-ui,sans-serif; --f-body:"Public Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#101420; --sheet:#181e30; --ink:#e9edf8; --muted:#a0a9c4; --line:#2e3858; --accent:#7aa2ff;
+  --c1:#7aa2ff; --c2:#2dd4bf; --c3:#fbbf24; --c4:#b79cff; --c5:#fb7185; --c6:#a3e635; --c7:#22d3ee; --c8:#e879f9;
+  --ok:#5ccf95; --ok-soft:#163327; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#101420; --sheet:#181e30; --ink:#e9edf8; --muted:#a0a9c4; --line:#2e3858; --accent:#7aa2ff;
+  --c1:#7aa2ff; --c2:#2dd4bf; --c3:#fbbf24; --c4:#b79cff; --c5:#fb7185; --c6:#a3e635; --c7:#22d3ee; --c8:#e879f9;
+  --ok:#5ccf95; --ok-soft:#163327; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--f-body);
+  padding-block:16px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}
+.top a,.top button{font:500 .8rem var(--f-body);color:var(--muted);text-decoration:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.top a:hover,.top button:hover{color:var(--accent);border-color:var(--accent)}
+.top .l{display:flex;gap:8px;flex-wrap:wrap}
+h1{font:700 1.7rem/1.15 var(--f-head);margin:6px 0 4px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 14px;max-width:65ch}
+.prog{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:.85rem;color:var(--muted)}
+.prog .bar{flex:1;max-width:260px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);padding:8px 0;z-index:5}
+.chips a{font:500 .78rem var(--f-body);color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--sheet);border-radius:99px;padding:5px 11px;white-space:nowrap}
+.chips a:hover{border-color:var(--accent);color:var(--accent)}
+section{margin:22px 0 0;scroll-margin-top:70px}
+section>h2{font:700 1.15rem var(--f-head);margin:0 0 2px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+section>h2 small{font:600 .74rem var(--f-body);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+section>p{margin:0 0 10px;color:var(--muted);font-size:.88rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:8px;--c:var(--c1)}
+.card.done{border-color:var(--ok)}
+.card h3{font:700 1rem/1.25 var(--f-head);margin:0}
+.card svg{width:100%;height:auto;display:block}
+.tip{margin:0;font-size:.85rem;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--c) 11%,var(--sheet));border-left:4px solid var(--c)}
+.tip b{display:block;font:600 .68rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+.foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.foot a{font:600 .8rem var(--f-body);color:var(--accent);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot .rev{margin-left:auto;font:500 .78rem var(--f-body);border:1px solid var(--line);border-radius:8px;background:none;color:var(--muted);padding:4px 9px;cursor:pointer}
+.foot .rev[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg .lk{stroke:var(--line);stroke-width:2;fill:none}
+svg .nd{fill:color-mix(in srgb,var(--c) 13%,var(--sheet));stroke:var(--c);stroke-width:2}
+svg text{font:600 11.5px var(--f-body);fill:var(--ink);text-anchor:middle}
+svg .ct{fill:var(--c);stroke:none}
+svg .ctt{font:700 13px var(--f-head);fill:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) svg .ctt{fill:#101420}}
+:root[data-theme="dark"] svg .ctt{fill:#101420}
+@media (max-width:420px){.cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog .bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="l"><a href="index.html">← Quiz ITIL 5</a><a href="fiche.html">📄 Fiche</a></div>
+    <button id="themeToggle" type="button" aria-label="Changer de thème">🌙</button>
+  </div>
+  <h1>Cartes mentales ITIL 5</h1>
+  <p class="lead">Une carte par thème, à relire en 30 secondes avant de faire les questions. Touche « Revue » quand une carte est acquise : ta progression reste sur cet appareil.</p>
+  <div class="prog"><span id="progTxt">0 / 0 revues</span><span class="bar"><i id="progBar"></i></span></div>
+  <nav class="chips" aria-label="Domaines"></nav>
+  <main id="main"></main>
+</div>
+<script src="../engine/theme.js"></script>
+<script>
+/* Données : une carte = hub + satellites. Contenu tiré de fiche.html (programme ITIL 5 Foundation). */
+const SECTIONS=[
+ {id:"examen",t:"L'examen",w:"",c:2,cards:[
+  {id:"format",t:"Format de l'examen",hub:"Examen",ref:"s1",n:["40 QCM, 1 point chacun","60 min (75 min hors langue maternelle)","Réussite : 26 sur 40 (65 %)","Pas de point négatif","40 % rappel, 60 % compréhension","Types : standard, mots manquants, liste, négation"],
+   tip:"Ne laisse jamais une question vide. Repère la négation (« n'est PAS ») avant de lire les options."},
+  {id:"poids",t:"Poids des domaines",hub:"Domaines",ref:"s1",n:["Système de valeur 40 %","Termes et définitions 30 %","Cycle de vie 10 %","Quatre dimensions 10 %","Flux de valeur 5 %","ITIL et IA 2,5 %","Autres référentiels 2,5 %"],
+   tip:"Le système de valeur pèse 40 % : environ 16 questions sur 40."}]},
+ {id:"termes",t:"Termes et définitions",w:"30 %",c:1,cards:[
+  {id:"valeur",t:"Produit, service, valeur",hub:"Valeur",ref:"s2",n:["Produit : ressources configurées","Service : co-création de valeur","Livrable (output) : ce que produit l'activité","Résultat (outcome) : ce qu'obtient la partie prenante","Coût : montant dépensé","Risque : événement possible"],
+   tip:"Le produit permet le service ; le service facilite les résultats ; la valeur est perçue."},
+  {id:"qualite",t:"Qualité du service",hub:"Qualité",ref:"s2",n:["Utilité : que fait le service ?","Garantie : comment il fonctionne ?","Expérience utilisateur","Durabilité (nouveau ITIL 5)"],
+   tip:"Utilité, garantie et expérience existaient déjà. La durabilité est l'ajout d'ITIL 5."},
+  {id:"roles",t:"Rôles",hub:"Rôles",ref:"s3",n:["Vendeur de produits","Fournisseur de services","Consommateur de services","Sponsor : autorise le budget","Client : exigences et résultats","Utilisateur : utilise le service"],
+   tip:"Sponsor, client et utilisateur sont les trois rôles du consommateur."},
+  {id:"interactions",t:"Interactions et relations",hub:"Relations",ref:"s3",n:["Accès aux ressources","Transfert de biens","Actions de service","De base : services standard","Coopération : amélioration","Collaboration : partenariat"],
+   tip:"Plus la relation est étroite, plus la visibilité mutuelle s'élargit : de la base au partenariat stratégique."},
+  {id:"vocab",t:"Vocabulaire technique",hub:"Vocabulaire",ref:"s4",n:["Événement : changement d'état","Incident : interruption non planifiée","Problème : cause d'incidents","Erreur connue : analysée, non résolue","Contournement : réduit l'impact","Demande de service : action standard"],
+   tip:"Incident : rétablir le service. Problème : chercher la cause."},
+  {id:"cicd",t:"Intégration et livraison continues",hub:"Automatiser",ref:"s4",n:["Intégration continue : fusion et tests auto","Livraison continue : toujours déployable","Déploiement continu : sans validation si tests OK","Release : version mise à disposition"],
+   tip:"Chaque étape ajoute de l'automatisation : intégration, puis livraison, puis déploiement."}]},
+ {id:"dimensions",t:"Quatre dimensions",w:"10 %",c:2,cards:[
+  {id:"4dim",t:"Les 4 dimensions",hub:"4 dimensions",ref:"s5",n:["Organisations et personnes","Information et technologie","Partenaires et fournisseurs","Flux de valeur et processus"],
+   tip:"Toujours considérées ensemble : en négliger une met la création de valeur en danger."},
+  {id:"pestle",t:"Facteurs externes",hub:"PESTLE",ref:"s5",n:["Politique","Économique","Social","Technologique","Juridique","Environnemental"],
+   tip:"Ces six facteurs influencent les quatre dimensions."}]},
+ {id:"cycle",t:"Cycle de vie des produits et services",w:"10 %",c:4,cards:[
+  {id:"8act",t:"Les 8 activités",hub:"Cycle de vie",ref:"s6",n:["Découvrir","Concevoir","Acquérir","Construire","Effectuer la transition","Exploiter","Fournir","Soutenir"],
+   tip:"Non séquentielles, non linéaires, itératives. « Planifier » et « améliorer » ne sont plus des activités."}]},
+ {id:"systeme",t:"Système de valeur ITIL",w:"40 %",c:3,cards:[
+  {id:"svs",t:"Les 5 composantes",hub:"Système de valeur",ref:"s7",n:["Principes directeurs","Gouvernance","Chaîne de valeur","Pratiques de gestion","Amélioration continue"],
+   tip:"Entrées : opportunité et demande. Sortie : valeur."},
+  {id:"principes",t:"Les 7 principes directeurs",hub:"7 principes",ref:"s7",n:["Privilégier la valeur","Commencer là où vous êtes","Itérations et retours","Collaborer, visibilité","Penser et agir holistique","Simplicité, pragmatisme","Optimiser puis automatiser"],
+   tip:"À l'examen : quel principe est appliqué, ou négligé, dans le scénario ?"},
+  {id:"gouvernance",t:"Gouvernance",hub:"Gouvernance",ref:"s8",n:["Impliquer les parties prenantes","Évaluer","Diriger","Surveiller"],
+   tip:"L'organe de gouvernance répond de la performance et de la conformité (inspiré d'ISO/IEC 38500:2024)."},
+  {id:"pratiques",t:"Pratiques clés",hub:"Pratiques",ref:"s9",n:["Incidents : rétablir vite","Problèmes : traiter les causes","Demandes de service","Centre de services","Habilitation des changements","Niveaux de service","Gestion des connaissances","Sécurité de l'information"],
+   tip:"34 pratiques en deux groupes. Pour Foundation : finalité, structure et bénéfices, pas le détail."},
+  {id:"amelio",t:"Modèle d'amélioration continue",hub:"Amélioration",ref:"s9",n:["1 Vision","2 Où sommes-nous ?","3 Où voulons-nous être ?","4 Comment y parvenir ?","5 Agir","6 Y parvenons-nous ?","7 Maintenir la pertinence"],
+   tip:"Non linéaire. L'étape 2 donne la base de référence ; l'étape 7 relance un cycle."}]},
+ {id:"flux",t:"Flux de valeur",w:"5 %",c:6,cards:[
+  {id:"cartographie",t:"Cartographie en 5 étapes",hub:"Flux de valeur",ref:"s10",n:["1 Identifier le flux","2 Carte de l'actuel","3 Analyser","4 Carte de la cible","5 Planifier et améliorer"],
+   tip:"Cartographie : technique ponctuelle et visuelle. Gestion du flux : supervision continue."},
+  {id:"complexe",t:"Pensée complexe",hub:"Contexte",ref:"s10",n:["Ordonné : causalités claires","Complexe : compréhensible après coup","Chaotique : crise, agir d'abord","Confus : contexte flou, s'orienter"],
+   tip:"On adapte l'analyse et la décision au niveau de complexité."}]},
+ {id:"ia",t:"IA et autres référentiels",w:"5 %",c:7,cards:[
+  {id:"6c",t:"Les six aptitudes de l'IA",hub:"IA",ref:"s11",n:["Création : générer du neuf","Correction : nettoyer, valider","Clarification : résumer, traduire","Cognition : détecter, prévoir","Communication : chatbot","Coordination : trier, router"],
+   tip:"L'IA doit rester sous gouvernance : éthique, sûre, conforme."},
+  {id:"iavocab",t:"Vocabulaire de l'IA",hub:"Vocabulaire IA",ref:"s11",n:["IA : tâches demandant l'intelligence humaine","IA générative : crée du contenu","IA agentique : autonome dans des limites convenues","Maturité de l'IA","Gouvernance de l'IA"],
+   tip:"IA agentique : « autonome dans des limites convenues », sous surveillance humaine."},
+  {id:"refs",t:"Autres référentiels",hub:"Référentiels",ref:"s11",n:["ITIL : gouvernance, valeur, gestion continue","DevOps : automatisation, CI/CD, collaboration","PRINCE2 : projets, programmes, changement"],
+   tip:"Complémentaires, pas concurrents : la valeur est co-créée en continu."}]},
+ {id:"pieges",t:"Changements et pièges",w:"à relire la veille",c:5,cards:[
+  {id:"4vs5",t:"ITIL 4 → ITIL 5",hub:"ITIL 5",ref:"s12",n:["Périmètre : produits et services numériques","Qualité : + durabilité","Gouvernance : + impliquer les parties prenantes","8 activités au lieu de 6","IA : gouvernance, aptitudes, agentique","34 pratiques, avec finalité et structure"],
+   tip:"Ce sont des questions classiques : sait-on ce qui est nouveau ?"},
+  {id:"pieges",t:"Pièges classiques",hub:"Pièges",ref:"s12",n:["Incident ≠ problème","Livrable ≠ résultat","Planifier, améliorer ≠ activités","Sponsor, client, utilisateur : consommateur","Cartographie ≠ gestion du flux","Lire vite une négation"],
+   tip:"Mot-clé « interruption non planifiée » : incident. « Cause d'incidents » : problème."}]}
+];
+const LS="certifs.itil5.cartes";
+function load(){try{return JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){return {}}}
+function save(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
+const done=load();
+function wrap(s,max){const L=[''];s.split(' ').forEach(x=>{const c=L[L.length-1];if((c+' '+x).trim().length>max&&c)L.push(x);else L[L.length-1]=(c+' '+x).trim()});return L}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function svg(c,col){
+  const N=c.n.length,big=N>5,W=400,H=N>=8?490:big?460:N===3?390:N>3?340:300,cx=W/2,cy=H/2;
+  const rx=big?142:N===3?130:112,ry=N>=8?184:big?170:N===3?135:N>3?112:92,bw=108;
+  let lines='',nodes='';
+  c.n.forEach((txt,i)=>{
+    const a=-Math.PI/2+i*2*Math.PI/N,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
+    lines+='<path class="lk" d="M'+cx+' '+cy+' L'+x.toFixed(1)+' '+y.toFixed(1)+'"/>';
+    const L=wrap(txt,16),h=Math.max(38,16+L.length*14);
+    nodes+='<g class="n"><rect class="nd" x="'+(x-bw/2).toFixed(1)+'" y="'+(y-h/2).toFixed(1)+'" width="'+bw+'" height="'+h+'" rx="9"/>';
+    L.forEach((l,j)=>{nodes+='<text x="'+x.toFixed(1)+'" y="'+(y-(L.length-1)*7+j*14+4).toFixed(1)+'">'+esc(l)+'</text>'});
+    nodes+='</g>';
+  });
+  let hub='<circle class="ct" cx="'+cx+'" cy="'+cy+'" r="44"/>';
+  const HL=wrap(c.hub,10);HL.forEach((l,j)=>{hub+='<text class="ctt" x="'+cx+'" y="'+(cy-(HL.length-1)*8+j*16+4)+'">'+esc(l)+'</text>'});
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Carte mentale : '+esc(c.t)+'. Centre : '+esc(c.hub)+'. Éléments : '+esc(c.n.join(', '))+'" style="--c:var(--c'+col+')">'+lines+hub+nodes+'</svg>';
+}
+const main=document.getElementById('main'),chips=document.querySelector('.chips');
+let total=0;
+SECTIONS.forEach(s=>{
+  const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.t;chips.appendChild(a);
+  const sec=document.createElement('section');sec.id=s.id;
+  sec.innerHTML='<h2>'+esc(s.t)+(s.w?' <small>'+esc(s.w)+' de l\'examen</small>':'')+'</h2><div class="cards"></div>';
+  if(s.w==="à relire la veille")sec.querySelector('h2 small').textContent='à relire la veille';
+  const g=sec.querySelector('.cards');
+  s.cards.forEach(c=>{
+    total++;
+    const d=document.createElement('article');d.className='card';d.id=c.id;d.style.setProperty('--c','var(--c'+s.c+')');
+    d.innerHTML='<h3>'+esc(c.t)+'</h3>'+svg(c,s.c)+'<p class="tip"><b>À retenir</b>'+esc(c.tip)+'</p><div class="foot"><a href="fiche.html#'+c.ref+'">Fiche ›</a><a href="index.html">Quiz ›</a><button type="button" class="rev" aria-pressed="false">Revue</button></div>';
+    const b=d.querySelector('.rev');
+    const set=v=>{b.setAttribute('aria-pressed',v);b.textContent=v?'Revue ✓':'Revue';d.classList.toggle('done',v)};
+    set(!!done[c.id]);
+    b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';set(v);if(v)done[c.id]=1;else delete done[c.id];save(done);prog()};
+    g.appendChild(d);
+  });
+  main.appendChild(sec);
+});
+function prog(){const n=Object.keys(done).filter(k=>document.getElementById(k)).length;
+  document.getElementById('progTxt').textContent=n+' / '+total+' revues';
+  document.getElementById('progBar').style.width=(total?n/total*100:0)+'%'}
+prog();
+</script>
+</body>
+</html>

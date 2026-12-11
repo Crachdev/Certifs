@@ -4,7 +4,7 @@
  * Permet l'installation PWA + notifications push (Feature 12).
  */
 
-const CACHE_NAME = 'certifs-v118';
+const CACHE_NAME = 'certifs-v119';
 // Contenu synchronisé hors ligne : jamais purgé lors d'une mise à jour
 const CONTENT_CACHE = 'certifs-content';
 
@@ -52,6 +52,7 @@ const PRECACHE = [
   "/Certifs/itil-foundation-v5/questions.js",
   "/Certifs/itil-foundation-v5/fiche.html",
   "/Certifs/itil-foundation-v5/plan14.html",
+  "/Certifs/itil-foundation-v5/cartes.html",
   "/Certifs/kcna/index.html",
   "/Certifs/kcna/questions.js",
   "/Certifs/kcna/fiche.html",
