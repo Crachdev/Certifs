@@ -10,6 +10,7 @@ window.QUIZ_META={
  "exam": "ITIL 5 Foundation (PeopleCert)",
  "passScore": 65,
  "examMins": 60,
+ "examQuestions": 40,
  "fiche": "fiche.html",
  "rules": [
   [

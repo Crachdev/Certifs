@@ -824,8 +824,8 @@ function freeHTML(){
         <span class="tally" id="freeTally">${Math.min(n,pool.length)} / ${pool.length} questions disponibles</span>
       </div>
     </div>
-    ${window.QMOCKS?`<div class="free-row"><label>Examens blancs</label>
-      <span style="display:flex;gap:8px;flex-wrap:wrap">${Object.keys(window.QMOCKS).map(m=>`<button class="btn ghost" data-mock="${m}">⏱ Examen blanc ${m} · ${window.QMOCKS[m].length} q · ${examMins} min</button>`).join("")}</span></div>`:""}
+    <div class="free-row"><label>Examens blancs</label>
+      <span style="display:flex;gap:8px;flex-wrap:wrap">${window.QMOCKS?Object.keys(window.QMOCKS).map(m=>`<button class="btn ghost" data-mock="${m}">⏱ Examen blanc ${m} · ${window.QMOCKS[m].length} q · ${examMins} min</button>`).join(""):""}<button class="btn ghost" data-randmock title="Tirage au sort différent à chaque fois, réparti sur tous les thèmes">⏱ Examen blanc aléatoire · ${META.examQuestions||40} q · ${examMins} min</button></span></div>
     <div class="row">
       <button class="btn" id="freeLaunch" ${pool.length<1?"disabled":""}>Lancer ${Math.min(n,pool.length)} questions</button>
       <button class="btn ghost" data-home>Retour au plan</button>
@@ -1349,6 +1349,18 @@ function bind(){
       const items=window.QMOCKS[b.dataset.mock].map(id=>pos[id]).filter(Boolean);
       start(items,"Examen blanc "+b.dataset.mock+" ("+items.length+" q)",true,true);
     });
+    const rm=document.querySelector("[data-randmock]");
+    if(rm)rm.onclick=()=>{
+      const N=META.examQuestions||40,days=Object.keys(window.QDATA).filter(d=>window.QDATA[d].length);
+      const total=days.reduce((a,d)=>a+window.QDATA[d].length,0),want=Math.min(N,total);
+      // répartition proportionnelle à la taille de chaque thème (méthode du plus fort reste)
+      const q=days.map(d=>{const x=want*window.QDATA[d].length/total;return{d,n:Math.floor(x),r:x-Math.floor(x)}});
+      let left=want-q.reduce((a,x)=>a+x.n,0);
+      q.slice().sort((a,b)=>b.r-a.r).forEach(x=>{if(left>0){x.n++;left--}});
+      const items=[];
+      q.forEach(x=>shuffle(window.QDATA[x.d].map((_,i)=>[+x.d,i])).slice(0,x.n).forEach(it=>items.push(it)));
+      start(shuffle(items),"Examen blanc aléatoire ("+items.length+" q)",true,true);
+    };
     const fl=document.getElementById("freeLaunch");
     if(fl)fl.onclick=()=>{
       const days=store.free.days||PLAN.map(p=>p.d);

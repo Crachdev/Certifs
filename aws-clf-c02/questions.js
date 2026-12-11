@@ -10,6 +10,7 @@ window.QUIZ_META={
   exam:"AWS Cloud Practitioner CLF-C02",
   passScore:70,
   examMins:90,
+  examQuestions:65,
   fiche:"fiche.html",
   rules:[
     ["65 q · 90 min","dont 15 non notées"],
