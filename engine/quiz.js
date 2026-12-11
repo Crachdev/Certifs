@@ -551,6 +551,8 @@ setTimeout(initFichePanel,200);
 setTimeout(initSyncBadge,300);
 
 function render(){
+  // Pendant un quiz, la pastille de synchro est masquée pour ne pas recouvrir le texte
+  const _sb=document.getElementById("syncBadge");if(_sb)_sb.style.display=(session&&!session.done)?"none":"";
   header();
   const v=document.getElementById("view");
   if(tab==="plan")v.innerHTML=planHTML();
@@ -1074,6 +1076,7 @@ const RPT_KEY="certifs.reports."+KEY;
 function rptLoad(){try{return JSON.parse(localStorage.getItem(RPT_KEY)||"{}")||{}}catch(e){return{}}}
 function rptSave(m){try{localStorage.setItem(RPT_KEY,JSON.stringify(m))}catch(e){}}
 const qid=(d,i)=>{const r=window.QDATA[d]&&window.QDATA[d][i];return (r&&r.id)||(d+"-"+i)};
+(function(){if(document.getElementById("padCss"))return;const st=document.createElement("style");st.id="padCss";st.textContent="#view{padding-bottom:110px}";document.head.appendChild(st);})();
 (function(){if(document.getElementById("rptCss"))return;const st=document.createElement("style");st.id="rptCss";
 st.textContent=".rptbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.rptbtn{background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:600 .78rem inherit;color:var(--muted);cursor:pointer}.rptbtn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}.rptbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}";
 document.head.appendChild(st);})();
@@ -1089,7 +1092,7 @@ function qHTML(){
   const liveBadge=session.isLive?`<span class="chip" style="background:var(--ok-soft);color:var(--ok);font-size:.7rem">Session libre</span>`:"";
   // FEATURE 5 : Score de passage
   const passBadge=META.passScore?`<span class="chip" style="background:var(--accent-soft);color:var(--accent);font-size:.7rem">Seuil : ${META.passScore} %</span>`:"";
-  return `<div class="qhead">${liveBadge}${passBadge}<span class="eyebrow">${esc(session.label)} · ${esc(q.t)}</span>
+  return `<div class="qhead">${liveBadge}${passBadge}<span class="eyebrow">${esc(session.label)}${q.t?" · "+esc(q.t):""}</span>
     <span class="num" style="font-size:.85rem;color:var(--muted)">${session.idx+1} / ${session.items.length} · ${session.score} juste${session.score>1?"s":""}${session.end?` · <span id="timer" class="timer">${fmt(session.end-Date.now())}</span>`:""}</span></div>
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">${svgCircle(Math.round(session.idx/session.items.length*100),40,"var(--accent)")}<div class="bar" style="flex:1;margin:0"><i style="width:${session.idx/session.items.length*100}%"></i></div></div>
   <div class="qcard"><p class="qtext">${esc(q.q.replace(/ \(\d réponses\)/,""))}</p>${multi?`<div class="multi">Choisis ${need} réponses</div>`:""}
