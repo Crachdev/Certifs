@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#00629b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Certifs">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../engine/cursor.css">
+<title>Fiche VMware vSphere 8 — VCP-DCV</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Ctext%20y=%2228%22%20font-size=%2228%22%3E🖥️%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --paper:#f4f6f8;--sheet:#ffffff;--ink:#15202b;--muted:#5b6876;--line:#d9e0e7;
+  --accent:#00629b;--accent-soft:#e1f0f8;
+  --ps:#1d2b36;--ps-mid:#00629b;--ps-light:#cfe6f3;
+  --ok:#1d7a4f;--ok-soft:#e3f3ea;--ko:#b4372f;--ko-soft:#f9e6e4;
+  --warn:#8a5a00;--warn-soft:#fff3cd;
+  --f-display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --f-body:"Public Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0a0e14;--sheet:#111820;--ink:#dce8f2;--muted:#8097ae;--line:#1e2d3e;
+  --accent:#5cb8ee;--accent-soft:#12293a;
+  --ps:#24384a;--ps-mid:#5cb8ee;--ps-light:#12293a;
+  --ok:#5ccf95;--ok-soft:#163327;--ko:#f08a80;--ko-soft:#3a1d1b;
+  --warn:#e0a030;--warn-soft:#2a1f00;
+  color-scheme:dark
+}}
+:root[data-theme="dark"]{
+  --paper:#0a0e14;--sheet:#111820;--ink:#dce8f2;--muted:#8097ae;--line:#1e2d3e;
+  --accent:#5cb8ee;--accent-soft:#12293a;
+  --ps:#24384a;--ps-mid:#5cb8ee;--ps-light:#12293a;
+  --ok:#5ccf95;--ok-soft:#163327;--ko:#f08a80;--ko-soft:#3a1d1b;
+  --warn:#e0a030;--warn-soft:#2a1f00;
+  color-scheme:dark
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.6 var(--f-body);margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 80px}
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:1.8rem;font-weight:700}
+h2{font-size:1.25rem;font-weight:700;margin-bottom:14px}
+h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+h4{font-size:.9rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;font-family:var(--f-mono)}
+p{margin:6px 0 10px}
+.eyebrow{font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+
+/* Header */
+.top-bar{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:20px;border-bottom:2px solid var(--ink);margin-bottom:28px}
+.home-link{display:inline-flex;align-items:center;gap:5px;font:500 .72rem var(--f-mono);color:var(--muted);text-decoration:none;letter-spacing:.04em;margin-bottom:8px;opacity:.75;transition:opacity .15s}
+.home-link:hover{opacity:1;color:var(--accent)}
+.top-actions{display:flex;gap:8px;align-items:center}
+details{border:1px solid var(--line);border-radius:7px;padding:9px 14px;margin:8px 0;background:var(--sheet)}
+summary{cursor:var(--cur-hand,pointer);font-weight:600;font-size:.92rem}
+details[open] summary{color:var(--accent);margin-bottom:6px}
+details p{margin:4px 0 2px;font-size:.88rem;color:var(--ink)}
+.theme-btn{background:none;border:1px solid var(--line);border-radius:6px;padding:6px 10px;color:var(--muted);cursor:var(--cur-hand,pointer);font:500 .82rem var(--f-body);transition:border-color .15s,color .15s}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* PS Banner */
+.ps-banner{background:var(--ps);border-radius:10px;padding:20px 24px;margin-bottom:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.ps-banner-left .label{font:600 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:4px}
+.ps-banner-left h1{color:#fff;font-size:1.5rem}
+.ps-banner-left p{color:rgba(255,255,255,.7);font-size:.88rem;margin:4px 0 0}
+.ps-stats{display:flex;gap:16px;flex-wrap:wrap}
+.ps-stat{background:rgba(255,255,255,.1);border-radius:8px;padding:10px 16px;text-align:center;min-width:80px}
+.ps-stat b{display:block;font:700 1.3rem var(--f-mono);color:#fff}
+.ps-stat span{font-size:.7rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.05em}
+
+/* Sommaire rapide */
+.toc{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:28px}
+.toc h4{margin-bottom:10px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:5px;text-decoration:none;color:var(--ink);font-size:.85rem;transition:background .15s}
+.toc-item:hover{background:var(--accent-soft);color:var(--accent)}
+.toc-num{font:600 .7rem var(--f-mono);background:var(--ps-light);color:var(--ps-mid);padding:1px 6px;border-radius:3px;min-width:28px;text-align:center}
+
+/* Sections */
+.section{background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.section-header{background:var(--ps);padding:14px 20px;display:flex;align-items:center;gap:12px}
+.section-num{font:700 .75rem var(--f-mono);background:rgba(255,255,255,.18);color:#fff;padding:3px 8px;border-radius:4px}
+.section-title-text{font:700 1rem var(--f-display);color:#fff;flex:1}
+.section-nb{font:500 .7rem var(--f-mono);color:rgba(255,255,255,.55)}
+.section-body{padding:20px}
+
+/* Blocs de contenu */
+.concept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:16px}
+.concept-card{border:1px solid var(--line);border-radius:7px;padding:12px 14px}
+.concept-card h4{color:var(--accent);margin-bottom:6px;font-size:.82rem}
+.concept-card ul,.concept-card p{margin:0;padding-left:1.1em;font-size:.88rem}
+.concept-card ul li{margin:2px 0}
+.concept-card.warn{border-left:3px solid var(--warn);border-color:var(--warn)}
+.concept-card.warn h4{color:var(--warn)}
+
+/* Cmdlets */
+.cmdlet-table{width:100%;border-collapse:collapse;font-size:.86rem;margin-bottom:16px}
+.cmdlet-table th{text-align:left;padding:7px 10px;background:var(--accent-soft);color:var(--accent);font:600 .72rem var(--f-mono);letter-spacing:.05em;border-bottom:2px solid var(--line)}
+.cmdlet-table td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmdlet-table tr:last-child td{border-bottom:0}
+.cmdlet-table td:first-child{font:500 .85rem var(--f-mono);color:var(--accent);white-space:nowrap}
+.cmdlet-table td:last-child{color:var(--muted)}
+.cmdlet-table td:nth-child(2){color:var(--ink)}
+.cmdlet-table-wrap{overflow-x:auto;border-radius:6px;border:1px solid var(--line)}
+
+/* Code blocks */
+.code-block{background:var(--ps);border-radius:7px;padding:14px 16px;margin:12px 0;overflow-x:auto}
+.code-block code{font:500 .85rem var(--f-mono);color:#cfe6f3;white-space:pre;display:block;line-height:1.6}
+.code-block .comment{color:rgba(255,255,255,.4)}
+.code-block .keyword{color:#9cdcfe}
+.code-block .string{color:#ce9178}
+.code-block .cmdlet{color:#dcdcaa}
+.code-block .param{color:#9cdcfe}
+
+/* Astuce / Attention */
+.tip{background:var(--ok-soft);border-left:3px solid var(--ok);border-radius:0 6px 6px 0;padding:10px 14px;margin:12px 0;font-size:.88rem}
+.tip strong{color:var(--ok)}
+.warn{background:var(--warn-soft);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;padding:10px 14px;margin:12px 0;font-size:.88rem}
+.warn strong{color:var(--warn)}
+.info{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:10px 14px;margin:12px 0;font-size:.88rem}
+.info strong{color:var(--accent)}
+
+/* Tags */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tag{font:500 .72rem var(--f-mono);padding:2px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.tag.admin{background:var(--ok-soft);color:var(--ok)}
+.tag.cloud{background:#e1f0f8;color:#00629b}
+.tag.script{background:#f3e8ff;color:#6b21a8}
+
+/* Comparatif */
+.compare-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:10px 0}
+.compare-table th{padding:7px 10px;text-align:left;border-bottom:2px solid var(--line);font:600 .72rem var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.compare-table td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.compare-table tr:last-child td{border-bottom:0}
+.compare-table td:first-child{font:600 .85rem var(--f-mono);white-space:nowrap}
+
+/* Responsive */
+@media(max-width:640px){
+  .wrap{padding:16px 12px 60px}
+  h1{font-size:1.3rem}
+  .ps-banner{padding:14px 16px}
+  .ps-banner-left h1{font-size:1.2rem}
+  .ps-stats{gap:8px}
+  .ps-stat{padding:8px 10px;min-width:64px}
+  .ps-stat b{font-size:1rem}
+  .concept-grid{grid-template-columns:1fr}
+  .toc-grid{grid-template-columns:1fr}
+  .section-body{padding:14px}
+  .cmdlet-table td,.cmdlet-table th{padding:5px 7px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* --- Schémas SVG --- */
+.fig{margin:16px 0;padding:12px 10px 10px;background:var(--sheet);border:1px solid var(--line);border-radius:8px}
+.fig svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.fig figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:8px;line-height:1.4}
+.fig .f-n{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.fig .f-nb{fill:var(--paper);stroke:var(--line);stroke-width:1.4}
+.fig .f-ok{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.4}
+.fig .f-ko{fill:var(--ko-soft);stroke:var(--ko);stroke-width:1.4}
+.fig .f-wn{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.4}
+.fig .f-ac{fill:var(--accent);stroke:var(--accent);stroke-width:1.4}
+.fig .f-g{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 4}
+.fig .f-t{fill:var(--ink);font:600 13px var(--f-body)}
+.fig .f-ts{fill:var(--muted);font:500 11px var(--f-body)}
+.fig .f-tw{fill:var(--sheet);font:700 13px var(--f-body)}
+.fig .f-tm{fill:var(--ink);font:500 12px var(--f-mono)}
+.fig .f-tg{fill:var(--muted);font:700 11px var(--f-body);letter-spacing:.04em}
+.fig .f-a{stroke:var(--muted);stroke-width:1.6;fill:none}
+.fig .f-ad{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.fig .f-ar{fill:var(--muted)}
+.fig .f-tws{fill:var(--sheet);opacity:.9;font:500 11px var(--f-body)}
+/* --- /Schémas SVG --- */
+</style>
+<style>
+.lab-list{list-style:none;margin:6px 0 14px;padding:0;display:grid;gap:6px}
+.lab-list li{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+.lab-list label{display:flex;gap:10px;align-items:flex-start;cursor:var(--cur-hand,pointer);font-size:.9rem}
+.lab-list input{accent-color:var(--accent);width:16px;height:16px;margin-top:3px;flex:none}
+.lab-list li.done{background:var(--ok-soft);border-color:var(--ok)}
+.section{scroll-margin-top:12px}
+.code-block code{max-width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top-bar">
+    <div>
+      <a href="../" class="home-link">← Accueil</a>
+      <div class="eyebrow">Virtualisation · VMware vSphere 8</div>
+      <h1>Fiche de révision — vSphere 8 (VCP-DCV)</h1>
+    </div>
+    <div class="top-actions">
+      <a class="theme-btn" href="index.html" style="text-decoration:none">🧠 Quiz</a>
+      <button class="theme-btn" id="themeToggle" title="Basculer le thème">🌙</button>
+    </div>
+  </div>
+
+  <div class="ps-banner">
+    <div class="ps-banner-left">
+      <div class="label">VMware Certified Professional · Data Center Virtualization</div>
+      <h1>vSphere 8.x Professional — 2V0-21.23</h1>
+      <p>ESXi · vCenter · Stockage · Réseau · HA / DRS / FT · vLCM · Sécurité · Dépannage</p>
+    </div>
+    <div class="ps-stats">
+      <div class="ps-stat"><b>70</b><span>Questions</span></div>
+      <div class="ps-stat"><b>135</b><span>Minutes</span></div>
+      <div class="ps-stat"><b>300</b><span>Score (éch.)</span></div>
+    </div>
+  </div>
+
+  <div class="info"><strong>Sources :</strong> guide officiel de l'examen 2V0-21.23 (7 sections), page de la certification Broadcom et documentation vSphere 8. Les chiffres de configuration maximale et les comportements précis sont à vérifier dans la documentation de ta version exacte (8.0, U1, U2 ou U3). Le quiz associé contient des questions <b>originales</b> : ce ne sont pas les questions officielles.</div>
+
+  <div class="toc">
+    <h4>Sommaire</h4>
+    <div class="toc-grid">
+      <a href="#s1" class="toc-item"><span class="toc-num">1</span>Architecture et composants</a>
+      <a href="#s2" class="toc-item"><span class="toc-num">2</span>Installation et configuration</a>
+      <a href="#s3" class="toc-item"><span class="toc-num">3</span>Stockage</a>
+      <a href="#s4" class="toc-item"><span class="toc-num">4</span>Réseau</a>
+      <a href="#s5" class="toc-item"><span class="toc-num">5</span>Clusters : vMotion, DRS, HA, FT, vCLS</a>
+      <a href="#s6" class="toc-item"><span class="toc-num">6</span>Machines virtuelles et ressources</a>
+      <a href="#s7" class="toc-item"><span class="toc-num">7</span>Cycle de vie : vLCM, sauvegarde</a>
+      <a href="#s8" class="toc-item"><span class="toc-num">8</span>Sécurité et identité</a>
+      <a href="#s9" class="toc-item"><span class="toc-num">9</span>Supervision et performances</a>
+      <a href="#s10" class="toc-item"><span class="toc-num">10</span>Dépannage</a>
+      <a href="#s11" class="toc-item"><span class="toc-num">11</span>Nouveautés de vSphere 8</a>
+      <a href="#s12" class="toc-item"><span class="toc-num">12</span>Vers vSphere 9</a>
+      <a href="#s13" class="toc-item"><span class="toc-num">13</span>Manipulations en labo</a>
+      <a href="#s14" class="toc-item"><span class="toc-num">14</span>Récap des commandes</a>
+      <a href="#s15" class="toc-item"><span class="toc-num">15</span>Reprendre la main : tips</a>
+      <a href="#s16" class="toc-item"><span class="toc-num">⚠</span>Pièges et chiffres</a>
+    </div>
+  </div>
+
+<div class="section" id="s1">
+  <div class="section-header"><span class="section-num">1</span><span class="section-title-text">Architecture et composants</span><span class="section-nb">Guide § 1 · 2</span></div>
+  <div class="section-body">
+    <div class="concept-grid">
+      <div class="concept-card"><h4>ESXi 8</h4><ul>
+        <li>Hyperviseur de type 1, installé directement sur le matériel</li>
+        <li>Composants clés : VMkernel, <code>hostd</code> (agent d'hôte), <code>vpxa</code> (lien vers vCenter), <code>fdm</code> (agent HA)</li>
+        <li>Accès : DCUI (console), Host Client (<code>https://hôte/ui</code>), SSH, ESXi Shell</li>
+      </ul></div>
+      <div class="concept-card"><h4>vCenter Server 8 (VCSA)</h4><ul>
+        <li>Appliance Linux (Photon OS) uniquement : plus de vCenter Windows depuis la 7.0</li>
+        <li>Services : <code>vpxd</code> (cœur), SSO, VMCA (certificats), base PostgreSQL intégrée, vSphere Client</li>
+        <li>Console d'admin de l'appliance : VAMI, <code>https://vcenter:5480</code></li>
+        <li>Plus de PSC externe : tout est embarqué</li>
+      </ul></div>
+      <div class="concept-card"><h4>Ce que vCenter apporte</h4><ul>
+        <li>Gestion centralisée de plusieurs hôtes</li>
+        <li>Fonctions de cluster : vMotion, DRS, HA, FT</li>
+        <li>Rôles et permissions, alarmes, modèles, bibliothèques de contenu</li>
+        <li>Sans vCenter, chaque hôte reste administrable seul, mais sans ces fonctions</li>
+      </ul></div>
+      <div class="concept-card warn"><h4>À ne pas confondre</h4><ul>
+        <li><b>vSphere</b> = la suite (ESXi + vCenter)</li>
+        <li><b>ESXi</b> = l'hyperviseur, <b>vCenter</b> = la console de gestion</li>
+        <li><b>VAMI (5480)</b> = administre l'appliance, <b>vSphere Client (443)</b> = administre l'infrastructure</li>
+      </ul></div>
+    </div>
+
+    <h3>Hiérarchie de l'inventaire</h3>
+    <p>vCenter &gt; <b>Datacenter</b> &gt; Dossiers &gt; <b>Cluster</b> &gt; Hôtes / Pools de ressources &gt; VM. Les permissions, alarmes et profils se posent à n'importe quel niveau et se propagent vers le bas.</p>
+
+    <h3>Taille de l'appliance vCenter</h3>
+    <div class="cmdlet-table-wrap"><table class="cmdlet-table">
+      <tr><th>Taille</th><th>Pour combien</th><th>À retenir</th></tr>
+      <tr><td>Tiny</td><td>jusqu'à 10 hôtes, 100 VM</td><td>Laboratoire</td></tr>
+      <tr><td>Small</td><td>jusqu'à 100 hôtes, 1 000 VM</td><td>PME</td></tr>
+      <tr><td>Medium</td><td>jusqu'à 400 hôtes, 4 000 VM</td><td>Entreprise</td></tr>
+      <tr><td>Large / X-Large</td><td>jusqu'à 1 000 / 2 500 hôtes</td><td>Très grandes infrastructures</td></tr>
+    </table></div>
+    <div class="info"><strong>Valeurs à confirmer :</strong> ces ordres de grandeur viennent de la doc de planification vCenter ; l'examen demande rarement le chiffre exact, mais plutôt « quelle taille choisir en fonction de l'inventaire ».</div>
+
+    <h3>SSO, domaine et Enhanced Linked Mode</h3>
+    <ul>
+      <li>Le domaine SSO par défaut est <code>vsphere.local</code> (choisi à l'installation, non modifiable ensuite).</li>
+      <li><b>Enhanced Linked Mode (ELM)</b> relie jusqu'à 15 vCenter d'un même domaine SSO : vue unique, rôles et licences partagés. Les licences, rôles, balises et permissions sont répliqués.</li>
+      <li>Source d'identité : AD sur LDAP(S), OpenLDAP, ou fédération d'identité (ADFS, et d'autres fournisseurs selon la version). L'ancienne option « AD intégré Windows (IWA) » est dépréciée.</li>
+    </ul>
+
+    <h3>vCenter HA</h3>
+    <div class="concept-grid">
+      <div class="concept-card"><h4>3 nœuds</h4><ul><li><b>Actif</b> : sert les requêtes</li><li><b>Passif</b> : copie, reprend en cas de panne</li><li><b>Témoin (Witness)</b> : arbitre, évite le « split-brain »</li></ul></div>
+      <div class="concept-card"><h4>Réseau</h4><ul><li>Réseau de gestion + réseau privé vCenter HA entre les 3 nœuds</li><li>Latence faible entre nœuds (moins de 10 ms)</li><li>Basculement automatique en quelques minutes</li></ul></div>
+    </div>
+    <div class="tip"><strong>Piège classique :</strong> vCenter HA protège la panne de l'appliance vCenter. Il n'a <b>rien à voir</b> avec vSphere HA (qui redémarre les VM d'un hôte en panne). Un hôte peut tomber sans vCenter : HA vSphere fonctionne quand même.</div>
+
+    <h3>Sauvegarde fichier de vCenter</h3>
+    <p>Depuis VAMI : « Sauvegarde ». Protocoles : <b>FTP, FTPS, HTTP, HTTPS, SFTP, NFS, SMB</b>. Elle sauvegarde la configuration (et en option statistiques, événements, tâches). Restauration : on redéploie une appliance de même version, puis on choisit « Restaurer » à l'installation (étape 2). C'est la méthode officielle recommandée, avec les sauvegardes au niveau image par un outil de sauvegarde certifié.</p>
+  </div>
+</div>
+
+<div class="section" id="s2">
+  <div class="section-header"><span class="section-num">2</span><span class="section-title-text">Installation et configuration initiale</span><span class="section-nb">Guide § 4</span></div>
+  <div class="section-body">
+    <h3>Installer ESXi 8</h3>
+    <ul>
+      <li>Matériel : liste de compatibilité (Broadcom Compatibility Guide), 2 cœurs CPU minimum, 8 Go de RAM conseillés, au moins une carte réseau.</li>
+      <li>Disque de démarrage : SSD/disque local ou M.2 de 32 Go minimum, 128 Go conseillés pour garder les journaux et les données de configuration. Les clés USB/cartes SD comme seul support de démarrage sont <b>dépréciées</b> en 8.x.</li>
+      <li>Méthodes : ISO interactive, installation scriptée (<code>ks.cfg</code> « kickstart »), PXE, <b>Auto Deploy</b> (démarrage sans état par le réseau).</li>
+      <li>Après installation : DCUI &gt; mot de passe root, réseau de gestion (IP, VLAN, DNS, nom d'hôte), synchronisation NTP.</li>
+    </ul>
+
+    <h3>Installer vCenter 8 (VCSA)</h3>
+    <ol>
+      <li>Monter l'ISO du VCSA et lancer l'installeur (Windows, Linux ou macOS) : <b>deux étapes</b>.</li>
+      <li><b>Étape 1 :</b> déploiement de l'appliance (cible ESXi ou vCenter, taille, stockage, réseau, IP, nom DNS).</li>
+      <li><b>Étape 2 :</b> configuration (NTP, SSO, domaine, mot de passe administrateur SSO, CEIP).</li>
+    </ol>
+    <div class="warn"><strong>Prérequis qui font échouer 80 % des installations :</strong> DNS direct <b>et inverse</b> corrects pour le nom du vCenter, NTP identique partout, et l'IP/nom saisis exactement identiques entre l'étape 1 et la 2.</div>
+
+    <h3>Cluster Quickstart</h3>
+    <p>Assistant guidé en 3 étapes pour créer un cluster : <b>(1) bases du cluster</b> (nom, DRS, HA, vSAN), <b>(2) ajout d'hôtes</b>, <b>(3) configuration</b> (réseau, VMkernel, vMotion, stockage). Avantage : une configuration cohérente sur tous les hôtes. Attention : une fois l'assistant utilisé, les réglages qu'il gère se modifient via lui (ou on « passe en configuration manuelle »).</p>
+
+    <h3>Profils de configuration et profils d'hôte</h3>
+    <ul>
+      <li><b>Host Profiles</b> : un modèle de configuration extrait d'un hôte de référence, appliqué à d'autres, avec contrôle de conformité.</li>
+      <li><b>vSphere Configuration Profiles</b> (8.0) : la configuration est portée au niveau du <b>cluster</b> en JSON et appliquée avec vLCM (modèle « état désiré »).</li>
+      <li>Auto Deploy + Host Profiles : le démarrage réseau sert l'image, le profil applique la configuration.</li>
+    </ul>
+
+    <h3>Licences</h3>
+    <p>Les clés s'ajoutent dans vCenter (Administration &gt; Licences) puis s'affectent à des actifs : hôtes, vCenter, vSAN. Un hôte sans licence passe en mode d'évaluation de 60 jours. <b>Depuis le rachat par Broadcom</b> : modèle par abonnement (VMware vSphere Foundation, Cloud Foundation). Les anciennes clés perpétuelles ne sont plus vendues.</p>
+
+    <h3>Bibliothèque de contenu (Content Library)</h3>
+    <ul>
+      <li>Stocke modèles de VM (OVF/OVA), ISO, scripts, avec <b>synchronisation</b> entre vCenter (bibliothèque <b>publiée</b> → <b>abonnée</b>).</li>
+      <li>Les modèles de VM de la bibliothèque sont versionnés (« archivage » possible).</li>
+      <li>Stockage : datastore ou partage NFS/SMB.</li>
+    </ul>
+
+    <h3>Dépôts d'installation scriptée : ks.cfg minimal</h3>
+    <div class="code-block"><code># Exemple d'installation scriptée ESXi (extrait)
+vmaccepteula
+install --firstdisk --overwritevmfs
+rootpw MotDePasseTemporaire!1
+network --bootproto=static --ip=192.168.10.21 --netmask=255.255.255.0 --gateway=192.168.10.1 --nameserver=192.168.10.5 --hostname=esx01.lab.local
+reboot</code></div>
+    <div class="tip"><strong>Pour l'examen :</strong> connais les 3 formes de déploiement d'hôte (interactif, scripté, Auto Deploy) et leur cas d'usage : peu d'hôtes, parc homogène, grand parc stateless.</div>
+  </div>
+</div>
+
+<div class="section" id="s3">
+  <div class="section-header"><span class="section-num">3</span><span class="section-title-text">Stockage</span><span class="section-nb">Guide § 1 · 4 · 7</span></div>
+  <div class="section-body">
+    <h3>Types de datastores</h3>
+    <div class="cmdlet-table-wrap"><table class="cmdlet-table">
+      <tr><th>Type</th><th>Protocole</th><th>À retenir</th></tr>
+      <tr><td>VMFS 6</td><td>FC, iSCSI, FCoE, NVMe-oF</td><td>Système de fichiers cluster de VMware, blocs partagés ; taille max d'un datastore 64 To, d'un VMDK 62 To</td></tr>
+      <tr><td>NFS 3 / 4.1</td><td>NFS</td><td>Fichiers sur NAS ; 4.1 apporte multipath et Kerberos</td></tr>
+      <tr><td>vSAN</td><td>réseau vSAN</td><td>Stockage hyperconvergé qui agrège les disques locaux des hôtes</td></tr>
+      <tr><td>vVols</td><td>via VASA</td><td>La baie voit chaque VMDK comme un objet : snapshots et politiques par VM</td></tr>
+    </table></div>
+
+    <h3>iSCSI</h3>
+    <ul>
+      <li>Initiateur logiciel (ou matériel) sur l'hôte, cible sur la baie.</li>
+      <li>Redondance : plusieurs VMkernel liés (<b>iSCSI port binding</b>) avec chacun un seul uplink actif.</li>
+      <li>Sécurité : <b>CHAP</b> (unidirectionnel ou mutuel), isolation par réseau dédié, MTU 9000 de bout en bout si on choisit les « jumbo frames ».</li>
+    </ul>
+
+    <h3>Chemins multiples (PSA / NMP)</h3>
+    <ul>
+      <li><b>PSA</b> (Pluggable Storage Architecture) contient le <b>NMP</b> (Native Multipathing Plugin) avec ses règles <b>SATP</b> (type de baie) et <b>PSP</b> (politique de chemin).</li>
+      <li>PSP : <b>Fixed</b> (un chemin préféré), <b>MRU</b> (dernier chemin utilisé), <b>Round Robin</b> (répartit les E/S, recommandé sur beaucoup de baies actives).</li>
+      <li>Autres modules : HPP (High Performance Plugin) pour NVMe.</li>
+    </ul>
+
+    <h3>Politiques de stockage (SPBM) et VAAI / VASA</h3>
+    <ul>
+      <li><b>SPBM</b> : on décrit des besoins (réplication, chiffrement, niveau de performance) dans une politique de stockage de VM ; vCenter place la VM sur un datastore compatible.</li>
+      <li><b>VASA</b> : l'API par laquelle la baie annonce ses capacités à vCenter (fournisseur VASA).</li>
+      <li><b>VAAI</b> : le matériel de la baie effectue les copies, mises à zéro, verrouillage (ATS) et libération d'espace (UNMAP). Moins de charge CPU pour l'hôte.</li>
+    </ul>
+
+    <h3>Provisionnement des disques virtuels</h3>
+    <div class="cmdlet-table-wrap"><table class="cmdlet-table">
+      <tr><th>Format</th><th>Espace alloué</th><th>Mise à zéro</th></tr>
+      <tr><td>Thin</td><td>à l'usage</td><td>à l'écriture</td></tr>
+      <tr><td>Thick lazy zeroed</td><td>tout, tout de suite</td><td>au premier accès au bloc</td></tr>
+      <tr><td>Thick eager zeroed</td><td>tout, tout de suite</td><td>à la création (longue) — requis pour FT et clusters Oracle RAC / disques partagés</td></tr>
+    </table></div>
+
+    <h3>vSAN : OSA et ESA</h3>
+    <div class="concept-grid">
+      <div class="concept-card"><h4>OSA (Original Storage Architecture)</h4><ul><li>Groupes de disques : 1 disque cache + 1 à 7 disques de capacité</li><li>Tout-flash ou hybride</li><li>Politique : RAID-1, RAID-5/6, FTT</li></ul></div>
+      <div class="concept-card"><h4>ESA (Express Storage Architecture)</h4><ul><li>Nouveauté de la 8.0, pools de stockage, pas de disque cache dédié</li><li>NVMe obligatoire, matériel « vSAN ESA ReadyNode »</li><li>RAID-5/6 avec performance proche du RAID-1</li></ul></div>
+    </div>
+    <ul>
+      <li>Réseau dédié et rapide (10 GbE minimum en tout-flash, 25 GbE conseillé pour ESA).</li>
+      <li>3 hôtes minimum pour FTT=1 avec RAID-1 ; 4 pour RAID-5, 6 pour RAID-6 en OSA ; ESA admet RAID-5 adaptatif dès 3 hôtes.</li>
+      <li>« Witness » pour un cluster étendu (stretched) ou un cluster à 2 nœuds.</li>
+    </ul>
+
+    <h3>Storage DRS et SIOC</h3>
+    <ul>
+      <li><b>Storage DRS</b> : sur un cluster de datastores, place les nouveaux disques et migre pour équilibrer espace et latence (Storage vMotion). Seuils : espace utilisé 80 %, latence 15 ms.</li>
+      <li><b>SIOC</b> (Storage I/O Control) : partage proportionnel du débit d'un datastore en cas de contention, via des « shares » de disque.</li>
+    </ul>
+    <div class="tip"><strong>Piège :</strong> un cluster de datastores ne mélange pas des datastores NFS et VMFS. Et on ne mélange pas vSAN dans un cluster de datastores.</div>
+  </div>
+</div>
+
+<div class="section" id="s4">
+  <div class="section-header"><span class="section-num">4</span><span class="section-title-text">Réseau</span><span class="section-nb">Guide § 1 · 4 · 5</span></div>
+  <div class="section-body">
+    <h3>Commutateurs standard et distribués</h3>
+    <div class="cmdlet-table-wrap"><table class="cmdlet-table">
+      <tr><th>Critère</th><th>Standard (vSS)</th><th>Distribué (vDS)</th></tr>
+      <tr><td>Portée</td><td>un seul hôte</td><td>tout le cluster / datacenter, géré par vCenter</td></tr>
+      <tr><td>Configuration</td><td>à refaire sur chaque hôte</td><td>une fois, déployée sur les hôtes membres</td></tr>
+      <tr><td>Fonctions</td><td>VLAN, teaming, sécurité, shaping sortant</td><td>+ LACP, NIOC, PVLAN, NetFlow, miroir de port, shaping entrant et sortant, sauvegarde/restauration</td></tr>
+      <tr><td>Licence</td><td>incluse</td><td>incluse dans les éditions vSphere actuelles (Enterprise Plus auparavant)</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Groupe de ports (port group)</b> : un VLAN + une politique ; les VM s'y connectent par leur carte réseau virtuelle.</li>
+      <li><b>Adaptateur VMkernel (vmk)</b> : l'interface IP de l'hôte pour un service : Management, vMotion, vSAN, Provisioning, FT logging, réplication, NFS/iSCSI.</li>
+      <li><b>Pile TCP/IP</b> : par défaut, vMotion, provisionnement, ou personnalisée (passerelle propre).</li>
+    </ul>
+
+    <h3>Politique de regroupement (teaming) et basculement</h3>
+    <div class="cmdlet-table-wrap"><table class="cmdlet-table">
+      <tr><th>Politique</th><th>Fonctionnement</th><th>Besoin côté switch physique</th></tr>
+      <tr><td>Route based on originating virtual port</td><td>1 port VM = 1 uplink (défaut)</td><td>Aucun</td></tr>
+      <tr><td>Route based on source MAC hash</td><td>selon la MAC de la VM</td><td>Aucun</td></tr>
+      <tr><td>Route based on IP hash</td><td>selon IP source + destination</td><td>EtherChannel statique (pas LACP en vSS)</td></tr>
+      <tr><td>Explicit failover order</td><td>ordre fixe d'uplinks actifs / veille</td><td>Aucun</td></tr>
+      <tr><td>Load-based teaming (LBT)</td><td>rééquilibre quand un uplink dépasse 75 % pendant 30 s</td><td>Aucun, <b>vDS uniquement</b></td></tr>
+    </table></div>
+    <ul>
+      <li>Détection de panne de lien : <b>état du lien</b> uniquement, ou <b>balises</b> (beacon probing) avec 3 uplinks ou plus.</li>
+      <li><b>Failback</b> : « Oui » renvoie le trafic sur l'uplink rétabli. « Notify switches » : envoie des RARP pour mettre à jour les tables MAC.</li>
+    </ul>
+
+    <h3>Politique de sécurité (3 réglages)</h3>
+    <div class="cmdlet-table-wrap"><table class="cmdlet-table">
+      <tr><th>Réglage</th><th>Valeur par défaut</th><th>Effet</th></tr>
+      <tr><td>Promiscuous mode</td><td>Rejeter</td><td>« Accepter » : la VM voit tout le trafic du port group (sondes, IDS)</td></tr>
+      <tr><td>MAC address changes</td><td>Accepter</td><td>« Rejeter » : bloque le trafic entrant si la MAC de la VM change</td></tr>
+      <tr><td>Forged transmits</td><td>Accepter</td><td>« Rejeter » : bloque le trafic sortant avec une MAC source modifiée</td></tr>
+    </table></div>
+    <div class="info"><strong>Cas fréquents en entreprise :</strong> NLB (équilibrage réseau Microsoft) en mode unicast et appliances réseau virtuelles demandent souvent d'assouplir ces réglages ; les hyperviseurs imbriqués (nested ESXi) demandent promiscuous + forged transmits.</div>
+
+    <h3>Autres fonctions du vDS</h3>
+    <ul>
+      <li><b>LACP</b> : agrégation dynamique de liens (LAG) ; le vSS ne gère que l'EtherChannel statique.</li>
+      <li><b>NIOC v3</b> : contrôle des E/S réseau par <b>shares, réservations et limites</b> par type de trafic (VM, vMotion, vSAN, NFS, gestion).</li>
+      <li><b>PVLAN</b> : isolation entre ports d'un même VLAN (promiscuous / community / isolated).</li>
+      <li><b>Health check</b> : vérifie VLAN, MTU et teaming entre vDS et switch physique.</li>
+      <li><b>Sauvegarde / restauration</b> de la configuration du vDS ; <b>rollback automatique</b> si une modification du réseau de gestion coupe l'hôte.</li>
+      <li><b>VLAN 4095</b> = VGT (la VM reçoit toutes les étiquettes VLAN) ; <b>0</b> = pas d'étiquette.</li>
+      <li><b>MTU</b> : 1500 par défaut ; 9000 (jumbo) pour vMotion, iSCSI, vSAN à condition que <b>tout le chemin</b> suive.</li>
+    </ul>
+    <div class="tip"><strong>Piège :</strong> un vDS stocke sa configuration dans vCenter, mais chaque hôte garde une copie locale (« données cachées »). Si vCenter est indisponible, le réseau continue de fonctionner ; en revanche on ne peut plus modifier le vDS.</div>
+
+    <h3>vSphere Distributed Services Engine (DPU)</h3>
+    <p>Nouveauté de la 8.0 : un hôte avec <b>DPU</b> (carte réseau intelligente, p. ex. NVIDIA BlueField, AMD Pensando) exécute une deuxième instance d'ESXi dessus et y décharge les services réseau (commutateur distribué, NSX). Le CPU de l'hôte est libéré pour les VM.</p>
+  </div>
+</div>
+
+<div class="section" id="s5">
+  <div class="section-header"><span class="section-num">5</span><span class="section-title-text">Clusters : vMotion, DRS, HA, FT, EVC, vCLS</span><span class="section-nb">Guide § 1 · 4 · 7</span></div>
+  <div class="section-body">
+    <h3>vMotion et Storage vMotion</h3>
+    <div class="concept-grid">
+      <div class="concept-card"><h4>vMotion (à chaud)</h4><ul>
+        <li>Déplace la VM d'un hôte à l'autre, sans interruption perceptible</li>
+        <li>Prérequis : VMkernel avec vMotion activé sur les deux hôtes, même réseau de VM, CPU compatibles ou <b>EVC</b>, stockage partagé <i>ou</i> « shared-nothing »</li>
+        <li>Débit : 1 Gb/s minimum, 10 Gb/s conseillés</li>
+      </ul></div>
+      <div class="concept-card"><h4>Storage vMotion</h4><ul>
+        <li>Déplace les fichiers d'une VM d'un datastore à un autre, VM allumée</li>
+        <li>Change au passage le format de disque (thin ↔ thick)</li>
+        <li>Combinable avec vMotion (hôte + stockage)</li>
+      </ul></div>
+      <div class="concept-card"><h4>Entre vCenter</h4><ul>
+        <li>Cross-vCenter vMotion : une VM change de vCenter en conservant son UUID et ses réglages</li>
+        <li>Possibilité d'importer depuis un autre vCenter (Advanced Cross vCenter vMotion, 7.0 U1+)</li>
+      </ul></div>
+      <div class="concept-card warn"><h4>Ce qui bloque un vMotion</h4><ul>
+        <li>Périphérique PCI en passthrough ou CD-ROM connecté à un fichier local</li>
+        <li>CPU incompatibles (jeu d'instructions)</li>
+        <li>Portgroup de VM inexistant ou nommé autrement sur la cible</li>
+        <li>vMotion non activé / VLAN ou MTU incohérents</li>
+      </ul></div>
+    </div>
+    <p><b>vMotion chiffré</b> : désactivé / opportuniste / obligatoire (réglage par VM). Le trafic vMotion passe par TCP 8000.</p>
+
+    <h3>EVC (Enhanced vMotion Compatibility)</h3>
+    <p>Masque les fonctions CPU les plus récentes pour que tous les hôtes du cluster présentent aux VM le <b>même jeu d'instructions</b>. On choisit un « mode EVC » d'après le CPU le plus ancien. Il se configure par cluster (ou par VM depuis la 6.7). On peut l'élever sans éteindre les VM, mais <b>abaisser</b> demande de mettre les VM hors tension.</p>
+
+    <h3>DRS (Distributed Resource Scheduler)</h3>
+    <ul>
+      <li>Équilibre la charge en plaçant les VM à l'allumage et en les migrant par vMotion.</li>
+      <li>Niveaux d'automatisation : <b>Manuel</b>, <b>Partiellement automatisé</b> (placement automatique, migrations en recommandation), <b>Entièrement automatisé</b>.</li>
+      <li><b>Seuil de migration</b> : 1 (conservateur) à 5 (agressif), défaut 3.</li>
+      <li>Depuis la 7.0 : le <b>score DRS VM</b> (0-100 %) mesure le « bonheur » de chaque VM ; l'algorithme se base sur la VM plutôt que sur l'hôte.</li>
+      <li><b>Règles</b> : affinité VM-VM (ensemble), anti-affinité VM-VM (séparées), affinité VM-hôte (<b>doit</b> / <b>devrait</b> tourner sur un groupe d'hôtes), règles de dépendance VM-VM (ordre de redémarrage HA, ex. base de données avant application).</li>
+      <li><b>Pools de ressources</b> : shares, réservations, limites, option « Reservation extensible ». Les shares ne comparent que les <b>frères du même niveau</b>, et un pool n'est pas un simple dossier.</li>
+    </ul>
+    <div class="warn"><strong>Piège :</strong> une règle « doit » (must) est une contrainte absolue, que ni DRS ni HA ne contournent. Une règle « devrait » (should) est une préférence : HA peut la violer pour redémarrer la VM.</div>
+
+    <h3>vSphere HA</h3>
+    <ul>
+      <li>Redémarre les VM d'un hôte en panne sur d'autres hôtes. Un agent <b>FDM</b> tourne sur chaque hôte ; un hôte est élu <b>principal</b> (master), les autres sont secondaires.</li>
+      <li>Détection : battements réseau (heartbeats) + <b>datastores de heartbeat</b> (2 par défaut) pour distinguer panne et isolement réseau.</li>
+      <li><b>Réponse à l'isolement</b> : désactivée, éteindre puis redémarrer, ou arrêt invité.</li>
+      <li><b>Admission control</b> : réserve de la capacité pour les pannes. Politiques : <b>% de ressources du cluster</b> (défaut, calculé d'après le nombre d'hôtes à tolérer), <b>stratégie de slots</b>, <b>hôtes de basculement dédiés</b>.</li>
+      <li><b>VMCP</b> (VM Component Protection) : réagit à une perte de stockage : <b>PDL</b> (perte permanente) ou <b>APD</b> (inaccessibilité temporaire).</li>
+      <li><b>Surveillance de VM</b> (heartbeats VMware Tools) et <b>d'application</b>. <b>Proactive HA</b> : déplace les VM d'un hôte dégradé (alimentation, ventilateur) avant la panne.</li>
+      <li>Ordre de redémarrage : priorité par VM (la plus haute d'abord) et dépendances.</li>
+    </ul>
+    <div class="tip"><strong>HA ≠ continuité de service :</strong> HA redémarre la VM (arrêt brutal, puis démarrage de l'OS). Pour zéro coupure, c'est la <b>FT</b>.</div>
+
+    <h3>Fault Tolerance (FT)</h3>
+    <ul>
+      <li>Une VM secondaire identique tourne en parallèle sur un autre hôte, synchronisée par des points de contrôle rapides (Fast Checkpointing). Si l'hôte principal tombe, le secondaire prend le relais <b>sans perte ni coupure</b>.</li>
+      <li>Prérequis : réseau FT dédié (10 Gb/s conseillé), disques <b>thick eager zeroed</b> (convertis automatiquement), HA activé sur le cluster.</li>
+      <li>Limites (par hôte) : 4 VM FT et 8 vCPU FT ; jusqu'à 8 vCPU par VM FT. À vérifier dans les « Configuration Maximums » de votre version.</li>
+      <li>La FT ne protège <b>pas</b> contre une panne logicielle de l'OS invité : l'erreur est répliquée sur le secondaire.</li>
+    </ul>
+
+    <h3>vCLS (vSphere Cluster Services)</h3>
+    <ul>
+      <li>Chaque cluster reçoit jusqu'à <b>3 VM de service</b> « vCLS » (1 pour un hôte, 2 pour deux hôtes, 3 ensuite). Elles font tourner le service qui permet à <b>DRS</b> de fonctionner même quand vCenter est indisponible.</li>
+      <li>Elles ne se gèrent pas à la main : pas de suppression ni de migration manuelle ; vCenter les recrée.</li>
+      <li><b>Mode Retreat</b> : on désactive vCLS pour un cluster en changeant le paramètre avancé de vCenter <code>config.vcls.clusters.&lt;domain-c…&gt;.enabled</code> sur <code>false</code>. DRS ne fonctionne alors plus. Utile pour dépanner ou arrêter proprement un cluster.</li>
+      <li>Placement : un datastore sélectionnable via « Configuration &gt; vSphere Cluster Services &gt; Datastores ».</li>
+    </ul>
+    <div class="warn"><strong>Avant de mettre un cluster hors ligne ou de supprimer son datastore :</strong> passer en mode Retreat, sinon les vCLS se bloquent et empêchent la mise en maintenance des hôtes.</div>
+  </div>
+</div>
+
+<div class="section" id="s6">
+  <div class="section-header"><span class="section-num">6</span><span class="section-title-text">Machines virtuelles et ressources</span><span class="section-nb">Guide § 1 · 4 · 5 · 7</span></div>
+  <div class="section-body">
+    <h3>Fichiers d'une VM</h3>
+    <div class="cmdlet-table-wrap"><table class="cmdlet-table">
+      <tr><th>Fichier</th><th>Rôle</th></tr>
+      <tr><td>.vmx</td><td>configuration de la VM</td></tr>
+      <tr><td>.vmdk + -flat.vmdk</td><td>descripteur du disque + données</td></tr>
+      <tr><td>.nvram</td><td>contenu du BIOS/UEFI</td></tr>
+      <tr><td>.vswp</td><td>fichier d'échange (taille = RAM configurée – réservation)</td></tr>
+      <tr><td>.vmsd / .vmsn</td><td>métadonnées des snapshots / état de la mémoire</td></tr>
+      <tr><td>-000001.vmdk (-delta)</td><td>disque « enfant » créé par un snapshot</td></tr>
+      <tr><td>vmware.log</td><td>journal de la VM (dossier de la VM)</td></tr>
+    </table></div>
+
+    <h3>Matériel virtuel</h3>
+    <ul>
+      <li><b>Version de matériel</b> : 20 (vSphere 8.0), 21 (8.0 U2). On peut la monter, on ne la rétrograde pas.</li>
+      <li>Contrôleurs : <b>PVSCSI</b> (paravirtualisé, performances), LSI Logic SAS, <b>NVMe</b> virtuel. Cartes réseau : <b>VMXNET3</b> (recommandée), E1000E.</li>
+      <li><b>UEFI / Secure Boot</b>, <b>vTPM</b> (Windows 11, BitLocker), <b>VBS</b> (sécurité basée sur la virtualisation).</li>
+      <li><b>VMware Tools</b> (ou open-vm-tools sous Linux) : pilotes, extinction propre, heartbeat, quiesce pour snapshots, statistiques.</li>
+      <li><b>Hot-add</b> CPU / RAM selon l'OS invité ; disques et cartes réseau à chaud.</li>
+      <li><b>DirectPath I/O</b> (passthrough PCI) et <b>SR-IOV</b> ; <b>vGPU</b> pour partager un GPU.</li>
+    </ul>
+
+    <h3>Snapshots</h3>
+    <ul>
+      <li>Capture l'état d'une VM (disque, et en option mémoire et quiesce) à un instant donné ; les écritures vont dans des disques delta.</li>
+      <li><b>Ce n'est pas une sauvegarde</b> : dépend des disques d'origine, dégrade les performances quand la chaîne s'allonge, consomme du stockage.</li>
+      <li><b>Supprimer</b> un snapshot fusionne les données ; <b>Supprimer tout</b> fusionne la chaîne ; <b>Revenir à</b> abandonne les changements. Message « consolidation requise » : tâche « Consolider ».</li>
+      <li>Limites : les disques en mode indépendant ne sont pas inclus, les RDM en mode physique et les disques multi-writer ne sont pas pris en charge.</li>
+      <li>Bonnes pratiques : 3 snapshots au plus par VM, durée de vie inférieure à 72 h.</li>
+    </ul>
+
+    <h3>Modèles, clones, personnalisation</h3>
+    <ul>
+      <li><b>Clone</b> : copie d'une VM, <b>modèle (template)</b> : VM figée servant à déployer ; <b>clone en modèle</b> ou conversion.</li>
+      <li><b>Spécification de personnalisation</b> : nom, SID/sysprep Windows, réseau, jonction au domaine au déploiement (Linux : script de personnalisation).</li>
+      <li><b>OVF / OVA</b> : format standard d'export/d'import (OVA = archive unique).</li>
+    </ul>
+
+    <h3>Gestion de la mémoire</h3>
+    <p>Ordre d'intervention face à la pénurie de RAM sur l'hôte : <b>partage de pages transparent (TPS, entre VM désactivé par défaut depuis la 6.0)</b> → <b>ballooning</b> (pilote <code>vmmemctl</code> de VMware Tools) → <b>compression</b> → <b>swap de l'hôte</b>.</p>
+    <ul>
+      <li>Réservation de mémoire : garantit la RAM physique et diminue le fichier <code>.vswp</code>.</li>
+      <li>Limite : plafonne l'usage physique ; une limite faible provoque du swap même si l'hôte est calme.</li>
+      <li><b>Shares</b> : poids relatif en cas de contention uniquement.</li>
+    </ul>
+
+    <h3>Gestion du CPU</h3>
+    <ul>
+      <li><b>Réservation</b> (MHz garantis), <b>limite</b>, <b>shares</b>.</li>
+      <li><b>CPU Ready (%RDY)</b> : temps où la VM attend un cœur physique. Plus de vCPU ne veut pas dire plus vite : trop de vCPU augmente le temps d'attente.</li>
+      <li><b>NUMA / vNUMA</b> : garder la taille de la VM compatible avec un nœud NUMA physique.</li>
+    </ul>
+
+    <h3>Chiffrement des VM</h3>
+    <ul>
+      <li>Politique de stockage « <b>VM Encryption Policy</b> » : chiffre les fichiers et disques de la VM, ainsi que les vMotion chiffrés.</li>
+      <li>Nécessite un <b>fournisseur de clés</b> : <b>Standard Key Provider</b> (KMS externe, protocole KMIP) ou <b>Native Key Provider</b> (intégré à vCenter, sans KMS externe).</li>
+      <li><b>vSphere Trust Authority</b> : cluster de confiance qui atteste des hôtes (avec TPM 2.0) avant de leur remettre les clés.</li>
+      <li>Rôle « Administrateur de chiffrement » : privilèges spécifiques, séparés de l'administrateur vSphere.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section" id="s7">
+  <div class="section-header"><span class="section-num">7</span><span class="section-title-text">Cycle de vie : vLCM, mises à jour, sauvegarde</span><span class="section-nb">Guide § 4 · 5 · 7</span></div>
+  <div class="section-body">
+    <h3>vSphere Lifecycle Manager (vLCM)</h3>
+    <p>Remplace Update Manager (VUM). Il met à jour <b>ESXi</b>, les <b>pilotes</b> et le <b>firmware</b>, et s'occupe de VMware Tools et du matériel virtuel des VM. Deux modèles :</p>
+    <div class="concept-grid">
+      <div class="concept-card"><h4>Basé sur une image (recommandé)</h4><ul>
+        <li>Une <b>image</b> décrit l'état désiré du cluster : image de base ESXi + <b>module du fournisseur</b> (Dell, HPE, Lenovo…) + <b>module firmware et pilotes</b> + <b>composants</b></li>
+        <li>vLCM vérifie la <b>conformité</b> de chaque hôte, puis <b>corrige</b> (remediate)</li>
+        <li>Contrôle de compatibilité matérielle (HCL) intégré</li>
+      </ul></div>
+      <div class="concept-card"><h4>Basé sur des lignes de base</h4><ul>
+        <li>Héritage de VUM : correctifs, mises à niveau, extensions</li>
+        <li>Plus simple mais déconseillé ; un cluster qui passe en images ne revient pas aux lignes de base</li>
+      </ul></div>
+    </div>
+    <ul>
+      <li>La correction met l'hôte en <b>mode maintenance</b>, vMotion vidé, applique l'image, redémarre, puis passe à l'hôte suivant.</li>
+      <li>Cluster vSAN : vLCM respecte la résilience (un hôte à la fois, évacuation des données selon le mode choisi).</li>
+      <li>Les hôtes d'un même cluster utilisent la <b>même image</b>.</li>
+    </ul>
+
+    <h3>Mise à niveau de vCenter</h3>
+    <ul>
+      <li>Le VCSA se met à niveau de manière <b>« blue-green »</b> : une nouvelle appliance est déployée, les données sont migrées, l'ancienne est arrêtée, en gardant IP et nom.</li>
+      <li><b>Mise à jour à temps d'arrêt réduit</b> (8.0) : service quasi continu pendant la mise à jour.</li>
+      <li><b>Update Planner</b> : vérifie l'interopérabilité et la compatibilité avant de mettre à niveau.</li>
+      <li>Ordre général d'une montée de version : <b>vCenter d'abord</b>, puis les hôtes ESXi, puis VMware Tools et matériel virtuel.</li>
+    </ul>
+
+    <h3>Mise à jour vs mise à niveau</h3>
+    <ul>
+      <li><b>Mise à jour (patch / Update)</b> : 8.0 U1 → U2 → U3 : changement mineur.</li>
+      <li><b>Mise à niveau (upgrade)</b> : 7.0 → 8.0 : changement majeur. Le chemin direct depuis 7.0 est le cas courant ; les versions plus anciennes demandent souvent une étape intermédiaire : toujours vérifier le chemin pris en charge.</li>
+      <li>Passer par la HCL et la matrice d'interopérabilité (Broadcom Compatibility Guide / Product Interoperability Matrix) avant toute mise à niveau.</li>
+    </ul>
+
+    <h3>Sauvegarde et restauration</h3>
+    <ul>
+      <li><b>vCenter</b> : sauvegarde fichier via VAMI (voir §1) ; snapshots de l'appliance déconseillés comme sauvegarde.</li>
+      <li><b>VM</b> : sauvegarde via VADP (vSphere Storage APIs for Data Protection) et <b>CBT</b> (Changed Block Tracking), par un outil tiers (Veeam, Commvault, Rubrik, HYCU…).</li>
+      <li><b>vSphere Replication</b> : réplication asynchrone de VM entre sites, RPO réglable (à partir de 5 minutes, jusqu'à 24 h) ; <b>SRM</b> (Site Recovery Manager) orchestre le plan de reprise.</li>
+      <li><b>Configuration ESXi</b> : <code>vim-cmd hostsvc/firmware/sync_config</code> puis <code>vim-cmd hostsvc/firmware/backup_config</code> (ou PowerCLI <code>Get-VMHostFirmware -BackupConfiguration</code>).</li>
+    </ul>
+
+    <h3>Profils d'hôte : opérations courantes</h3>
+    <ol>
+      <li>Extraire un profil depuis un hôte de référence.</li>
+      <li>L'attacher à un cluster ou à des hôtes.</li>
+      <li>Contrôler la <b>conformité</b> ; hôte en mode maintenance pour <b>corriger</b>.</li>
+      <li>Renseigner les valeurs propres à chaque hôte (adresse IP, nom) via le « fichier de personnalisation ».</li>
+    </ol>
+  </div>
+</div>
+
+<div class="section" id="s8">
+  <div class="section-header"><span class="section-num">8</span><span class="section-title-text">Sécurité et identité</span><span class="section-nb">Guide § 1 · 4 · 7</span></div>
+  <div class="section-body">
+    <h3>Authentification et autorisation</h3>
+    <ul>
+      <li><b>vCenter Single Sign-On</b> délivre des jetons SAML ; sources d'identité : <b>vsphere.local</b>, AD (LDAP / LDAPS), OpenLDAP, fédération d'identité.</li>
+      <li><b>Rôle</b> = ensemble de privilèges. Rôles par défaut : <b>Administrateur</b>, <b>Lecture seule</b>, <b>Aucun accès</b>, <b>Aucun accès au chiffrement</b>, plus des rôles « exemple » (opérateur de VM, etc.).</li>
+      <li><b>Autorisation</b> = utilisateur ou groupe + rôle + objet de l'inventaire. Option « <b>Propager aux enfants</b> ». Une autorisation posée directement sur un objet l'emporte sur une autorisation héritée.</li>
+      <li>Un utilisateur membre de plusieurs groupes cumule les privilèges, sauf « Aucun accès » qui prévaut.</li>
+      <li><b>Autorisations globales</b> : s'appliquent à tous les vCenter d'un domaine (ELM), au-dessus de l'inventaire.</li>
+      <li>Authentification multifacteur : fournisseur externe via la fédération (ADFS, Okta, Entra ID).</li>
+    </ul>
+
+    <h3>Durcissement de l'hôte ESXi</h3>
+    <div class="concept-grid">
+      <div class="concept-card"><h4>Mode verrouillage (Lockdown)</h4><ul>
+        <li><b>Normal</b> : seul vCenter (et DCUI pour les comptes d'exception) administre l'hôte ; Host Client et SSH refusés</li>
+        <li><b>Strict</b> : le service DCUI est arrêté en plus ; seul vCenter fonctionne</li>
+        <li><b>Utilisateurs d'exception</b> et liste d'accès DCUI</li>
+      </ul></div>
+      <div class="concept-card"><h4>Pare-feu ESXi</h4><ul>
+        <li>Pare-feu à base de règles par service (ensembles de règles)</li>
+        <li>Possibilité de limiter les adresses IP autorisées par service</li>
+        <li><code>esxcli network firewall ruleset list</code></li>
+      </ul></div>
+      <div class="concept-card"><h4>Autres mesures</h4><ul>
+        <li>Désactiver SSH et ESXi Shell sauf besoin (ou délai d'expiration)</li>
+        <li><b>Secure Boot</b>, TPM 2.0, <code>execInstalledOnly</code> ; attestation de l'hôte</li>
+        <li>NTP, syslog distant, certificats de confiance</li>
+      </ul></div>
+    </div>
+
+    <h3>Certificats</h3>
+    <ul>
+      <li>La <b>VMCA</b> (VMware Certificate Authority) émet les certificats des services vCenter et des hôtes.</li>
+      <li>Modes : certificat <b>géré par la VMCA</b> (défaut), <b>VMCA subordonnée</b> à votre PKI d'entreprise, ou certificats <b>personnalisés</b> signés par votre autorité.</li>
+      <li>Outils : vSphere Client (Administration &gt; Certificats) ; <code>certificate-manager</code> sur l'appliance ; renouvellement des certificats d'hôte depuis le client.</li>
+    </ul>
+
+    <h3>Sécurité des VM</h3>
+    <ul>
+      <li><b>Secure Boot UEFI</b>, <b>vTPM</b>, <b>VBS</b>, chiffrement des VM (voir §6), isolation réseau par VLAN/PVLAN, <b>microsegmentation</b> avec NSX (hors programme).</li>
+      <li>Désactiver les fonctions inutiles de VMware Tools (copier-coller, glisser-déposer) pour les VM sensibles.</li>
+      <li><b>Guides de durcissement (Security Configuration Guide)</b> : directives officielles pour ESXi, vCenter et VM.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section" id="s9">
+  <div class="section-header"><span class="section-num">9</span><span class="section-title-text">Supervision et performances</span><span class="section-nb">Guide § 5 · 7</span></div>
+  <div class="section-body">
+    <h3>Graphiques de performance de vCenter</h3>
+    <div class="cmdlet-table-wrap"><table class="cmdlet-table">
+      <tr><th>Période</th><th>Intervalle d'échantillon</th></tr>
+      <tr><td>Temps réel</td><td>20 secondes (dernière heure)</td></tr>
+      <tr><td>Dernier jour</td><td>5 minutes</td></tr>
+      <tr><td>Dernière semaine</td><td>30 minutes</td></tr>
+      <tr><td>Dernier mois</td><td>2 heures</td></tr>
+      <tr><td>Dernière année</td><td>1 jour</td></tr>
+    </table></div>
+    <ul>
+      <li>4 <b>niveaux de statistiques</b> (1 à 4) : plus le niveau est haut, plus il y a de compteurs et de stockage consommé. Le niveau 1 est le défaut.</li>
+      <li>Alarmes : <b>définition d'alarme</b> = déclencheur (événement ou condition) + <b>actions</b> (e-mail, SNMP, script) ; états vert / jaune / rouge ; réglées sur un objet et héritées.</li>
+      <li><b>Skyline Health</b> : contrôles de santé et recommandations intégrés à vCenter.</li>
+      <li>Surveillance avancée : <b>VCF Operations</b> (ex-vRealize / Aria Operations), <b>Aria Operations for Logs</b> (journaux).</li>
+    </ul>
+
+    <h3>esxtop : le réflexe à connaître</h3>
+    <div class="cmdlet-table-wrap"><table class="cmdlet-table">
+      <tr><th>Touche</th><th>Vue</th><th>Compteurs clés</th></tr>
+      <tr><td>c</td><td>CPU</td><td>%USED, <b>%RDY</b> (attente d'un CPU), %CSTP (co-arrêt), %MLMTD (limité)</td></tr>
+      <tr><td>m</td><td>Mémoire</td><td>MCTLSZ (ballooning), SWCUR (swap), ZIP (compression), State (high/soft/hard/low)</td></tr>
+      <tr><td>d</td><td>Disque (adaptateur)</td><td>DAVG (latence baie), KAVG (latence VMkernel), GAVG (vue de l'invité = DAVG + KAVG), QUED</td></tr>
+      <tr><td>u</td><td>Disque (périphérique)</td><td>idem par LUN</td></tr>
+      <tr><td>v</td><td>Disque (VM)</td><td>par VM</td></tr>
+      <tr><td>n</td><td>Réseau</td><td>%DRPTX / %DRPRX (paquets perdus)</td></tr>
+    </table></div>
+    <div class="info"><strong>Repères habituels (règles empiriques, à ajuster) :</strong> %RDY &gt; 5 % par vCPU = à surveiller, &gt; 10 % = problème ; KAVG &gt; 2 ms ou DAVG &gt; 20-25 ms = stockage ou file d'attente à examiner ; MCTLSZ &gt; 0 avec SWCUR &gt; 0 = hôte sous contrainte mémoire.</div>
+    <div class="code-block"><code># Capture en lot (batch) : 120 échantillons de 5 s pour analyse dans Excel/Perfmon
+esxtop -b -a -d 5 -n 120 &gt; /tmp/esxtop-capture.csv</code></div>
+
+    <h3>Diagnostic par symptôme</h3>
+    <div class="cmdlet-table-wrap"><table class="cmdlet-table">
+      <tr><th>Symptôme</th><th>Premier regard</th><th>Pistes</th></tr>
+      <tr><td>VM lente, CPU de la VM faible</td><td>%RDY, %CSTP</td><td>trop de vCPU, hôte saturé, limite CPU</td></tr>
+      <tr><td>VM lente, mémoire</td><td>Ballooning / swap invité vs hôte</td><td>limite mémoire, surengagement, pas de réservation</td></tr>
+      <tr><td>Latence disque élevée</td><td>DAVG vs KAVG</td><td>DAVG : baie ou SAN ; KAVG : file d'attente, SIOC, snapshots</td></tr>
+      <tr><td>Réseau instable</td><td>%DRPRX / %DRPTX, MTU, uplinks</td><td>MTU incohérente, politique de teaming, DNS</td></tr>
+      <tr><td>Snapshot oublié</td><td>Chaîne de delta, taille du datastore</td><td>Consolider, supprimer, surveiller l'alarme</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<div class="section" id="s10">
+  <div class="section-header"><span class="section-num">10</span><span class="section-title-text">Dépannage (section 6 du guide)</span><span class="section-nb">Guide § 6</span></div>
+  <div class="section-body">
+    <h3>Méthode en 5 questions</h3>
+    <ol>
+      <li><b>Quoi ?</b> Le symptôme précis (message d'erreur, VM, hôte, heure).</li>
+      <li><b>Portée ?</b> Une VM, un hôte, un cluster, tout vCenter ?</li>
+      <li><b>Quand ?</b> Qu'est-ce qui a changé juste avant ? (tâches, événements, mise à jour)</li>
+      <li><b>Où regarder ?</b> Tâches et événements dans vCenter, puis les journaux ci-dessous.</li>
+      <li><b>Test minimal :</b> reproduire avec <code>vmkping</code>, <code>esxcli</code>, un vMotion de test.</li>
+    </ol>
+
+    <h3>Où sont les journaux</h3>
+    <div class="cmdlet-table-wrap"><table class="cmdlet-table">
+      <tr><th>Fichier</th><th>Contenu</th></tr>
+      <tr><td>/var/log/vmkernel.log</td><td>noyau ESXi : stockage, réseau, pilotes, vMotion</td></tr>
+      <tr><td>/var/log/hostd.log</td><td>agent d'hôte : opérations sur VM, tâches, API</td></tr>
+      <tr><td>/var/log/vpxa.log</td><td>agent vCenter sur l'hôte : lien vCenter-hôte</td></tr>
+      <tr><td>/var/log/fdm.log</td><td>agent HA</td></tr>
+      <tr><td>/var/log/vobd.log, vmkwarning.log</td><td>événements et avertissements du noyau</td></tr>
+      <tr><td>/var/log/shell.log, auth.log</td><td>commandes du shell, connexions</td></tr>
+      <tr><td>&lt;dossier de la VM&gt;/vmware.log</td><td>journal de la VM (démarrage, snapshots, vMotion)</td></tr>
+      <tr><td>vCenter : /var/log/vmware/vpxd/vpxd.log</td><td>cœur de vCenter</td></tr>
+      <tr><td>vCenter : /var/log/vmware/sso/ ; /var/log/vmware/vmware-sps/</td><td>SSO ; service de politiques de stockage (SPBM)</td></tr>
+    </table></div>
+
+    <h3>Services : redémarrer sans tout perdre</h3>
+    <div class="code-block"><code># ESXi : redémarrage des agents de gestion (les VM ne sont pas touchées)
+/etc/init.d/hostd restart
+/etc/init.d/vpxa restart
+# ou, tout d'un coup
+services.sh restart
+
+# VCSA : état et redémarrage des services
+service-control --status --all
+service-control --stop vmware-vpxd
+service-control --start vmware-vpxd
+vmon-cli --list</code></div>
+    <div class="warn"><strong>Attention :</strong> <code>services.sh restart</code> redémarre aussi les agents réseau et peut interrompre brièvement la gestion, y compris vSAN et NSX. Préférer redémarrer <code>hostd</code> puis <code>vpxa</code> quand l'hôte apparaît « non répondant ».</div>
+
+    <h3>Lot de journaux (log bundle)</h3>
+    <ul>
+      <li><b>ESXi</b> : vSphere Client &gt; hôte &gt; « Exporter les journaux système », ou CLI <code>vm-support</code> (génère une archive .tgz).</li>
+      <li><b>vCenter</b> : vSphere Client &gt; Administration &gt; Déploiement &gt; Système &gt; « Journaux de support », ou VAMI &gt; « Support Bundle », ou <code>vc-support.sh</code> sur l'appliance.</li>
+      <li>Utilité : à joindre à un ticket Broadcom/éditeur de la baie ; contient configuration et traces (données sensibles possibles).</li>
+    </ul>
+
+    <h3>Scénarios fréquents</h3>
+    <details><summary>Un hôte apparaît « non répondant » dans vCenter</summary><p>Vérifier la connexion réseau de gestion (<code>vmkping</code> depuis l'hôte vers le vCenter, DNS, NTP), puis l'état de <code>hostd</code> et <code>vpxa</code>. Redémarrer <code>hostd</code> puis <code>vpxa</code>. Si l'hôte répond via le Host Client, c'est un problème de communication vCenter-hôte (certificat, DNS, pare-feu 443/902). En dernier recours : déconnecter puis reconnecter l'hôte (ne pas le supprimer de l'inventaire pour garder l'historique).</p></details>
+    <details><summary>Un vMotion échoue (souvent vers 14 % ou 21 %)</summary><p>Un échec très tôt (autour de 14 %) pointe souvent la communication VMkernel entre les deux hôtes : tester <code>vmkping -I vmk1 IP</code>, vérifier MTU, VLAN, pare-feu. D'autres seuils (21 %, 90 %) évoquent plutôt l'accès au stockage de destination, un fichier verrouillé ou un problème de performance. Ne pas se fier au pourcentage seul : lire <code>vmware.log</code> de la VM et <code>vmkernel.log</code> des deux hôtes.</p></details>
+    <details><summary>Un cluster ne peut plus mettre un hôte en maintenance</summary><p>Souvent un vCLS qui ne peut pas migrer, une VM avec un CD-ROM connecté à un ISO local, une règle DRS « doit » trop stricte ou une VM sans stockage partagé. Voir les tâches en échec, les règles DRS, les ISO attachés ; en dernier recours, <b>mode Retreat</b> des vCLS.</p></details>
+    <details><summary>Une VM est « orpheline » ou « inaccessible »</summary><p>Souvent le datastore a perdu la connexion (APD/PDL) ou le fichier <code>.vmx</code> est verrouillé. Contrôler le datastore (<code>esxcli storage core device list</code>), la file d'attente, puis redémarrer <code>hostd</code>. Une VM « orpheline » = présente dans l'inventaire vCenter mais plus sur l'hôte : la retirer de l'inventaire puis la réenregistrer depuis le datastore.</p></details>
+    <details><summary>« Impossible d'allumer la VM : fichier verrouillé »</summary><p>Un autre hôte ou processus tient le verrou. Trouver le propriétaire avec <code>vmkfstools -D /vmfs/volumes/ds/vm/vm-flat.vmdk</code> (champ « owner » = adresse MAC de l'hôte), puis arrêter le processus fautif ou redémarrer <code>hostd</code>.</p></details>
+    <details><summary>Datastore plein ou « consolidation requise »</summary><p>Rechercher les snapshots oubliés (delta volumineux), supprimer ou consolider ; vérifier <code>vdf -h</code> ; agrandir le LUN et étendre le datastore VMFS (<code>Increase datastore capacity</code>) ; migrer par Storage vMotion.</p></details>
+    <details><summary>L'installation du vCenter échoue en étape 2</summary><p>Quasi toujours DNS (direct/inverse), NTP ou résolution du nom de l'hôte cible. Corriger puis relancer l'étape 2 (ou redéployer). Journaux d'installation dans <code>/var/log/vmware/firstboot/</code> et le dossier temporaire de l'installeur.</p></details>
+    <details><summary>L'agent HA n'est pas configurable sur un hôte</summary><p>Vérifier le pare-feu (ports 8182 TCP/UDP pour HA), la résolution de noms, l'agent <code>fdm</code> (<code>/var/log/fdm.log</code>), l'horloge. « Reconfigurer pour vSphere HA » sur l'hôte.</p></details>
+    <details><summary>Latence réseau ou perte de paquets sur un VMkernel</summary><p><code>esxcli network ip interface list</code>, <code>vmkping -I vmkX -d -s 8972 IP</code> (test jumbo : 9000 − 28 octets d'en-têtes), état des uplinks (<code>esxcli network nic list</code>), cohérence MTU du vmk, du vSwitch et du switch physique.</p></details>
+  </div>
+</div>
+
+<div class="section" id="s11">
+  <div class="section-header"><span class="section-num">11</span><span class="section-title-text">Nouveautés de vSphere 8 (par rapport à 6.x / 7.x)</span><span class="section-nb">Guide § 1 · 2</span></div>
+  <div class="section-body">
+    <p>Tu connais vSphere 6/7 : voici ce qui a bougé, à vérifier dans les notes de version de ta mise à jour exacte (8.0, 8.0 U1, U2 ou U3).</p>
+    <div class="cmdlet-table-wrap"><table class="cmdlet-table">
+      <tr><th>Thème</th><th>Ce qui change</th></tr>
+      <tr><td>vSphere Lifecycle Manager</td><td>Remplace VUM ; les <b>images</b> deviennent la méthode de référence ; <b>Configuration Profiles</b> au niveau cluster (état désiré) ; mise à jour de vCenter à temps d'arrêt réduit</td></tr>
+      <tr><td>Stockage</td><td><b>vSAN ESA</b> (NVMe, sans groupes de disques) ; NVMe sur TCP / RDMA ; vVols toujours pris en charge ; USB / SD seuls comme disque de démarrage <b>dépréciés</b></td></tr>
+      <tr><td>Réseau et matériel</td><td><b>DPU</b> (Distributed Services Engine) ; vDS 8.0 ; matériel virtuel <b>20</b> puis <b>21</b> ; meilleures performances pour les GPU et périphériques</td></tr>
+      <tr><td>vMotion</td><td>Notifications d'application avant un vMotion ; meilleure gestion des « stun times » ; vMotion à fort volume de mémoire plus rapide</td></tr>
+      <tr><td>vCLS</td><td>Les VM de service existent depuis la 7.0 U1 ; en 8.x, elles sont mieux gérées (Retreat mode, placement sur datastores choisis)</td></tr>
+      <tr><td>Sécurité</td><td>Fournisseurs de clés natifs ; <b>Trust Authority</b> ; TLS 1.2 par défaut (1.0/1.1 désactivés) ; attestation avec TPM 2.0</td></tr>
+      <tr><td>Kubernetes</td><td><b>vSphere with Tanzu</b> / <b>vSphere IaaS control plane</b> : Superviseur, espaces de noms, clusters Tanzu Kubernetes</td></tr>
+      <tr><td>Interface et licences</td><td>vSphere Client en HTML5 uniquement ; <b>nouvelle politique de licences par abonnement</b> après le rachat par Broadcom</td></tr>
+    </table></div>
+    <h3>vSphere with Tanzu en bref</h3>
+    <ul>
+      <li><b>Superviseur</b> : cluster vSphere activé pour Kubernetes (3 VM de plan de contrôle). Il fait du cluster un hôte pour des <b>espaces de noms vSphere</b>.</li>
+      <li><b>Espace de noms vSphere</b> : unité de ressources et de droits pour une équipe (quotas CPU / RAM / stockage, politiques de stockage).</li>
+      <li><b>Cluster de charge de travail (TKG)</b> : cluster Kubernetes conforme CNCF déployé par le Superviseur pour les applications.</li>
+      <li>Prérequis : réseau (NSX ou vDS avec un répartiteur de charge comme NSX Advanced / HAProxy), stockage avec politique, licence adéquate.</li>
+    </ul>
+    <div class="info"><strong>Lien avec ta mission :</strong> conteneurisation côté VMware (Tanzu) et côté Proxmox (LXC, Kubernetes sur VM) : comprendre les deux te donne un vrai comparatif.</div>
+  </div>
+</div>
+
+<div class="section" id="s12">
+  <div class="section-header"><span class="section-num">12</span><span class="section-title-text">Vers vSphere 9 : ce qui change</span><span class="section-nb">Veille</span></div>
+  <div class="section-body">
+    <div class="warn"><strong>Important :</strong> l'examen que tu vises (2V0-21.23) est centré sur <b>vSphere 8</b> et il est classé « Legacy » chez Broadcom. L'examen actuel pour la génération 9 s'appelle <b>VCP-VVF Administrator (2V0-16.25)</b>. Ces éléments viennent de son guide officiel ; rien ci-dessous n'est testé à l'examen vSphere 8.</div>
+    <ul>
+      <li><b>Nom du produit</b> : l'hyperviseur est désigné « <b>ESX</b> » (sans le « i ») dans les documents 9.</li>
+      <li><b>Licences</b> : offres <b>VMware vSphere Foundation (VVF)</b> et <b>VMware Cloud Foundation (VCF)</b> ; ESXi/vCenter se vendent surtout dans ces ensembles.</li>
+      <li><b>Exploitation</b> : <b>VCF Operations</b> (anciennement Aria / vRealize Operations) et <b>VCF Operations for logs</b> font partie du périmètre d'administration.</li>
+      <li><b>Kubernetes</b> : « vSphere Supervisor » et <b>VKS</b> (vSphere Kubernetes Service) remplacent les noms Tanzu.</li>
+      <li><b>vSAN</b> : ESA et OSA restent au programme ; les politiques de stockage vSAN, l'efficacité d'espace et la résilience sont testées.</li>
+      <li><b>Gestion de cycle de vie</b> : vLCM confirmé comme la voie standard de mise à jour.</li>
+    </ul>
+    <h3>Ce que tu peux garder tel quel de 8 vers 9</h3>
+    <p>Les concepts : cluster, vMotion, DRS, HA, stockage par politiques, commutateurs distribués, rôles et permissions, snapshots, bibliothèques de contenu. Ce qui change surtout : les noms, l'outillage d'exploitation et le modèle de licence.</p>
+    <details><summary>Que dire à ton client qui hésite entre rester en 8 et passer en 9 ?</summary><p>Vérifier la <b>date de fin de support générale</b> de vSphere 8 chez Broadcom, la compatibilité matérielle (HCL) du parc, les outils tiers (sauvegarde, supervision) validés pour 9, et le coût de licence en abonnement. La montée de 8 vers 9 se prépare par vCenter d'abord, puis hôtes via vLCM.</p></details>
+  </div>
+</div>
+
+<div class="section" id="s13">
+  <div class="section-header"><span class="section-num">13</span><span class="section-title-text">Manipulations à refaire en labo</span><span class="section-nb">Pratique</span></div>
+  <div class="section-body">
+    <div class="info"><strong>Comment t'en servir :</strong> coche chaque manipulation une fois réussie (la case est mémorisée sur cet appareil). Fais-les <b>avec les commandes</b>, pas seulement à la souris : à l'examen on te demande le « pourquoi », au travail on te demande le « comment ».</div>
+
+    <h3>Environnement de labo possible</h3>
+    <div class="cmdlet-table-wrap"><table class="cmdlet-table">
+      <tr><th>Option</th><th>Avantage</th><th>Limites</th></tr>
+      <tr><td>ESXi imbriqué dans Proxmox</td><td>Tu travailles déjà Proxmox ; 2-3 ESXi + VCSA sur un même hôte</td><td>CPU en mode <code>host</code>, virtualisation imbriquée activée ; RAM importante</td></tr>
+      <tr><td>VMware Workstation / Fusion</td><td>Simple sur poste Windows/Mac</td><td>Offre et licence selon la politique actuelle de Broadcom, à vérifier</td></tr>
+      <tr><td>Labs en ligne officiels (Hands-on Labs)</td><td>Environnement prêt, sans installation</td><td>Disponibilité et catalogue à vérifier sur le portail Broadcom</td></tr>
+      <tr><td>Évaluation 60 jours</td><td>Toutes les fonctions sans clé</td><td>Compter 14 Go de RAM pour un VCSA « Tiny » + 8 Go par ESXi</td></tr>
+    </table></div>
+    <div class="tip"><strong>Budget RAM minimal conseillé :</strong> 2 ESXi (8 Go chacun) + VCSA Tiny (14 Go) + un serveur de stockage (NFS/iSCSI, 2 Go) = environ 32 Go de RAM libre.</div>
+
+    <h3>Lot 1 — Installation et prise en main</h3>
+    <ul class="lab-list">
+      <li><label><input type="checkbox" data-lab="L01"> Installer 2 hôtes ESXi 8, configurer IP, DNS, NTP, nom d'hôte via la DCUI</label></li>
+      <li><label><input type="checkbox" data-lab="L02"> Se connecter au Host Client, repérer les journaux et activer SSH temporairement</label></li>
+      <li><label><input type="checkbox" data-lab="L03"> Déployer le VCSA (2 étapes), vérifier DNS direct et inverse avant</label></li>
+      <li><label><input type="checkbox" data-lab="L04"> Créer datacenter + cluster, ajouter les 2 hôtes (Cluster Quickstart)</label></li>
+      <li><label><input type="checkbox" data-lab="L05"> Se connecter à VAMI (5480), lire l'état des services, planifier une sauvegarde fichier</label></li>
+    </ul>
+
+    <h3>Lot 2 — Stockage</h3>
+    <ul class="lab-list">
+      <li><label><input type="checkbox" data-lab="L06"> Monter un datastore NFS 4.1 et un datastore VMFS 6 sur LUN iSCSI</label></li>
+      <li><label><input type="checkbox" data-lab="L07"> Configurer l'initiateur iSCSI logiciel avec port binding et CHAP</label></li>
+      <li><label><input type="checkbox" data-lab="L08"> Changer la PSP en Round Robin d'un LUN avec <code>esxcli storage nmp</code></label></li>
+      <li><label><input type="checkbox" data-lab="L09"> Créer une politique de stockage et l'appliquer à une VM</label></li>
+      <li><label><input type="checkbox" data-lab="L10"> Étendre un datastore VMFS après agrandissement du LUN</label></li>
+      <li><label><input type="checkbox" data-lab="L11"> (Si RAM suffisante) Monter un cluster vSAN OSA à 3 nœuds imbriqués</label></li>
+    </ul>
+
+    <h3>Lot 3 — Réseau</h3>
+    <ul class="lab-list">
+      <li><label><input type="checkbox" data-lab="L12"> Créer un vSS avec 2 uplinks, 2 groupes de ports (VLAN) et un VMkernel</label></li>
+      <li><label><input type="checkbox" data-lab="L13"> Créer un vDS, migrer les uplinks et le VMkernel de management vers le vDS</label></li>
+      <li><label><input type="checkbox" data-lab="L14"> Régler le teaming (LBT sur vDS) et tester une coupure d'uplink</label></li>
+      <li><label><input type="checkbox" data-lab="L15"> Tester la MTU 9000 avec <code>vmkping -d -s 8972</code></label></li>
+      <li><label><input type="checkbox" data-lab="L16"> Configurer NIOC (partages) et lire le Health Check du vDS</label></li>
+    </ul>
+
+    <h3>Lot 4 — Cluster : vMotion, DRS, HA</h3>
+    <ul class="lab-list">
+      <li><label><input type="checkbox" data-lab="L17"> Activer vMotion sur un VMkernel, faire un vMotion à chaud d'une VM</label></li>
+      <li><label><input type="checkbox" data-lab="L18"> Faire un Storage vMotion en passant un disque de thick à thin</label></li>
+      <li><label><input type="checkbox" data-lab="L19"> Activer DRS, créer une règle d'anti-affinité et une règle VM-hôte « doit »</label></li>
+      <li><label><input type="checkbox" data-lab="L20"> Activer HA, régler l'admission control, simuler une panne d'hôte (éteindre l'ESXi imbriqué)</label></li>
+      <li><label><input type="checkbox" data-lab="L21"> Configurer FT sur une petite VM, tester le basculement</label></li>
+      <li><label><input type="checkbox" data-lab="L22"> Activer le mode Retreat des vCLS puis le désactiver</label></li>
+    </ul>
+
+    <h3>Lot 5 — VM, snapshots, modèles</h3>
+    <ul class="lab-list">
+      <li><label><input type="checkbox" data-lab="L23"> Créer une VM (UEFI, PVSCSI, VMXNET3), installer VMware Tools / open-vm-tools</label></li>
+      <li><label><input type="checkbox" data-lab="L24"> Prendre 3 snapshots, retourner à un, tout supprimer, observer les fichiers delta</label></li>
+      <li><label><input type="checkbox" data-lab="L25"> Convertir en modèle, créer une spécification de personnalisation, déployer une VM</label></li>
+      <li><label><input type="checkbox" data-lab="L26"> Créer une bibliothèque de contenu publiée et une bibliothèque abonnée</label></li>
+      <li><label><input type="checkbox" data-lab="L27"> Exporter une VM en OVA, la réimporter</label></li>
+    </ul>
+
+    <h3>Lot 6 — Sécurité et cycle de vie</h3>
+    <ul class="lab-list">
+      <li><label><input type="checkbox" data-lab="L28"> Ajouter une source d'identité AD (LDAPS) et affecter un rôle à un groupe</label></li>
+      <li><label><input type="checkbox" data-lab="L29"> Créer un rôle personnalisé « opérateur VM » et vérifier ses limites</label></li>
+      <li><label><input type="checkbox" data-lab="L30"> Activer le mode verrouillage normal, tester l'accès SSH/Host Client</label></li>
+      <li><label><input type="checkbox" data-lab="L31"> Créer un Native Key Provider et chiffrer une VM avec la politique dédiée</label></li>
+      <li><label><input type="checkbox" data-lab="L32"> Créer une image vLCM pour le cluster, vérifier la conformité, corriger</label></li>
+      <li><label><input type="checkbox" data-lab="L33"> Extraire un profil d'hôte et contrôler la conformité d'un second hôte</label></li>
+    </ul>
+
+    <h3>Lot 7 — Dépannage</h3>
+    <ul class="lab-list">
+      <li><label><input type="checkbox" data-lab="L34"> Provoquer une panne DNS et lire l'effet dans vCenter et dans <code>vpxd.log</code></label></li>
+      <li><label><input type="checkbox" data-lab="L35"> Redémarrer <code>hostd</code> et <code>vpxa</code>, observer l'hôte « non répondant » puis reconnecté</label></li>
+      <li><label><input type="checkbox" data-lab="L36"> Générer un lot de journaux ESXi (<code>vm-support</code>) et un lot de journaux vCenter</label></li>
+      <li><label><input type="checkbox" data-lab="L37"> Capturer <code>esxtop -b</code> et lire %RDY, DAVG, KAVG</label></li>
+      <li><label><input type="checkbox" data-lab="L38"> Oublier un snapshot volontairement, remplir le datastore, consolider</label></li>
+    </ul>
+    <div class="tip" id="labTally" style="margin-top:14px"></div>
+  </div>
+</div>
+
+<div class="section" id="s14">
+  <div class="section-header"><span class="section-num">14</span><span class="section-title-text">Récapitulatif des commandes d'administration</span><span class="section-nb">Référence</span></div>
+  <div class="section-body">
+    <h3>esxcli (sur l'hôte)</h3>
+    <div class="cmdlet-table-wrap"><table class="cmdlet-table">
+      <tr><th>Commande</th><th>Rôle</th></tr>
+      <tr><td>esxcli system version get</td><td>version et build d'ESXi</td></tr>
+      <tr><td>esxcli system maintenanceMode set --enable true</td><td>entrer en maintenance</td></tr>
+      <tr><td>esxcli system hostname get / set</td><td>nom d'hôte</td></tr>
+      <tr><td>esxcli hardware cpu global get</td><td>cœurs, threads, HT</td></tr>
+      <tr><td>esxcli vm process list</td><td>VM en cours d'exécution (World ID)</td></tr>
+      <tr><td>esxcli vm process kill --type=soft --world-id=ID</td><td>arrêter une VM figée (soft, hard, force)</td></tr>
+      <tr><td>esxcli network ip interface list</td><td>VMkernel</td></tr>
+      <tr><td>esxcli network ip interface ipv4 get</td><td>IP des VMkernel</td></tr>
+      <tr><td>esxcli network nic list</td><td>cartes physiques (vmnic), état du lien, vitesse</td></tr>
+      <tr><td>esxcli network vswitch standard list</td><td>vSwitch standard</td></tr>
+      <tr><td>esxcli network firewall ruleset list</td><td>règles de pare-feu</td></tr>
+      <tr><td>esxcli storage core device list</td><td>LUN et périphériques</td></tr>
+      <tr><td>esxcli storage core path list</td><td>chemins vers les LUN</td></tr>
+      <tr><td>esxcli storage nmp device list</td><td>SATP, PSP par périphérique</td></tr>
+      <tr><td>esxcli storage nmp psp roundrobin deviceconfig set --type=iops --iops=1 --device=ID</td><td>réglage Round Robin</td></tr>
+      <tr><td>esxcli storage core adapter rescan --all</td><td>rescanner les HBA</td></tr>
+      <tr><td>esxcli storage filesystem list</td><td>datastores montés</td></tr>
+      <tr><td>esxcli storage vmfs snapshot list</td><td>volumes VMFS détectés comme copies</td></tr>
+      <tr><td>esxcli storage core device vaai status get</td><td>état VAAI</td></tr>
+      <tr><td>esxcli iscsi adapter list ; esxcli iscsi networkportal list</td><td>adaptateurs iSCSI et liaisons</td></tr>
+      <tr><td>esxcli software vib list</td><td>paquets (VIB) installés</td></tr>
+      <tr><td>esxcli software profile get</td><td>profil d'image installé</td></tr>
+      <tr><td>esxcli software vib install -d depot.zip</td><td>installer depuis un dépôt hors ligne</td></tr>
+      <tr><td>esxcli system syslog config get</td><td>configuration syslog</td></tr>
+      <tr><td>esxcli system settings advanced list -o /Net/TcpipHeapSize</td><td>lire un paramètre avancé</td></tr>
+    </table></div>
+
+    <h3>vim-cmd, vmkfstools, esxtop et autres</h3>
+    <div class="cmdlet-table-wrap"><table class="cmdlet-table">
+      <tr><th>Commande</th><th>Rôle</th></tr>
+      <tr><td>vim-cmd vmsvc/getallvms</td><td>VM enregistrées (avec VMID)</td></tr>
+      <tr><td>vim-cmd vmsvc/power.getstate ID</td><td>état d'alimentation</td></tr>
+      <tr><td>vim-cmd vmsvc/power.on | power.off | power.shutdown ID</td><td>allumer / éteindre brutalement / arrêt propre</td></tr>
+      <tr><td>vim-cmd vmsvc/reload ID</td><td>recharger la configuration d'une VM</td></tr>
+      <tr><td>vim-cmd solo/registervm /vmfs/volumes/ds/vm/vm.vmx</td><td>enregistrer une VM dans l'inventaire de l'hôte</td></tr>
+      <tr><td>vim-cmd hostsvc/maintenance_mode_enter | exit</td><td>maintenance, version vim-cmd</td></tr>
+      <tr><td>vmkfstools -i source.vmdk -d thin dest.vmdk</td><td>cloner / convertir un disque</td></tr>
+      <tr><td>vmkfstools -X 100G disque.vmdk</td><td>étendre un disque</td></tr>
+      <tr><td>vmkfstools -D fichier</td><td>verrous (propriétaire)</td></tr>
+      <tr><td>vmkping -I vmk1 -d -s 8972 IP</td><td>test jumbo frames</td></tr>
+      <tr><td>vdf -h / df -h</td><td>espace des datastores / systèmes de fichiers</td></tr>
+      <tr><td>esxtop ; esxtop -b -a -d 5 -n 120</td><td>mesure interactive ; capture en lot</td></tr>
+      <tr><td>vm-support</td><td>lot de journaux ESXi</td></tr>
+      <tr><td>services.sh restart ; /etc/init.d/hostd restart</td><td>redémarrer les agents de gestion</td></tr>
+      <tr><td>cat /var/log/vmkernel.log | tail -200</td><td>lecture rapide d'un journal</td></tr>
+    </table></div>
+
+    <h3>Sur l'appliance vCenter (shell)</h3>
+    <div class="cmdlet-table-wrap"><table class="cmdlet-table">
+      <tr><th>Commande</th><th>Rôle</th></tr>
+      <tr><td>service-control --status --all</td><td>état de tous les services</td></tr>
+      <tr><td>service-control --start | --stop | --restart vmware-vpxd</td><td>gérer un service</td></tr>
+      <tr><td>vmon-cli --list</td><td>services supervisés par vmon</td></tr>
+      <tr><td>df -h</td><td>vérifier les partitions de l'appliance (journaux, base de données)</td></tr>
+      <tr><td>certificate-manager</td><td>assistant de gestion des certificats</td></tr>
+      <tr><td>vc-support.sh</td><td>lot de journaux vCenter</td></tr>
+      <tr><td>tail -f /var/log/vmware/vpxd/vpxd.log</td><td>suivre le journal principal</td></tr>
+    </table></div>
+
+    <h3>PowerCLI (PowerShell) — ton avantage</h3>
+    <p>PowerCLI est un module PowerShell : tes réflexes de la formation AZ-040 (pipeline, <code>Get-Help</code>, objets) s'appliquent directement.</p>
+    <div class="code-block"><code>Install-Module VMware.PowerCLI -Scope CurrentUser
+Set-PowerCLIConfiguration -InvalidCertificateAction Ignore -Scope User   # labo uniquement
+Connect-VIServer -Server vcenter.lab.local
+
+Get-VMHost | Select Name, ConnectionState, Version, NumCpu, MemoryTotalGB
+Get-Cluster | Select Name, HAEnabled, DrsEnabled, DrsAutomationLevel
+Get-VM | Where-Object PowerState -eq PoweredOn | Select Name, NumCpu, MemoryGB, VMHost
+
+# Maintenance d'un hôte, puis retour
+Set-VMHost -VMHost esx01.lab.local -State Maintenance -Evacuate
+Set-VMHost -VMHost esx01.lab.local -State Connected
+
+# vMotion et Storage vMotion
+Move-VM -VM web01 -Destination (Get-VMHost esx02.lab.local)
+Move-VM -VM web01 -Datastore (Get-Datastore DS-02) -DiskStorageFormat Thin
+
+# Snapshots : lister les plus anciens
+Get-VM | Get-Snapshot | Sort Created | Select VM, Name, Created, SizeGB
+
+# Règle d'anti-affinité
+New-DrsRule -Cluster (Get-Cluster Prod) -Name "separer-web" -KeepTogether $false -VM (Get-VM web01, web02)
+
+# Dernières erreurs
+Get-VIEvent -MaxSamples 200 | Where-Object FullFormattedMessage -match "error|fail" | Select CreatedTime, FullFormattedMessage
+
+# Accès à esxcli depuis PowerCLI
+$esxcli = Get-EsxCli -VMHost esx01.lab.local -V2
+$esxcli.storage.core.device.list.Invoke()</code></div>
+  </div>
+</div>
+
+<div class="section" id="s15">
+  <div class="section-header"><span class="section-num">15</span><span class="section-title-text">Reprendre la main : tips et correspondances</span><span class="section-nb">Pratique</span></div>
+  <div class="section-body">
+    <h3>Correspondances : ce que tu connais déjà</h3>
+    <div class="cmdlet-table-wrap"><table class="cmdlet-table">
+      <tr><th>vSphere 8</th><th>Hyper-V / Windows</th><th>Proxmox VE</th></tr>
+      <tr><td>vCenter</td><td>SCVMM / Failover Cluster Manager</td><td>Cluster Proxmox (pmxcfs), Datacenter Manager</td></tr>
+      <tr><td>vMotion</td><td>Live Migration</td><td>Migration à chaud</td></tr>
+      <tr><td>Storage vMotion</td><td>Storage Migration</td><td>Déplacement de disque à chaud</td></tr>
+      <tr><td>HA</td><td>Cluster de basculement</td><td>HA manager</td></tr>
+      <tr><td>DRS</td><td>Dynamic Optimization (SCVMM)</td><td>pas d'équilibrage de charge automatique natif (règles d'affinité HA seulement)</td></tr>
+      <tr><td>VMFS</td><td>CSV (Cluster Shared Volumes)</td><td>LVM-thin, ZFS, Ceph, NFS</td></tr>
+      <tr><td>vSAN</td><td>Storage Spaces Direct</td><td>Ceph</td></tr>
+      <tr><td>vDS / port group</td><td>vSwitch externe / SET</td><td>Linux bridge, Open vSwitch, SDN</td></tr>
+      <tr><td>Snapshot</td><td>Point de contrôle</td><td>Snapshot</td></tr>
+      <tr><td>VMware Tools</td><td>Services d'intégration</td><td>QEMU guest agent</td></tr>
+      <tr><td>vSphere Replication</td><td>Hyper-V Replica</td><td>Réplication Proxmox (ZFS)</td></tr>
+      <tr><td>VMDK</td><td>VHDX</td><td>qcow2 / raw / disques zvol</td></tr>
+    </table></div>
+
+    <h3>Réflexes à rebâtir en priorité</h3>
+    <ol>
+      <li><b>Tâches et événements</b> : avant d'aller chercher dans les journaux, regarde ce que vCenter a déjà noté et à quelle heure.</li>
+      <li><b>DNS et NTP d'abord</b> : une grosse part des pannes de vCenter vient d'un nom qui ne se résout plus ou d'une heure fausse.</li>
+      <li><b>Un changement à la fois</b> sur le réseau de gestion ; garde toujours un accès console (DCUI, iDRAC, iLO).</li>
+      <li><b>Maintenance propre</b> : mode maintenance, évacuation, mise à jour via vLCM, retour en service, vérification.</li>
+      <li><b>Compatibilité avant action</b> : HCL (Broadcom Compatibility Guide) et matrice d'interopérabilité avant toute mise à jour.</li>
+      <li><b>Snapshots courts</b> : jamais comme sauvegarde, suppression après chaque intervention.</li>
+      <li><b>Automatise</b> les constats répétitifs (PowerCLI) au lieu de cliquer.</li>
+    </ol>
+
+    <h3>Plan de reprise sur 7 jours (quelques heures par jour)</h3>
+    <div class="cmdlet-table-wrap"><table class="cmdlet-table">
+      <tr><th>Jour</th><th>Fiche</th><th>Labo</th><th>Quiz</th></tr>
+      <tr><td>1</td><td>§ 1, 2</td><td>Lot 1</td><td>Jour 1</td></tr>
+      <tr><td>2</td><td>§ 3</td><td>Lot 2</td><td>Jour 2</td></tr>
+      <tr><td>3</td><td>§ 4</td><td>Lot 3</td><td>Jour 3</td></tr>
+      <tr><td>4</td><td>§ 5</td><td>Lot 4</td><td>Jour 4</td></tr>
+      <tr><td>5</td><td>§ 6</td><td>Lot 5</td><td>Jour 5</td></tr>
+      <tr><td>6</td><td>§ 7, 8, 9</td><td>Lot 6</td><td>Jour 6</td></tr>
+      <tr><td>7</td><td>§ 10, 11, 12</td><td>Lot 7</td><td>Jour 7 + examen blanc</td></tr>
+    </table></div>
+
+    <h3>Le jour de l'examen</h3>
+    <ul>
+      <li>70 questions en 135 minutes : environ <b>1 min 55 par question</b> ; garde 15 minutes pour relire les questions marquées.</li>
+      <li>Lis les <b>dernières lignes de l'énoncé</b> : « choisir deux réponses » change tout.</li>
+      <li>Élimine d'abord les réponses qui contredisent un fait sûr (ex. : un snapshot n'est pas une sauvegarde).</li>
+      <li>Dans un scénario, cherche le <b>mot qui décide</b> : « sans interruption » (vMotion / FT), « redémarrage automatique » (HA), « équilibrage » (DRS), « moindre effort » (fonction native).</li>
+      <li>Examen en anglais, surveillé (Pearson VUE) : apprends les termes anglais (<i>Distributed Switch, Host Profile, Resource Pool, Admission Control</i>).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section" id="s16">
+  <div class="section-header"><span class="section-num">⚠</span><span class="section-title-text">Pièges d'examen et chiffres à retenir</span><span class="section-nb">Aide-mémoire</span></div>
+  <div class="section-body">
+    <div class="concept-grid">
+      <div class="concept-card warn"><h4>Pièges classiques</h4><ul>
+        <li>HA redémarre ; FT ne coupe jamais</li>
+        <li>vCenter HA ≠ vSphere HA</li>
+        <li>« doit » (must) ≠ « devrait » (should) pour les règles VM-hôte</li>
+        <li>Snapshot ≠ sauvegarde</li>
+        <li>Standard Key Provider (KMS externe) ≠ Native Key Provider (intégré)</li>
+        <li>Shares : uniquement en cas de contention</li>
+        <li>vSS : EtherChannel statique ; LACP : vDS</li>
+        <li>LBT : vDS uniquement</li>
+      </ul></div>
+      <div class="concept-card"><h4>Chiffres</h4><ul>
+        <li>vMotion : TCP 8000 ; VAMI : 5480 ; vCenter : 443</li>
+        <li>vCLS : jusqu'à 3 VM par cluster</li>
+        <li>Datastores de heartbeat HA : 2 par défaut</li>
+        <li>Seuil DRS : 1-5, défaut 3</li>
+        <li>Storage DRS : 80 % d'espace, 15 ms de latence</li>
+        <li>VMFS 6 : datastore 64 To, VMDK 62 To</li>
+        <li>vSAN : 3 hôtes minimum (FTT=1, RAID-1)</li>
+        <li>Évaluation : 60 jours</li>
+        <li>Examen : 70 q · 135 min · score 300</li>
+      </ul></div>
+      <div class="concept-card"><h4>Ordres de grandeur dans une mise à jour</h4><ul>
+        <li>vCenter avant ESXi</li>
+        <li>ESXi avant VMware Tools</li>
+        <li>VMware Tools avant matériel virtuel</li>
+        <li>Sauvegarde avant tout</li>
+      </ul></div>
+    </div>
+    <h3>Sources de référence</h3>
+    <ul>
+      <li><a href="https://docs.broadcom.com/docs/vmw-vcp-dcv-8-exam-guide" target="_blank" rel="noopener">Guide officiel de l'examen vSphere 8.x Professional (2V0-21.23)</a></li>
+      <li><a href="https://www.broadcom.com/support/education/vmware/certification/vcp-dcv" target="_blank" rel="noopener">Page de la certification VCP-DCV</a></li>
+      <li><a href="https://docs.broadcom.com/doc/vmw-certification-paths" target="_blank" rel="noopener">Parcours de certification Broadcom</a></li>
+      <li><a href="https://techdocs.broadcom.com" target="_blank" rel="noopener">Documentation technique Broadcom (vSphere 8)</a></li>
+    </ul>
+  </div>
+</div>
+
+
+  <footer style="border-top:1px solid var(--line);padding-top:20px;font-size:.8rem;color:var(--muted)">
+    Fiche de révision vSphere 8 · Basée sur le guide officiel de l'examen 2V0-21.23 et la documentation Broadcom ·
+    VMware, vSphere, ESXi et vCenter sont des marques de Broadcom Inc. Ce site n'est pas affilié à Broadcom.
+  </footer>
+
+</div>
+<script>
+(function(){
+  const btn=document.getElementById("themeToggle"),root=document.documentElement;
+  let theme="auto";
+  try{theme=localStorage.getItem("vsphere8-theme")||"auto";}catch(e){}
+  function apply(t){
+    if(t==="dark"){root.setAttribute("data-theme","dark");btn.textContent="☀️";}
+    else if(t==="light"){root.setAttribute("data-theme","light");btn.textContent="🌙";}
+    else{root.removeAttribute("data-theme");btn.textContent="🌙";}
+  }
+  apply(theme);
+  btn.addEventListener("click",function(){
+    theme=theme==="auto"||theme==="light"?"dark":"light";
+    try{localStorage.setItem("vsphere8-theme",theme);}catch(e){}
+    apply(theme);
+  });
+  // Cases des manipulations de labo (mémorisées sur cet appareil)
+  const KEY="certifs.vsphere8.labs";
+  let st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){st={};}
+  const boxes=[].slice.call(document.querySelectorAll("input[data-lab]"));
+  function tally(){
+    const n=boxes.filter(b=>b.checked).length;
+    const el=document.getElementById("labTally");
+    if(el)el.innerHTML="<strong>Manipulations réussies :</strong> "+n+" / "+boxes.length;
+    boxes.forEach(b=>b.closest("li").classList.toggle("done",b.checked));
+  }
+  boxes.forEach(b=>{
+    b.checked=!!st[b.dataset.lab];
+    b.addEventListener("change",function(){
+      st[b.dataset.lab]=b.checked?1:0;
+      try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}
+      tally();
+    });
+  });
+  tally();
+})();
+</script>
+</body>
+</html>
