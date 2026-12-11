@@ -528,7 +528,7 @@ reboot</code></div>
     <ul>
       <li>Une VM secondaire identique tourne en parallèle sur un autre hôte, synchronisée par des points de contrôle rapides (Fast Checkpointing). Si l'hôte principal tombe, le secondaire prend le relais <b>sans perte ni coupure</b>.</li>
       <li>Prérequis : réseau FT dédié (10 Gb/s conseillé), disques <b>thick eager zeroed</b> (convertis automatiquement), HA activé sur le cluster.</li>
-      <li>Limites (par hôte) : 4 VM FT et 8 vCPU FT ; jusqu'à 8 vCPU par VM FT. À vérifier dans les « Configuration Maximums » de votre version.</li>
+      <li>Limites par hôte : par défaut 4 VM FT et 8 vCPU FT au total (valeurs réglables dans les options avancées du cluster). Par VM FT : 2 vCPU avec les éditions Standard et Enterprise, 8 vCPU avec Enterprise Plus (documentation vSphere 8).</li>
       <li>La FT ne protège <b>pas</b> contre une panne logicielle de l'OS invité : l'erreur est répliquée sur le secondaire.</li>
     </ul>
 
