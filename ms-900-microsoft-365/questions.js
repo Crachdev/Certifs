@@ -1,6 +1,7 @@
 window.QKEY = "ms-900";
 
 window.QUIZ_META = {
+  cartes: "cartes.html",
   title: "Microsoft 365 Fundamentals",
   code: "MS-900",
   fiche: "fiche.html",
@@ -16,7 +17,7 @@ window.QUIZ_META = {
 };
 
 window.QUIZ_PLAN = [
-  {d:1, theme:"Applications M365 & Copilot", time:"≈ 1 h lecture + 1 h quiz",
+  {d:1,cartes:[{"id": "format", "t": "Format et domaines"}, {"id": "apps", "t": "Applications Microsoft 365"}, {"id": "collab", "t": "Outils de collaboration"}, {"id": "viva", "t": "Famille Viva"}, {"id": "copilot", "t": "Microsoft 365 Copilot"}], theme:"Applications M365 & Copilot", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s1",titre:"📋 L'examen MS-900"},
      {id:"s2",titre:"📱 Applications M365 & Copilot"}
@@ -28,7 +29,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Différencier les apps M365 : Word, Excel, Teams, Planner, Viva","Microsoft 365 Copilot : prérequis de licence","Teams vs Yammer vs Viva Engage : cas d'usage","Microsoft 365 Apps for Business vs Enterprise"]},
 
-  {d:2, theme:"SharePoint Online & Exchange Online", time:"≈ 1 h lecture + 1 h quiz",
+  {d:2,cartes:[{"id": "sharepoint", "t": "SharePoint et OneDrive"}, {"id": "exchange", "t": "Exchange Online"}], theme:"SharePoint Online & Exchange Online", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s3",titre:"🗂️ SharePoint Online & OneDrive for Business"},
      {id:"s4",titre:"📧 Exchange Online"}
@@ -40,7 +41,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["OneDrive for Business vs SharePoint : personnel vs équipe","Permissions SharePoint : site → liste → élément","Exchange Online Plans : Plan 1 vs Plan 2","Boîtes aux lettres partagées vs groupes M365 vs listes de distribution"]},
 
-  {d:3, theme:"Sécurité — Defender & Purview", time:"≈ 1 h lecture + 1 h quiz",
+  {d:3,cartes:[{"id": "defender", "t": "Defender for Office 365"}, {"id": "purview", "t": "Microsoft Purview"}], theme:"Sécurité — Defender & Purview", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s5",titre:"🛡️ Microsoft Defender for Office 365"},
      {id:"s6",titre:"📋 Microsoft Purview"}
@@ -52,7 +53,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Defender for Office 365 Plan 1 vs Plan 2 : fonctionnalités","Safe Links vs Safe Attachments : comment ils protègent","Sensitivity Labels : classer et protéger les données","DLP : empêcher la fuite de données sensibles","Compliance Score vs Secure Score"]},
 
-  {d:4, theme:"Identité & Accès — Entra ID", time:"≈ 1 h lecture + 1 h quiz",
+  {d:4,cartes:[{"id": "entra", "t": "Entra ID, MFA et PIM"}, {"id": "methodes", "t": "Méthodes d'authentification"}], theme:"Identité & Accès — Entra ID", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s7",titre:"🔐 Microsoft Entra ID, MFA & PIM"}
    ],
@@ -63,7 +64,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Entra ID = Azure Active Directory (nouveau nom)","MFA : SMS vs Authenticator App vs clé hardware","Conditional Access : accès conditionnel par contexte","PIM : Just-In-Time pour les rôles privilegiés","SSO : une seule authentification pour toutes les apps"]},
 
-  {d:5, theme:"Gestion des appareils — Intune & Autopilot", time:"≈ 1 h lecture + 1 h quiz",
+  {d:5,cartes:[{"id": "intune", "t": "Intune : MDM ou MAM"}, {"id": "autopilot", "t": "Windows Autopilot"}], theme:"Gestion des appareils — Intune & Autopilot", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s8",titre:"📱 Microsoft Intune & Windows Autopilot"}
    ],
@@ -74,7 +75,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["MDM (Mobile Device Management) vs MAM (Mobile App Management)","Intune : gérer appareils Windows, iOS, Android, macOS","Windows Autopilot : déploiement sans intervention IT","BYOD : gérer les apps sans contrôler l'appareil (MAM)"]},
 
-  {d:6, theme:"Licences, Administration & Services Cloud", time:"≈ 1 h lecture + 1 h quiz",
+  {d:6,cartes:[{"id": "licences", "t": "Choisir sa licence"}, {"id": "admin", "t": "Centre d'administration"}, {"id": "power", "t": "Power Platform"}], theme:"Licences, Administration & Services Cloud", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s9",titre:"💰 Licences & Administration M365"},
      {id:"s10",titre:"☁️ Services et infrastructure cloud M365"}
@@ -86,7 +87,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["M365 Business Basic vs Standard vs Premium : limites","Licences par utilisateur vs per-device","Centre d'administration : rôles d'admin et délégation","SLA Microsoft 365 : 99,9% disponibilité garantie"]},
 
-  {d:7, theme:"Révision générale & Pièges examen", time:"≈ 2 h révision + 1 h quiz",
+  {d:7,cartes:[{"id": "paires", "t": "Paires piégeuses"}, {"id": "format", "t": "Format et domaines"}, {"id": "licences", "t": "Choisir sa licence"}], theme:"Révision générale & Pièges examen", time:"≈ 2 h révision + 1 h quiz",
    sections:[
      {id:"s10",titre:"⚠️ Récapitulatif & Pièges examen MS-900"}
    ],

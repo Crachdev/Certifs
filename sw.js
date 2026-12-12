@@ -4,7 +4,7 @@
  * Permet l'installation PWA + notifications push (Feature 12).
  */
 
-const CACHE_NAME = 'certifs-v127';
+const CACHE_NAME = 'certifs-v128';
 // Contenu synchronisé hors ligne : jamais purgé lors d'une mise à jour
 const CONTENT_CACHE = 'certifs-content';
 
@@ -94,6 +94,7 @@ const PRECACHE = [
   "/Certifs/ms-900-microsoft-365/index.html",
   "/Certifs/ms-900-microsoft-365/questions.js",
   "/Certifs/ms-900-microsoft-365/fiche.html",
+  "/Certifs/ms-900-microsoft-365/cartes.html",
   // SC-900
   "/Certifs/sc-900-security-compliance-identity/index.html",
   "/Certifs/sc-900-security-compliance-identity/questions.js",
