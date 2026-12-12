@@ -1,6 +1,7 @@
 window.QKEY = "ai-901";
 
 window.QUIZ_META = {
+  cartes: "cartes.html",
   title: "Azure AI Fundamentals",
   code: "AI-901",
   fiche: "fiche.html",
@@ -16,7 +17,7 @@ window.QUIZ_META = {
 };
 
 window.QUIZ_PLAN = [
-  {d:1, theme:"Fondamentaux IA & IA Responsable", time:"≈ 1 h lecture + 1 h quiz",
+  {d:1,cartes:[{"id": "format", "t": "Ce qui change par rapport à AI-900"}, {"id": "principes", "t": "Les 6 principes de l'IA responsable"}, {"id": "outils_resp", "t": "Outils d'IA responsable"}, {"id": "charges", "t": "Les charges de travail IA"}], theme:"Fondamentaux IA & IA Responsable", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s1",titre:"⚖️ IA Responsable — 6 principes Microsoft"},
      {id:"s3",titre:"🤖 Charges de travail IA (types d'IA)"}
@@ -28,7 +29,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Mémoriser les 6 principes IA responsable et leurs définitions","Distinguer vision, NLP, génératif et agentique","Identifier la bonne charge de travail selon le scénario"]},
 
-  {d:2, theme:"Modèles IA & Azure AI Foundry", time:"≈ 1 h lecture + 1 h quiz",
+  {d:2,cartes:[{"id": "modeles", "t": "Modèles génératifs"}, {"id": "parametres", "t": "Paramètres de déploiement"}, {"id": "portail", "t": "Le portail Foundry"}, {"id": "hierarchie", "t": "Hub et Projet"}], theme:"Modèles IA & Azure AI Foundry", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s2",titre:"🧠 Modèles IA — Composants & configurations"},
      {id:"s4",titre:"🏭 Microsoft Foundry — Le portail"}
@@ -40,7 +41,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Foundry Hub vs Project : hiérarchie et usage","Catalogue de modèles : choisir selon le cas d'usage","Paramètres temperature et top-p : effet sur la génération","Déploiement Managed Compute vs Serverless"]},
 
-  {d:3, theme:"Applications génératifs & Agents", time:"≈ 1 h lecture + 1 h 15 quiz",
+  {d:3,cartes:[{"id": "deployer", "t": "Déployer et écrire des prompts"}, {"id": "agents", "t": "Créer un agent"}, {"id": "sdk", "t": "SDK Foundry en Python"}], theme:"Applications génératifs & Agents", time:"≈ 1 h lecture + 1 h 15 quiz",
    sections:[
      {id:"s5",titre:"🤖 Apps & agents génératifs avec Foundry"},
      {id:"s6",titre:"💻 SDK Foundry — Applications Python légères"}
@@ -52,7 +53,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["RAG vs Fine-tuning : quand utiliser chacun","Structure d'un agent : tools, memory, planning","Prompt système vs prompt utilisateur","SDK Python : ChatCompletionsClient vs AgentsClient"]},
 
-  {d:4, theme:"Texte, Parole & Vision", time:"≈ 1 h lecture + 1 h quiz",
+  {d:4,cartes:[{"id": "langage", "t": "Azure AI Language"}, {"id": "speech", "t": "Azure AI Speech"}, {"id": "vision", "t": "Vision et génération d'images"}], theme:"Texte, Parole & Vision", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s7",titre:"📝 Texte & parole avec Foundry"},
      {id:"s8",titre:"👁️ Vision par ordinateur & génération d'images"}
@@ -64,7 +65,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Speech-to-Text vs Text-to-Speech : sens de la conversion","Analyse de sentiments vs extraction d'entités nommées","Image Analysis vs Custom Vision vs Face API","DALL-E / image generation dans Foundry"]},
 
-  {d:5, theme:"Extraction d'informations & Content Understanding", time:"≈ 1 h lecture + 1 h quiz",
+  {d:5,cartes:[{"id": "contentu", "t": "Content Understanding"}], theme:"Extraction d'informations & Content Understanding", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s9",titre:"📄 Extraction d'informations — Content Understanding"},
      {id:"s10",titre:"✍️ Prompt Engineering"}
@@ -76,7 +77,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Document Intelligence vs Content Understanding : différences","Modèles prédéfinis vs modèles personnalisés","Techniques de prompting : zero-shot, few-shot, chain-of-thought","Grounding : ancrer les réponses dans des données réelles"]},
 
-  {d:6, theme:"RAG, Recherche vectorielle & Sécurité IA", time:"≈ 1 h lecture + 1 h quiz",
+  {d:6,cartes:[{"id": "ragc", "t": "RAG et recherche vectorielle"}, {"id": "prompt", "t": "Prompt engineering"}, {"id": "outils_resp", "t": "Outils d'IA responsable"}], theme:"RAG, Recherche vectorielle & Sécurité IA", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s11",titre:"🔍 RAG & Recherche vectorielle"}
    ],
@@ -87,7 +88,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["RAG : Retrieval → Augmentation → Generation","Embeddings : représentation vectorielle du texte","Azure AI Search : semantic ranking, vector search","Content Safety : modération de contenu généré par IA"]},
 
-  {d:7, theme:"Révision générale & Pièges examen", time:"≈ 2 h révision + 1 h quiz",
+  {d:7,cartes:[{"id": "paires", "t": "Paires piégeuses"}, {"id": "format", "t": "Ce qui change par rapport à AI-900"}, {"id": "principes", "t": "Les 6 principes de l'IA responsable"}], theme:"Révision générale & Pièges examen", time:"≈ 2 h révision + 1 h quiz",
    sections:[
      {id:"s12",titre:"⚠️ Pièges fréquents & mémos examen"}
    ],
