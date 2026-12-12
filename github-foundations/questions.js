@@ -1,6 +1,7 @@
 window.QKEY = "github-foundations";
 
 window.QUIZ_META = {
+  cartes: "cartes.html",
   title: "GitHub Foundations",
   code: "GitHub Foundations",
   fiche: "fiche.html",
@@ -16,7 +17,7 @@ window.QUIZ_META = {
 };
 
 window.QUIZ_PLAN = [
-  {d:1, theme:"Introduction à Git & GitHub", time:"≈ 1 h lecture + 1 h quiz",
+  {d:1,cartes:[{"id": "git", "t": "Concepts Git"}, {"id": "github", "t": "Git ou GitHub"}, {"id": "auth", "t": "S'authentifier"}], theme:"Introduction à Git & GitHub", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s1",titre:"📋 L'examen GH-900"},
      {id:"s2",titre:"🔧 Introduction à Git et GitHub"}
@@ -28,7 +29,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["commit, push, pull, fetch, merge, rebase : différences","Branches : créer, changer, fusionner","GitHub = Git + hébergement + collaboration + CI/CD","Clone vs Fork : contexte d'utilisation"]},
 
-  {d:2, theme:"Collaboration — Pull Requests & Issues", time:"≈ 1 h lecture + 1 h quiz",
+  {d:2,cartes:[{"id": "pr", "t": "Pull Requests"}, {"id": "issues", "t": "Issues et suivi"}, {"id": "fork", "t": "Contribuer à un projet"}], theme:"Collaboration — Pull Requests & Issues", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s3",titre:"🤝 Fonctionnalités de collaboration"}
    ],
@@ -39,7 +40,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["PR : propose changements, review, approbation, merge","Issues : tracker le travail, bugs, features","Labels : organiser visuellement","Milestones : regrouper les issues par objectif","Draft PR vs PR ouverte : signalement d'état"]},
 
-  {d:3, theme:"GitHub Actions & CI/CD", time:"≈ 1 h lecture + 1 h 15 quiz",
+  {d:3,cartes:[{"id": "workflow", "t": "GitHub Actions"}, {"id": "cicd", "t": "CI/CD, Packages et Codespaces"}], theme:"GitHub Actions & CI/CD", time:"≈ 1 h lecture + 1 h 15 quiz",
    sections:[
      {id:"s4",titre:"⚙️ Développement moderne — GitHub Actions"}
    ],
@@ -50,7 +51,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Workflow YAML : on + jobs + steps","Runner : ubuntu-latest, windows-latest, macos-latest","Actions : checkout, setup-node, etc.","Secrets : variables chiffrées pour les workflows","CI : tests auto sur PR ; CD : déploiement auto"]},
 
-  {d:4, theme:"Gestion des dépôts & Projets", time:"≈ 1 h lecture + 1 h quiz",
+  {d:4,cartes:[{"id": "depots", "t": "Gestion des dépôts"}, {"id": "projets", "t": "GitHub Projects v2"}], theme:"Gestion des dépôts & Projets", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s7",titre:"📁 Gestion des dépôts"},
      {id:"s8",titre:"📊 Gestion de projet"}
@@ -62,7 +63,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Repo public vs privé vs interne (org)","Branch protection rules : reviews requises, status checks","GitHub Projects vs classic Projects","CODEOWNERS : assignation automatique des reviewers"]},
 
-  {d:5, theme:"Sécurité, Administration & Open Source", time:"≈ 1 h lecture + 1 h quiz",
+  {d:5,cartes:[{"id": "protection", "t": "Protéger les branches"}, {"id": "secucode", "t": "Sécurité du code"}, {"id": "roles", "t": "Rôles et organisations"}, {"id": "communaute", "t": "Communauté et open source"}], theme:"Sécurité, Administration & Open Source", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s5",titre:"🔒 Sécurité, confidentialité et administration"},
      {id:"s6",titre:"🌍 Bénéfices de la communauté GitHub"}
@@ -74,7 +75,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Dependabot : mises à jour auto des dépendances","Code Scanning : analyse statique (CodeQL)","Secret Scanning : détecter les tokens exposés","Rôles org : Owner vs Member vs Outside Collaborator","Licences open source : MIT, Apache 2.0, GPL"]},
 
-  {d:6, theme:"GitHub Codespaces, Copilot & Commandes Git", time:"≈ 1 h lecture + 1 h quiz",
+  {d:6,cartes:[{"id": "cicd", "t": "CI/CD, Packages et Codespaces"}, {"id": "commandes", "t": "Commandes Git essentielles"}], theme:"GitHub Codespaces, Copilot & Commandes Git", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s9",titre:"💻 Commandes Git essentielles"}
    ],
@@ -85,7 +86,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Codespaces : IDE dans le navigateur, basé sur VS Code","Copilot : complétion de code IA dans l'éditeur","git add, commit, push, pull, fetch : workflow de base","git rebase vs git merge : linéaire vs non-linéaire"]},
 
-  {d:7, theme:"Mots-clés & Associations GitHub", time:"≈ 1 h lecture + 1 h quiz",
+  {d:7,cartes:[{"id": "motscles", "t": "Mots-clés vers concept"}], theme:"Mots-clés & Associations GitHub", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s10",titre:"🗝️ Mots-clés examen → Concept GitHub"}
    ],
@@ -96,7 +97,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Revoir le tableau mots-clés → concept","Forking : contribution externe sans accès direct","GitHub Sponsors : financer les projets open source","GitHub Pages : hébergement statique gratuit"]},
 
-  {d:8, theme:"Révision générale & Pièges examen", time:"≈ 2 h révision + 1 h quiz",
+  {d:8,cartes:[{"id": "paires", "t": "Paires piégeuses"}, {"id": "format", "t": "Format de l'examen"}, {"id": "domaines", "t": "Les 7 domaines et leur poids"}, {"id": "commandes", "t": "Commandes Git essentielles"}], theme:"Révision générale & Pièges examen", time:"≈ 2 h révision + 1 h quiz",
    sections:[
      {id:"s11",titre:"⚠️ Pièges classiques"}
    ],

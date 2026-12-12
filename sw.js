@@ -4,7 +4,7 @@
  * Permet l'installation PWA + notifications push (Feature 12).
  */
 
-const CACHE_NAME = 'certifs-v124';
+const CACHE_NAME = 'certifs-v125';
 // Contenu synchronisé hors ligne : jamais purgé lors d'une mise à jour
 const CONTENT_CACHE = 'certifs-content';
 
@@ -84,6 +84,7 @@ const PRECACHE = [
   "/Certifs/github-foundations/index.html",
   "/Certifs/github-foundations/questions.js",
   "/Certifs/github-foundations/fiche.html",
+  "/Certifs/github-foundations/cartes.html",
   // Google Cloud Digital Leader
   "/Certifs/google-cloud-digital-leader/index.html",
   "/Certifs/google-cloud-digital-leader/questions.js",
