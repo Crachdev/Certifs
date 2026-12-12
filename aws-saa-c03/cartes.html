@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2747c9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Ctext%20y=%2228%22%20font-size=%2228%22%3E🧠%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../engine/cursor-aws.css">
+<title>AWS Solutions Architect — Cartes mentales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f6f2; --sheet:#ffffff; --ink:#1a1a1a; --muted:#5f6068; --line:#d9d7cf; --accent:#2747c9;
+  --c1:#1d4ed8; --c2:#0f766e; --c3:#b45309; --c4:#7c3aed; --c5:#be123c; --c6:#4d7c0f; --c7:#0e7490; --c8:#a21caf;
+  --ok:#15803d; --ok-soft:#e3f3ea;
+  --f-head:"Bricolage Grotesque",system-ui,sans-serif; --f-body:"Public Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#101420; --sheet:#181e30; --ink:#e9edf8; --muted:#a0a9c4; --line:#2e3858; --accent:#8ea4ff;
+  --c1:#7aa2ff; --c2:#2dd4bf; --c3:#fbbf24; --c4:#b79cff; --c5:#fb7185; --c6:#a3e635; --c7:#22d3ee; --c8:#e879f9;
+  --ok:#5ccf95; --ok-soft:#163327; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#101420; --sheet:#181e30; --ink:#e9edf8; --muted:#a0a9c4; --line:#2e3858; --accent:#8ea4ff;
+  --c1:#7aa2ff; --c2:#2dd4bf; --c3:#fbbf24; --c4:#b79cff; --c5:#fb7185; --c6:#a3e635; --c7:#22d3ee; --c8:#e879f9;
+  --ok:#5ccf95; --ok-soft:#163327; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--f-body);
+  padding-block:16px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}
+.top a,.top button{font:500 .8rem var(--f-body);color:var(--muted);text-decoration:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.top a:hover,.top button:hover{color:var(--accent);border-color:var(--accent)}
+.top .l{display:flex;gap:8px;flex-wrap:wrap}
+h1{font:700 1.7rem/1.15 var(--f-head);margin:6px 0 4px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 14px;max-width:65ch}
+.prog{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:.85rem;color:var(--muted)}
+.prog .bar{flex:1;max-width:260px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);padding:8px 0;z-index:5}
+.chips a{font:500 .78rem var(--f-body);color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--sheet);border-radius:99px;padding:5px 11px;white-space:nowrap}
+.chips a:hover{border-color:var(--accent);color:var(--accent)}
+section{margin:22px 0 0;scroll-margin-top:70px}
+.card{scroll-margin-top:70px}
+section>h2{font:700 1.15rem var(--f-head);margin:0 0 2px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+section>h2 small{font:600 .74rem var(--f-body);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+section>p{margin:0 0 10px;color:var(--muted);font-size:.88rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:8px;--c:var(--c1)}
+.card:target{outline:3px solid var(--accent);outline-offset:2px}
+.card.done{border-color:var(--ok)}
+.card h3{font:700 1rem/1.25 var(--f-head);margin:0}
+.card svg{width:100%;height:auto;display:block}
+.tip{margin:0;font-size:.85rem;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--c) 11%,var(--sheet));border-left:4px solid var(--c)}
+.tip b{display:block;font:600 .68rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+.foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.foot a{font:600 .8rem var(--f-body);color:var(--accent);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot .rev{margin-left:auto;font:500 .78rem var(--f-body);border:1px solid var(--line);border-radius:8px;background:none;color:var(--muted);padding:4px 9px;cursor:pointer}
+.foot .rev[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg .lk{stroke:var(--line);stroke-width:2;fill:none}
+svg .nd{fill:color-mix(in srgb,var(--c) 13%,var(--sheet));stroke:var(--c);stroke-width:2}
+svg text{font:600 11.5px var(--f-body);fill:var(--ink);text-anchor:middle}
+svg .ct{fill:var(--c);stroke:none}
+svg .ctt{font:700 12.5px var(--f-head);fill:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) svg .ctt{fill:#101420}}
+:root[data-theme="dark"] svg .ctt{fill:#101420}
+@media (max-width:420px){.cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog .bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="l"><a href="index.html">← Quiz AWS SAA</a><a href="fiche.html">📄 Fiche</a></div>
+    <button id="themeToggle" type="button" aria-label="Changer de thème">🌙</button>
+  </div>
+  <h1>Cartes mentales AWS SAA-C03</h1>
+  <p class="lead">Une carte par thème, à relire en 30 secondes avant de faire les questions. Touche « Revue » quand une carte est acquise : ta progression reste sur cet appareil.</p>
+  <div class="prog"><span id="progTxt">0 / 0 revues</span><span class="bar"><i id="progBar"></i></span></div>
+  <nav class="chips" aria-label="Domaines"></nav>
+  <main id="main"></main>
+</div>
+<script src="../engine/theme.js"></script>
+<script>
+/* Données : une carte = hub + satellites. Contenu tiré de fiche.html (examen AWS SAA-C03). */
+const SECTIONS=[
+ {id:"examen",t:"L'examen",w:"",c:2,cards:[
+  {id:"format",t:"Format de l'examen",hub:"SAA-C03",ref:"resilience",n:["65 questions (15 non notées)","130 min : 2 min par question","Réussite : 720 sur 1 000","Choix unique ou multiple","Aucune pénalité : jamais de vide"],
+   tip:"Examen de scénarios : choisir l'architecture qui répond au besoin et à la contrainte (coût, dispo, performance)."},
+  {id:"domaines",t:"Les 4 domaines et leur poids",hub:"4 domaines",ref:"resilience",n:["Sécurisé : 30 %","Résilient : 26 %","Performant : 24 %","Coût optimisé : 20 %"],
+   tip:"Le plan de 30 jours suit : résilience, performance, sécurité, coûts, puis révision."}]},
+ {id:"resil",t:"Architectures résilientes",w:"jours 1 à 8",c:1,cards:[
+  {id:"elb",t:"Load balancers",hub:"ELB",ref:"resilience",n:["ALB : L7, routage URL et host","NLB : L4, IP statique, TLS","GWLB : appliances tierces","CLB : legacy, à éviter","Target Groups et health checks","IP d'un ALB : jamais en dur"],
+   tip:"NLB est le seul avec IP statique (Elastic IP). ALB pour le HTTP avec routage."},
+  {id:"asg",t:"Auto Scaling Groups",hub:"ASG",ref:"resilience",n:["Target Tracking : par défaut","Step : paliers selon l'alarme","Simple : cooldown bloquant","Scheduled : pics prévisibles","Predictive : ML sur l'historique","ASG + ALB : multi-AZ"],
+   tip:"Réaction rapide : Target Tracking. Protéger une instance critique : scale-in protection."},
+  {id:"rdsha",t:"RDS : haute disponibilité",hub:"RDS HA",ref:"resilience",n:["Multi-AZ : standby synchrone, non lisible","Failover automatique ~1-2 min","Read Replica : asynchrone, lecture","Replica cross-région possible","Multi-AZ DB Cluster : 2 readers, ~35 s","Aurora : failover ~30 s"],
+   tip:"Multi-AZ = disponibilité. Read Replica = performance en lecture."},
+  {id:"route53",t:"Route 53 : politiques de routage",hub:"Route 53",ref:"resilience",n:["Simple : pas de HA","Weighted : A/B, migration","Latency : région la plus rapide","Failover : actif/passif","Geolocation : pays, conformité","Geoproximity : bias réglable","Multi-Value : jusqu'à 8 IP"],
+   tip:"Reprise active/passive : Failover avec health check. Utilisateurs mondiaux : Latency."},
+  {id:"s3res",t:"S3 : résilience et réplication",hub:"S3",ref:"resilience",n:["Standard : 99,99 %, ≥ 3 AZ","One Zone-IA : 1 AZ, recréable","Intelligent-Tiering : accès inconnu","Glacier : Instant, Flexible, Deep","CRR : DR inter-région","SRR : agrégation de logs","Versioning requis des 2 côtés"],
+   tip:"Les objets existants ne sont pas répliqués seuls : utiliser S3 Batch Replication."},
+  {id:"cfga",t:"CloudFront ou Global Accelerator",hub:"Edge",ref:"resilience",n:["CloudFront : CDN, cache HTTP","Origin Groups : failover sur 5xx","Origin Shield : cache de plus","Global Accelerator : 2 IP Anycast","GA : TCP, UDP, sans cache","GA : failover ~30 s"],
+   tip:"IP fixes ou UDP, jeux, VoIP : Global Accelerator. Contenu statique : CloudFront."},
+  {id:"decouplage",t:"Découplage : SQS, SNS, EventBridge",hub:"Découplage",ref:"resilience",n:["SQS Standard : at-least-once","SQS FIFO : ordre, exactly-once","Visibility Timeout : > traitement","DLQ : messages en échec","SNS fan-out vers plusieurs SQS","EventBridge : routage par règles"],
+   tip:"Visibility Timeout trop court : même message traité deux fois."},
+  {id:"dr",t:"Reprise après sinistre (DR)",hub:"DR",ref:"resilience",n:["Backup et Restore : heures, 1 $","Pilot Light : DB seule active","Warm Standby : stack réduite active","Multi-Site : secondes, 4 $"],
+   tip:"Pilot Light = noyau allumé (DB). Warm Standby = environnement complet en miniature."},
+  {id:"multiregion",t:"Architectures multi-région",hub:"Multi-région",ref:"resilience",n:["Active-Active : Route 53 Latency","Active-Passive : Route 53 Failover","DynamoDB Global Tables","Aurora Global DB : RTO < 1 min","S3 CRR : bidirectionnel ou non","Services globaux : IAM, R53, CloudFront"],
+   tip:"RTO inférieur à 1 minute inter-région avec base SQL : Aurora Global Database."}]},
+ {id:"perf",t:"Architectures performantes",w:"jours 9 à 16",c:3,cards:[
+  {id:"ec2",t:"EC2 : types et placement",hub:"EC2",ref:"ec2",n:["M, T : usage général","C : calcul","R, X : mémoire","I, D : stockage, IOPS","P, G, Inf, Trn : GPU, ML","Placement Cluster : latence mini","Placement Spread : 7 par AZ","Placement Partition : Kafka, HDFS"],
+   tip:"Cluster pour HPC (même rack, même AZ). Spread pour isoler les pannes."},
+  {id:"stockage3",t:"EBS, EFS et Instance Store",hub:"Stockage",ref:"storage",n:["EBS : bloc, persistant, 1 AZ","EFS : NFS, Linux, multi-AZ","Instance Store : perdu à l'arrêt","gp3 : IOPS indépendants, défaut","io2 Block Express : 256 000 IOPS","st1, sc1 : HDD séquentiel, froid"],
+   tip:"gp3 plutôt que gp2 pour tout nouveau déploiement. Multi-attach : io1 et io2, même AZ."},
+  {id:"dbchoix",t:"Choisir sa base de données",hub:"Bases",ref:"databases",n:["RDS : OLTP classique","Aurora : HA, 5x MySQL","DynamoDB : clé-valeur, serverless","ElastiCache : cache en mémoire","Redshift : entrepôt OLAP","Neptune : graphe","DocumentDB : MongoDB","Timestream : séries temporelles"],
+   tip:"Keyspaces : compatible Cassandra."},
+  {id:"redis",t:"Redis ou Memcached",hub:"Cache",ref:"databases",n:["Redis : persistance, Multi-AZ","Redis : Sorted Sets, Pub/Sub","Redis : réplication, sharding","Memcached : cache simple","Memcached : multithread","Memcached : sans persistance"],
+   tip:"HA, persistance, Sorted Sets ou Pub/Sub : Redis."},
+  {id:"kinesis",t:"Kinesis : les 4 services",hub:"Kinesis",ref:"integration",n:["Data Streams : temps réel < 1 s","Firehose : livraison managée","Analytics : SQL ou Flink","Video Streams : vidéo","MSK : Kafka managé","Step Functions : workflows"],
+   tip:"Firehose = livraison managée, latence 60 s min. Streams = accès direct, tu gères les consumers."},
+  {id:"analytique",t:"Pipeline analytique",hub:"Analytique",ref:"analytique",n:["Athena : SQL serverless sur S3","Glue : ETL et catalogue","EMR : Spark, Hadoop","Lake Formation : droits fins","Redshift Spectrum : SQL sur S3","QuickSight : BI, SPICE","OpenSearch : recherche et logs"],
+   tip:"Parquet et partitionnement divisent le coût d'Athena (facturé au volume scanné)."},
+  {id:"serverless",t:"Conteneurs et serverless",hub:"Serverless",ref:"conteneurs",n:["Lambda : 15 min max","Lambda en VPC : NAT pour internet","API Gateway : throttling, cache","ECS : Task, Service, Cluster","EKS : Kubernetes, portable","Fargate : sans serveurs","Beanstalk : PaaS","Batch : jobs longs"],
+   tip:"Task Role : droits du conteneur. Execution Role : tirer l'image et écrire les logs."}]},
+ {id:"secu",t:"Architectures sécurisées",w:"jours 17 à 24",c:8,cards:[
+  {id:"gouvernance",t:"Gouvernance multi-comptes",hub:"Comptes",ref:"securite",n:["Organizations : OU et comptes","SCP : limite, n'accorde rien","Control Tower : landing zone","STS AssumeRole : accès temporaire","Firewall Manager : règles centrales","RAM : partager des ressources"],
+   tip:"Accès accordé = SCP autorise ET IAM autorise."},
+  {id:"identite",t:"Identités et fédération",hub:"Identité",ref:"securite",n:["Cognito User Pools : authentifier","Cognito Identity Pools : droits AWS","IAM Identity Center : SSO multi-comptes","Permission Boundaries : plafond","Directory Service : AD managé"],
+   tip:"User Pools = les utilisateurs. Identity Pools = l'accès aux ressources AWS."},
+  {id:"vpcsec",t:"Security Group ou NACL",hub:"Filtrage",ref:"vpc",n:["SG : instance, stateful","SG : autorisations seules","NACL : sous-réseau, stateless","NACL : règles deny, par numéro","NACL : ports éphémères retour","Network Firewall : inspection VPC"],
+   tip:"NACL stateless : autoriser aussi les ports 1024 à 65535 en sortie."},
+  {id:"vpcconn",t:"Connectivité VPC",hub:"VPC",ref:"vpc",n:["IGW : accès internet public","NAT Gateway : sortie du privé","Endpoint Gateway : S3, DynamoDB","Endpoint Interface : PrivateLink","VPC Peering : non transitif","Transit Gateway : hub transitif","Client VPN : télétravailleurs"],
+   tip:"Pour S3 et DynamoDB, préférer l'endpoint Gateway : gratuit."},
+  {id:"menaces",t:"Détecter et protéger",hub:"Menaces",ref:"securite",n:["GuardDuty : ML, logs API et DNS","Macie : données sensibles S3","Detective : investigation","Security Hub : vue unifiée","Shield : DDoS, Advanced 24/7","WAF : L7, SQL, rate limit"],
+   tip:"GuardDuty détecte, Detective enquête après l'alerte."},
+  {id:"chiffrement",t:"Chiffrement",hub:"KMS",ref:"securite",n:["KMS : régional, clés non répliquées","AWS managed ou Customer managed","SSE-S3 : défaut","SSE-KMS : audit CloudTrail","SSE-C : clé du client","Bucket Key : moins d'appels KMS","CloudHSM : matériel dédié"],
+   tip:"Contrôle exclusif des clés ou conformité stricte : CloudHSM. Sinon KMS."},
+  {id:"secrets",t:"Secrets et configuration",hub:"Secrets",ref:"services-complementaires",n:["Secrets Manager : rotation auto","Intégration RDS native","Parameter Store : config simple","Systems Manager : Patch, Session","Session Manager : sans port 22","Certificats : ACM"],
+   tip:"Mot de passe avec rotation automatique : Secrets Manager."},
+  {id:"conformite",t:"Audit et conformité",hub:"Conformité",ref:"services-complementaires",n:["Config : état des ressources","CloudTrail : appels d'API","Artifact : rapports AWS","CloudFormation : IaC, StackSets","Drift detection : écarts","Service Catalog : produits approuvés","Well-Architected Tool : 6 piliers"],
+   tip:"Config = l'état dans le temps. CloudTrail = qui a appelé quoi."}]},
+ {id:"cout",t:"Architectures optimisées en coûts",w:"jours 25 à 29",c:2,cards:[
+  {id:"ec2achat",t:"EC2 : modèles d'achat",hub:"Coût EC2",ref:"ec2",n:["On-Demand : sans engagement","Reserved : 72 %, charge stable","Savings Plans : $/heure","Spot : 90 %, préavis 2 min","Dedicated Host : BYOL","Hibernation : RAM sur EBS"],
+   tip:"SQL Server ou Oracle en BYOL : Dedicated Host."},
+  {id:"s3cout",t:"S3 : coût et cycle de vie",hub:"Coût S3",ref:"couts",n:["Lifecycle : transitions, expiration","Standard vers IA : 30 jours min","Vers Glacier Instant : 90 jours","Intelligent-Tiering : accès inconnu","Requester Pays : le client paie","CRR : transfert inter-région facturé"],
+   tip:"Pas de frais de retrieval en Intelligent-Tiering, mais des frais de monitoring."},
+  {id:"coutsoutils",t:"Outils de coûts",hub:"FinOps",ref:"services-complementaires",n:["Cost Explorer : analyse, prévisions","Budgets : alertes et actions","CUR : le plus détaillé, S3","Savings Plans : Compute ou EC2","Compute Optimizer : right-sizing","Athena sur CUR"],
+   tip:"Compute Savings Plans suivent région, famille et service (EC2, Fargate, Lambda)."},
+  {id:"migration",t:"Migration et transfert",hub:"Migration",ref:"services-complementaires",n:["DMS : migration continue, CDC","SCT : changer de moteur","Snow Family : transfert physique","MGN : lift and shift","Discovery : inventaire","DataSync : agent vers S3, EFS","Transfer Family : SFTP vers S3"],
+   tip:"Même moteur : DMS seul. Moteurs différents : SCT puis DMS."},
+  {id:"integ",t:"Intégration et stockage complémentaire",hub:"Annexes",ref:"services-complementaires",n:["EventBridge : bus d'événements","Amazon MQ : ActiveMQ, RabbitMQ","AppFlow : SaaS vers AWS","AWS Backup : centralisé, Vault Lock","FSx Windows : SMB, AD","FSx Lustre : HPC, S3","Outposts : AWS chez toi"],
+   tip:"Application existante en AMQP ou MQTT : Amazon MQ plutôt que SQS."}]},
+ {id:"pieges",t:"Pièges de l'examen",w:"jour 30",c:4,cards:[
+  {id:"pieges",t:"Anti-patterns à reconnaître",hub:"Pièges",ref:"antipatterns",n:["ALB sans IP statique","Simple Scaling : cooldown bloquant","Multi-AZ standby non lisible","One Zone-IA : perte si AZ tombe","CloudFront : cache GET et HEAD","VPC Peering non transitif","Lambda en VPC : NAT requis","EFS : Linux seulement"],
+   tip:"Chaque piège a une contrainte cachée dans l'énoncé : relis-la avant de répondre."}]}
+];
+const LS="certifs.awssaa.cartes";
+function load(){try{return JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){return {}}}
+function save(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
+const done=load();
+function wrap(s,max){const L=[''];s.split(' ').forEach(x=>{const c=L[L.length-1];if((c+' '+x).trim().length>max&&c)L.push(x);else L[L.length-1]=(c+' '+x).trim()});return L}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function svg(c,col){
+  const N=c.n.length,big=N>5,W=420,H=N>=8?560:big?460:N===3?390:N>3?340:300,cx=W/2,cy=H/2;
+  const rx=big?142:N===3?130:112,ry=N>=8?222:big?170:N===3?135:N>3?112:92,bw=118;
+  let lines='',nodes='';
+  c.n.forEach((txt,i)=>{
+    const a=-Math.PI/2+i*2*Math.PI/N,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
+    lines+='<path class="lk" d="M'+cx+' '+cy+' L'+x.toFixed(1)+' '+y.toFixed(1)+'"/>';
+    const L=wrap(txt,15),h=Math.max(38,16+L.length*14);
+    nodes+='<g class="n"><rect class="nd" x="'+(x-bw/2).toFixed(1)+'" y="'+(y-h/2).toFixed(1)+'" width="'+bw+'" height="'+h+'" rx="9"/>';
+    L.forEach((l,j)=>{nodes+='<text x="'+x.toFixed(1)+'" y="'+(y-(L.length-1)*7+j*14+4).toFixed(1)+'">'+esc(l)+'</text>'});
+    nodes+='</g>';
+  });
+  let hub='<circle class="ct" cx="'+cx+'" cy="'+cy+'" r="47"/>';
+  const HL=wrap(c.hub,10);HL.forEach((l,j)=>{hub+='<text class="ctt" x="'+cx+'" y="'+(cy-(HL.length-1)*8+j*16+4)+'">'+esc(l)+'</text>'});
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Carte mentale : '+esc(c.t)+'. Centre : '+esc(c.hub)+'. Éléments : '+esc(c.n.join(', '))+'" style="--c:var(--c'+col+')">'+lines+hub+nodes+'</svg>';
+}
+const main=document.getElementById('main'),chips=document.querySelector('.chips');
+let total=0;
+SECTIONS.forEach(s=>{
+  const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.t;chips.appendChild(a);
+  const sec=document.createElement('section');sec.id=s.id;
+  sec.innerHTML='<h2>'+esc(s.t)+(s.w?' <small>'+esc(s.w)+'</small>':'')+'</h2><div class="cards"></div>';
+  const g=sec.querySelector('.cards');
+  s.cards.forEach(c=>{
+    total++;
+    const d=document.createElement('article');d.className='card';d.id=c.id;d.style.setProperty('--c','var(--c'+s.c+')');
+    d.innerHTML='<h3>'+esc(c.t)+'</h3>'+svg(c,s.c)+'<p class="tip"><b>À retenir</b>'+esc(c.tip)+'</p><div class="foot"><a href="fiche.html#'+c.ref+'">Fiche ›</a><a href="index.html">Quiz ›</a><button type="button" class="rev" aria-pressed="false">Revue</button></div>';
+    const b=d.querySelector('.rev');
+    const set=v=>{b.setAttribute('aria-pressed',v);b.textContent=v?'Revue ✓':'Revue';d.classList.toggle('done',v)};
+    set(!!done[c.id]);
+    b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';set(v);if(v)done[c.id]=1;else delete done[c.id];save(done);prog()};
+    g.appendChild(d);
+  });
+  main.appendChild(sec);
+});
+function prog(){const n=Object.keys(done).filter(k=>document.getElementById(k)).length;
+  document.getElementById('progTxt').textContent=n+' / '+total+' revues';
+  document.getElementById('progBar').style.width=(total?n/total*100:0)+'%'}
+prog();
+</script>
+</body>
+</html>

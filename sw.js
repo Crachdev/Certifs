@@ -4,7 +4,7 @@
  * Permet l'installation PWA + notifications push (Feature 12).
  */
 
-const CACHE_NAME = 'certifs-v122';
+const CACHE_NAME = 'certifs-v123';
 // Contenu synchronisé hors ligne : jamais purgé lors d'une mise à jour
 const CONTENT_CACHE = 'certifs-content';
 
@@ -99,6 +99,7 @@ const PRECACHE = [
   "/Certifs/aws-saa-c03/index.html",
   "/Certifs/aws-saa-c03/questions.js",
   "/Certifs/aws-saa-c03/fiche.html",
+  "/Certifs/aws-saa-c03/cartes.html",
   // AWS Security Specialty
   "/Certifs/aws-security-specialty/index.html",
   "/Certifs/aws-security-specialty/questions.js",
