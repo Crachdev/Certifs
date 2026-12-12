@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#c2410c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Ctext%20y=%2228%22%20font-size=%2228%22%3E🧠%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../engine/cursor-devops.css">
+<title>DevOps Foundation — Cartes mentales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f6f2; --sheet:#ffffff; --ink:#1a1a1a; --muted:#5f6068; --line:#d9d7cf; --accent:#c2410c;
+  --c1:#1d4ed8; --c2:#0f766e; --c3:#b45309; --c4:#7c3aed; --c5:#be123c; --c6:#4d7c0f; --c7:#0e7490; --c8:#a21caf;
+  --ok:#15803d; --ok-soft:#e3f3ea;
+  --f-head:"Bricolage Grotesque",system-ui,sans-serif; --f-body:"Public Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#101420; --sheet:#181e30; --ink:#e9edf8; --muted:#a0a9c4; --line:#2e3858; --accent:#fb923c;
+  --c1:#7aa2ff; --c2:#2dd4bf; --c3:#fbbf24; --c4:#b79cff; --c5:#fb7185; --c6:#a3e635; --c7:#22d3ee; --c8:#e879f9;
+  --ok:#5ccf95; --ok-soft:#163327; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#101420; --sheet:#181e30; --ink:#e9edf8; --muted:#a0a9c4; --line:#2e3858; --accent:#fb923c;
+  --c1:#7aa2ff; --c2:#2dd4bf; --c3:#fbbf24; --c4:#b79cff; --c5:#fb7185; --c6:#a3e635; --c7:#22d3ee; --c8:#e879f9;
+  --ok:#5ccf95; --ok-soft:#163327; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--f-body);
+  padding-block:16px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}
+.top a,.top button{font:500 .8rem var(--f-body);color:var(--muted);text-decoration:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.top a:hover,.top button:hover{color:var(--accent);border-color:var(--accent)}
+.top .l{display:flex;gap:8px;flex-wrap:wrap}
+h1{font:700 1.7rem/1.15 var(--f-head);margin:6px 0 4px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 14px;max-width:65ch}
+.prog{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:.85rem;color:var(--muted)}
+.prog .bar{flex:1;max-width:260px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);padding:8px 0;z-index:5}
+.chips a{font:500 .78rem var(--f-body);color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--sheet);border-radius:99px;padding:5px 11px;white-space:nowrap}
+.chips a:hover{border-color:var(--accent);color:var(--accent)}
+section{margin:22px 0 0;scroll-margin-top:70px}
+.card{scroll-margin-top:70px}
+section>h2{font:700 1.15rem var(--f-head);margin:0 0 2px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+section>h2 small{font:600 .74rem var(--f-body);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+section>p{margin:0 0 10px;color:var(--muted);font-size:.88rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:8px;--c:var(--c1)}
+.card:target{outline:3px solid var(--accent);outline-offset:2px}
+.card.done{border-color:var(--ok)}
+.card h3{font:700 1rem/1.25 var(--f-head);margin:0}
+.card svg{width:100%;height:auto;display:block}
+.tip{margin:0;font-size:.85rem;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--c) 11%,var(--sheet));border-left:4px solid var(--c)}
+.tip b{display:block;font:600 .68rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+.foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.foot a{font:600 .8rem var(--f-body);color:var(--accent);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot .rev{margin-left:auto;font:500 .78rem var(--f-body);border:1px solid var(--line);border-radius:8px;background:none;color:var(--muted);padding:4px 9px;cursor:pointer}
+.foot .rev[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg .lk{stroke:var(--line);stroke-width:2;fill:none}
+svg .nd{fill:color-mix(in srgb,var(--c) 13%,var(--sheet));stroke:var(--c);stroke-width:2}
+svg text{font:600 11.5px var(--f-body);fill:var(--ink);text-anchor:middle}
+svg .ct{fill:var(--c);stroke:none}
+svg .ctt{font:700 12.5px var(--f-head);fill:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) svg .ctt{fill:#101420}}
+:root[data-theme="dark"] svg .ctt{fill:#101420}
+@media (max-width:420px){.cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog .bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="l"><a href="index.html">← Quiz DevOps</a><a href="fiche.html">📄 Fiche</a></div>
+    <button id="themeToggle" type="button" aria-label="Changer de thème">🌙</button>
+  </div>
+  <h1>Cartes mentales DevOps</h1>
+  <p class="lead">Une carte par thème, à relire en 30 secondes avant de faire les questions. Touche « Revue » quand une carte est acquise : ta progression reste sur cet appareil.</p>
+  <div class="prog"><span id="progTxt">0 / 0 revues</span><span class="bar"><i id="progBar"></i></span></div>
+  <nav class="chips" aria-label="Domaines"></nav>
+  <main id="main"></main>
+</div>
+<script src="../engine/theme.js"></script>
+<script>
+/* Données : une carte = hub + satellites. Contenu tiré de fiche.html (programme DevOps Foundation). */
+const SECTIONS=[
+ {id:"examen",t:"L'examen",w:"",c:2,cards:[
+  {id:"format",t:"Format de l'examen",hub:"Examen",ref:"s1",n:["40 QCM, à livre ouvert","60 min : environ 90 s par question","Réussite : 65 % (26 sur 40)","Validité : 3 ans","Aucun poids par thème publié"],
+   tip:"Livre ouvert : connais la structure de tes supports pour retrouver un terme en 90 secondes."},
+  {id:"themes",t:"Les 8 thèmes du programme",hub:"8 thèmes",ref:"s1",n:["1 Découvrir le DevOps","2 Principes","3 Pratiques","4 Cadres","5 Culture","6 Automatisation","7 Mesures","8 Mise en œuvre"],
+   tip:"Aucun poids n'est publié : tous les thèmes peuvent tomber."}]},
+ {id:"decouvrir",t:"Découvrir le DevOps",w:"thème 1",c:1,cards:[
+  {id:"probleme",t:"Le problème de départ",hub:"DevOps",ref:"s2",n:["Dev : jugé sur le changement","Ops : jugé sur la stabilité","Mur de confusion","Petits changements fréquents","Responsabilité partagée","Automatisation de bout en bout"],
+   tip:"Loi de Conway : l'architecture reflète l'organisation."},
+  {id:"calms",t:"CALMS : les cinq valeurs",hub:"CALMS",ref:"s3",n:["Culture : vision partagée","Automation : CI/CD, IaC","Lean : valeur, flux","Measurement : métriques utiles","Sharing : savoir, retours"],
+   tip:"Mnémonique de Jez Humble et collègues (CAMS de Damon Edwards et John Willis, plus le L de Lean)."},
+  {id:"voies",t:"Les trois voies",hub:"3 voies",ref:"s3",n:["1re voie : flux, de Dev vers Ops vers le client","2e voie : feedback rapide, de droite à gauche","3e voie : expérimentation et apprentissage"],
+   tip:"Petits lots, flux : 1re voie. Amplifier les retours : 2e voie. Expérimenter, apprendre des échecs : 3e voie."}]},
+ {id:"principes",t:"Principes fondamentaux",w:"thème 2",c:4,cards:[
+  {id:"contraintes",t:"Théorie des contraintes",hub:"Contraintes",ref:"s4",n:["1 Identifier la contrainte","2 Exploiter au maximum","3 Subordonner le reste","4 Élever la capacité","5 Répéter : nouveau goulot"],
+   tip:"Améliorer ailleurs que sur le goulot ne change pas le débit global (Goldratt, The Goal)."},
+  {id:"chaos",t:"Ingénierie du chaos",hub:"Chaos",ref:"s4",n:["Définir l'état stable","Formuler une hypothèse","Injecter une panne contrôlée","Observer l'écart","Corriger et recommencer","Rayon d'impact limité"],
+   tip:"Origine : Chaos Monkey (Netflix). Garde-fou : rayon d'impact limité et arrêt d'urgence."},
+  {id:"apprenante",t:"Organisation apprenante",hub:"Senge",ref:"s4",n:["Maîtrise personnelle","Modèles mentaux","Vision partagée","Apprentissage en équipe","Pensée systémique"],
+   tip:"Cinq disciplines de Peter Senge : l'organisation apprend de ses succès comme de ses échecs."}]},
+ {id:"cadres",t:"Cadres : Agile, Lean",w:"thème 4",c:3,cards:[
+  {id:"agile",t:"Agile, Scrum et Kanban",hub:"Agile",ref:"s5",n:["Manifeste : 4 valeurs, 12 principes","Scrum : sprints d'un mois au plus","Scrum : 3 rôles","Scrum : 4 événements","Kanban : limiter le travail en cours"],
+   tip:"Agile couvre la conception et le développement ; DevOps étend l'agilité jusqu'à l'exploitation."},
+  {id:"lean",t:"Les cinq principes Lean",hub:"Lean",ref:"s5",n:["Valeur","Flux de valeur","Flux continu","Tirage (pull)","Perfection"],
+   tip:"Womack et Jones. Kaizen : amélioration par petits pas. Gemba : aller voir sur le terrain."},
+  {id:"downtime",t:"Les 8 gaspillages",hub:"DOWNTIME",ref:"s5",n:["Defects : défauts","Overproduction","Waiting : attente","Non-utilized talent","Transportation","Inventory : stocks","Motion : mouvements","Extra processing"],
+   tip:"En logiciel : travail partiellement terminé, fonctionnalités inutiles, transferts, changements de tâche, délais, défauts."}]},
+ {id:"culture",t:"Culture, comportements et organisation",w:"thème 5",c:5,cards:[
+  {id:"westrum",t:"Les trois cultures de Westrum",hub:"Westrum",ref:"s6",n:["Pathologique : pouvoir, on cherche un coupable","Bureaucratique : règles, canaux officiels","Génératif : performance, information libre"],
+   tip:"La culture générative est liée à de meilleures performances de livraison (Accelerate)."},
+  {id:"culture",t:"Comportements et confiance",hub:"Culture",ref:"s6",n:["Sécurité psychologique","Leader serviteur","Responsabilité partagée","Personnes en T","Dette culturelle","Revue sans reproche"],
+   tip:"Les comportements changent par l'exemple de la direction et par de petites victoires visibles."},
+  {id:"topologies",t:"Team Topologies",hub:"Équipes",ref:"s6",n:["Alignée sur un flux","De soutien (enabling)","Sous-système compliqué","De plateforme"],
+   tip:"Trois modes d'interaction : collaboration, X-as-a-Service, facilitation. Anti-modèle : l'« équipe DevOps » isolée."}]},
+ {id:"pratiques",t:"Pratiques de livraison et d'exploitation",w:"thème 3",c:6,cards:[
+  {id:"tests",t:"Tests continus",hub:"Tests",ref:"s7",n:["Unitaires : nombreux, rapides","Intégration, API : moins","Interface, bout en bout : très peu","Shift left : tester plus tôt","TDD : le test avant le code","BDD : Étant donné, Quand, Alors"],
+   tip:"Pyramide de tests : beaucoup en bas, très peu en haut."},
+  {id:"ci",t:"Intégration continue",hub:"CI",ref:"s7",n:["Fusion au moins une fois par jour","Build et tests automatiques","Un build cassé se répare en priorité","Développement sur tronc (trunk-based)","Artefact construit une seule fois"],
+   tip:"On promeut le même artefact d'environnement en environnement."},
+  {id:"pipeline",t:"Livraison ou déploiement continu",hub:"Pipeline",ref:"s7",n:["Commit","Build","Tests automatiques","Préproduction","Production"],
+   tip:"Livraison continue : un humain déclenche. Déploiement continu : jusqu'en production sans clic."},
+  {id:"publication",t:"Publier sans risque",hub:"Publier",ref:"s13",n:["Feature flags : séparer déployer et publier","Canary : petite part du trafic","Blue/green : deux environnements"],
+   tip:"Le pipeline reste le même : seule la décision de publier change."},
+  {id:"sre",t:"SRE : fiabilité",hub:"SRE",ref:"s8",n:["SLI : mesure observée","SLO : objectif interne","SLA : contrat client","Budget d'erreur : 100 % moins le SLO","Toil : travail manuel répétitif","Revue post-incident sans reproche"],
+   tip:"Budget restant : on livre. Budget épuisé : on gèle les nouveautés et on fiabilise."},
+  {id:"devsecops",t:"DevSecOps",hub:"DevSecOps",ref:"s8",n:["SAST : analyse du code","DAST : application en cours d'exécution","SCA : dépendances vulnérables","Shift left : sécurité tôt","Responsabilité de tous"],
+   tip:"Ajoutez analyse d'images, détection de secrets, coffre à secrets, SBOM."},
+  {id:"resilience",t:"Ingénierie de la résilience",hub:"Résilience",ref:"s8",n:["Redondance","Disjoncteur (circuit breaker)","Temporisations et reprises","Dégradation gracieuse","Cloisons (bulkheads)","Mise à l'échelle automatique","Sauvegardes testées"],
+   tip:"On suppose que les pannes vont arriver : on optimise aussi le temps de rétablissement."},
+  {id:"vsm",t:"Gestion du flux de valeur",hub:"VSM",ref:"s9",n:["PT : temps de traitement","Attentes entre les étapes","Délai total = PT + attentes","Efficacité = PT / délai total","% C&A : complet et exact"],
+   tip:"Le gain se trouve presque toujours dans les attentes et les reprises."},
+  {id:"plateforme",t:"Ingénierie de plateforme",hub:"Plateforme",ref:"s9",n:["Plateforme interne (IDP)","Libre-service","Chemins balisés (golden paths)","La plateforme est un produit","Moins de charge cognitive"],
+   tip:"Les utilisateurs de la plateforme sont les développeurs."}]},
+ {id:"auto",t:"Automatisation et chaînes d'outils",w:"thème 6",c:7,cards:[
+  {id:"chaine",t:"Chaîne d'outils",hub:"Chaîne d'outils",ref:"s10",n:["Planifier","Coder","Construire","Tester","Livrer","Déployer","Exploiter","Surveiller"],
+   tip:"Culture et processus d'abord, outils ensuite : un outil ne corrige pas une organisation cloisonnée."},
+  {id:"iac",t:"Infrastructure as Code",hub:"IaC",ref:"s10",n:["Déclaratif ou impératif","Idempotence","Infrastructure immuable","Dérive de configuration","GitOps : Git, source de vérité","Bétail, pas animaux de compagnie"],
+   tip:"Déclaratif : on décrit l'état voulu (ex. Terraform). Idempotence : rejouer donne le même état."}]},
+ {id:"mesures",t:"Mesures, métriques et rapports",w:"thème 7",c:8,cards:[
+  {id:"dora",t:"Les quatre mesures DORA",hub:"DORA",ref:"s11",n:["Fréquence de déploiement : vitesse","Délai de mise en production : vitesse","Taux d'échec des changements : stabilité","Temps de rétablissement : stabilité"],
+   tip:"Vitesse et stabilité ne s'opposent pas : les bonnes équipes progressent sur les deux."},
+  {id:"mesurer",t:"Bien mesurer",hub:"Mesurer",ref:"s11",n:["Lead time : de la demande à la livraison","Cycle time : du début du travail à sa fin","Métriques de vanité","Loi de Goodhart","CSF : condition indispensable","KPI : mesure chiffrée"],
+   tip:"Ordre logique : objectif, puis CSF, puis KPI. Vérifie toujours où démarre le chronomètre."}]},
+ {id:"miseenoeuvre",t:"Mise en œuvre en entreprise",w:"thème 8",c:1,cards:[
+  {id:"demarrer",t:"Par où commencer",hub:"Démarrer",ref:"s12",n:["Choisir un flux pilote","Sponsor exécutif","Mesurer l'état initial","Améliorer par petits pas","Étendre : partager, former"],
+   tip:"Commencer petit, prouver la valeur, puis étendre. Célébrer les petites victoires."},
+  {id:"kotter",t:"Conduite du changement de Kotter",hub:"Kotter",ref:"s12",n:["1 Urgence","2 Coalition","3 Vision","4 Communication","5 Autonomie","6 Victoires rapides","7 Consolidation","8 Ancrage"],
+   tip:"Huit étapes. Un agent de changement (champion) soutient l'évolution dans les équipes."},
+  {id:"risques",t:"Risques et facteurs de succès",hub:"Risques",ref:"s12",n:["Outils sans changer la culture","« Équipe DevOps » devenue silo","Tout changer d'un coup (big bang)","Oublier sécurité et exploitation","Succès : sponsor, objectifs, pilote"],
+   tip:"Financer des produits et des flux durables, pas des projets temporaires."}]},
+ {id:"pieges",t:"Pièges et mots-clés",w:"à relire la veille",c:5,cards:[
+  {id:"motscles",t:"Mots-clés vers réponse",hub:"Mots-clés",ref:"s13",n:["Goulot : contraintes","Petits lots : 1re voie","Retours rapides : 2e voie","Apprendre des échecs : 3e voie","Panne volontaire : chaos","Sans blâme : revue post-incident","Clic humain : livraison continue","Sans clic : déploiement continu"],
+   tip:"Repère le mot-clé de la question avant de regarder les options."},
+  {id:"confusions",t:"Confusions classiques",hub:"Confusions",ref:"s13",n:["Livraison ≠ déploiement continu","SLI ≠ SLO ≠ SLA","Monitoring ≠ observabilité","SAST ≠ DAST","CSF ≠ KPI","DevOps ≠ outil, équipe ou titre"],
+   tip:"Monitoring : questions connues. Observabilité : questions nouvelles."}]}
+];
+const LS="certifs.devops.cartes";
+function load(){try{return JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){return {}}}
+function save(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
+const done=load();
+function wrap(s,max){const L=[''];s.split(' ').forEach(x=>{const c=L[L.length-1];if((c+' '+x).trim().length>max&&c)L.push(x);else L[L.length-1]=(c+' '+x).trim()});return L}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function svg(c,col){
+  const N=c.n.length,big=N>5,W=420,H=N>=8?560:big?460:N===3?390:N>3?340:300,cx=W/2,cy=H/2;
+  const rx=big?142:N===3?130:112,ry=N>=8?222:big?170:N===3?135:N>3?112:92,bw=118;
+  let lines='',nodes='';
+  c.n.forEach((txt,i)=>{
+    const a=-Math.PI/2+i*2*Math.PI/N,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
+    lines+='<path class="lk" d="M'+cx+' '+cy+' L'+x.toFixed(1)+' '+y.toFixed(1)+'"/>';
+    const L=wrap(txt,15),h=Math.max(38,16+L.length*14);
+    nodes+='<g class="n"><rect class="nd" x="'+(x-bw/2).toFixed(1)+'" y="'+(y-h/2).toFixed(1)+'" width="'+bw+'" height="'+h+'" rx="9"/>';
+    L.forEach((l,j)=>{nodes+='<text x="'+x.toFixed(1)+'" y="'+(y-(L.length-1)*7+j*14+4).toFixed(1)+'">'+esc(l)+'</text>'});
+    nodes+='</g>';
+  });
+  let hub='<circle class="ct" cx="'+cx+'" cy="'+cy+'" r="47"/>';
+  const HL=wrap(c.hub,10);HL.forEach((l,j)=>{hub+='<text class="ctt" x="'+cx+'" y="'+(cy-(HL.length-1)*8+j*16+4)+'">'+esc(l)+'</text>'});
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Carte mentale : '+esc(c.t)+'. Centre : '+esc(c.hub)+'. Éléments : '+esc(c.n.join(', '))+'" style="--c:var(--c'+col+')">'+lines+hub+nodes+'</svg>';
+}
+const main=document.getElementById('main'),chips=document.querySelector('.chips');
+let total=0;
+SECTIONS.forEach(s=>{
+  const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.t;chips.appendChild(a);
+  const sec=document.createElement('section');sec.id=s.id;
+  sec.innerHTML='<h2>'+esc(s.t)+(s.w?' <small>'+esc(s.w)+'</small>':'')+'</h2><div class="cards"></div>';
+  const g=sec.querySelector('.cards');
+  s.cards.forEach(c=>{
+    total++;
+    const d=document.createElement('article');d.className='card';d.id=c.id;d.style.setProperty('--c','var(--c'+s.c+')');
+    d.innerHTML='<h3>'+esc(c.t)+'</h3>'+svg(c,s.c)+'<p class="tip"><b>À retenir</b>'+esc(c.tip)+'</p><div class="foot"><a href="fiche.html#'+c.ref+'">Fiche ›</a><a href="index.html">Quiz ›</a><button type="button" class="rev" aria-pressed="false">Revue</button></div>';
+    const b=d.querySelector('.rev');
+    const set=v=>{b.setAttribute('aria-pressed',v);b.textContent=v?'Revue ✓':'Revue';d.classList.toggle('done',v)};
+    set(!!done[c.id]);
+    b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';set(v);if(v)done[c.id]=1;else delete done[c.id];save(done);prog()};
+    g.appendChild(d);
+  });
+  main.appendChild(sec);
+});
+function prog(){const n=Object.keys(done).filter(k=>document.getElementById(k)).length;
+  document.getElementById('progTxt').textContent=n+' / '+total+' revues';
+  document.getElementById('progBar').style.width=(total?n/total*100:0)+'%'}
+prog();
+</script>
+</body>
+</html>

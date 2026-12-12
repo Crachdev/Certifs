@@ -66,7 +66,7 @@ svg .lk{stroke:var(--line);stroke-width:2;fill:none}
 svg .nd{fill:color-mix(in srgb,var(--c) 13%,var(--sheet));stroke:var(--c);stroke-width:2}
 svg text{font:600 11.5px var(--f-body);fill:var(--ink);text-anchor:middle}
 svg .ct{fill:var(--c);stroke:none}
-svg .ctt{font:700 13px var(--f-head);fill:#fff}
+svg .ctt{font:700 12.5px var(--f-head);fill:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) svg .ctt{fill:#101420}}
 :root[data-theme="dark"] svg .ctt{fill:#101420}
 @media (max-width:420px){.cards{grid-template-columns:1fr}}
@@ -151,18 +151,18 @@ const done=load();
 function wrap(s,max){const L=[''];s.split(' ').forEach(x=>{const c=L[L.length-1];if((c+' '+x).trim().length>max&&c)L.push(x);else L[L.length-1]=(c+' '+x).trim()});return L}
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function svg(c,col){
-  const N=c.n.length,big=N>5,W=400,H=N>=8?490:big?460:N===3?390:N>3?340:300,cx=W/2,cy=H/2;
-  const rx=big?142:N===3?130:112,ry=N>=8?184:big?170:N===3?135:N>3?112:92,bw=108;
+  const N=c.n.length,big=N>5,W=420,H=N>=8?560:big?460:N===3?390:N>3?340:300,cx=W/2,cy=H/2;
+  const rx=big?142:N===3?130:112,ry=N>=8?222:big?170:N===3?135:N>3?112:92,bw=118;
   let lines='',nodes='';
   c.n.forEach((txt,i)=>{
     const a=-Math.PI/2+i*2*Math.PI/N,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
     lines+='<path class="lk" d="M'+cx+' '+cy+' L'+x.toFixed(1)+' '+y.toFixed(1)+'"/>';
-    const L=wrap(txt,16),h=Math.max(38,16+L.length*14);
+    const L=wrap(txt,15),h=Math.max(38,16+L.length*14);
     nodes+='<g class="n"><rect class="nd" x="'+(x-bw/2).toFixed(1)+'" y="'+(y-h/2).toFixed(1)+'" width="'+bw+'" height="'+h+'" rx="9"/>';
     L.forEach((l,j)=>{nodes+='<text x="'+x.toFixed(1)+'" y="'+(y-(L.length-1)*7+j*14+4).toFixed(1)+'">'+esc(l)+'</text>'});
     nodes+='</g>';
   });
-  let hub='<circle class="ct" cx="'+cx+'" cy="'+cy+'" r="44"/>';
+  let hub='<circle class="ct" cx="'+cx+'" cy="'+cy+'" r="47"/>';
   const HL=wrap(c.hub,10);HL.forEach((l,j)=>{hub+='<text class="ctt" x="'+cx+'" y="'+(cy-(HL.length-1)*8+j*16+4)+'">'+esc(l)+'</text>'});
   return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Carte mentale : '+esc(c.t)+'. Centre : '+esc(c.hub)+'. Éléments : '+esc(c.n.join(', '))+'" style="--c:var(--c'+col+')">'+lines+hub+nodes+'</svg>';
 }

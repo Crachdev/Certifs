@@ -4,6 +4,7 @@
 window.QKEY = "devops-foundation";
 
 window.QUIZ_META={
+ "cartes": "cartes.html",
  "roadmap": "<figure class=\"fig\"><svg viewBox=\"0 0 560 214\" role=\"img\" aria-label=\"Ton parcours en sept jours\"><defs><marker id=\"ar918\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"f-ar\" d=\"M0 0 L10 5 L0 10 z\"/></marker></defs><rect class=\"f-n\" x=\"0\" y=\"8\" width=\"134\" height=\"84\" rx=\"8\"/><text class=\"f-t\" x=\"67.0\" y=\"46\" text-anchor=\"middle\">J1 · Découvrir</text><text class=\"f-ts\" x=\"67.0\" y=\"62\" text-anchor=\"middle\">DevOps, CALMS, Trois Voies</text><rect class=\"f-n\" x=\"142\" y=\"8\" width=\"134\" height=\"84\" rx=\"8\"/><text class=\"f-t\" x=\"209.0\" y=\"46\" text-anchor=\"middle\">J2 · Principes</text><text class=\"f-ts\" x=\"209.0\" y=\"62\" text-anchor=\"middle\">contraintes, chaos, cadres</text><rect class=\"f-n\" x=\"284\" y=\"8\" width=\"134\" height=\"84\" rx=\"8\"/><text class=\"f-t\" x=\"351.0\" y=\"46\" text-anchor=\"middle\">J3 · Culture</text><text class=\"f-ts\" x=\"351.0\" y=\"62\" text-anchor=\"middle\">Westrum, équipes</text><rect class=\"f-n\" x=\"426\" y=\"8\" width=\"134\" height=\"84\" rx=\"8\"/><text class=\"f-t\" x=\"493.0\" y=\"46\" text-anchor=\"middle\">J4 · Livraison</text><text class=\"f-ts\" x=\"493.0\" y=\"62\" text-anchor=\"middle\">tests, CI/CD, déploiement</text><rect class=\"f-n\" x=\"0\" y=\"108\" width=\"134\" height=\"84\" rx=\"8\"/><text class=\"f-t\" x=\"67.0\" y=\"146\" text-anchor=\"middle\">J5 · Exploitation</text><text class=\"f-ts\" x=\"67.0\" y=\"162\" text-anchor=\"middle\">SRE, sécurité, flux, plateforme</text><rect class=\"f-n\" x=\"142\" y=\"108\" width=\"134\" height=\"84\" rx=\"8\"/><text class=\"f-t\" x=\"209.0\" y=\"146\" text-anchor=\"middle\">J6 · Outils et mesures</text><text class=\"f-ts\" x=\"209.0\" y=\"162\" text-anchor=\"middle\">IaC, IA, DORA, mise en œuvre</text><rect class=\"f-ac\" x=\"284\" y=\"108\" width=\"134\" height=\"84\" rx=\"8\"/><text class=\"f-tw\" x=\"351.0\" y=\"154\" text-anchor=\"middle\">J7 · Examen blanc</text></svg><figcaption>Un thème par jour ; le jour 7 est un examen blanc de 50 questions mélangées, puis des sessions libres chronométrées.</figcaption></figure>",
  "title": "DevOps Foundation",
  "code": "DevOps Foundation",
@@ -36,6 +37,7 @@ window.QUIZ_META={
 window.QUIZ_PLAN=[
  {
   "d": 1,
+  "cartes": [{"id": "probleme", "t": "Le problème de départ"}, {"id": "calms", "t": "CALMS : les cinq valeurs"}, {"id": "voies", "t": "Les trois voies"}],
   "theme": "Découvrir le DevOps : problème de départ, CALMS et Trois Voies",
   "dom": [
    "Thème 1 · Découvrir le DevOps",
@@ -75,6 +77,7 @@ window.QUIZ_PLAN=[
  },
  {
   "d": 2,
+  "cartes": [{"id": "contraintes", "t": "Théorie des contraintes"}, {"id": "chaos", "t": "Ingénierie du chaos"}, {"id": "apprenante", "t": "Organisation apprenante"}, {"id": "agile", "t": "Agile, Scrum et Kanban"}, {"id": "lean", "t": "Les cinq principes Lean"}, {"id": "downtime", "t": "Les 8 gaspillages"}],
   "theme": "Principes et cadres : contraintes, chaos, organisation apprenante, Agile, Lean, ITSM",
   "dom": [
    "Thème 2 · Principes",
@@ -115,6 +118,7 @@ window.QUIZ_PLAN=[
  },
  {
   "d": 3,
+  "cartes": [{"id": "westrum", "t": "Les trois cultures de Westrum"}, {"id": "culture", "t": "Comportements et confiance"}, {"id": "topologies", "t": "Team Topologies"}],
   "theme": "Culture, comportements et modèles d'organisation",
   "dom": [
    "Thème 5 · Culture, comportements, modèles"
@@ -149,6 +153,7 @@ window.QUIZ_PLAN=[
  },
  {
   "d": 4,
+  "cartes": [{"id": "tests", "t": "Tests continus"}, {"id": "ci", "t": "Intégration continue"}, {"id": "pipeline", "t": "Livraison ou déploiement continu"}, {"id": "publication", "t": "Publier sans risque"}],
   "theme": "Pratiques de livraison : tests, intégration continue, livraison et déploiement",
   "dom": [
    "Thème 3 · Pratiques"
@@ -184,6 +189,7 @@ window.QUIZ_PLAN=[
  },
  {
   "d": 5,
+  "cartes": [{"id": "sre", "t": "SRE : fiabilité"}, {"id": "devsecops", "t": "DevSecOps"}, {"id": "resilience", "t": "Ingénierie de la résilience"}, {"id": "vsm", "t": "Gestion du flux de valeur"}, {"id": "plateforme", "t": "Ingénierie de plateforme"}],
   "theme": "Pratiques d'exploitation : SRE, sécurité, ChatOps, observabilité, flux de valeur, plateforme",
   "dom": [
    "Thème 3 · Pratiques",
@@ -224,6 +230,7 @@ window.QUIZ_PLAN=[
  },
  {
   "d": 6,
+  "cartes": [{"id": "chaine", "t": "Chaîne d'outils"}, {"id": "iac", "t": "Infrastructure as Code"}, {"id": "dora", "t": "Les quatre mesures DORA"}, {"id": "mesurer", "t": "Bien mesurer"}, {"id": "demarrer", "t": "Par où commencer"}, {"id": "kotter", "t": "Conduite du changement de Kotter"}, {"id": "risques", "t": "Risques et facteurs de succès"}],
   "theme": "Automatisation, chaînes d'outils, mesures et mise en œuvre",
   "dom": [
    "Thème 6 · Automatisation",
@@ -269,6 +276,7 @@ window.QUIZ_PLAN=[
  },
  {
   "d": 7,
+  "cartes": [{"id": "format", "t": "Format de l'examen"}, {"id": "themes", "t": "Les 8 thèmes du programme"}, {"id": "motscles", "t": "Mots-clés vers réponse"}, {"id": "confusions", "t": "Confusions classiques"}],
   "theme": "Examen blanc : 50 questions mélangées, tous les thèmes",
   "dom": [
    "Tous les thèmes"
@@ -308,6 +316,7 @@ window.QUIZ_PLAN=[
  },
  {
   "d": 8,
+  "cartes": [{"id": "mesurer", "t": "Bien mesurer"}, {"id": "iac", "t": "Infrastructure as Code"}, {"id": "culture", "t": "Comportements et confiance"}, {"id": "topologies", "t": "Team Topologies"}, {"id": "downtime", "t": "Les 8 gaspillages"}],
   "theme": "Compléments : KPI et CSF, configuration, post-mortem, modèles, Lean",
   "dom": [
    "Mesures",

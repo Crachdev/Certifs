@@ -4,7 +4,7 @@
  * Permet l'installation PWA + notifications push (Feature 12).
  */
 
-const CACHE_NAME = 'certifs-v120';
+const CACHE_NAME = 'certifs-v121';
 // Contenu synchronisé hors ligne : jamais purgé lors d'une mise à jour
 const CONTENT_CACHE = 'certifs-content';
 
@@ -61,6 +61,7 @@ const PRECACHE = [
   "/Certifs/devops-foundation/index.html",
   "/Certifs/devops-foundation/questions.js",
   "/Certifs/devops-foundation/fiche.html",
+  "/Certifs/devops-foundation/cartes.html",
   // AWS CLF-C02
   "/Certifs/aws-clf-c02/index.html",
   "/Certifs/aws-clf-c02/questions.js",
