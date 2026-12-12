@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2747c9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Ctext%20y=%2228%22%20font-size=%2228%22%3E🧠%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../engine/cursor-ms.css">
+<title>AZ-802 Windows Server — Cartes mentales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f6f2; --sheet:#ffffff; --ink:#1a1a1a; --muted:#5f6068; --line:#d9d7cf; --accent:#2747c9;
+  --c1:#1d4ed8; --c2:#0f766e; --c3:#b45309; --c4:#7c3aed; --c5:#be123c; --c6:#4d7c0f; --c7:#0e7490; --c8:#a21caf;
+  --ok:#15803d; --ok-soft:#e3f3ea;
+  --f-head:"Bricolage Grotesque",system-ui,sans-serif; --f-body:"Public Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#101420; --sheet:#181e30; --ink:#e9edf8; --muted:#a0a9c4; --line:#2e3858; --accent:#8ea4ff;
+  --c1:#7aa2ff; --c2:#2dd4bf; --c3:#fbbf24; --c4:#b79cff; --c5:#fb7185; --c6:#a3e635; --c7:#22d3ee; --c8:#e879f9;
+  --ok:#5ccf95; --ok-soft:#163327; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#101420; --sheet:#181e30; --ink:#e9edf8; --muted:#a0a9c4; --line:#2e3858; --accent:#8ea4ff;
+  --c1:#7aa2ff; --c2:#2dd4bf; --c3:#fbbf24; --c4:#b79cff; --c5:#fb7185; --c6:#a3e635; --c7:#22d3ee; --c8:#e879f9;
+  --ok:#5ccf95; --ok-soft:#163327; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--f-body);
+  padding-block:16px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}
+.top a,.top button{font:500 .8rem var(--f-body);color:var(--muted);text-decoration:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.top a:hover,.top button:hover{color:var(--accent);border-color:var(--accent)}
+.top .l{display:flex;gap:8px;flex-wrap:wrap}
+h1{font:700 1.7rem/1.15 var(--f-head);margin:6px 0 4px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 14px;max-width:65ch}
+.prog{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:.85rem;color:var(--muted)}
+.prog .bar{flex:1;max-width:260px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);padding:8px 0;z-index:5}
+.chips a{font:500 .78rem var(--f-body);color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--sheet);border-radius:99px;padding:5px 11px;white-space:nowrap}
+.chips a:hover{border-color:var(--accent);color:var(--accent)}
+section{margin:22px 0 0;scroll-margin-top:70px}
+.card{scroll-margin-top:70px}
+section>h2{font:700 1.15rem var(--f-head);margin:0 0 2px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+section>h2 small{font:600 .74rem var(--f-body);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+section>p{margin:0 0 10px;color:var(--muted);font-size:.88rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:8px;--c:var(--c1)}
+.card:target{outline:3px solid var(--accent);outline-offset:2px}
+.card.done{border-color:var(--ok)}
+.card h3{font:700 1rem/1.25 var(--f-head);margin:0}
+.card svg{width:100%;height:auto;display:block}
+.tip{margin:0;font-size:.85rem;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--c) 11%,var(--sheet));border-left:4px solid var(--c)}
+.tip b{display:block;font:600 .68rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+.foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.foot a{font:600 .8rem var(--f-body);color:var(--accent);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot .rev{margin-left:auto;font:500 .78rem var(--f-body);border:1px solid var(--line);border-radius:8px;background:none;color:var(--muted);padding:4px 9px;cursor:pointer}
+.foot .rev[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg .lk{stroke:var(--line);stroke-width:2;fill:none}
+svg .nd{fill:color-mix(in srgb,var(--c) 13%,var(--sheet));stroke:var(--c);stroke-width:2}
+svg text{font:600 11.5px var(--f-body);fill:var(--ink);text-anchor:middle}
+svg .ct{fill:var(--c);stroke:none}
+svg .ctt{font:700 12.5px var(--f-head);fill:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) svg .ctt{fill:#101420}}
+:root[data-theme="dark"] svg .ctt{fill:#101420}
+@media (max-width:420px){.cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog .bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="l"><a href="index.html">← Quiz AZ-802</a><a href="fiche.html">📄 Fiche</a></div>
+    <button id="themeToggle" type="button" aria-label="Changer de thème">🌙</button>
+  </div>
+  <h1>Cartes mentales AZ-802</h1>
+  <p class="lead">Une carte par thème, à relire en 30 secondes avant de faire les questions. Touche « Revue » quand une carte est acquise : ta progression reste sur cet appareil.</p>
+  <div class="prog"><span id="progTxt">0 / 0 revues</span><span class="bar"><i id="progBar"></i></span></div>
+  <nav class="chips" aria-label="Domaines"></nav>
+  <main id="main"></main>
+</div>
+<script src="../engine/theme.js"></script>
+<script>
+/* Données : une carte = hub + satellites. Contenu tiré de fiche.html (programme de l'examen). */
+const SECTIONS=[
+ {id:"identite",t:"Active Directory et identité",w:"identité · 25 %",c:1,cards:[
+  {id:"fsmo",t:"Les 5 rôles FSMO",hub:"FSMO",ref:"ad",n:["Schema Master : forêt","Domain Naming Master : forêt","PDC Emulator : temps, verrouillage","RID Master : pools d'identifiants","Infrastructure Master : références","netdom query fsmo"],
+   tip:"2 rôles par forêt, 3 par domaine. Seize ≠ Transfer : ne jamais remettre l'ancien DC en ligne."},
+  {id:"sites",t:"Sites et réplication AD",hub:"Sites",ref:"ad",n:["Intra-site : ~15 s, automatique","Inter-site : 180 min par défaut","Lien de site : coût et planning","KCC : génère la topologie","Sous-réseaux rattachent au site","SYSVOL : DFSR"],
+   tip:"repadmin /syncall /AdeP force. repadmin /showrepl et /replsummary vérifient."},
+  {id:"recycle",t:"Corbeille AD et délégation",hub:"Corbeille",ref:"ad",n:["Activer : cmdlet ADOptionalFeature","Restaurer : cmdlet ADObject","Irréversible une fois activée","Niveau fonctionnel : 2008 R2 minimum","Délégation d'OU : assistant ou dsacls"],
+   tip:"La corbeille ne se désactive pas sans recréer la forêt."},
+  {id:"tiering",t:"Tiering et Protected Users",hub:"Tiers",ref:"ad",n:["Tier 0 : DC, PKI, AD FS, Entra Connect","Tier 1 : serveurs d'applications","Tier 2 : postes utilisateurs","Jamais de session vers le bas","Protected Users : Kerberos seul","TGT limité à 4 h"],
+   tip:"Un compte de niveau supérieur ne se connecte jamais à un niveau inférieur."},
+  {id:"gmsa",t:"gMSA et politiques de mot de passe",hub:"gMSA",ref:"ad",n:["Clé racine KDS : une par forêt","Créer le compte gMSA","Installer sur les serveurs","Mot de passe auto, 30 jours","PSO : politique fine","PSO : plus petit = prioritaire"],
+   tip:"Le service s'exécute sous DOMAINE\\compte$ sans mot de passe manuel."}]},
+ {id:"hybride_id",t:"Identité hybride",w:"identité · 25 %",c:2,cards:[
+  {id:"authmeth",t:"Méthodes d'authentification hybrides",hub:"Hybride",ref:"azure-ad",n:["PHS : hash synchronisé, le plus résilient","PTA : agents on-premises, temps réel","AD FS : SAML, WS-Fed, complexe","Seamless SSO : compte dédié","PHS en secours possible"],
+   tip:"Entra Connect synchronise l'annuaire, puis tu choisis où le mot de passe est vérifié."},
+  {id:"pwdprot",t:"Entra Password Protection",hub:"Mots de passe",ref:"azure-ad",n:["Liste bannie Microsoft + perso","DC Agent + Proxy Service","Mode Audit puis Enforced","Event 30001 : accepté","Event 30002 : rejeté"],
+   tip:"Toujours commencer en Audit avant Enforced."},
+  {id:"deleg",t:"Délégation Kerberos",hub:"Délégation",ref:"azure-ad",n:["KCD : sur le compte de service","KCD : même domaine, Domain Admin","RBCD : sur la ressource","Attribut msDS sur la ressource","RBCD : cross-domaine"],
+   tip:"RBCD est plus flexible : le propriétaire de la ressource décide."},
+  {id:"capim",t:"Conditional Access et PIM",hub:"CA et PIM",ref:"azure-ad",n:["Signaux : user, lieu, appareil, risque","Décision : MFA, conforme, bloquer","Named Locations : IP de confiance","PIM : Eligible ou Active","PIM : juste-à-temps, approbation","Access Reviews périodiques"],
+   tip:"Eligible = doit activer. Active = permanent."},
+  {id:"laps",t:"LAPS v2",hub:"LAPS",ref:"azure-ad",n:["Intégré à WS 2022 et Win 11 22H2","Mot de passe local unique par machine","Stocké dans AD ou Entra ID","Lire le mot de passe LAPS","Rotation forcée possible"],
+   tip:"Attribut AD : ms-LAPS-Password."}]},
+ {id:"secu",t:"Sécurité Windows",w:"sécurité",c:8,cards:[
+  {id:"isolation",t:"Isolation et contrôle d'applications",hub:"Protection",ref:"security",n:["Credential Guard : isole LSASS","Prérequis : UEFI Secure Boot, VT-x","WDAG : Edge dans une VM","AppLocker : Publisher, Path, Hash","WDAC : kernel, résiste aux admins","Modes : Audit puis Enforced"],
+   tip:"AppLocker se contourne en admin local. WDAC non."},
+  {id:"mde",t:"Defender for Endpoint et baselines",hub:"Defender",ref:"security",n:["Onboarding : script ou Arc","Live Response : commandes à distance","ASR : macros, vol d'identifiants","Isolation réseau d'une machine","Security Baselines : SCT, lgpo.exe","Policy Analyzer : comparer"],
+   tip:"Alertes dans security.microsoft.com."},
+  {id:"nps",t:"NPS et RADIUS",hub:"NPS",ref:"security",n:["NPS : serveur RADIUS","Clients RADIUS : switches, AP, RRAS","Ports 1812 et 1813","Extension Azure MFA","2 serveurs NPS en failover","Event 6272 accordé, 6273 refusé"],
+   tip:"Auth 802.1X, VPN et Wi-Fi passent par NPS."},
+  {id:"dhcp",t:"DHCP : haute dispo et sécurité",hub:"DHCP",ref:"security",n:["Failover Hot Standby","Failover Load Balance 50/50","DHCP Snooping : sur les switches","Dynamic ARP Inspection","Logs : DhcpSrvLog"],
+   tip:"Snooping bloque les serveurs DHCP non autorisés."},
+  {id:"pki",t:"PKI et AD CS",hub:"PKI",ref:"pki",n:["Root CA hors ligne, 20 ans","Sub CA en ligne, 10 ans","Certificats feuilles : 1 à 2 ans","CRL et AIA : révocation","certutil -dspublish : publier","certutil -revoke, -crl, -verify"],
+   tip:"La racine reste éteinte pour protéger sa clé."}]},
+ {id:"reseau",t:"Réseau",w:"infrastructure",c:3,cards:[
+  {id:"dns",t:"DNS haute disponibilité",hub:"DNS",ref:"network",n:["Primaire et secondaire : lecture seule","Transfert de zone : IXFR, AXFR","Zones intégrées à AD : recommandées","Conditional Forwarders","Zones privées Azure DNS"],
+   tip:"Zone intégrée à AD : tous les DC font autorité."},
+  {id:"nlb",t:"NLB et équilibrage",hub:"NLB",ref:"network",n:["NLB Windows : couche 4, logiciel","Azure LB : couche 4, managé","NLB incompatible avec Failover Cluster","Affinité IP ou persistance","Azure ILB pour les clusters"],
+   tip:"NLB et clustering de basculement ne cohabitent pas."},
+  {id:"rras",t:"VPN, SDN et cache",hub:"VPN SDN",ref:"network",n:["RRAS : S2S IKEv2 vers Azure","Always On VPN : remplace DirectAccess","SDN : Network Controller, SLB","RAS Gateway : hybride","BranchCache : Hosted ou Distributed","Delivery Optimization : P2P"],
+   tip:"Always On VPN remplace DirectAccess."},
+  {id:"iis",t:"IIS et TLS",hub:"IIS",ref:"network",n:["Application Pools : recyclage","SNI : un certificat par hostname","TLS 1.3 par défaut en WS 2022","Désactiver TLS 1.0 et 1.1","HTTP/2 : WS 2019 et plus"],
+   tip:"Compteurs : Current Connections, Requests/sec."}]},
+ {id:"stockage",t:"Stockage et Hyper-V",w:"infrastructure",c:5,cards:[
+  {id:"s2d",t:"Storage Spaces Direct",hub:"S2D",ref:"storage",n:["Disques locaux en pool partagé","Cache NVMe, capacité HDD ou SSD","CSV : volumes pour les VM","Mirror 2 ou 3 voies","Erasure Coding","Réseau SMB3 et RDMA"],
+   tip:"HCI : pas de SAN, les disques locaux deviennent un stockage partagé."},
+  {id:"sr",t:"Storage Replica et migration",hub:"Réplica",ref:"storage",n:["Synchrone : RPO 0, courte distance","Asynchrone : RPO > 0, longue distance","Réplique les volumes, pas les fichiers","Créer le partenariat SR","Valider la topologie avant","Storage Migration Service : inventaire, transfert, cutover"],
+   tip:"SMS migre depuis 2003 ou 2008 sans reconfigurer les clients."},
+  {id:"smb",t:"Versions de SMB",hub:"SMB",ref:"storage",n:["SMB 1.0 : à désactiver","SMB 2.0 : performances","SMB 3.0 : chiffrement, failover transparent","SMB 3.1.1 : pre-auth integrity"],
+   tip:"SMB 1 est vulnérable (EternalBlue, WannaCry) : Set-SmbServerConfiguration."},
+  {id:"hvmig",t:"Live Migration et Quick Migration",hub:"Migration",ref:"hyperv",n:["Live : VM en marche, < 1 s","Quick : pause, quelques secondes","Live : stockage partagé ou shared nothing","Quick : stockage partagé obligatoire","Même fabricant de CPU","Processor Compatibility Mode"],
+   tip:"La RAM est copiée pendant que la VM tourne, puis une pause très courte."},
+  {id:"quorum",t:"Quorum de cluster",hub:"Quorum",ref:"hyperv",n:["Node Majority : nombre impair","Disk Witness : disque partagé","File Share Witness : partage SMB","Cloud Witness : Azure Blob","Nombre pair : ajouter un témoin","Event 1135 : nœud retiré"],
+   tip:"Le cluster vit tant qu'une majorité de votes est présente."},
+  {id:"core",t:"Server Core, WAC et AVD",hub:"Core",ref:"hyperv",n:["Server Core : sans interface graphique","Surface d'attaque réduite","Gestion : RSAT ou WAC","WAC : web, port 443","AVD Pooled : multi-session","AVD Personal : Windows 10 ou 11","FSLogix : profils"],
+   tip:"WAC se déploie en Gateway ou en Local, avec extensions Azure."}]},
+ {id:"azure",t:"Azure hybride",w:"hybride",c:4,cards:[
+  {id:"arc",t:"Azure Arc",hub:"Arc",ref:"azure-hybrid",n:["Agent Connected Machine","Serveurs hors Azure projetés","Policy, Defender, Monitor, extensions","Script depuis le portail","azcmagent check, show","HTTPS sortant vers *.his.arc"],
+   tip:"Un agent projette les serveurs hors Azure dans Azure."},
+  {id:"update",t:"WSUS et Azure Update Manager",hub:"Mises à jour",ref:"azure-hybrid",n:["WSUS : groupes, approbation","Event 19 installé, 20 échec","Cleanup Wizard mensuel","Update Manager : Arc et VM Azure","Maintenance Windows","Rapports de conformité"],
+   tip:"Update Manager couvre aussi les serveurs Arc."},
+  {id:"rbac",t:"Azure RBAC",hub:"RBAC",ref:"azure-hybrid",n:["Owner : tout + les accès","Contributor : sans les accès","Reader : lecture seule","User Access Administrator : les accès","Héritage descendant","Groupe d'administration vers ressource"],
+   tip:"Portée : Management Group, Subscription, Resource Group, Resource."},
+  {id:"bastion",t:"Bastion et RDP sécurisé",hub:"Bastion",ref:"azure-hybrid",n:["RDP et SSH via HTTPS 443","Aucune IP publique sur les VM","Sous-réseau dédié Bastion","RD Gateway on-premises","NLA obligatoire","Restricted Admin Mode"],
+   tip:"Pas de jump box ni de port 3389 ouvert."}]},
+ {id:"ops",t:"Supervision et dépannage",w:"opérations",c:6,cards:[
+  {id:"monitor",t:"Azure Monitor",hub:"Monitor",ref:"monitoring",n:["Agent AMA : remplace MMA","DCR : quoi collecter","Log Analytics : espace de travail","KQL : requêtes","Alertes : métrique, log, activité","Workbooks : tableaux de bord"],
+   tip:"MMA est déprécié : utiliser AMA et les DCR."},
+  {id:"perfmon",t:"Performance Monitor",hub:"Perfmon",ref:"monitoring",n:["Data Collector Set : collecte sur la durée","CPU : % Processor Time","Mémoire : Pages/sec","Disque : Avg Disk Queue Length","Réseau : Bytes Total/sec","poolmon.exe : fuites de pool"],
+   tip:"Event 2004 : mémoire élevée (OOM)."},
+  {id:"adsup",t:"Supervision AD",hub:"Diag AD",ref:"monitoring",n:["repadmin /showrepl","repadmin /replsummary","dcdiag /test:replications","nltest /dsgetdc","Entra Connect Health"],
+   tip:"Entra Connect Health surveille la synchronisation dans le portail Azure."},
+  {id:"events",t:"Event IDs importants",hub:"Events",ref:"eventids",n:["4624 / 4625 : connexion OK / échec","4740 : compte verrouillé","4769 : ticket Kerberos","41 et 6008 : arrêt brutal","6272 / 6273 : NPS","1135 : nœud retiré du cluster","133, 140, 153 : erreurs disque"],
+   tip:"4720 : compte créé. 4756 : ajout à un groupe universel."},
+  {id:"dsc",t:"PowerShell DSC",hub:"DSC",ref:"powershell",n:["Configuration : script .ps1","MOF : fichier compilé","LCM : applique la configuration","Push ou Pull","Tester sans appliquer","Restaurer la configuration"],
+   tip:"DSC pour les configurations applicatives. GPO pour les paramètres Windows et utilisateurs."},
+  {id:"ports",t:"Ports à connaître",hub:"Ports",ref:"ports",n:["53 : DNS","88 : Kerberos","389, 636 : LDAP, LDAPS","445 : SMB","3268, 3269 : Catalogue global","5985, 5986 : WinRM","9389 : AD Web Services","49152+ : RPC dynamique"],
+   tip:"3389 : RDP. 443 : HTTPS, Arc, WAC, Bastion."}]}
+];
+const LS="certifs.az802.cartes";
+function load(){try{return JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){return {}}}
+function save(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
+const done=load();
+function wrap(s,max){const L=[''];s.split(' ').forEach(x=>{const c=L[L.length-1];if((c+' '+x).trim().length>max&&c)L.push(x);else L[L.length-1]=(c+' '+x).trim()});return L}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function svg(c,col){
+  const N=c.n.length,big=N>5,W=420,H=N>=8?560:big?460:N===3?390:N>3?340:300,cx=W/2,cy=H/2;
+  const rx=big?142:N===3?130:112,ry=N>=8?222:big?170:N===3?135:N>3?112:92,bw=118;
+  let lines='',nodes='';
+  c.n.forEach((txt,i)=>{
+    const a=-Math.PI/2+i*2*Math.PI/N,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
+    lines+='<path class="lk" d="M'+cx+' '+cy+' L'+x.toFixed(1)+' '+y.toFixed(1)+'"/>';
+    const L=wrap(txt,15),h=Math.max(38,16+L.length*14);
+    nodes+='<g class="n"><rect class="nd" x="'+(x-bw/2).toFixed(1)+'" y="'+(y-h/2).toFixed(1)+'" width="'+bw+'" height="'+h+'" rx="9"/>';
+    L.forEach((l,j)=>{nodes+='<text x="'+x.toFixed(1)+'" y="'+(y-(L.length-1)*7+j*14+4).toFixed(1)+'">'+esc(l)+'</text>'});
+    nodes+='</g>';
+  });
+  let hub='<circle class="ct" cx="'+cx+'" cy="'+cy+'" r="47"/>';
+  const HL=wrap(c.hub,10);HL.forEach((l,j)=>{hub+='<text class="ctt" x="'+cx+'" y="'+(cy-(HL.length-1)*8+j*16+4)+'">'+esc(l)+'</text>'});
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Carte mentale : '+esc(c.t)+'. Centre : '+esc(c.hub)+'. Éléments : '+esc(c.n.join(', '))+'" style="--c:var(--c'+col+')">'+lines+hub+nodes+'</svg>';
+}
+const main=document.getElementById('main'),chips=document.querySelector('.chips');
+let total=0;
+SECTIONS.forEach(s=>{
+  const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.t;chips.appendChild(a);
+  const sec=document.createElement('section');sec.id=s.id;
+  sec.innerHTML='<h2>'+esc(s.t)+(s.w?' <small>'+esc(s.w)+'</small>':'')+'</h2><div class="cards"></div>';
+  const g=sec.querySelector('.cards');
+  s.cards.forEach(c=>{
+    total++;
+    const d=document.createElement('article');d.className='card';d.id=c.id;d.style.setProperty('--c','var(--c'+s.c+')');
+    d.innerHTML='<h3>'+esc(c.t)+'</h3>'+svg(c,s.c)+'<p class="tip"><b>À retenir</b>'+esc(c.tip)+'</p><div class="foot"><a href="fiche.html#'+c.ref+'">Fiche ›</a><a href="index.html">Quiz ›</a><button type="button" class="rev" aria-pressed="false">Revue</button></div>';
+    const b=d.querySelector('.rev');
+    const set=v=>{b.setAttribute('aria-pressed',v);b.textContent=v?'Revue ✓':'Revue';d.classList.toggle('done',v)};
+    set(!!done[c.id]);
+    b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';set(v);if(v)done[c.id]=1;else delete done[c.id];save(done);prog()};
+    g.appendChild(d);
+  });
+  main.appendChild(sec);
+});
+function prog(){const n=Object.keys(done).filter(k=>document.getElementById(k)).length;
+  document.getElementById('progTxt').textContent=n+' / '+total+' revues';
+  document.getElementById('progBar').style.width=(total?n/total*100:0)+'%'}
+prog();
+</script>
+</body>
+</html>
