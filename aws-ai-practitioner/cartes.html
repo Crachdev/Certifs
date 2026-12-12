@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#c2570c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Ctext%20y=%2228%22%20font-size=%2228%22%3E🧠%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../engine/cursor-aws.css">
+<title>AWS AI Practitioner — Cartes mentales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f6f2; --sheet:#ffffff; --ink:#1a1a1a; --muted:#5f6068; --line:#d9d7cf; --accent:#c2570c;
+  --c1:#1d4ed8; --c2:#0f766e; --c3:#b45309; --c4:#7c3aed; --c5:#be123c; --c6:#4d7c0f; --c7:#0e7490; --c8:#a21caf;
+  --ok:#15803d; --ok-soft:#e3f3ea;
+  --f-head:"Bricolage Grotesque",system-ui,sans-serif; --f-body:"Public Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#101420; --sheet:#181e30; --ink:#e9edf8; --muted:#a0a9c4; --line:#2e3858; --accent:#f4a557;
+  --c1:#7aa2ff; --c2:#2dd4bf; --c3:#fbbf24; --c4:#b79cff; --c5:#fb7185; --c6:#a3e635; --c7:#22d3ee; --c8:#e879f9;
+  --ok:#5ccf95; --ok-soft:#163327; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#101420; --sheet:#181e30; --ink:#e9edf8; --muted:#a0a9c4; --line:#2e3858; --accent:#f4a557;
+  --c1:#7aa2ff; --c2:#2dd4bf; --c3:#fbbf24; --c4:#b79cff; --c5:#fb7185; --c6:#a3e635; --c7:#22d3ee; --c8:#e879f9;
+  --ok:#5ccf95; --ok-soft:#163327; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--f-body);
+  padding-block:16px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}
+.top a,.top button{font:500 .8rem var(--f-body);color:var(--muted);text-decoration:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.top a:hover,.top button:hover{color:var(--accent);border-color:var(--accent)}
+.top .l{display:flex;gap:8px;flex-wrap:wrap}
+h1{font:700 1.7rem/1.15 var(--f-head);margin:6px 0 4px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 14px;max-width:65ch}
+.prog{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:.85rem;color:var(--muted)}
+.prog .bar{flex:1;max-width:260px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);padding:8px 0;z-index:5}
+.chips a{font:500 .78rem var(--f-body);color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--sheet);border-radius:99px;padding:5px 11px;white-space:nowrap}
+.chips a:hover{border-color:var(--accent);color:var(--accent)}
+section{margin:22px 0 0;scroll-margin-top:70px}
+.card{scroll-margin-top:70px}
+section>h2{font:700 1.15rem var(--f-head);margin:0 0 2px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+section>h2 small{font:600 .74rem var(--f-body);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+section>p{margin:0 0 10px;color:var(--muted);font-size:.88rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:8px;--c:var(--c1)}
+.card:target{outline:3px solid var(--accent);outline-offset:2px}
+.card.done{border-color:var(--ok)}
+.card h3{font:700 1rem/1.25 var(--f-head);margin:0}
+.card svg{width:100%;height:auto;display:block}
+.tip{margin:0;font-size:.85rem;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--c) 11%,var(--sheet));border-left:4px solid var(--c)}
+.tip b{display:block;font:600 .68rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+.foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.foot a{font:600 .8rem var(--f-body);color:var(--accent);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot .rev{margin-left:auto;font:500 .78rem var(--f-body);border:1px solid var(--line);border-radius:8px;background:none;color:var(--muted);padding:4px 9px;cursor:pointer}
+.foot .rev[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg .lk{stroke:var(--line);stroke-width:2;fill:none}
+svg .nd{fill:color-mix(in srgb,var(--c) 13%,var(--sheet));stroke:var(--c);stroke-width:2}
+svg text{font:600 11.5px var(--f-body);fill:var(--ink);text-anchor:middle}
+svg .ct{fill:var(--c);stroke:none}
+svg .ctt{font:700 12.5px var(--f-head);fill:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) svg .ctt{fill:#101420}}
+:root[data-theme="dark"] svg .ctt{fill:#101420}
+@media (max-width:420px){.cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog .bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="l"><a href="index.html">← Quiz AWS AI</a><a href="fiche.html">📄 Fiche</a></div>
+    <button id="themeToggle" type="button" aria-label="Changer de thème">🌙</button>
+  </div>
+  <h1>Cartes mentales AWS AI Practitioner</h1>
+  <p class="lead">Une carte par thème, à relire en 30 secondes avant de faire les questions. Touche « Revue » quand une carte est acquise : ta progression reste sur cet appareil.</p>
+  <div class="prog"><span id="progTxt">0 / 0 revues</span><span class="bar"><i id="progBar"></i></span></div>
+  <nav class="chips" aria-label="Domaines"></nav>
+  <main id="main"></main>
+</div>
+<script src="../engine/theme.js"></script>
+<script>
+/* Données : une carte = hub + satellites. Contenu tiré de fiche.html (programme de l'examen). */
+const SECTIONS=[
+ {id:"examen",t:"L'examen",w:"",c:2,cards:[
+  {id:"format",t:"Format de l'examen",hub:"AIF-C01",ref:"s1",n:["65 questions (15 non notées)","90 min","Réussite : 700 sur 1 000","Profil non technique","Valable 3 ans","Hors examen : coder, hyperparamètres"],
+   tip:"Examen de concepts : on te demande quel service pour quel besoin."},
+  {id:"domaines",t:"Les 5 domaines et leur poids",hub:"5 domaines",ref:"s1",n:["IA générative : 24 %","Applications des FM : 28 %","Fondamentaux IA/ML : 20 %","IA responsable : 14 %","Sécurité et gouvernance : 14 %"],
+   tip:"Le plus lourd : applications des modèles de fondation (28 %)."}]},
+ {id:"fond",t:"Fondamentaux IA et ML",w:"domaine 1 · 20 %",c:1,cards:[
+  {id:"apprentissage",t:"Types d'apprentissage",hub:"ML",ref:"s2",n:["Supervisé : données labelisées","Non supervisé : patterns cachés","Renforcement : essai, récompense","Semi-supervisé : un peu de labels","Auto-supervisé : base des LLM"],
+   tip:"Classification et régression : supervisé. Clustering : non supervisé."},
+  {id:"concepts",t:"Concepts ML essentiels",hub:"Concepts",ref:"s2",n:["Feature : variable d'entrée","Overfitting : trop collé à l'entraînement","Underfitting : trop simple","Biais élevé : underfitting","Variance élevée : overfitting","Train, validation, test","MLOps : cycle de vie du ML"],
+   tip:"Overfitting : régularisation, plus de données, dropout."},
+  {id:"metriques",t:"Métriques d'évaluation",hub:"Métriques",ref:"s2",n:["Accuracy : classes équilibrées","Precision : éviter les faux positifs","Recall : éviter les faux négatifs","F1 : classes déséquilibrées","RMSE : régression"],
+   tip:"Maladie à ne pas rater : Recall. Spam à ne pas bloquer à tort : Precision."},
+  {id:"inference",t:"Types d'inférence",hub:"Inférence",ref:"s2",n:["Temps réel : faible latence","Batch : gros volumes différés","Asynchrone : l'appelant n'attend pas","Serverless : facturé à l'appel"],
+   tip:"IA agentique : l'agent planifie, utilise des outils. MCP relie les agents aux systèmes externes."}]},
+ {id:"gen",t:"IA générative",w:"domaine 2 · 24 %",c:3,cards:[
+  {id:"concepts_gen",t:"Concepts de l'IA générative",hub:"IA gén.",ref:"s3",n:["Foundation Model : modèle pré-entraîné","LLM : modèle de texte","Token : ~0,75 mot","Embeddings : vecteurs sémantiques","Temperature : 0 = déterministe","Hallucination : fausse mais sûre","Multimodal : texte, image, audio"],
+   tip:"1 000 tokens valent environ 750 mots. Le coût se calcule en tokens (entrée + sortie)."},
+  {id:"bedrock",t:"Amazon Bedrock",hub:"Bedrock",ref:"s3",n:["API unifiée vers des FM","Claude, Llama, Mistral, Titan, Cohere","Knowledge Bases : RAG","Agents : actions","Guardrails : filtres","Model Evaluation","Prompt Flows et Prompt Management"],
+   tip:"Bedrock = serverless, paiement par token. JumpStart déploie dans ton compte, sur des instances."},
+  {id:"prompt",t:"Prompt engineering",hub:"Prompts",ref:"s3",n:["Zero-shot : sans exemple","Few-shot : 1 à 5 exemples","Chain-of-thought : étape par étape","System prompt : règles permanentes","Prompt template : variables","Invite négative : ce qu'il ne faut pas"],
+   tip:"Raisonnement à améliorer : chain-of-thought. Format à imposer : few-shot."},
+  {id:"prompt_risques",t:"Risques liés aux prompts",hub:"Attaques",ref:"s3",n:["Injection : contourner les consignes","Empoisonnement : données corrompues","Détournement : actions non prévues","Jailbreak : contourner les garde-fous","Exposition : fuite du prompt système"],
+   tip:"Contre-mesure principale côté AWS : Bedrock Guardrails."}]},
+ {id:"app",t:"Applications des modèles",w:"domaine 3 · 28 %",c:4,cards:[
+  {id:"personnalisation",t:"Personnaliser un modèle",hub:"Adapter",ref:"s4",n:["RAG : données externes, le moins cher","Few-shot : apprentissage en contexte","Fine-tuning : réentraîner","Pré-entraînement continu : domaine","Distillation : grand vers petit"],
+   tip:"Du moins au plus coûteux. Données qui changent : RAG plutôt que fine-tuning."},
+  {id:"rag",t:"RAG et bases vectorielles",hub:"RAG",ref:"s4",n:["Documents découpés en chunks","Embeddings dans un vector store","Recherche sémantique","Contexte injecté au LLM","Knowledge Bases : RAG managé","Stores : OpenSearch, Aurora, Redis"],
+   tip:"RAG limite les hallucinations et le knowledge cutoff."},
+  {id:"finetune",t:"Techniques de fine-tuning",hub:"Fine-tuning",ref:"s4",n:["Complet : tous les paramètres","PEFT et LoRA : petite fraction","RLHF : préférences humaines","Continued pre-training : non labelisé"],
+   tip:"Ressources limitées : PEFT ou LoRA."},
+  {id:"evaluation",t:"Évaluer un modèle génératif",hub:"Évaluation",ref:"s4",n:["ROUGE : résumés","BLEU : traductions","BERTScore : sémantique","LLM-juge : un LLM évalue","Évaluation humaine"],
+   tip:"Résumés : ROUGE. Traductions : BLEU. Les deux comparent des n-grammes."},
+  {id:"agents",t:"Agents Bedrock",hub:"Agents",ref:"s4",n:["LLM + outils + mémoire","Action Groups : APIs, Lambda","ReAct : réfléchir puis agir","AgentCore Identity : droits des agents"],
+   tip:"L'agent décide quand appeler quel outil."}]},
+ {id:"resp",t:"IA responsable",w:"domaine 4 · 14 %",c:5,cards:[
+  {id:"dimensions",t:"Dimensions de l'IA responsable",hub:"Responsable",ref:"s5",n:["Équité : Clarify","Explicabilité : Clarify (SHAP)","Robustesse : Model Monitor","Confidentialité : chiffrement","Transparence : Model Cards","Sécurité : Guardrails"],
+   tip:"Biais et explications : SageMaker Clarify."},
+  {id:"biais",t:"Biais et dérives",hub:"Dérives",ref:"s5",n:["Biais de données : non représentatives","Biais algorithmique : amplifié","Data drift : les données changent","Concept drift : la relation change","Guardrails : filtres et grounding"],
+   tip:"Data drift : distribution. Concept drift : lien entre features et labels."},
+  {id:"juridique",t:"Propriété intellectuelle et durabilité",hub:"Éthique",ref:"s5",n:["Copyright : mémorisation possible","Données licenciées","Durabilité : modèles plus petits","Design centré humain","Possibilité de contester"],
+   tip:"Des données biaisées donnent des modèles biaisés."}]},
+ {id:"secu",t:"Sécurité et gouvernance",w:"domaine 5 · 14 %",c:8,cards:[
+  {id:"secu_ia",t:"Sécuriser les workloads IA",hub:"Sécurité",ref:"s6",n:["IAM : moindre privilège","KMS et TLS : chiffrement","VPC Endpoints : accès privé","Config : conformité","Inspector : vulnérabilités","Audit Manager : audits continus"],
+   tip:"Bedrock n'utilise pas tes données pour entraîner d'autres modèles."},
+  {id:"menaces_ia",t:"Menaces propres à l'IA",hub:"Menaces",ref:"s6",n:["Prompt injection : Guardrails","Data poisoning : valider les données","Model inversion : differential privacy","Model stealing : rate limiting"],
+   tip:"Chaque menace a sa parade : apprends les paires."},
+  {id:"gouv",t:"Conformité et gouvernance",hub:"Règles",ref:"s6",n:["AI Service Cards : limites des services","Model Cards : fiche du modèle","CloudTrail : qui a appelé quoi","Macie : PII dans S3","Artifact : rapports de conformité","Trusted Advisor : bonnes pratiques","Résidence des données : une région"],
+   tip:"Grounding : ancrer les réponses dans des sources vérifiables."}]},
+ {id:"services",t:"Services AWS",w:"à connaître par cœur",c:6,cards:[
+  {id:"sagemaker",t:"Famille SageMaker",hub:"SageMaker",ref:"s7",n:["SageMaker : entraîner, déployer","JumpStart : FM dans ton compte","Clarify : biais et SHAP","Model Monitor : dérives","Model Cards : transparence"],
+   tip:"Modèle sur mesure : SageMaker. FM prêt à l'emploi : Bedrock."},
+  {id:"ia_prets",t:"Services d'IA prêts à l'emploi",hub:"Services IA",ref:"s7",n:["Rekognition : images et vidéos","Transcribe : voix vers texte","Polly : texte vers voix","Translate : traduction","Textract : OCR de documents","Comprehend : sentiment, entités","Lex : chatbot","Kendra : recherche interne"],
+   tip:"Le nom trahit la fonction : associe un verbe à chaque service."},
+  {id:"ia_metier",t:"IA métier et modèles AWS",hub:"Métier",ref:"s7",n:["Personalize : recommandations","Forecast : prévisions","Fraud Detector : fraude","Q Business : données internes","Q Developer : aide au code","Nova : FM multimodal","Titan : texte et embeddings","PartyRock : essai sans compte"],
+   tip:"Vectoriser des documents pour RAG : Titan Embeddings."},
+  {id:"data",t:"Données autour de l'IA",hub:"Données",ref:"s10",n:["S3 : données d'entraînement","Glue : ETL, catalogue","DataBrew : nettoyage no-code","Lake Formation : droits fins","OpenSearch : vector store","Aurora pgvector : embeddings","DynamoDB : état des agents","Data Exchange : données tierces"],
+   tip:"Vector store pour RAG : OpenSearch ou Aurora pgvector."}]},
+ {id:"pieges",t:"Pièges et mots-clés",w:"révision finale",c:2,cards:[
+  {id:"motscles",t:"Mots-clés vers service",hub:"Mots-clés",ref:"s8",n:["Claude ou Llama via API : Bedrock","RAG sur S3 : Knowledge Bases","Agent automatisé : Bedrock Agents","Contenu nuisible : Guardrails","Modèle perso : SageMaker","Biais : Clarify","Dérive : Model Monitor","Factures et PDF : Textract"],
+   tip:"Un mot de la question pointe presque toujours vers un seul service."},
+  {id:"paires",t:"Paires piégeuses",hub:"Confusions",ref:"s9",n:["Bedrock ou SageMaker","JumpStart ou Bedrock","RAG ou fine-tuning","Precision ou Recall","Data drift ou concept drift","Prompt ou SQL injection","ROUGE ou BLEU","Temperature 0 : pas la meilleure qualité"],
+   tip:"Chaque paire a un critère qui tranche : relis la section Pièges de la fiche."}]}
+];
+const LS="certifs.awsaif.cartes";
+function load(){try{return JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){return {}}}
+function save(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
+const done=load();
+function wrap(s,max){const L=[''];s.split(' ').forEach(x=>{const c=L[L.length-1];if((c+' '+x).trim().length>max&&c)L.push(x);else L[L.length-1]=(c+' '+x).trim()});return L}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function svg(c,col){
+  const N=c.n.length,big=N>5,W=420,H=N>=8?560:big?460:N===3?390:N>3?340:300,cx=W/2,cy=H/2;
+  const rx=big?142:N===3?130:112,ry=N>=8?222:big?170:N===3?135:N>3?112:92,bw=118;
+  let lines='',nodes='';
+  c.n.forEach((txt,i)=>{
+    const a=-Math.PI/2+i*2*Math.PI/N,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
+    lines+='<path class="lk" d="M'+cx+' '+cy+' L'+x.toFixed(1)+' '+y.toFixed(1)+'"/>';
+    const L=wrap(txt,15),h=Math.max(38,16+L.length*14);
+    nodes+='<g class="n"><rect class="nd" x="'+(x-bw/2).toFixed(1)+'" y="'+(y-h/2).toFixed(1)+'" width="'+bw+'" height="'+h+'" rx="9"/>';
+    L.forEach((l,j)=>{nodes+='<text x="'+x.toFixed(1)+'" y="'+(y-(L.length-1)*7+j*14+4).toFixed(1)+'">'+esc(l)+'</text>'});
+    nodes+='</g>';
+  });
+  let hub='<circle class="ct" cx="'+cx+'" cy="'+cy+'" r="47"/>';
+  const HL=wrap(c.hub,10);HL.forEach((l,j)=>{hub+='<text class="ctt" x="'+cx+'" y="'+(cy-(HL.length-1)*8+j*16+4)+'">'+esc(l)+'</text>'});
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Carte mentale : '+esc(c.t)+'. Centre : '+esc(c.hub)+'. Éléments : '+esc(c.n.join(', '))+'" style="--c:var(--c'+col+')">'+lines+hub+nodes+'</svg>';
+}
+const main=document.getElementById('main'),chips=document.querySelector('.chips');
+let total=0;
+SECTIONS.forEach(s=>{
+  const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.t;chips.appendChild(a);
+  const sec=document.createElement('section');sec.id=s.id;
+  sec.innerHTML='<h2>'+esc(s.t)+(s.w?' <small>'+esc(s.w)+'</small>':'')+'</h2><div class="cards"></div>';
+  const g=sec.querySelector('.cards');
+  s.cards.forEach(c=>{
+    total++;
+    const d=document.createElement('article');d.className='card';d.id=c.id;d.style.setProperty('--c','var(--c'+s.c+')');
+    d.innerHTML='<h3>'+esc(c.t)+'</h3>'+svg(c,s.c)+'<p class="tip"><b>À retenir</b>'+esc(c.tip)+'</p><div class="foot"><a href="fiche.html#'+c.ref+'">Fiche ›</a><a href="index.html">Quiz ›</a><button type="button" class="rev" aria-pressed="false">Revue</button></div>';
+    const b=d.querySelector('.rev');
+    const set=v=>{b.setAttribute('aria-pressed',v);b.textContent=v?'Revue ✓':'Revue';d.classList.toggle('done',v)};
+    set(!!done[c.id]);
+    b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';set(v);if(v)done[c.id]=1;else delete done[c.id];save(done);prog()};
+    g.appendChild(d);
+  });
+  main.appendChild(sec);
+});
+function prog(){const n=Object.keys(done).filter(k=>document.getElementById(k)).length;
+  document.getElementById('progTxt').textContent=n+' / '+total+' revues';
+  document.getElementById('progBar').style.width=(total?n/total*100:0)+'%'}
+prog();
+</script>
+</body>
+</html>

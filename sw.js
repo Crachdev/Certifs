@@ -4,7 +4,7 @@
  * Permet l'installation PWA + notifications push (Feature 12).
  */
 
-const CACHE_NAME = 'certifs-v123';
+const CACHE_NAME = 'certifs-v124';
 // Contenu synchronisé hors ligne : jamais purgé lors d'une mise à jour
 const CONTENT_CACHE = 'certifs-content';
 
@@ -42,6 +42,7 @@ const PRECACHE = [
   "/Certifs/aws-ai-practitioner/index.html",
   "/Certifs/aws-ai-practitioner/questions.js",
   "/Certifs/aws-ai-practitioner/fiche.html",
+  "/Certifs/aws-ai-practitioner/cartes.html",
   // Claude CCAO-F
   "/Certifs/claude-ccao-f/index.html",
   "/Certifs/claude-ccao-f/questions.js",

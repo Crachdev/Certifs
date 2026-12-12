@@ -1,6 +1,7 @@
 window.QKEY = "aws-ai-practitioner";
 
 window.QUIZ_META = {
+  cartes: "cartes.html",
   title: "AWS AI Practitioner",
   code: "AIF-C01",
   fiche: "fiche.html",
@@ -16,7 +17,7 @@ window.QUIZ_META = {
 };
 
 window.QUIZ_PLAN = [
-  {d:1, theme:"Fondamentaux IA & Machine Learning", time:"≈ 1 h lecture + 1 h quiz",
+  {d:1,cartes:[{"id": "apprentissage", "t": "Types d'apprentissage"}, {"id": "concepts", "t": "Concepts ML essentiels"}, {"id": "metriques", "t": "Métriques d'évaluation"}, {"id": "inference", "t": "Types d'inférence"}], theme:"Fondamentaux IA & Machine Learning", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s1",titre:"📋 L'examen AIF-C01"},
      {id:"s2",titre:"🧠 Fondamentaux IA et ML"}
@@ -28,7 +29,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Supervisé vs Non supervisé vs Renforcement : cas d'usage","Overfitting vs Underfitting : comment les détecter","Precision vs Recall : trade-off et contexte d'usage","Features, labels, training set, validation set, test set"]},
 
-  {d:2, theme:"IA Générative & Foundation Models", time:"≈ 1 h lecture + 1 h quiz",
+  {d:2,cartes:[{"id": "concepts_gen", "t": "Concepts de l'IA générative"}, {"id": "bedrock", "t": "Amazon Bedrock"}, {"id": "prompt", "t": "Prompt engineering"}, {"id": "prompt_risques", "t": "Risques liés aux prompts"}], theme:"IA Générative & Foundation Models", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s3",titre:"✨ Fondamentaux de l'IA Générative"}
    ],
@@ -39,7 +40,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Foundation Model : pré-entraîné sur données massives","Hallucinations : les LLM génèrent parfois de fausses infos","RAG vs Fine-tuning : contexte dynamique vs entraînement","Temperature : 0 = déterministe, 1 = créatif"]},
 
-  {d:3, theme:"Applications FM & Amazon Bedrock", time:"≈ 1 h lecture + 1 h 15 quiz",
+  {d:3,cartes:[{"id": "bedrock", "t": "Amazon Bedrock"}, {"id": "personnalisation", "t": "Personnaliser un modèle"}, {"id": "rag", "t": "RAG et bases vectorielles"}, {"id": "agents", "t": "Agents Bedrock"}, {"id": "sagemaker", "t": "Famille SageMaker"}], theme:"Applications FM & Amazon Bedrock", time:"≈ 1 h lecture + 1 h 15 quiz",
    sections:[
      {id:"s4",titre:"🚀 Applications des Foundation Models"},
      {id:"s7",titre:"☁️ Services AWS IA / ML clés"}
@@ -51,7 +52,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Bedrock : accès API à plusieurs FM sans gérer l'infra","Knowledge Bases Bedrock : RAG managé AWS","Bedrock Agents : agents IA avec tools AWS","SageMaker vs Bedrock : custom ML vs FM clé en main"]},
 
-  {d:4, theme:"Prompt Engineering & RAG", time:"≈ 1 h lecture + 1 h quiz",
+  {d:4,cartes:[{"id": "prompt", "t": "Prompt engineering"}, {"id": "rag", "t": "RAG et bases vectorielles"}, {"id": "finetune", "t": "Techniques de fine-tuning"}, {"id": "evaluation", "t": "Évaluer un modèle génératif"}], theme:"Prompt Engineering & RAG", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s4",titre:"🚀 Applications des Foundation Models"}
    ],
@@ -62,7 +63,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Zero-shot : pas d'exemple","Few-shot : quelques exemples","Chain-of-thought : raisonnement étape par étape","RAG : récupérer docs pertinents → enrichir le prompt","Fine-tuning : adapter le modèle sur vos données"]},
 
-  {d:5, theme:"IA Responsable & Éthique", time:"≈ 1 h lecture + 1 h quiz",
+  {d:5,cartes:[{"id": "dimensions", "t": "Dimensions de l'IA responsable"}, {"id": "biais", "t": "Biais et dérives"}, {"id": "juridique", "t": "Propriété intellectuelle et durabilité"}], theme:"IA Responsable & Éthique", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s5",titre:"⚖️ Lignes directrices pour une IA responsable"}
    ],
@@ -73,7 +74,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Biais de sélection, confirmation, historique dans les données","SageMaker Clarify : détecter les biais dans les datasets","Équité, transparence, robustesse, confidentialité","AI Service Cards : documentation de l'utilisation responsable"]},
 
-  {d:6, theme:"Sécurité, Conformité & Gouvernance IA", time:"≈ 1 h lecture + 1 h quiz",
+  {d:6,cartes:[{"id": "secu_ia", "t": "Sécuriser les workloads IA"}, {"id": "menaces_ia", "t": "Menaces propres à l'IA"}, {"id": "gouv", "t": "Conformité et gouvernance"}], theme:"Sécurité, Conformité & Gouvernance IA", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s6",titre:"🔒 Sécurité, conformité et gouvernance IA"}
    ],
@@ -84,7 +85,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Bedrock Guardrails : topics indésirables, filtres de contenu","Shared Responsibility Model pour IA : AWS vs client","Chiffrement données d'entraînement at rest et in transit","AWS Artifact : rapports de conformité"]},
 
-  {d:7, theme:"Révision générale & Pièges examen", time:"≈ 2 h révision + 1 h quiz",
+  {d:7,cartes:[{"id": "motscles", "t": "Mots-clés vers service"}, {"id": "paires", "t": "Paires piégeuses"}, {"id": "format", "t": "Format de l'examen"}, {"id": "domaines", "t": "Les 5 domaines et leur poids"}, {"id": "ia_prets", "t": "Services d'IA prêts à l'emploi"}, {"id": "ia_metier", "t": "IA métier et modèles AWS"}, {"id": "data", "t": "Données autour de l'IA"}], theme:"Révision générale & Pièges examen", time:"≈ 2 h révision + 1 h quiz",
    sections:[
      {id:"s8",titre:"🗝️ Mots-clés examen → Service AWS"},
      {id:"s9",titre:"⚠️ Pièges classiques"}
