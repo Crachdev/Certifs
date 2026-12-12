@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2747c9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Ctext%20y=%2228%22%20font-size=%2228%22%3E🧠%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../engine/cursor-aws.css">
+<title>AWS Cloud Practitioner — Cartes mentales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f6f2; --sheet:#ffffff; --ink:#1a1a1a; --muted:#5f6068; --line:#d9d7cf; --accent:#2747c9;
+  --c1:#1d4ed8; --c2:#0f766e; --c3:#b45309; --c4:#7c3aed; --c5:#be123c; --c6:#4d7c0f; --c7:#0e7490; --c8:#a21caf;
+  --ok:#15803d; --ok-soft:#e3f3ea;
+  --f-head:"Bricolage Grotesque",system-ui,sans-serif; --f-body:"Public Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#101420; --sheet:#181e30; --ink:#e9edf8; --muted:#a0a9c4; --line:#2e3858; --accent:#8ea4ff;
+  --c1:#7aa2ff; --c2:#2dd4bf; --c3:#fbbf24; --c4:#b79cff; --c5:#fb7185; --c6:#a3e635; --c7:#22d3ee; --c8:#e879f9;
+  --ok:#5ccf95; --ok-soft:#163327; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#101420; --sheet:#181e30; --ink:#e9edf8; --muted:#a0a9c4; --line:#2e3858; --accent:#8ea4ff;
+  --c1:#7aa2ff; --c2:#2dd4bf; --c3:#fbbf24; --c4:#b79cff; --c5:#fb7185; --c6:#a3e635; --c7:#22d3ee; --c8:#e879f9;
+  --ok:#5ccf95; --ok-soft:#163327; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--f-body);
+  padding-block:16px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}
+.top a,.top button{font:500 .8rem var(--f-body);color:var(--muted);text-decoration:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.top a:hover,.top button:hover{color:var(--accent);border-color:var(--accent)}
+.top .l{display:flex;gap:8px;flex-wrap:wrap}
+h1{font:700 1.7rem/1.15 var(--f-head);margin:6px 0 4px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 14px;max-width:65ch}
+.prog{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:.85rem;color:var(--muted)}
+.prog .bar{flex:1;max-width:260px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);padding:8px 0;z-index:5}
+.chips a{font:500 .78rem var(--f-body);color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--sheet);border-radius:99px;padding:5px 11px;white-space:nowrap}
+.chips a:hover{border-color:var(--accent);color:var(--accent)}
+section{margin:22px 0 0;scroll-margin-top:70px}
+.card{scroll-margin-top:70px}
+section>h2{font:700 1.15rem var(--f-head);margin:0 0 2px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+section>h2 small{font:600 .74rem var(--f-body);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+section>p{margin:0 0 10px;color:var(--muted);font-size:.88rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:8px;--c:var(--c1)}
+.card:target{outline:3px solid var(--accent);outline-offset:2px}
+.card.done{border-color:var(--ok)}
+.card h3{font:700 1rem/1.25 var(--f-head);margin:0}
+.card svg{width:100%;height:auto;display:block}
+.tip{margin:0;font-size:.85rem;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--c) 11%,var(--sheet));border-left:4px solid var(--c)}
+.tip b{display:block;font:600 .68rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+.foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.foot a{font:600 .8rem var(--f-body);color:var(--accent);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot .rev{margin-left:auto;font:500 .78rem var(--f-body);border:1px solid var(--line);border-radius:8px;background:none;color:var(--muted);padding:4px 9px;cursor:pointer}
+.foot .rev[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg .lk{stroke:var(--line);stroke-width:2;fill:none}
+svg .nd{fill:color-mix(in srgb,var(--c) 13%,var(--sheet));stroke:var(--c);stroke-width:2}
+svg text{font:600 11.5px var(--f-body);fill:var(--ink);text-anchor:middle}
+svg .ct{fill:var(--c);stroke:none}
+svg .ctt{font:700 12.5px var(--f-head);fill:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) svg .ctt{fill:#101420}}
+:root[data-theme="dark"] svg .ctt{fill:#101420}
+@media (max-width:420px){.cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog .bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="l"><a href="index.html">← Quiz AWS</a><a href="fiche.html">📄 Fiche</a></div>
+    <button id="themeToggle" type="button" aria-label="Changer de thème">🌙</button>
+  </div>
+  <h1>Cartes mentales AWS CLF-C02</h1>
+  <p class="lead">Une carte par thème, à relire en 30 secondes avant de faire les questions. Touche « Revue » quand une carte est acquise : ta progression reste sur cet appareil.</p>
+  <div class="prog"><span id="progTxt">0 / 0 revues</span><span class="bar"><i id="progBar"></i></span></div>
+  <nav class="chips" aria-label="Domaines"></nav>
+  <main id="main"></main>
+</div>
+<script src="../engine/theme.js"></script>
+<script>
+/* Données : une carte = hub + satellites. Contenu tiré de fiche.html (examen AWS CLF-C02). */
+const SECTIONS=[
+ {id:"examen",t:"L'examen",w:"",c:2,cards:[
+  {id:"format",t:"Format de l'examen",hub:"CLF-C02",ref:"s1",n:["65 questions (15 non notées)","90 min : ~1 min 20 par question","Réussite : 700 sur 1 000","Choix unique ou multiple","Aucune pénalité : jamais de vide","Notation compensatoire"],
+   tip:"Examen de concepts : quel service pour quel besoin, jamais comment le configurer."},
+  {id:"domaines",t:"Les 4 domaines et leur poids",hub:"4 domaines",ref:"s1",n:["Technologie et services : 34 %","Sécurité et conformité : 30 %","Concepts cloud : 24 %","Facturation et support : 12 %"],
+   tip:"Ordre de révision : technologie, sécurité, concepts, facturation."}]},
+ {id:"concepts",t:"Concepts cloud",w:"domaine 1 · 24 %",c:1,cards:[
+  {id:"avantages",t:"Les 6 avantages du cloud",hub:"Avantages",ref:"s2",n:["CapEx vers OpEx","Économies d'échelle","Plus de devinette de capacité","Vitesse et agilité","Fini les datacenters à gérer","Mondial en quelques minutes"],
+   tip:"Formulation AWS à reconnaître mot pour mot."},
+  {id:"vocab",t:"Vocabulaire à ne pas mélanger",hub:"Vocabulaire",ref:"s2",n:["Élasticité : monte ET descend seul","Scalabilité : capacité à grandir","Haute dispo : plusieurs AZ","Tolérance aux pannes : zéro coupure","Agilité : tester vite et pas cher"],
+   tip:"Élasticité = Auto Scaling. Haute disponibilité = plusieurs AZ."},
+  {id:"modeles",t:"Modèles de déploiement et de service",hub:"Modèles",ref:"s2",n:["Cloud : 100 % AWS","Hybride : site + AWS reliés","Sur site : cloud privé","IaaS : EC2, tu gères l'OS","PaaS : Beanstalk, tu gères le code","SaaS : logiciel fini"],
+   tip:"Plus tu montes (IaaS, PaaS, SaaS), moins tu gères."},
+  {id:"wafw",t:"Well-Architected : 6 piliers",hub:"6 piliers",ref:"s2",n:["Excellence opérationnelle","Sécurité","Fiabilité","Efficacité des performances","Optimisation des coûts","Durabilité"],
+   tip:"Repère le pilier au mot-clé : automatiser, moindre privilège, reprise auto, serverless, payer à l'usage."}]},
+ {id:"infra",t:"Infrastructure mondiale",w:"domaine 3 · 34 %",c:3,cards:[
+  {id:"regions",t:"Régions, AZ et périphérie",hub:"Infra AWS",ref:"s3",n:["Région : plusieurs AZ","AZ : datacenters indépendants","Edge location : cache et DNS","Local Zones : près d'une ville","Wavelength : réseaux 5G","Outposts : AWS chez toi"],
+   tip:"Choix de région : conformité d'abord, puis latence, services, prix."},
+  {id:"portee",t:"Portée des services",hub:"Portée",ref:"s3",n:["Globaux : IAM, Route 53, CloudFront, Organizations","Régionaux : S3, Lambda, DynamoDB, VPC","Liés à une AZ : EC2, EBS, sous-réseau"],
+   tip:"S3 est régional même si le nom du bucket est unique au monde."}]},
+ {id:"calcul",t:"Calcul et conteneurs",w:"domaine 3 · 34 %",c:4,cards:[
+  {id:"ec2",t:"EC2 : familles d'instances",hub:"EC2",ref:"s8",n:["Usage général : M, T","Calcul : C","Mémoire : R, X","Stockage : I, D","Accéléré : P, G, Inf, Trn","AMI : image de départ"],
+   tip:"C pour Calcul, R pour RAM, I pour I/O, G pour GPU."},
+  {id:"autrescalcul",t:"Les autres options de calcul",hub:"Calcul",ref:"s8",n:["Lambda : événement, 15 min max","Fargate : conteneurs sans serveur","Beanstalk : PaaS, tu déposes le code","Lightsail : serveur simple, forfait","Batch : jobs par milliers","Outposts : latence locale"],
+   tip:"« Sans gérer de serveur » : Lambda. Plusieurs heures de traitement : EC2 ou Batch."},
+  {id:"scaling",t:"Auto Scaling et équilibrage de charge",hub:"Élasticité",ref:"s8",n:["Auto Scaling : combien d'instances","ELB : vers quelle instance","ALB : couche 7, HTTP","NLB : couche 4, IP fixe","GWLB : appliances tierces","Min, souhaité, max"],
+   tip:"Les deux vont ensemble : Auto Scaling ajuste, le Load Balancer répartit."},
+  {id:"conteneurs",t:"Conteneurs",hub:"Conteneurs",ref:"s9",n:["ECR : registre d'images","ECS : orchestrateur AWS","EKS : Kubernetes managé","Fargate : sans gérer d'instances"],
+   tip:"ECS et EKS orchestrent ; Fargate et EC2 exécutent."}]},
+ {id:"donnees",t:"Stockage, bases et migration",w:"domaines 3 et 1",c:5,cards:[
+  {id:"stockage",t:"Choisir son stockage",hub:"Stockage",ref:"s10",n:["Objet : S3","Bloc : EBS, lié à une AZ","Stockage d'instance : perdu à l'arrêt","Fichier Linux : EFS","Fichier Windows : FSx Windows","Calcul intensif : FSx Lustre"],
+   tip:"Une seule machine et données durables : EBS. Plusieurs machines : EFS, FSx ou S3."},
+  {id:"s3classes",t:"S3 : classes de stockage",hub:"S3",ref:"s10",n:["Standard : accès fréquent","Intelligent-Tiering : accès imprévisible","Standard-IA : rare mais rapide","One Zone-IA : 1 AZ, recréable","Glacier Instant : ms","Glacier Flexible : minutes à heures","Deep Archive : 12 h, moins cher"],
+   tip:"Durabilité 11 neuf. Lifecycle : déplace ou supprime les objets automatiquement."},
+  {id:"bdd",t:"Bases de données",hub:"Bases",ref:"s11",n:["RDS : relationnel managé","Aurora : relationnel AWS, 6 copies","DynamoDB : NoSQL clé-valeur","ElastiCache : cache en mémoire","DocumentDB : compatible MongoDB","Neptune : graphe","Redshift : entrepôt analytique"],
+   tip:"Multi-AZ : disponibilité. Read Replica : performance en lecture."},
+  {id:"migration",t:"Migration vers AWS",hub:"Migration",ref:"s13",n:["Migration Evaluator : business case","Discovery Service : inventaire","MGN : serveurs lift and shift","DMS : bases, source en service","SCT : changer de moteur","Migration Hub : suivi central"],
+   tip:"Même moteur : DMS seul. Moteurs différents : SCT puis DMS."}]},
+ {id:"reseau",t:"Réseau et diffusion",w:"domaine 3 · 34 %",c:6,cards:[
+  {id:"vpc",t:"VPC et filtrage",hub:"VPC",ref:"s12",n:["Sous-réseau public : route vers l'IGW","Sous-réseau privé : pas d'accès direct","NAT Gateway : sortir sans être joignable","Security Group : instance, stateful","NACL : sous-réseau, stateless, refuse","Table de routage"],
+   tip:"Bloquer une adresse IP précise : NACL, car un security group ne sait pas refuser."},
+  {id:"relier",t:"Relier des réseaux",hub:"Connexions",ref:"s12",n:["VPC Peering : non transitif","Transit Gateway : hub central","PrivateLink : sans internet","Site-to-Site VPN : rapide, via internet","Client VPN : employés","Direct Connect : lien dédié"],
+   tip:"Rapide et peu cher : VPN. Débit constant sans internet : Direct Connect."},
+  {id:"peripherie",t:"Services de périphérie",hub:"Edge",ref:"s12",n:["Route 53 : DNS et routage","CloudFront : cache CDN","Global Accelerator : 2 IP fixes","API Gateway : publier des API"],
+   tip:"Contenu statique : CloudFront. Appli non HTTP ou IP fixes, sans cache : Global Accelerator."}]},
+ {id:"ia",t:"IA, analytique et services annexes",w:"domaine 3 · 34 %",c:7,cards:[
+  {id:"ia",t:"Services d'IA prêts à l'emploi",hub:"IA",ref:"s14",n:["Rekognition : images et vidéos","Textract : texte des documents","Comprehend : sens d'un texte","Transcribe : voix vers texte","Polly : texte vers voix","Translate : traduit","Lex : chatbot","SageMaker : modèle sur mesure"],
+   tip:"Fonction courante : le service dédié. Modèle sur mesure : SageMaker."},
+  {id:"pipeline",t:"Pipeline analytique",hub:"Analytique",ref:"s14",n:["Kinesis : flux en temps réel","Glue : préparer et transformer","Redshift : entrepôt SQL","Athena : requêtes SQL sur S3","QuickSight : tableaux de bord"],
+   tip:"Collecter, préparer, stocker, interroger, visualiser."},
+  {id:"integration",t:"Intégration d'applications",hub:"Découplage",ref:"s15",n:["SQS : file, le consommateur tire","SNS : diffusion, poussée à N","EventBridge : événements et règles","Step Functions : workflow","SES : e-mails en masse","Connect : centre de contact"],
+   tip:"Alerte technique : SNS. E-mail marketing : SES."}]},
+ {id:"securite",t:"Sécurité et identités",w:"domaine 2 · 30 %",c:8,cards:[
+  {id:"partagee",t:"Responsabilité partagée",hub:"Partagée",ref:"s4",n:["AWS : sécurité DU cloud","Client : sécurité DANS le cloud","Contrôles hérités : physique","Contrôles partagés : correctifs, formation","Plus c'est managé, moins tu gères"],
+   tip:"EC2 : tu patches l'OS invité. RDS : AWS patche le moteur. Lambda : AWS gère presque tout."},
+  {id:"iam",t:"IAM : les briques",hub:"IAM",ref:"s5",n:["User : identifiants permanents","Group : des users, pas de groupe de groupes","Role : identité temporaire","Policy : JSON de permissions","Refus explicite gagne toujours","Moindre privilège"],
+   tip:"Appli sur EC2 qui lit S3 : un rôle attaché, jamais de clés stockées."},
+  {id:"root",t:"Utilisateur root et authentification",hub:"Root",ref:"s5",n:["Accès total, non restreignable","MFA obligatoire, pas de clés","Fermer le compte : root","Changer le plan de support : root","Identity Center : une connexion multi-comptes","Fédération : annuaire existant"],
+   tip:"Au quotidien : un user admin, jamais le root."},
+  {id:"detecter",t:"Détecter les problèmes",hub:"Détection",ref:"s6",n:["GuardDuty : menaces, comportement","Inspector : vulnérabilités logicielles","Macie : données sensibles dans S3","Detective : cause d'un incident","Security Hub : vue centrale"],
+   tip:"GuardDuty = comportement suspect. Inspector = faille logicielle."},
+  {id:"proteger",t:"Protéger",hub:"Protection",ref:"s6",n:["Shield Standard : DDoS gratuit","Shield Advanced : équipe 24/7","WAF : couche 7, SQL, XSS","Firewall Manager : règles centralisées"],
+   tip:"Attaque DDoS : Shield. Injection SQL ou blocage de pays au niveau web : WAF."},
+  {id:"chiffrer",t:"Chiffrement et secrets",hub:"Chiffrer",ref:"s6",n:["KMS : clés gérées par AWS","CloudHSM : matériel dédié, tu contrôles","ACM : certificats TLS gratuits","Secrets Manager : rotation auto","Parameter Store : config simple"],
+   tip:"Contrôle exclusif des clés : CloudHSM. Mot de passe avec rotation : Secrets Manager."}]},
+ {id:"gouv",t:"Monitoring et gouvernance",w:"domaines 2 et 3",c:2,cards:[
+  {id:"monitoring3",t:"CloudWatch, CloudTrail, Config",hub:"Observer",ref:"s7",n:["CloudWatch : comment ça tourne","CloudTrail : qui a fait quoi","Config : qu'est-ce qui a changé","EventBridge : réagir à un événement","X-Ray : tracer une requête"],
+   tip:"Alarme sur un seuil : CloudWatch. Traçabilité d'un utilisateur : CloudTrail. CloudTrail garde 90 jours."},
+  {id:"gouvernance",t:"Gouvernance multi-comptes",hub:"Comptes",ref:"s7",n:["Organizations : regrouper des comptes","SCP : limites maximales","Control Tower : landing zone","Service Catalog : produits approuvés","License Manager : licences","Health Dashboard : état des services"],
+   tip:"Facturation consolidée : une facture, remises de volume cumulées."}]},
+ {id:"factu",t:"Facturation, coûts et support",w:"domaine 4 · 12 %",c:3,cards:[
+  {id:"achat",t:"Options d'achat EC2",hub:"Tarifs EC2",ref:"s16",n:["À la demande : aucun engagement","Réservées : ~72 %, charge stable","Savings Plans : engagement en $/h","Spot : ~90 %, interruptible","Hôtes dédiés : licences par cœur","Réservation de capacité : sans remise"],
+   tip:"Spot : jamais pour une base de production."},
+  {id:"outils",t:"Outils de gestion des coûts",hub:"Coûts",ref:"s17",n:["Pricing Calculator : avant","Budgets : pendant, alerte","Cost Explorer : après, analyse","CUR : rapport le plus détaillé","Balises : répartir la facture","Compute Optimizer : dimensionnement"],
+   tip:"Être prévenu d'un dépassement : Budgets. Estimer avant de migrer : Pricing Calculator."},
+  {id:"support",t:"Plans AWS Support",hub:"Support",ref:"s18",n:["Basic : gratuit, sans technique","Developer : e-mail, heures ouvrées","Business : 24/7, moins d'1 h","Enterprise On-Ramp : 30 min, pool TAM","Enterprise : 15 min, TAM dédié"],
+   tip:"24/7 au moindre coût : Business. TAM dédié ou 15 minutes : Enterprise."},
+  {id:"ecarts",t:"Écarts examen et réalité 2026",hub:"Écarts",ref:"s21",n:["Plans de support remaniés fin 2025","Snowcone et Snowmobile arrêtés","Snowball Edge réservé aux existants","Nouveau Free Tier depuis juillet 2025"],
+   tip:"À l'examen : répondre selon la version examen, pas la réalité 2026."}]},
+ {id:"pieges",t:"Pièges et mots-clés",w:"révision finale",c:1,cards:[
+  {id:"motscles",t:"Mots-clés vers service",hub:"Mots-clés",ref:"s19",n:["Qui a fait quoi : CloudTrail","Seuil, alarme : CloudWatch","Conformité AWS : Artifact","Menace : GuardDuty","Donnée sensible : Macie","DDoS : Shield","Clés : KMS","Connexion unique : Identity Center"],
+   tip:"Un mot de la question pointe presque toujours vers un seul service."},
+  {id:"paires",t:"Paires piégeuses",hub:"Confusions",ref:"s20",n:["GuardDuty ou Inspector","KMS ou CloudHSM","Security Group ou NACL","Multi-AZ ou multi-région","SQS ou SNS","CloudFront ou Global Accelerator","VPN ou Direct Connect","Budgets ou Cost Explorer"],
+   tip:"Chaque paire a un critère qui tranche : relis la fiche section 20."}]}
+];
+const LS="certifs.awsclf.cartes";
+function load(){try{return JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){return {}}}
+function save(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
+const done=load();
+function wrap(s,max){const L=[''];s.split(' ').forEach(x=>{const c=L[L.length-1];if((c+' '+x).trim().length>max&&c)L.push(x);else L[L.length-1]=(c+' '+x).trim()});return L}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function svg(c,col){
+  const N=c.n.length,big=N>5,W=420,H=N>=8?560:big?460:N===3?390:N>3?340:300,cx=W/2,cy=H/2;
+  const rx=big?142:N===3?130:112,ry=N>=8?222:big?170:N===3?135:N>3?112:92,bw=118;
+  let lines='',nodes='';
+  c.n.forEach((txt,i)=>{
+    const a=-Math.PI/2+i*2*Math.PI/N,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
+    lines+='<path class="lk" d="M'+cx+' '+cy+' L'+x.toFixed(1)+' '+y.toFixed(1)+'"/>';
+    const L=wrap(txt,15),h=Math.max(38,16+L.length*14);
+    nodes+='<g class="n"><rect class="nd" x="'+(x-bw/2).toFixed(1)+'" y="'+(y-h/2).toFixed(1)+'" width="'+bw+'" height="'+h+'" rx="9"/>';
+    L.forEach((l,j)=>{nodes+='<text x="'+x.toFixed(1)+'" y="'+(y-(L.length-1)*7+j*14+4).toFixed(1)+'">'+esc(l)+'</text>'});
+    nodes+='</g>';
+  });
+  let hub='<circle class="ct" cx="'+cx+'" cy="'+cy+'" r="47"/>';
+  const HL=wrap(c.hub,10);HL.forEach((l,j)=>{hub+='<text class="ctt" x="'+cx+'" y="'+(cy-(HL.length-1)*8+j*16+4)+'">'+esc(l)+'</text>'});
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Carte mentale : '+esc(c.t)+'. Centre : '+esc(c.hub)+'. Éléments : '+esc(c.n.join(', '))+'" style="--c:var(--c'+col+')">'+lines+hub+nodes+'</svg>';
+}
+const main=document.getElementById('main'),chips=document.querySelector('.chips');
+let total=0;
+SECTIONS.forEach(s=>{
+  const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.t;chips.appendChild(a);
+  const sec=document.createElement('section');sec.id=s.id;
+  sec.innerHTML='<h2>'+esc(s.t)+(s.w?' <small>'+esc(s.w)+'</small>':'')+'</h2><div class="cards"></div>';
+  const g=sec.querySelector('.cards');
+  s.cards.forEach(c=>{
+    total++;
+    const d=document.createElement('article');d.className='card';d.id=c.id;d.style.setProperty('--c','var(--c'+s.c+')');
+    d.innerHTML='<h3>'+esc(c.t)+'</h3>'+svg(c,s.c)+'<p class="tip"><b>À retenir</b>'+esc(c.tip)+'</p><div class="foot"><a href="fiche.html#'+c.ref+'">Fiche ›</a><a href="index.html">Quiz ›</a><button type="button" class="rev" aria-pressed="false">Revue</button></div>';
+    const b=d.querySelector('.rev');
+    const set=v=>{b.setAttribute('aria-pressed',v);b.textContent=v?'Revue ✓':'Revue';d.classList.toggle('done',v)};
+    set(!!done[c.id]);
+    b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';set(v);if(v)done[c.id]=1;else delete done[c.id];save(done);prog()};
+    g.appendChild(d);
+  });
+  main.appendChild(sec);
+});
+function prog(){const n=Object.keys(done).filter(k=>document.getElementById(k)).length;
+  document.getElementById('progTxt').textContent=n+' / '+total+' revues';
+  document.getElementById('progBar').style.width=(total?n/total*100:0)+'%'}
+prog();
+</script>
+</body>
+</html>

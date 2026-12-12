@@ -4,7 +4,7 @@
  * Permet l'installation PWA + notifications push (Feature 12).
  */
 
-const CACHE_NAME = 'certifs-v121';
+const CACHE_NAME = 'certifs-v122';
 // Contenu synchronisé hors ligne : jamais purgé lors d'une mise à jour
 const CONTENT_CACHE = 'certifs-content';
 
@@ -66,6 +66,7 @@ const PRECACHE = [
   "/Certifs/aws-clf-c02/index.html",
   "/Certifs/aws-clf-c02/questions.js",
   "/Certifs/aws-clf-c02/fiche.html",
+  "/Certifs/aws-clf-c02/cartes.html",
   // VMware vSphere 8
   "/Certifs/vmware-vsphere8/index.html",
   "/Certifs/vmware-vsphere8/questions.js",

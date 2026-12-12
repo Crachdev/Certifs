@@ -5,6 +5,7 @@ window.QKEY = "aws-clf-c02";
 
 // ── Métadonnées examen ──────────────────────────────────────────────────────
 window.QUIZ_META={
+  cartes:"cartes.html",
   title:"AWS Cloud Practitioner",
   code:"CLF-C02",
   exam:"AWS Cloud Practitioner CLF-C02",
@@ -25,7 +26,7 @@ window.QUIZ_META={
 // ── Plan de révision 7 jours ────────────────────────────────────────────────
 const _G="https://docs.aws.amazon.com/fr_fr/aws-certification/latest/cloud-practitioner-02/";
 window.QUIZ_PLAN=[
- {d:1,theme:"Infrastructure mondiale, calcul et conteneurs",dom:["D3 · 34 %"],time:"≈ 1 h lecture + 1 h 15 quiz",
+ {d:1,cartes:[{"id": "regions", "t": "Régions, AZ et périphérie"}, {"id": "portee", "t": "Portée des services"}, {"id": "ec2", "t": "EC2 : familles d'instances"}, {"id": "autrescalcul", "t": "Les autres options de calcul"}, {"id": "scaling", "t": "Auto Scaling et équilibrage de charge"}, {"id": "conteneurs", "t": "Conteneurs"}],theme:"Infrastructure mondiale, calcul et conteneurs",dom:["D3 · 34 %"],time:"≈ 1 h lecture + 1 h 15 quiz",
   sections:[{id:"s3",titre:"🌍 Infrastructure mondiale"},{id:"s8",titre:"🖥 Calcul"},{id:"s9",titre:"📦 Conteneurs"}],
   read:["Fiche : Infrastructure mondiale","Fiche : Calcul (EC2, Lambda, Beanstalk, Auto Scaling, ELB)","Fiche : Conteneurs"],
   links:[["Guide officiel domaine 3 — AWS",_G+"cloud-practitioner-02-domain3.html"],
@@ -33,7 +34,7 @@ window.QUIZ_PLAN=[
          ["Amazon EC2","https://docs.aws.amazon.com/ec2/index.html"],
          ["AWS Lambda","https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"]],
   focus:["Région, AZ, edge location : qui contient quoi","Familles EC2 (C, R, I, G)","Auto Scaling = élasticité, ELB = répartition"]},
- {d:2,theme:"Stockage, bases de données et migration",dom:["D3 · 34 %","D1 · 24 %"],time:"≈ 1 h lecture + 1 h 15 quiz",
+ {d:2,cartes:[{"id": "stockage", "t": "Choisir son stockage"}, {"id": "s3classes", "t": "S3 : classes de stockage"}, {"id": "bdd", "t": "Bases de données"}, {"id": "migration", "t": "Migration vers AWS"}],theme:"Stockage, bases de données et migration",dom:["D3 · 34 %","D1 · 24 %"],time:"≈ 1 h lecture + 1 h 15 quiz",
   sections:[{id:"s10",titre:"💾 Stockage"},{id:"s11",titre:"📕 Bases de données"},{id:"s13",titre:"➡️ Migration & transfert"}],
   read:["Fiche : Stockage (S3, EBS, EFS, FSx, Storage Gateway, Backup)","Fiche : Bases de données","Fiche : Migration & transfert"],
   links:[["Services au programme",_G+"clf-02-in-scope-services.html"],
@@ -41,7 +42,7 @@ window.QUIZ_PLAN=[
          ["Amazon RDS","https://docs.aws.amazon.com/rds/index.html"],
          ["AWS Database Migration Service","https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"]],
   focus:["Les 7 classes S3 et leurs délais","Multi-AZ (disponibilité) vs Read Replica (performance)","DMS + SCT, Snowball"]},
- {d:3,theme:"Réseau, IA/ML, analytique et services annexes",dom:["D3 · 34 %"],time:"≈ 1 h 15 lecture + 1 h 15 quiz",
+ {d:3,cartes:[{"id": "vpc", "t": "VPC et filtrage"}, {"id": "relier", "t": "Relier des réseaux"}, {"id": "peripherie", "t": "Services de périphérie"}, {"id": "ia", "t": "Services d'IA prêts à l'emploi"}, {"id": "pipeline", "t": "Pipeline analytique"}, {"id": "integration", "t": "Intégration d'applications"}],theme:"Réseau, IA/ML, analytique et services annexes",dom:["D3 · 34 %"],time:"≈ 1 h 15 lecture + 1 h 15 quiz",
   sections:[{id:"s12",titre:"🌐 Réseau & diffusion de contenu"},{id:"s14",titre:"🤖 IA / ML & analytique"},{id:"s15",titre:"🧩 Autres services au programme"}],
   read:["Fiche : Réseau & diffusion de contenu","Fiche : IA/ML & analytique","Fiche : Autres services au programme"],
   links:[["Guide officiel domaine 3 — AWS",_G+"cloud-practitioner-02-domain3.html"],
@@ -49,7 +50,7 @@ window.QUIZ_PLAN=[
          ["Amazon CloudFront","https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"],
          ["AWS AI & ML Services","https://aws.amazon.com/fr/machine-learning/"]],
   focus:["Security group (stateful) vs NACL (stateless, peut refuser)","VPN vs Direct Connect, CloudFront vs Global Accelerator","Un verbe par service d'IA ; SQS vs SNS"]},
- {d:4,theme:"Responsabilité partagée, IAM et services de sécurité",dom:["D2 · 30 %"],time:"≈ 1 h lecture + 1 h 15 quiz",
+ {d:4,cartes:[{"id": "partagee", "t": "Responsabilité partagée"}, {"id": "iam", "t": "IAM : les briques"}, {"id": "root", "t": "Utilisateur root et authentification"}, {"id": "detecter", "t": "Détecter les problèmes"}, {"id": "proteger", "t": "Protéger"}, {"id": "chiffrer", "t": "Chiffrement et secrets"}],theme:"Responsabilité partagée, IAM et services de sécurité",dom:["D2 · 30 %"],time:"≈ 1 h lecture + 1 h 15 quiz",
   sections:[{id:"s4",titre:"🤝 Responsabilité partagée"},{id:"s5",titre:"🪪 IAM & identités"},{id:"s6",titre:"🛡 Sécurité & conformité"}],
   read:["Fiche : Responsabilité partagée","Fiche : IAM & identités","Fiche : Sécurité & conformité"],
   links:[["Guide officiel domaine 2 — AWS",_G+"cloud-practitioner-02-domain2.html"],
@@ -57,7 +58,7 @@ window.QUIZ_PLAN=[
          ["AWS Identity and Access Management","https://docs.aws.amazon.com/iam/index.html"],
          ["AWS Security Services","https://aws.amazon.com/fr/products/security/"]],
   focus:["EC2 vs RDS vs Lambda : qui corrige quoi","Tâches réservées au root","GuardDuty vs Inspector vs Macie, KMS vs CloudHSM"]},
- {d:5,theme:"Gouvernance, conformité et concepts cloud",dom:["D2 · 30 %","D1 · 24 %"],time:"≈ 1 h lecture + 1 h 15 quiz",
+ {d:5,cartes:[{"id": "monitoring3", "t": "CloudWatch, CloudTrail, Config"}, {"id": "gouvernance", "t": "Gouvernance multi-comptes"}, {"id": "avantages", "t": "Les 6 avantages du cloud"}, {"id": "vocab", "t": "Vocabulaire à ne pas mélanger"}, {"id": "modeles", "t": "Modèles de déploiement et de service"}, {"id": "wafw", "t": "Well-Architected : 6 piliers"}, {"id": "format", "t": "Format de l'examen"}, {"id": "domaines", "t": "Les 4 domaines et leur poids"}],theme:"Gouvernance, conformité et concepts cloud",dom:["D2 · 30 %","D1 · 24 %"],time:"≈ 1 h lecture + 1 h 15 quiz",
   sections:[{id:"s7",titre:"🔎 Monitoring, audit & gouvernance"},{id:"s2",titre:"☁️ Concepts cloud"},{id:"s1",titre:"🎯 L'examen"}],
   read:["Fiche : Monitoring, audit & gouvernance","Fiche : Concepts cloud (6 avantages, Well-Architected, CAF, 7 R, économie)"],
   links:[["Guide officiel domaine 1 — AWS",_G+"cloud-practitioner-02-domain1.html"],
@@ -66,7 +67,7 @@ window.QUIZ_PLAN=[
          ["Amazon CloudWatch","https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"]],
   focus:["CloudTrail = qui · CloudWatch = comment · Config = quoi","Les 6 piliers et leurs mots-clés","Les 7 R de la migration"],
   extra:"Ce soir : un test blanc complet sur MeasureUp ou Tutorials Dojo pour mesurer ton niveau réel."},
- {d:6,theme:"Tarification, gestion des coûts et support",dom:["D4 · 12 %"],time:"≈ 45 min lecture + 1 h 15 quiz",
+ {d:6,cartes:[{"id": "achat", "t": "Options d'achat EC2"}, {"id": "outils", "t": "Outils de gestion des coûts"}, {"id": "support", "t": "Plans AWS Support"}, {"id": "ecarts", "t": "Écarts examen et réalité 2026"}],theme:"Tarification, gestion des coûts et support",dom:["D4 · 12 %"],time:"≈ 45 min lecture + 1 h 15 quiz",
   sections:[{id:"s16",titre:"💵 Tarification"},{id:"s17",titre:"💰 Gestion des coûts & facturation"},{id:"s18",titre:"💡 Support & ressources"},{id:"s21",titre:"🕰 Écarts examen vs réalité 2026"}],
   read:["Fiche : Tarification","Fiche : Gestion des coûts & facturation","Fiche : Support & ressources","Fiche : Écarts examen vs réalité 2026"],
   links:[["Guide officiel domaine 4 — AWS",_G+"cloud-practitioner-02-domain4.html"],
@@ -75,7 +76,7 @@ window.QUIZ_PLAN=[
          ["AWS Support Plans","https://aws.amazon.com/fr/premiumsupport/plans/"]],
   focus:["Spot, réservées, Savings Plans, hôtes dédiés","Budgets (alerte) vs Cost Explorer (analyse) vs Pricing Calculator (avant)","Plans de support version examen : 1 h, 30 min, 15 min, TAM"],
   extra:"Rejoue tes erreurs des jours 1 à 5 dans l'onglet « Mes erreurs »."},
- {d:7,theme:"Examen blanc et révision finale",dom:["D1","D2","D3","D4","pondéré"],time:"70 min chrono + 1 h révision",
+ {d:7,cartes:[{"id": "motscles", "t": "Mots-clés vers service"}, {"id": "paires", "t": "Paires piégeuses"}],theme:"Examen blanc et révision finale",dom:["D1","D2","D3","D4","pondéré"],time:"70 min chrono + 1 h révision",
   sections:[{id:"s19",titre:"🔑 Mots-clés examen → service"},{id:"s20",titre:"⚠️ Pièges classiques"}],
   read:["Fiche : Mots-clés examen → service","Fiche : Pièges classiques"],
   links:[["Format de l'examen CLF-C02",_G+"cloud-practitioner-02.html"],
