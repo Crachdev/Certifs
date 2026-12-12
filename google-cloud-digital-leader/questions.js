@@ -1,6 +1,7 @@
 window.QKEY = "google-cloud-digital-leader";
 
 window.QUIZ_META = {
+  cartes: "cartes.html",
   title: "Google Cloud Digital Leader",
   code: "Cloud Digital Leader",
   fiche: "fiche.html",
@@ -16,7 +17,7 @@ window.QUIZ_META = {
 };
 
 window.QUIZ_PLAN = [
-  {d:1, theme:"Fondamentaux Cloud & Transformation digitale", time:"≈ 1 h lecture + 1 h quiz",
+  {d:1,cartes:[{"id": "format", "t": "Format de l'examen"}, {"id": "sections", "t": "Les 6 sections"}, {"id": "cloud", "t": "Concepts cloud et architectures"}, {"id": "benefices", "t": "Bénéfices et différenciateurs"}], theme:"Fondamentaux Cloud & Transformation digitale", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s1",titre:"📋 L'examen GCDL"},
      {id:"s2",titre:"☁️ Transformation digitale avec Google Cloud"}
@@ -28,7 +29,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["IaaS / PaaS / SaaS / FaaS : qui gère quoi","Public vs Privé vs Hybride vs Multi-cloud","Bénéfices cloud : TCO, élasticité, disponibilité mondiale","Transformation digitale : infrastructure, applications, data, personnes"]},
 
-  {d:2, theme:"Données & Analytics avec Google Cloud", time:"≈ 1 h lecture + 1 h quiz",
+  {d:2,cartes:[{"id": "concepts_data", "t": "Concepts de données"}, {"id": "stockage_gcp", "t": "Stockage et bases GCP"}, {"id": "analytique", "t": "Analytique et streaming"}], theme:"Données & Analytics avec Google Cloud", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s3",titre:"📊 Transformation Data avec Google Cloud"}
    ],
@@ -39,7 +40,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["BigQuery : entrepôt de données serverless et analytics SQL","Pub/Sub : messagerie asynchrone pour streaming","Dataflow : ETL / ELT managed (Apache Beam)","Looker vs Looker Studio : BI enterprise vs dashboards gratuits"]},
 
-  {d:3, theme:"Intelligence Artificielle avec Google Cloud", time:"≈ 1 h lecture + 1 h quiz",
+  {d:3,cartes:[{"id": "ia_concepts", "t": "Concepts IA et ML"}, {"id": "ia_gcp", "t": "Produits IA de Google Cloud"}, {"id": "ia_resp", "t": "IA responsable"}], theme:"Intelligence Artificielle avec Google Cloud", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s4",titre:"🤖 Intelligence Artificielle avec Google Cloud"}
    ],
@@ -50,7 +51,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Vertex AI : plateforme ML unifiée","AutoML : ML sans code pour les non-experts","Vision AI / Natural Language / Speech-to-Text : services pré-entraînés","Gemini sur GCP : intégration dans les produits Google Cloud"]},
 
-  {d:4, theme:"Infrastructure & Applications modernisées", time:"≈ 1 h lecture + 1 h quiz",
+  {d:4,cartes:[{"id": "six_r", "t": "Les 6 R de la migration"}, {"id": "calcul_gcp", "t": "Options de calcul"}], theme:"Infrastructure & Applications modernisées", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s5",titre:"🏗️ Moderniser l'infrastructure et les applications"}
    ],
@@ -61,7 +62,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Compute Engine (IaaS) vs App Engine (PaaS) vs Cloud Run (serverless containers)","GKE : Kubernetes managé par Google","Les 6 R de migration : Retire, Retain, Rehost, Replatform, Refactor, Repurchase","Lift & Shift vs Rearchitecture : compromis vitesse vs bénéfice"]},
 
-  {d:5, theme:"Confiance, Sécurité & Coûts", time:"≈ 1 h lecture + 1 h quiz",
+  {d:5,cartes:[{"id": "menaces", "t": "Menaces et principes"}, {"id": "secu_gcp", "t": "Produits de sécurité GCP"}, {"id": "couts", "t": "Maîtriser les coûts"}, {"id": "sre", "t": "Observabilité et SRE"}], theme:"Confiance, Sécurité & Coûts", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s6",titre:"🔒 Confiance et Sécurité avec Google Cloud"},
      {id:"s7",titre:"💰 Opérations cloud & Gestion des coûts"}
@@ -73,7 +74,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Responsabilité partagée : Google vs client selon le modèle","IAM : principe du moindre privilège","Cloud Armor : protection DDoS et WAF","Committed use discounts vs Sustained use discounts"]},
 
-  {d:6, theme:"Produits GCP clés à connaître", time:"≈ 1 h lecture + 1 h quiz",
+  {d:6,cartes:[{"id": "produits", "t": "Produits à connaître"}, {"id": "motscles", "t": "Mots-clés vers service"}, {"id": "stockage_gcp", "t": "Stockage et bases GCP"}], theme:"Produits GCP clés à connaître", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s8",titre:"🗂️ Produits GCP clés à connaître"},
      {id:"s9",titre:"🗝️ Mots-clés examen → Service GCP"}
@@ -85,7 +86,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Cloud SQL vs Spanner vs BigQuery vs Firestore : choisir la bonne BD","Cloud Storage classes : Standard / Nearline / Coldline / Archive","Network : VPC, Cloud CDN, Cloud Load Balancing","Operations Suite : Cloud Monitoring, Cloud Logging, Cloud Trace"]},
 
-  {d:7, theme:"Révision générale & Pièges examen", time:"≈ 2 h révision + 1 h quiz",
+  {d:7,cartes:[{"id": "paires", "t": "Paires piégeuses"}, {"id": "sections", "t": "Les 6 sections"}, {"id": "six_r", "t": "Les 6 R de la migration"}], theme:"Révision générale & Pièges examen", time:"≈ 2 h révision + 1 h quiz",
    sections:[
      {id:"s10",titre:"⚠️ Pièges classiques"}
    ],
