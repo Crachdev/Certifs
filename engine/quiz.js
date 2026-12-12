@@ -744,10 +744,12 @@ function planHTML(){
           </div>
         </li>`;
       }).join("")}</ul></div>`:"";
+    const cartesBlock=p.cartes&&p.cartes.length&&META.cartes?`
+      <div class="fiche-day"><h3>🧠 Cartes mentales du jour</h3><ul class="fiche-list">${p.cartes.map(c=>`<li class="fiche-item"><a href="${META.cartes}#${c.id}" target="_blank" rel="noopener">${esc(c.t)}</a></li>`).join("")}</ul></div>`:"";
     return `<li class="day"><div class="tag"><span>Jour</span><b>${p.d}</b></div><div class="body">
       <div><h2>${esc(p.theme)}</h2><div class="chips" style="margin-top:6px">${(p.dom||[]).map(x=>`<span class="chip">${x}</span>`).join("")}${p.time?`<span class="chip" style="background:transparent;color:var(--muted)">${p.time}</span>`:""}</div></div>
       ${p.visual?`<details class="dayvis" open><summary>🖼 Schéma du jour</summary>${p.visual}</details>`:""}
-      ${ficheBlock}<div class="cols"><div><h3>À lire</h3><ul>${(p.read||p.topics||[]).map(r=>`<li>${esc(r)}</li>`).join("")}${(p.links||[]).map(l=>Array.isArray(l)?`<li><a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])}</a></li>`:`<li><a href="${l.u}" target="_blank" rel="noopener">${esc(l.l)}</a></li>`).join("")}</ul></div>
+      ${ficheBlock}${cartesBlock}<div class="cols"><div><h3>À lire</h3><ul>${(p.read||p.topics||[]).map(r=>`<li>${esc(r)}</li>`).join("")}${(p.links||[]).map(l=>Array.isArray(l)?`<li><a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])}</a></li>`:`<li><a href="${l.u}" target="_blank" rel="noopener">${esc(l.l)}</a></li>`).join("")}</ul></div>
       <div><h3>À retenir</h3><ul>${(p.focus||[]).map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div></div>
       ${p.extra?`<div style="font-size:.88rem"><b>+</b> ${esc(p.extra)}</div>`:""}
       <div class="dayfoot">

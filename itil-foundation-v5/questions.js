@@ -4,6 +4,7 @@
 window.QKEY = "itil-foundation-v5";
 
 window.QUIZ_META={
+ "cartes": "cartes.html",
  "roadmap": "<figure class=\"fig\"><svg viewBox=\"0 0 560 214\" role=\"img\" aria-label=\"Ton parcours en dix jours\"><defs></defs><rect class=\"f-n\" x=\"0.0\" y=\"8\" width=\"106\" height=\"84\" rx=\"7\"/><text class=\"f-t\" x=\"53.0\" y=\"46.5\" text-anchor=\"middle\">J1 · Termes 1</text><text class=\"f-ts\" x=\"53.0\" y=\"62.5\" text-anchor=\"middle\">valeur, rôles</text><rect class=\"f-n\" x=\"112.5\" y=\"8\" width=\"106\" height=\"84\" rx=\"7\"/><text class=\"f-t\" x=\"165.5\" y=\"46.5\" text-anchor=\"middle\">J2 · Termes 2</text><text class=\"f-ts\" x=\"165.5\" y=\"62.5\" text-anchor=\"middle\">qualité, relations</text><rect class=\"f-n\" x=\"225.0\" y=\"8\" width=\"106\" height=\"84\" rx=\"7\"/><text class=\"f-t\" x=\"278.0\" y=\"46.5\" text-anchor=\"middle\">J3 · Termes 3</text><text class=\"f-ts\" x=\"278.0\" y=\"62.5\" text-anchor=\"middle\">termes techniques</text><rect class=\"f-n\" x=\"337.5\" y=\"8\" width=\"106\" height=\"84\" rx=\"7\"/><text class=\"f-t\" x=\"390.5\" y=\"46.5\" text-anchor=\"middle\">J4 · Dimensions</text><text class=\"f-ts\" x=\"390.5\" y=\"62.5\" text-anchor=\"middle\">4 dimensions</text><rect class=\"f-n\" x=\"450.0\" y=\"8\" width=\"106\" height=\"84\" rx=\"7\"/><text class=\"f-t\" x=\"503.0\" y=\"46.5\" text-anchor=\"middle\">J5 · Cycle de vie</text><text class=\"f-ts\" x=\"503.0\" y=\"62.5\" text-anchor=\"middle\">activités, principes</text><rect class=\"f-n\" x=\"0.0\" y=\"108\" width=\"106\" height=\"84\" rx=\"7\"/><text class=\"f-t\" x=\"53.0\" y=\"146.5\" text-anchor=\"middle\">J6 · SVS</text><text class=\"f-ts\" x=\"53.0\" y=\"162.5\" text-anchor=\"middle\">principes, gouvernance</text><rect class=\"f-n\" x=\"112.5\" y=\"108\" width=\"106\" height=\"84\" rx=\"7\"/><text class=\"f-t\" x=\"165.5\" y=\"146.5\" text-anchor=\"middle\">J7 · Chaîne</text><text class=\"f-ts\" x=\"165.5\" y=\"162.5\" text-anchor=\"middle\">chaîne, pratiques</text><rect class=\"f-n\" x=\"225.0\" y=\"108\" width=\"106\" height=\"84\" rx=\"7\"/><text class=\"f-t\" x=\"278.0\" y=\"146.5\" text-anchor=\"middle\">J8 · Pratiques</text><text class=\"f-ts\" x=\"278.0\" y=\"162.5\" text-anchor=\"middle\">CI, flux de valeur</text><rect class=\"f-ac\" x=\"337.5\" y=\"108\" width=\"106\" height=\"84\" rx=\"7\"/><text class=\"f-tw\" x=\"390.5\" y=\"146.5\" text-anchor=\"middle\">J9 · Flux, IA</text><text class=\"f-tws\" x=\"390.5\" y=\"162.5\" text-anchor=\"middle\">référentiels (1)</text><rect class=\"f-ac\" x=\"450.0\" y=\"108\" width=\"106\" height=\"84\" rx=\"7\"/><text class=\"f-tw\" x=\"503.0\" y=\"146.5\" text-anchor=\"middle\">J10 · Flux, IA</text><text class=\"f-tws\" x=\"503.0\" y=\"162.5\" text-anchor=\"middle\">référentiels (2)</text><text class=\"f-ts\" x=\"280\" y=\"204\" text-anchor=\"middle\">puis : « Mes erreurs » et sessions libres chronométrées</text></svg><figcaption>Un thème par jour, environ 50 questions, puis des sessions libres de 40 questions.</figcaption></figure>",
  "title": "ITIL 5 Foundation",
  "code": "ITIL 5 Foundation",
@@ -36,6 +37,7 @@ window.QUIZ_META={
 window.QUIZ_PLAN=[
  {
   "d": 1,
+  "cartes": [{"id": "format", "t": "Format de l'examen"}, {"id": "poids", "t": "Poids des domaines"}, {"id": "valeur", "t": "Produit, service, valeur"}],
   "theme": "Termes clés (1) : valeur, produit, service",
   "dom": [
    "Termes et définitions · 30 %"
@@ -70,6 +72,7 @@ window.QUIZ_PLAN=[
  },
  {
   "d": 2,
+  "cartes": [{"id": "qualite", "t": "Qualité du service"}, {"id": "roles", "t": "Rôles"}, {"id": "interactions", "t": "Interactions et relations"}],
   "theme": "Termes clés (2) : qualité, rôles, relations",
   "dom": [
    "Termes et définitions · 30 %"
@@ -104,6 +107,7 @@ window.QUIZ_PLAN=[
  },
  {
   "d": 3,
+  "cartes": [{"id": "vocab", "t": "Vocabulaire technique"}, {"id": "cicd", "t": "Intégration et livraison continues"}],
   "theme": "Termes clés (3) : vocabulaire technique des services",
   "dom": [
    "Termes et définitions · 30 %"
@@ -138,6 +142,7 @@ window.QUIZ_PLAN=[
  },
  {
   "d": 4,
+  "cartes": [{"id": "vocab", "t": "Vocabulaire technique"}, {"id": "cicd", "t": "Intégration et livraison continues"}, {"id": "4dim", "t": "Les 4 dimensions"}, {"id": "pestle", "t": "Facteurs externes (PESTLE)"}],
   "theme": "Vocabulaire technique et quatre dimensions",
   "dom": [
    "Quatre dimensions · 10 %",
@@ -174,6 +179,7 @@ window.QUIZ_PLAN=[
  },
  {
   "d": 5,
+  "cartes": [{"id": "8act", "t": "Les 8 activités"}, {"id": "svs", "t": "Les 5 composantes du système de valeur"}, {"id": "principes", "t": "Les 7 principes directeurs"}],
   "theme": "Cycle de vie et principes directeurs",
   "dom": [
    "Quatre dimensions · 10 %",
@@ -210,6 +216,7 @@ window.QUIZ_PLAN=[
  },
  {
   "d": 6,
+  "cartes": [{"id": "principes", "t": "Les 7 principes directeurs"}, {"id": "svs", "t": "Les 5 composantes du système de valeur"}, {"id": "gouvernance", "t": "Gouvernance"}],
   "theme": "Principes directeurs et gouvernance (SVS)",
   "dom": [
    "Système de valeur ITIL · 40 %"
@@ -244,6 +251,7 @@ window.QUIZ_PLAN=[
  },
  {
   "d": 7,
+  "cartes": [{"id": "gouvernance", "t": "Gouvernance"}, {"id": "pratiques", "t": "Pratiques clés"}, {"id": "svs", "t": "Les 5 composantes du système de valeur"}],
   "theme": "Gouvernance, chaîne de valeur et pratiques",
   "dom": [
    "Système de valeur ITIL · 40 %"
@@ -279,6 +287,7 @@ window.QUIZ_PLAN=[
  },
  {
   "d": 8,
+  "cartes": [{"id": "pratiques", "t": "Pratiques clés"}, {"id": "amelio", "t": "Modèle d'amélioration continue"}, {"id": "cartographie", "t": "Cartographie du flux de valeur"}],
   "theme": "Pratiques, amélioration continue, flux de valeur",
   "dom": [
    "Système de valeur ITIL · 40 %"
@@ -319,6 +328,7 @@ window.QUIZ_PLAN=[
  },
  {
   "d": 9,
+  "cartes": [{"id": "cartographie", "t": "Cartographie du flux de valeur"}, {"id": "complexe", "t": "Pensée complexe"}, {"id": "6c", "t": "Les six aptitudes de l'IA"}, {"id": "iavocab", "t": "Vocabulaire de l'IA"}, {"id": "refs", "t": "Autres référentiels"}],
   "theme": "Flux de valeur, IA et référentiels (1)",
   "dom": [
    "Flux de valeur · 5 %",
@@ -355,6 +365,7 @@ window.QUIZ_PLAN=[
  },
  {
   "d": 10,
+  "cartes": [{"id": "iavocab", "t": "Vocabulaire de l'IA"}, {"id": "6c", "t": "Les six aptitudes de l'IA"}, {"id": "refs", "t": "Autres référentiels"}, {"id": "4vs5", "t": "ITIL 4 → ITIL 5"}, {"id": "pieges", "t": "Pièges classiques"}],
   "theme": "Flux de valeur, IA et référentiels (2)",
   "dom": [
    "Flux de valeur · 5 %",
