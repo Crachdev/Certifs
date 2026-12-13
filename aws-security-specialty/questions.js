@@ -1,6 +1,7 @@
 window.QKEY = "aws-security-specialty";
 
 window.QUIZ_META = {
+  cartes: "cartes.html",
   title: "AWS Security Specialty (SCS-C02)",
   description: "750 questions couvrant les 6 domaines du SCS-C02: Threat Detection & IR, Security Logging & Monitoring, Infrastructure Security, IAM, Data Protection, Governance & Compliance",
   totalQ: 750,
@@ -16,7 +17,7 @@ window.QUIZ_META = {
 
 window.QUIZ_PLAN = [
  {
-  "d": 1,
+  "d": 1,"cartes":[{"id": "gd", "t": "GuardDuty"}, {"id": "macie", "t": "Macie et Inspector"}],
   "theme": "Jour 1 — Threat Detection : GuardDuty, Detective, Macie",
   "dom": [
    "SCS-C02"
@@ -32,7 +33,7 @@ window.QUIZ_PLAN = [
   "focus": []
  },
  {
-  "d": 2,
+  "d": 2,"cartes":[{"id": "workflow", "t": "Étapes d'une réponse"}, {"id": "isole", "t": "Isoler une instance"}, {"id": "creds", "t": "Identifiants compromis"}, {"id": "auto", "t": "Automatiser la réponse"}, {"id": "forensic", "t": "Investigation"}],
   "theme": "Jour 2 — Incident Response : isolement, forensique, playbooks",
   "dom": [
    "SCS-C02"
@@ -48,7 +49,7 @@ window.QUIZ_PLAN = [
   "focus": []
  },
  {
-  "d": 3,
+  "d": 3,"cartes":[{"id": "trail", "t": "CloudTrail"}],
   "theme": "Jour 3 — Logging : CloudTrail, CloudWatch, VPC Flow Logs",
   "dom": [
    "SCS-C02"
@@ -64,7 +65,7 @@ window.QUIZ_PLAN = [
   "focus": []
  },
  {
-  "d": 4,
+  "d": 4,"cartes":[{"id": "hub", "t": "Security Hub"}, {"id": "config", "t": "AWS Config"}],
   "theme": "Jour 4 — Monitoring : Config, Security Hub, EventBridge",
   "dom": [
    "SCS-C02"
@@ -80,7 +81,7 @@ window.QUIZ_PLAN = [
   "focus": []
  },
  {
-  "d": 5,
+  "d": 5,"cartes":[{"id": "vpc", "t": "VPC : rappels"}, {"id": "ssm", "t": "Systems Manager"}, {"id": "net", "t": "DNS, PrivateLink, Global Accelerator"}, {"id": "tls", "t": "Inspection TLS"}],
   "theme": "Jour 5 — Infrastructure : VPC, Security Groups, NACL, Network Firewall",
   "dom": [
    "SCS-C02"
@@ -96,7 +97,7 @@ window.QUIZ_PLAN = [
   "focus": []
  },
  {
-  "d": 6,
+  "d": 6,"cartes":[{"id": "waf", "t": "WAF"}, {"id": "shield", "t": "Shield et pare-feu"}],
   "theme": "Jour 6 — Protection edge : WAF, Shield, CloudFront",
   "dom": [
    "SCS-C02"
@@ -112,7 +113,7 @@ window.QUIZ_PLAN = [
   "focus": []
  },
  {
-  "d": 7,
+  "d": 7,"cartes":[{"id": "policies", "t": "Types de policies"}, {"id": "scp", "t": "Organizations et SCP"}],
   "theme": "Jour 7 — IAM : policies, SCP, permission boundaries",
   "dom": [
    "SCS-C02"
@@ -128,7 +129,7 @@ window.QUIZ_PLAN = [
   "focus": []
  },
  {
-  "d": 8,
+  "d": 8,"cartes":[{"id": "sso", "t": "Identity Center"}, {"id": "cross", "t": "Accès inter-comptes"}, {"id": "sts", "t": "STS"}],
   "theme": "Jour 8 — Fédération : IAM Identity Center, Cognito, STS",
   "dom": [
    "SCS-C02"
@@ -144,7 +145,7 @@ window.QUIZ_PLAN = [
   "focus": []
  },
  {
-  "d": 9,
+  "d": 9,"cartes":[{"id": "cmk", "t": "Types de clés KMS"}, {"id": "keypol", "t": "Key policy"}, {"id": "hsm", "t": "CloudHSM et enveloppe"}],
   "theme": "Jour 9 — KMS & chiffrement",
   "dom": [
    "SCS-C02"
@@ -160,7 +161,7 @@ window.QUIZ_PLAN = [
   "focus": []
  },
  {
-  "d": 10,
+  "d": 10,"cartes":[{"id": "secrets", "t": "Secrets Manager et Parameter Store"}, {"id": "acm", "t": "Certificats"}, {"id": "s3enc", "t": "Chiffrement S3"}, {"id": "s3adv", "t": "S3 avancé"}],
   "theme": "Jour 10 — Secrets, certificats, S3 & données",
   "dom": [
    "SCS-C02"
@@ -176,7 +177,7 @@ window.QUIZ_PLAN = [
   "focus": []
  },
  {
-  "d": 11,
+  "d": 11,"cartes":[{"id": "gouv", "t": "Conformité"}],
   "theme": "Jour 11 — Gouvernance : Organizations, Control Tower, Audit Manager",
   "dom": [
    "SCS-C02"
@@ -192,7 +193,7 @@ window.QUIZ_PLAN = [
   "focus": []
  },
  {
-  "d": 12,
+  "d": 12,"cartes":[{"id": "pipeline", "t": "Sécurité dans le pipeline"}, {"id": "analyzer", "t": "IAM Access Analyzer"}, {"id": "compare", "t": "Comparatif des services"}, {"id": "gouv", "t": "Conformité"}, {"id": "format", "t": "Vue d'ensemble"}],
   "theme": "Jour 12 — Conformité & architectures sécurisées",
   "dom": [
    "SCS-C02"
@@ -208,7 +209,7 @@ window.QUIZ_PLAN = [
   "focus": []
  },
  {
-  "d": 13,
+  "d": 13,"cartes":[{"id": "compare", "t": "Comparatif des services"}],
   "theme": "Mock Exam 1",
   "dom": [
    "Examen blanc"
@@ -224,7 +225,7 @@ window.QUIZ_PLAN = [
   "focus": []
  },
  {
-  "d": 14,
+  "d": 14,"cartes":[{"id": "compare", "t": "Comparatif des services"}],
   "theme": "Mock Exam 2",
   "dom": [
    "Examen blanc"
@@ -240,7 +241,7 @@ window.QUIZ_PLAN = [
   "focus": []
  },
  {
-  "d": 15,
+  "d": 15,"cartes":[{"id": "compare", "t": "Comparatif des services"}],
   "theme": "Mock Exam 3",
   "dom": [
    "Examen blanc"
