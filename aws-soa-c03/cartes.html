@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e07e22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Ctext%20y=%2228%22%20font-size=%2228%22%3E🧠%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../engine/cursor-aws.css">
+<title>AWS SysOps SOA-C03 — Cartes mentales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f6f2; --sheet:#ffffff; --ink:#1a1a1a; --muted:#5f6068; --line:#d9d7cf; --accent:#e07e22;
+  --c1:#1d4ed8; --c2:#0f766e; --c3:#b45309; --c4:#7c3aed; --c5:#be123c; --c6:#4d7c0f; --c7:#0e7490; --c8:#a21caf;
+  --ok:#15803d; --ok-soft:#e3f3ea;
+  --f-head:"Bricolage Grotesque",system-ui,sans-serif; --f-body:"Public Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#101420; --sheet:#181e30; --ink:#e9edf8; --muted:#a0a9c4; --line:#2e3858; --accent:#ffaa55;
+  --c1:#7aa2ff; --c2:#2dd4bf; --c3:#fbbf24; --c4:#b79cff; --c5:#fb7185; --c6:#a3e635; --c7:#22d3ee; --c8:#e879f9;
+  --ok:#5ccf95; --ok-soft:#163327; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#101420; --sheet:#181e30; --ink:#e9edf8; --muted:#a0a9c4; --line:#2e3858; --accent:#ffaa55;
+  --c1:#7aa2ff; --c2:#2dd4bf; --c3:#fbbf24; --c4:#b79cff; --c5:#fb7185; --c6:#a3e635; --c7:#22d3ee; --c8:#e879f9;
+  --ok:#5ccf95; --ok-soft:#163327; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--f-body);
+  padding-block:16px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}
+.top a,.top button{font:500 .8rem var(--f-body);color:var(--muted);text-decoration:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.top a:hover,.top button:hover{color:var(--accent);border-color:var(--accent)}
+.top .l{display:flex;gap:8px;flex-wrap:wrap}
+h1{font:700 1.7rem/1.15 var(--f-head);margin:6px 0 4px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 14px;max-width:65ch}
+.prog{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:.85rem;color:var(--muted)}
+.prog .bar{flex:1;max-width:260px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);padding:8px 0;z-index:5}
+.chips a{font:500 .78rem var(--f-body);color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--sheet);border-radius:99px;padding:5px 11px;white-space:nowrap}
+.chips a:hover{border-color:var(--accent);color:var(--accent)}
+section{margin:22px 0 0;scroll-margin-top:70px}
+.card{scroll-margin-top:70px}
+section>h2{font:700 1.15rem var(--f-head);margin:0 0 2px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+section>h2 small{font:600 .74rem var(--f-body);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+section>p{margin:0 0 10px;color:var(--muted);font-size:.88rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:8px;--c:var(--c1)}
+.card:target{outline:3px solid var(--accent);outline-offset:2px}
+.card.done{border-color:var(--ok)}
+.card h3{font:700 1rem/1.25 var(--f-head);margin:0}
+.card svg{width:100%;height:auto;display:block}
+.tip{margin:0;font-size:.85rem;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--c) 11%,var(--sheet));border-left:4px solid var(--c)}
+.tip b{display:block;font:600 .68rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+.foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.foot a{font:600 .8rem var(--f-body);color:var(--accent);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot .rev{margin-left:auto;font:500 .78rem var(--f-body);border:1px solid var(--line);border-radius:8px;background:none;color:var(--muted);padding:4px 9px;cursor:pointer}
+.foot .rev[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg .lk{stroke:var(--line);stroke-width:2;fill:none}
+svg .nd{fill:color-mix(in srgb,var(--c) 13%,var(--sheet));stroke:var(--c);stroke-width:2}
+svg text{font:600 11.5px var(--f-body);fill:var(--ink);text-anchor:middle}
+svg .ct{fill:var(--c);stroke:none}
+svg .ctt{font:700 12.5px var(--f-head);fill:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) svg .ctt{fill:#101420}}
+:root[data-theme="dark"] svg .ctt{fill:#101420}
+@media (max-width:420px){.cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog .bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="l"><a href="index.html">← Quiz SysOps</a><a href="fiche.html">📄 Fiche</a></div>
+    <button id="themeToggle" type="button" aria-label="Changer de thème">🌙</button>
+  </div>
+  <h1>Cartes mentales SysOps</h1>
+  <p class="lead">Une carte par thème, à relire en 30 secondes avant de faire les questions. Touche « Revue » quand une carte est acquise : ta progression reste sur cet appareil.</p>
+  <div class="prog"><span id="progTxt">0 / 0 revues</span><span class="bar"><i id="progBar"></i></span></div>
+  <nav class="chips" aria-label="Domaines"></nav>
+  <main id="main"></main>
+</div>
+<script src="../engine/theme.js"></script>
+<script>
+/* Données : une carte = hub + satellites. Contenu tiré de fiche.html (programme de l'examen). */
+const SECTIONS=[
+ {id:"examen",t:"L'examen",w:"",c:2,cards:[
+  {id:"format",t:"Domaines de l'examen",hub:"SOA",ref:"s0",n:["Surveillance : 22 %","Fiabilité : 22 %","Déploiement : 22 %","Réseau : 18 %","Sécurité : 16 %","Logique plus que syntaxe"],
+   tip:"Trois domaines à 22 % : surveillance, fiabilité et déploiement font les deux tiers de la note."}]},
+ {id:"monitoring",t:"Surveillance et journalisation",w:"domaine 1 · 22 %",c:1,cards:[
+  {id:"cw",t:"CloudWatch, 4 piliers",hub:"CloudWatch",ref:"s1",n:["Métriques : standard ou perso","Logs : groupes et flux","Alarmes : OK, ALARM, données absentes","Dashboards inter-comptes","Filtre de métriques sur les logs","Logs Insights : requêtes"],
+   tip:"Un filtre de métriques transforme un motif dans les logs en métrique alarmable."},
+  {id:"agent",t:"Agent CloudWatch",hub:"Agent",ref:"s1",n:["Natif : CPU, réseau, disque EBS","Agent obligatoire pour la RAM","Agent pour l'espace disque","Agent pour le swap","Envoie aussi les logs système","Installation par SSM Run Command"],
+   tip:"Question piège classique : la mémoire n'est jamais visible sans l'agent."},
+  {id:"alarmes",t:"Stratégies d'alarmes",hub:"Alarmes",ref:"s1",n:["Anomaly Detection : bande normale","Alarme composite : ET ou OU","Action recover : nouvel hôte EC2","Actions : SNS, scaling, EC2","Données manquantes : 4 traitements","notBreaching par défaut"],
+   tip:"Alarme composite = moins de faux positifs. recover garde IP, volumes et security group."},
+  {id:"trail",t:"CloudTrail",hub:"CloudTrail",ref:"s1",n:["Management events : par défaut","Data events : désactivés, coûteux","Insights : activité anormale","Validation des fichiers SHA-256","90 jours sans trail","Délai d'environ 15 minutes"],
+   tip:"CloudTrail n'est pas temps réel : pour réagir vite, passer par EventBridge."},
+  {id:"xray",t:"X-Ray",hub:"X-Ray",ref:"s1",n:["Trace : requête de bout en bout","Segment : unité de travail","Sous-segments : appels externes","Prélèvement : 5 % par défaut","Service map : goulots","Lambda, API Gateway, ECS"],
+   tip:"X-Ray sert à trouver quel service ralentit une requête distribuée."}]},
+ {id:"fiabilite",t:"Fiabilité et continuité",w:"domaine 2 · 22 %",c:3,cards:[
+  {id:"asg",t:"Auto Scaling",hub:"Scaling",ref:"s2",n:["Target tracking : cible d'une métrique","Step scaling : par paliers","Scheduled : date ou cron","Predictive : prévision ML","Cooldown : 300 s par défaut","Warmup : délai de mise en service"],
+   tip:"Target tracking est la politique recommandée dans la majorité des cas."},
+  {id:"elb",t:"Load balancers",hub:"ELB",ref:"s2",n:["ALB : couche 7, HTTP","NLB : couche 4, IP statique","GWLB : appliances réseau","CLB : ancien, à éviter","ALB route par chemin ou hôte","NLB : millions de requêtes"],
+   tip:"IP fixe pour un pare-feu client : NLB obligatoire, l'ALB n'a pas d'IP stable."},
+  {id:"r53",t:"Routage Route 53",hub:"Route 53",ref:"s2",n:["Simple : sans health check","Failover : actif et passif","Latency : région la plus rapide","Weighted : poids de 0 à 255","Geolocation : par pays","Geoproximity : avec biais"],
+   tip:"Poids à 0 = aucun trafic, pratique pour la maintenance."},
+  {id:"dr",t:"Reprise après sinistre",hub:"DR",ref:"s2",n:["Backup et restauration : heures","Pilot light : noyau minimal","Warm standby : version réduite","Multi-site actif-actif : secondes","Plus rapide = plus cher","RTO : durée de reprise","RPO : perte de données"],
+   tip:"Du moins cher au plus rapide : backup, pilot light, warm standby, multi-site."},
+  {id:"backup",t:"AWS Backup",hub:"Backup",ref:"s2",n:["Plan : fréquence et rétention","Vault : coffre chiffré","Vault Lock : immuable","Copie inter-comptes et régions","DynamoDB PITR : 35 jours","Gouvernance centralisée"],
+   tip:"Pour la conformité et l'audit, AWS Backup plutôt que des snapshots isolés."},
+  {id:"rds",t:"Bases de données et cache",hub:"BDD",ref:"s2",n:["Multi-AZ : haute dispo, synchrone","Read replica : lecture, asynchrone","Aurora : 6 copies sur 3 AZ","Aurora Global : RPO < 1 s","Redis : persistance, pub/sub","Memcached : cache simple"],
+   tip:"Multi-AZ = disponibilité, même endpoint. Read replica = performance lecture, autre endpoint."},
+  {id:"s3res",t:"Résilience S3",hub:"S3",ref:"s2",n:["Versioning : contre l'effacement","CRR : inter-régions","SRR : même région","Versioning requis aux deux bouts","Object Lock compliance : même root bloqué","Object Lock governance : root outrepasse","Classes automatiques"],
+   tip:"La réplication S3 exige le versioning sur le bucket source ET destination."}]},
+ {id:"deploiement",t:"Déploiement et automatisation",w:"domaine 3 · 22 %",c:4,cards:[
+  {id:"ssm",t:"Systems Manager",hub:"SSM",ref:"s3",n:["Run Command : sans SSH","Session Manager : sans port 22","Patch Manager : baseline et fenêtre","Automation : runbooks","Inventory : métadonnées","State Manager : état voulu"],
+   tip:"Session Manager remplace bastion et port 22, avec journal des sessions."},
+  {id:"params",t:"Parameter Store ou Secrets Manager",hub:"Secrets",ref:"s3",n:["Parameter Store standard : gratuit","Advanced : 8 Ko et expiration","SecureString : chiffré KMS","Secrets Manager : rotation auto","Secrets Manager : 0,40 $ par mois","Mots de passe de base : Secrets Manager"],
+   tip:"Besoin de rotation automatique : Secrets Manager. Simple configuration : Parameter Store."},
+  {id:"cfn",t:"CloudFormation avancé",hub:"CFN",ref:"s3",n:["Change set : aperçu des changements","Drift : modifications manuelles","StackSets : multi-comptes","cfn-init : configure l'instance","cfn-signal : fin de bootstrap","Custom resource : Lambda","Nested stacks : modules"],
+   tip:"Toujours un change set avant une mise à jour en production."},
+  {id:"images",t:"Images et conteneurs",hub:"Images",ref:"s3",n:["Image Builder : AMI golden","Pipeline : source, composants, test","AMI chiffrée : partager la clé KMS","Copier l'AMI dans la région","ECS EC2 : contrôle total","Fargate : serverless","ECR lifecycle : nettoyage"],
+   tip:"Une AMI chiffrée partagée nécessite aussi le partage de sa clé KMS."},
+  {id:"beanstalk",t:"Déploiements Beanstalk",hub:"Beanstalk",ref:"s3",n:["All at once : brève coupure","Rolling : capacité réduite","Rolling avec lot en plus","Immutable : nouveau parc","Blue/green : échange d'URL","Retour rapide : immutable ou swap"],
+   tip:"Immutable et blue/green permettent un retour arrière rapide."}]},
+ {id:"securite",t:"Sécurité et conformité",w:"domaine 4 · 16 %",c:6,cards:[
+  {id:"iam",t:"Évaluation des permissions",hub:"IAM",ref:"s4",n:["1. Deny explicite gagne","2. SCP de l'orga","3. Resource policy","4. Permission boundary","5. Policy IAM","Deny implicite par défaut"],
+   tip:"Un deny explicite l'emporte toujours, où qu'il soit."},
+  {id:"scp",t:"SCP, boundary, Identity Center",hub:"Accès",ref:"s4",n:["SCP : plafond du groupe","SCP bloque même root","Boundary : plafond d'un rôle","Délégation sécurisée","Identity Center : SSO multi-comptes","Access Analyzer : accès externes"],
+   tip:"Seule une SCP peut restreindre le root d'un compte membre."},
+  {id:"kms",t:"KMS",hub:"KMS",ref:"s4",n:["Clé gérée AWS : gratuite","CMK client : contrôle total","Envelope : clé de données","Key policy obligatoire","Accès au root pour secours","CloudHSM : matériel dédié"],
+   tip:"KMS chiffre la clé de données, c'est elle qui chiffre les données."},
+  {id:"secsvc",t:"Services de sécurité",hub:"Sécurité",ref:"s4",n:["GuardDuty : menaces","Inspector : failles","Macie : données sensibles S3","Security Hub : agrégation","Config : conformité","Shield : anti-DDoS"],
+   tip:"GuardDuty analyse flow logs, CloudTrail et DNS. Macie lit le contenu des buckets S3."},
+  {id:"config",t:"AWS Config",hub:"Config",ref:"s4",n:["Règles managées : plus de 200","Règle perso : Lambda","Remédiation : runbook SSM","Conformance packs : CIS, PCI","Déploiement par StackSets","Évalue chaque changement"],
+   tip:"Config détecte, SSM Automation corrige : c'est la chaîne de remédiation."},
+  {id:"acm",t:"Certificats ACM",hub:"ACM",ref:"s4",n:["TLS gratuit","ALB, CloudFront, API Gateway","Renouvelé tout seul","Non exportable","EC2 direct : CA privé ou import","Let's Encrypt importable"],
+   tip:"Un certificat ACM public ne peut pas être installé sur une instance EC2."}]},
+ {id:"reseau",t:"Réseau et diffusion",w:"domaine 5 · 18 %",c:5,cards:[
+  {id:"vpc",t:"Bases du VPC",hub:"VPC",ref:"s5",n:["Subnet public : route vers IGW","Subnet privé : pas d'accès direct","NAT Gateway : géré, par AZ","NAT instance : moins chère, SPOF","Security group : avec état","NACL : sans état, allow et deny","Flow Logs : trafic capturé"],
+   tip:"Un NAT Gateway par AZ : un seul est un point de défaillance unique."},
+  {id:"endpoints",t:"Endpoints VPC",hub:"Endpoints",ref:"s5",n:["Gateway : S3 et DynamoDB","Gateway : gratuit, via la route","Interface : autres services","Interface : payant, IP privée","PrivateLink : expose un service","Sens unique"],
+   tip:"S3 et DynamoDB via Gateway endpoint : gratuit. Tout le reste : Interface endpoint payant."},
+  {id:"hybride",t:"Connectivité multi-VPC et hybride",hub:"Liaison",ref:"s5",n:["Peering : non transitif","Pas de CIDR qui se chevauchent","Transit Gateway : hub transitif","VPN site à site : IPSec, 2 tunnels","Direct Connect : lien dédié","Direct Connect : pas chiffré","Resolver : entrant et sortant"],
+   tip:"A relié à B et B à C ne donne pas A à C en peering : il faut Transit Gateway."},
+  {id:"cf",t:"CloudFront",hub:"CloudFront",ref:"s5",n:["Origines : S3, ALB, EC2","Behaviors par chemin","Invalidation payante","URL signée : un fichier","Cookie signé : plusieurs fichiers","OAC : S3 privé","WAF sur tous les PoP"],
+   tip:"S3 derrière CloudFront : OAC, jamais de bucket public."},
+  {id:"filtre",t:"Quel filtre pour quoi",hub:"Filtrage",ref:"s5",n:["Security group : instance","NACL : subnet","WAF : couche 7, SQL et XSS","Network Firewall : IDS/IPS","Shield Standard : gratuit","Shield Advanced : SRT et garantie"],
+   tip:"WAF protège les applications web, Network Firewall inspecte le trafic du VPC."}]},
+ {id:"revision",t:"Pièges et révision",w:"révision",c:8,cards:[
+  {id:"pieges",t:"Pièges classiques",hub:"Pièges",ref:"s7",n:["RAM absente sans agent","Multi-AZ n'est pas replica","Security group avec état","Peering non transitif","CloudTrail : pas temps réel","ACM non exportable","ALB sans IP fixe"],
+   tip:"À relire la veille : ces confusions reviennent à presque chaque session."},
+  {id:"cli",t:"Réflexes de dépannage",hub:"Réflexe",ref:"s6",n:["CloudWatch : métriques et alarmes","SSM : commandes sur la flotte","VPC : flow logs et routes","CFN : événements de la stack","Route 53 : health checks","Comprendre plutôt qu'apprendre par cœur"],
+   tip:"L'examen teste la logique de l'architecture, pas la syntaxe exacte des commandes."}]}
+];
+const LS="certifs.soa.cartes";
+function load(){try{return JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){return {}}}
+function save(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
+const done=load();
+function wrap(s,max){const L=[''];s.split(' ').forEach(x=>{const c=L[L.length-1];if((c+' '+x).trim().length>max&&c)L.push(x);else L[L.length-1]=(c+' '+x).trim()});return L}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function svg(c,col){
+  const N=c.n.length,big=N>5,W=420,H=N>=8?560:big?460:N===3?390:N>3?340:300,cx=W/2,cy=H/2;
+  const rx=big?142:N===3?130:112,ry=N>=8?222:big?170:N===3?135:N>3?112:92,bw=118;
+  let lines='',nodes='';
+  c.n.forEach((txt,i)=>{
+    const a=-Math.PI/2+i*2*Math.PI/N,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
+    lines+='<path class="lk" d="M'+cx+' '+cy+' L'+x.toFixed(1)+' '+y.toFixed(1)+'"/>';
+    const L=wrap(txt,15),h=Math.max(38,16+L.length*14);
+    nodes+='<g class="n"><rect class="nd" x="'+(x-bw/2).toFixed(1)+'" y="'+(y-h/2).toFixed(1)+'" width="'+bw+'" height="'+h+'" rx="9"/>';
+    L.forEach((l,j)=>{nodes+='<text x="'+x.toFixed(1)+'" y="'+(y-(L.length-1)*7+j*14+4).toFixed(1)+'">'+esc(l)+'</text>'});
+    nodes+='</g>';
+  });
+  let hub='<circle class="ct" cx="'+cx+'" cy="'+cy+'" r="47"/>';
+  const HL=wrap(c.hub,10);HL.forEach((l,j)=>{hub+='<text class="ctt" x="'+cx+'" y="'+(cy-(HL.length-1)*8+j*16+4)+'">'+esc(l)+'</text>'});
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Carte mentale : '+esc(c.t)+'. Centre : '+esc(c.hub)+'. Éléments : '+esc(c.n.join(', '))+'" style="--c:var(--c'+col+')">'+lines+hub+nodes+'</svg>';
+}
+const main=document.getElementById('main'),chips=document.querySelector('.chips');
+let total=0;
+SECTIONS.forEach(s=>{
+  const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.t;chips.appendChild(a);
+  const sec=document.createElement('section');sec.id=s.id;
+  sec.innerHTML='<h2>'+esc(s.t)+(s.w?' <small>'+esc(s.w)+'</small>':'')+'</h2><div class="cards"></div>';
+  const g=sec.querySelector('.cards');
+  s.cards.forEach(c=>{
+    total++;
+    const d=document.createElement('article');d.className='card';d.id=c.id;d.style.setProperty('--c','var(--c'+s.c+')');
+    d.innerHTML='<h3>'+esc(c.t)+'</h3>'+svg(c,s.c)+'<p class="tip"><b>À retenir</b>'+esc(c.tip)+'</p><div class="foot"><a href="fiche.html#'+c.ref+'">Fiche ›</a><a href="index.html">Quiz ›</a><button type="button" class="rev" aria-pressed="false">Revue</button></div>';
+    const b=d.querySelector('.rev');
+    const set=v=>{b.setAttribute('aria-pressed',v);b.textContent=v?'Revue ✓':'Revue';d.classList.toggle('done',v)};
+    set(!!done[c.id]);
+    b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';set(v);if(v)done[c.id]=1;else delete done[c.id];save(done);prog()};
+    g.appendChild(d);
+  });
+  main.appendChild(sec);
+});
+function prog(){const n=Object.keys(done).filter(k=>document.getElementById(k)).length;
+  document.getElementById('progTxt').textContent=n+' / '+total+' revues';
+  document.getElementById('progBar').style.width=(total?n/total*100:0)+'%'}
+prog();
+</script>
+</body>
+</html>
