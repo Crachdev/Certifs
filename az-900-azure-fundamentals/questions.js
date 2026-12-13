@@ -2,6 +2,7 @@
 window.QKEY = "az-900";
 
 window.QUIZ_META = {
+  cartes: "cartes.html",
   title: "Azure Fundamentals",
   code: "AZ-900",
   fiche: "fiche.html",
@@ -17,7 +18,7 @@ window.QUIZ_META = {
 };
 
 window.QUIZ_PLAN = [
-  {d:1, theme:"Concepts cloud fondamentaux", time:"≈ 1 h lecture + 1 h quiz",
+  {d:1,cartes:[{"id": "avantages", "t": "Avantages du cloud"}, {"id": "capex", "t": "CapEx et OpEx"}, {"id": "partage", "t": "Responsabilité partagée"}, {"id": "modeles", "t": "Modèles de cloud"}, {"id": "iaas", "t": "IaaS, PaaS, SaaS"}], theme:"Concepts cloud fondamentaux", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s2",titre:"☁️ Concepts cloud fondamentaux"},
      {id:"s3",titre:"🔒 Modèle de responsabilité partagée"},
@@ -32,7 +33,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["IaaS / PaaS / SaaS : qui gère quoi dans chaque modèle","Public vs Privé vs Hybride : cas d'usage de chacun","CapEx vs OpEx : comprendre le passage au cloud","Serverless ≠ sans serveur : vous ne gérez pas l'infra"]},
 
-  {d:2, theme:"Architecture Azure", time:"≈ 1 h lecture + 1 h quiz",
+  {d:2,cartes:[{"id": "regions", "t": "Régions et zones"}, {"id": "orga", "t": "Hiérarchie de gestion"}, {"id": "rg", "t": "Groupes de ressources"}], theme:"Architecture Azure", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s7",titre:"🌍 Architecture Azure — Composants fondamentaux"},
      {id:"s1",titre:"📋 L'examen AZ-900"}
@@ -44,7 +45,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Région > Zone de disponibilité > Centre de données","Paires de régions : pour la réplication et la reprise après sinistre","Groupe de ressources : conteneur logique, pas géographique","Abonnement → Groupe d'administration → Tenant"]},
 
-  {d:3, theme:"Calcul & Réseau Azure", time:"≈ 1 h lecture + 1 h 15 quiz",
+  {d:3,cartes:[{"id": "calcul", "t": "Calcul Azure"}, {"id": "reseau", "t": "Réseau Azure"}, {"id": "reseau2", "t": "Filtrage et répartition"}], theme:"Calcul & Réseau Azure", time:"≈ 1 h lecture + 1 h 15 quiz",
    sections:[
      {id:"s8",titre:"🖥️ Calcul & Réseau Azure"}
    ],
@@ -55,7 +56,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["VM vs App Service vs Azure Functions vs Container","VNet : réseau privé dans Azure","ExpressRoute : connexion privée (pas via internet) vers Azure","Azure Load Balancer vs Application Gateway vs Traffic Manager"]},
 
-  {d:4, theme:"Stockage Azure", time:"≈ 45 min lecture + 1 h quiz",
+  {d:4,cartes:[{"id": "stockage", "t": "Types de stockage"}, {"id": "redond", "t": "Redondance"}, {"id": "migr", "t": "Migration et transfert"}], theme:"Stockage Azure", time:"≈ 45 min lecture + 1 h quiz",
    sections:[
      {id:"s9",titre:"💾 Stockage Azure"}
    ],
@@ -66,7 +67,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Blob / File / Queue / Table / Disk : cas d'usage de chacun","LRS / ZRS / GRS / GZRS : niveaux de redondance","Niveaux d'accès Blob : Hot / Cool / Cold / Archive","Azure Migrate & Azure Data Box : migration de données"]},
 
-  {d:5, theme:"Identité, Accès & Sécurité", time:"≈ 1 h lecture + 1 h quiz",
+  {d:5,cartes:[{"id": "identite", "t": "Identité"}, {"id": "rbac", "t": "RBAC et Zero Trust"}, {"id": "secu", "t": "Outils de sécurité"}], theme:"Identité, Accès & Sécurité", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s10",titre:"🔐 Identité, Accès & Sécurité"}
    ],
@@ -77,7 +78,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Authentification vs Autorisation","RBAC : qui peut faire quoi sur quelles ressources","Zero Trust : vérifier toujours, ne jamais faire confiance","Microsoft Defender for Cloud vs Microsoft Sentinel vs Azure DDoS Protection"]},
 
-  {d:6, theme:"Coûts & Gouvernance", time:"≈ 1 h lecture + 1 h quiz",
+  {d:6,cartes:[{"id": "couts", "t": "Gestion des coûts"}, {"id": "gouv", "t": "Gouvernance"}, {"id": "deploy", "t": "Gérer les ressources"}, {"id": "monit", "t": "Supervision"}], theme:"Coûts & Gouvernance", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s11",titre:"💲 Gestion des coûts Azure"},
      {id:"s12",titre:"📏 Gouvernance & Conformité"},
@@ -91,7 +92,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Facteurs de coût : calcul, stockage, réseau (sortant)","Azure Cost Management : analyser et optimiser","Azure Policy vs RBAC : gouvernance vs accès","ARM Templates vs Bicep vs Terraform : IaC sur Azure"]},
 
-  {d:7, theme:"Révision générale & Pièges examen", time:"≈ 2 h révision + 1 h quiz",
+  {d:7,cartes:[{"id": "mots", "t": "Mots-clés vers concept"}, {"id": "pieges", "t": "Pièges d'examen"}], theme:"Révision générale & Pièges examen", time:"≈ 2 h révision + 1 h quiz",
    sections:[
      {id:"s15",titre:"🗝️ Mots-clés examen → Concept"},
      {id:"s16",titre:"⚠️ Pièges classiques & Nuances examen"}
