@@ -4,7 +4,7 @@
  * Permet l'installation PWA + notifications push (Feature 12).
  */
 
-const CACHE_NAME = 'certifs-v145';
+const CACHE_NAME = 'certifs-v146';
 // Contenu synchronisé hors ligne : jamais purgé lors d'une mise à jour
 const CONTENT_CACHE = 'certifs-content';
 
@@ -54,6 +54,7 @@ const PRECACHE = [
   "/Certifs/",
   "/Certifs/index.html",
   "/Certifs/search.html",
+  "/Certifs/aide-memoire.html",
   "/Certifs/search-index.json",
   "/Certifs/engine/quiz.js",
   "/Certifs/engine/theme.js",
