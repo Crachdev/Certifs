@@ -5,6 +5,7 @@ window.QKEY = "aws-devops-pro";
 
 // ── Métadonnées examen ──────────────────────────────────────────────────────
 window.QUIZ_META = {
+  cartes: "cartes.html",
   title: "AWS DevOps Engineer Pro",
   code: "DOP-C02",
   exam: "AWS Certified DevOps Engineer – Professional",
@@ -27,7 +28,7 @@ window.QUIZ_PLAN = [
   // DOMAINE 1 : SDLC Automation — 22 % — 4 jours (J1–J4)
   // ═══════════════════════════════════════════════════════════════════════════
   {
-    d: 1,
+    d: 1,cartes:[{"id": "code4", "t": "Les services Code"}, {"id": "beanstalk", "t": "Elastic Beanstalk"}],
     theme: "CI/CD — CodePipeline fondamentaux",
     dom: ["D1 · SDLC Automation · 22 %"],
     time: "≈ 1 h 30 lecture + 1 h 30 quiz",
@@ -59,7 +60,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 2,
+    d: 2,cartes:[{"id": "build", "t": "CodeBuild en détail"}],
     theme: "CI/CD — CodeBuild & tests automatisés",
     dom: ["D1 · SDLC Automation · 22 %"],
     time: "≈ 1 h 30 lecture + 1 h 30 quiz",
@@ -91,7 +92,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 3,
+    d: 3,cartes:[{"id": "deploy", "t": "Stratégies CodeDeploy"}, {"id": "lambda", "t": "Lambda en progressif"}],
     theme: "CI/CD — CodeDeploy & stratégies de déploiement",
     dom: ["D1 · SDLC Automation · 22 %"],
     time: "≈ 1 h 30 lecture + 1 h 30 quiz",
@@ -123,7 +124,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 4,
+    d: 4,cartes:[{"id": "orga", "t": "Multi-comptes"}, {"id": "devsecops", "t": "Sécurité dans le pipeline"}],
     theme: "Artifacts, secrets & pipelines multi-compte",
     dom: ["D1 · SDLC Automation · 22 %"],
     time: "≈ 1 h 15 lecture + 1 h quiz",
@@ -159,7 +160,7 @@ window.QUIZ_PLAN = [
   // DOMAINE 2 : Configuration Management & IaC — 17 % — 4 jours (J5–J8)
   // ═══════════════════════════════════════════════════════════════════════════
   {
-    d: 5,
+    d: 5,cartes:[{"id": "cfn", "t": "CloudFormation avancé"}],
     theme: "CloudFormation fondamentaux & stacks avancées",
     dom: ["D2 · Configuration & IaC · 17 %"],
     time: "≈ 1 h 30 lecture + 1 h 30 quiz",
@@ -192,7 +193,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 6,
+    d: 6,cartes:[{"id": "cdk", "t": "CDK"}, {"id": "compare", "t": "Comparer les outils IaC"}, {"id": "macros", "t": "Transform et catalogue"}],
     theme: "CloudFormation avancé — Custom Resources & CDK",
     dom: ["D2 · Configuration & IaC · 17 %"],
     time: "≈ 1 h 30 lecture + 1 h 30 quiz",
@@ -225,7 +226,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 7,
+    d: 7,cartes:[{"id": "ssm", "t": "Systems Manager"}],
     theme: "SSM — Systems Manager complet",
     dom: ["D2 · Configuration & IaC · 17 %"],
     time: "≈ 1 h 30 lecture + 1 h 30 quiz",
@@ -258,7 +259,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 8,
+    d: 8,cartes:[{"id": "macros", "t": "Transform et catalogue"}, {"id": "secsvc", "t": "Services de sécurité"}],
     theme: "AWS Config, Control Tower & Service Catalog",
     dom: ["D2 · Configuration & IaC · 17 %"],
     time: "≈ 1 h 15 lecture + 1 h quiz",
@@ -297,7 +298,7 @@ window.QUIZ_PLAN = [
   // DOMAINE 3 : Resilient Cloud Solutions — 15 % — 3 jours (J9–J11)
   // ═══════════════════════════════════════════════════════════════════════════
   {
-    d: 9,
+    d: 9,cartes:[{"id": "asg", "t": "Auto Scaling"}, {"id": "vpc", "t": "VPC côté DevOps"}],
     theme: "Haute disponibilité — ELB, Auto Scaling, Route 53",
     dom: ["D3 · Resilient Cloud Solutions · 15 %"],
     time: "≈ 1 h 30 lecture + 1 h 30 quiz",
@@ -330,7 +331,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 10,
+    d: 10,cartes:[{"id": "rds", "t": "Bases hautement disponibles"}],
     theme: "Multi-AZ, bases de données hautement disponibles",
     dom: ["D3 · Resilient Cloud Solutions · 15 %"],
     time: "≈ 1 h 30 lecture + 1 h 30 quiz",
@@ -362,7 +363,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 11,
+    d: 11,cartes:[{"id": "dr", "t": "Reprise après sinistre"}],
     theme: "Disaster Recovery & Backup",
     dom: ["D3 · Resilient Cloud Solutions · 15 %"],
     time: "≈ 1 h 15 lecture + 1 h quiz",
@@ -397,7 +398,7 @@ window.QUIZ_PLAN = [
   // DOMAINE 4 : Monitoring & Logging — 15 % — 3 jours (J12–J14)
   // ═══════════════════════════════════════════════════════════════════════════
   {
-    d: 12,
+    d: 12,cartes:[{"id": "cw", "t": "CloudWatch, 4 piliers"}],
     theme: "CloudWatch métriques, alarmes & dashboards",
     dom: ["D4 · Monitoring & Logging · 15 %"],
     time: "≈ 1 h 30 lecture + 1 h 30 quiz",
@@ -430,7 +431,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 13,
+    d: 13,cartes:[{"id": "obs", "t": "Observabilité avancée"}],
     theme: "CloudWatch Logs & observabilité avancée",
     dom: ["D4 · Monitoring & Logging · 15 %"],
     time: "≈ 1 h 30 lecture + 1 h 30 quiz",
@@ -464,7 +465,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 14,
+    d: 14,cartes:[{"id": "trail", "t": "CloudTrail"}, {"id": "xray", "t": "X-Ray"}],
     theme: "CloudTrail, audit continu & observabilité sécurité",
     dom: ["D4 · Monitoring & Logging · 15 %"],
     time: "≈ 1 h 15 lecture + 1 h quiz",
@@ -498,7 +499,7 @@ window.QUIZ_PLAN = [
   // DOMAINE 5 : Incident & Event Response — 14 % — 3 jours (J15–J17)
   // ═══════════════════════════════════════════════════════════════════════════
   {
-    d: 15,
+    d: 15,cartes:[{"id": "eb", "t": "EventBridge"}, {"id": "remed", "t": "Remédiation automatique"}],
     theme: "Réponse aux incidents & automatisation des reméditations",
     dom: ["D5 · Incident & Event Response · 14 %"],
     time: "≈ 1 h 30 lecture + 1 h 30 quiz",
@@ -530,7 +531,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 16,
+    d: 16,cartes:[{"id": "msg", "t": "SNS, SQS, EventBridge, Kinesis"}],
     theme: "Event-driven architectures — SQS & SNS",
     dom: ["D5 · Incident & Event Response · 14 %"],
     time: "≈ 1 h 30 lecture + 1 h 30 quiz",
@@ -562,7 +563,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 17,
+    d: 17,cartes:[{"id": "sfn", "t": "Step Functions"}],
     theme: "Step Functions & orchestration d'incidents",
     dom: ["D5 · Incident & Event Response · 14 %"],
     time: "≈ 1 h 15 lecture + 1 h quiz",
@@ -594,7 +595,7 @@ window.QUIZ_PLAN = [
   // DOMAINE 6 : Security & Compliance — 17 % — 3 jours (J18–J19) + révision J20
   // ═══════════════════════════════════════════════════════════════════════════
   {
-    d: 18,
+    d: 18,cartes:[{"id": "iam", "t": "IAM avancé"}, {"id": "crypto", "t": "Chiffrement"}],
     theme: "IAM avancé, KMS & protection des données",
     dom: ["D6 · Security & Compliance · 17 %"],
     time: "≈ 1 h 30 lecture + 1 h 30 quiz",
@@ -629,7 +630,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 19,
+    d: 19,cartes:[{"id": "secsvc", "t": "Services de sécurité"}, {"id": "vpc", "t": "VPC côté DevOps"}],
     theme: "Sécurité réseau, audit & GuardDuty",
     dom: ["D6 · Security & Compliance · 17 %"],
     time: "≈ 1 h 30 lecture + 1 h 30 quiz",
@@ -668,7 +669,7 @@ window.QUIZ_PLAN = [
   // JOUR 20 : Révision finale & examen blanc
   // ═══════════════════════════════════════════════════════════════════════════
   {
-    d: 20,
+    d: 20,cartes:[{"id": "pieges", "t": "Pièges classiques"}, {"id": "checklist", "t": "Check-list de la veille"}, {"id": "format", "t": "Domaines de l'examen"}, {"id": "ecs", "t": "ECS et Fargate"}],
     theme: "Révision finale, pièges Pro & examen blanc",
     dom: ["D1", "D2", "D3", "D4", "D5", "D6"],
     time: "180 min examen blanc chrono + 1 h révision ciblée",
