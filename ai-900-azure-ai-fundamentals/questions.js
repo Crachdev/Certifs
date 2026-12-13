@@ -2,6 +2,7 @@
 window.QKEY = "ai-900";
 
 window.QUIZ_META = {
+  cartes: "cartes.html",
   title: "Azure AI Fundamentals",
   code: "AI-900",
   fiche: "fiche.html",
@@ -17,7 +18,7 @@ window.QUIZ_META = {
 };
 
 window.QUIZ_PLAN = [
-  {d:1, theme:"Fondamentaux IA & Machine Learning", time:"≈ 1 h lecture + 1 h quiz",
+  {d:1,cartes:[{"id": "format", "t": "Format et domaines"}, {"id": "apprentissage", "t": "Types d'apprentissage"}, {"id": "metriques", "t": "Métriques d'évaluation"}, {"id": "azureml", "t": "Azure Machine Learning"}], theme:"Fondamentaux IA & Machine Learning", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s1",titre:"📋 L'examen AI-900"},
      {id:"s2",titre:"🧠 Concepts IA & Machine Learning"}
@@ -29,7 +30,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["IA → ML → Deep Learning : hiérarchie et différences","Supervisé vs Non supervisé vs Renforcement : cas d'usage","Régression vs Classification vs Clustering","Precision, Recall, F1, AUC-ROC : savoir les interpréter"]},
 
-  {d:2, theme:"Azure AI Services & Computer Vision", time:"≈ 1 h lecture + 1 h quiz",
+  {d:2,cartes:[{"id": "catalogue", "t": "Le catalogue des services"}, {"id": "autres", "t": "Autres services"}, {"id": "vision", "t": "Azure AI Vision et Custom Vision"}, {"id": "face", "t": "Azure AI Face"}, {"id": "docintel", "t": "Document Intelligence"}], theme:"Azure AI Services & Computer Vision", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s3",titre:"🛠️ Azure AI Services — catalogue"},
      {id:"s4",titre:"👁️ Computer Vision avec Azure"}
@@ -41,7 +42,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Multi-service vs service unique : clé API partagée","Image Analysis : tags, objects, captions, OCR","Custom Vision : classification et détection d'objets personnalisés","Face API : détection vs reconnaissance (questions éthiques)"]},
 
-  {d:3, theme:"NLP — Language, Speech & Translator", time:"≈ 1 h lecture + 1 h quiz",
+  {d:3,cartes:[{"id": "language", "t": "Azure AI Language"}, {"id": "speech", "t": "Speech et Translator"}, {"id": "clu", "t": "CLU : utterance, intent, entity"}, {"id": "bot", "t": "IA conversationnelle"}], theme:"NLP — Language, Speech & Translator", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s5",titre:"📝 NLP — Language, Speech & Translator"}
    ],
@@ -52,7 +53,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Analyse de sentiments vs extraction d'entités : cas d'usage","Speech-to-Text vs Text-to-Speech : direction de la conversion","CLU : intention + entités pour chatbots","Translator : traduction automatique neuronale"]},
 
-  {d:4, theme:"IA Générative & Azure OpenAI", time:"≈ 1 h lecture + 1 h quiz",
+  {d:4,cartes:[{"id": "aoai", "t": "Azure OpenAI ou openai.com"}, {"id": "modeles", "t": "Modèles disponibles"}, {"id": "promptrag", "t": "Prompts et RAG"}], theme:"IA Générative & Azure OpenAI", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s6",titre:"🤖 IA Générative & Azure OpenAI Service"}
    ],
@@ -63,7 +64,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["LLM : fonctionnement par prédiction de tokens","GPT vs DALL-E vs Codex : chaque modèle pour son usage","Prompt Engineering : zero-shot, few-shot, system prompt","Azure OpenAI vs OpenAI API : même modèle, cadre entreprise"]},
 
-  {d:5, theme:"Document Intelligence, Machine Learning & IA Conversationnelle", time:"≈ 1 h lecture + 1 h quiz",
+  {d:5,cartes:[{"id": "docintel", "t": "Document Intelligence"}, {"id": "azureml", "t": "Azure Machine Learning"}, {"id": "bot", "t": "IA conversationnelle"}], theme:"Document Intelligence, Machine Learning & IA Conversationnelle", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s7",titre:"📊 Azure Machine Learning"},
      {id:"s8",titre:"💬 IA Conversationnelle"}
@@ -75,7 +76,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["AutoML : ML sans code","ML Designer : pipeline visuel drag-and-drop","Azure Bot Service : chatbot multi-canal","Question Answering vs CLU : statique vs conversationnel"]},
 
-  {d:6, theme:"IA Responsable — 6 Principes Microsoft", time:"≈ 1 h lecture + 1 h quiz",
+  {d:6,cartes:[{"id": "principes", "t": "Les 6 principes de Microsoft"}, {"id": "safety", "t": "Content Safety"}], theme:"IA Responsable — 6 Principes Microsoft", time:"≈ 1 h lecture + 1 h quiz",
    sections:[
      {id:"s9",titre:"⚖️ IA Responsable — 6 Principes Microsoft"}
    ],
@@ -86,7 +87,7 @@ window.QUIZ_PLAN = [
    ],
    focus:["Mémoriser les 6 principes et leurs définitions exactes","Identifier le bon principe selon le scénario décrit","Équité ≠ égalité de résultats : équité d'accès et de traitement","Transparence : explicabilité des décisions IA"]},
 
-  {d:7, theme:"Révision générale & Pièges examen", time:"≈ 2 h révision + 1 h quiz",
+  {d:7,cartes:[{"id": "paires", "t": "Paires piégeuses"}, {"id": "format", "t": "Format et domaines"}, {"id": "catalogue", "t": "Le catalogue des services"}], theme:"Révision générale & Pièges examen", time:"≈ 2 h révision + 1 h quiz",
    sections:[
      {id:"s10",titre:"⚠️ Pièges classiques & Nuances"}
    ],

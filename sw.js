@@ -4,7 +4,7 @@
  * Permet l'installation PWA + notifications push (Feature 12).
  */
 
-const CACHE_NAME = 'certifs-v130';
+const CACHE_NAME = 'certifs-v131';
 // Contenu synchronisé hors ligne : jamais purgé lors d'une mise à jour
 const CONTENT_CACHE = 'certifs-content';
 
@@ -34,6 +34,7 @@ const PRECACHE = [
   "/Certifs/ai-900-azure-ai-fundamentals/index.html",
   "/Certifs/ai-900-azure-ai-fundamentals/questions.js",
   "/Certifs/ai-900-azure-ai-fundamentals/fiche.html",
+  "/Certifs/ai-900-azure-ai-fundamentals/cartes.html",
   // AI-901
   "/Certifs/ai-901-azure-ai-fundamentals/index.html",
   "/Certifs/ai-901-azure-ai-fundamentals/questions.js",
