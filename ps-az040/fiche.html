@@ -126,6 +126,8 @@ p{margin:6px 0 10px}
 
 /* Tags */
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.labs h4{margin:16px 0 6px;font-size:.95rem}.labs label{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;margin:4px 0;border:1px solid var(--line);border-radius:7px;background:var(--sheet);cursor:pointer;font-size:.9rem}.labs input{margin-top:3px;flex:none;width:18px;height:18px}.labs label:has(input:checked){border-color:var(--ok);background:var(--ok-soft)}.labprog{font:600 .85rem var(--f-mono);color:var(--muted);margin-top:14px}
+details{border:1px solid var(--line);border-radius:7px;padding:9px 14px;margin:8px 0;background:var(--sheet)}details summary{cursor:pointer;font-weight:600}details[open] summary{color:var(--accent);margin-bottom:6px}details p{margin:4px 0 2px;font-size:.88rem}
 .tag{font:500 .72rem var(--f-mono);padding:2px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
 .tag.admin{background:var(--ok-soft);color:var(--ok)}
 .tag.cloud{background:#e8f4fd;color:#005a9e}
@@ -221,6 +223,7 @@ p{margin:6px 0 10px}
       <a href="#s10" class="toc-item"><span class="toc-num">10</span>Services Microsoft 365</a>
       <a href="#s11" class="toc-item"><span class="toc-num">11</span>Jobs et tâches planifiées</a>
       <a href="#s12" class="toc-item"><span class="toc-num" style="background:#fef3cd;color:#996600">⚠</span>Pièges et routine</a>
+      <a href="#s13" class="toc-item"><span class="toc-num">13</span>Plan de labo et Q/R</a>
     </div>
   </div>
 
@@ -1232,6 +1235,81 @@ $options  = <span class="cmdlet">New-ScheduledJobOption</span> <span class="para
     </div>
   </div>
 
+  <div class="section" id="s13">
+    <div class="section-header"><span class="section-num">13</span><span class="section-title-text">Plan de labo et Q/R</span><span class="section-nb">Pratique</span></div>
+    <div class="section-body">
+      <div class="tags"><span class="tag">Pratique</span><span class="tag">8 séances</span><span class="tag">20 questions</span></div>
+
+      <h3>Parcours en 8 séances de labo</h3>
+      <p>Matériel : un Windows 11 ou Windows Server de test (VM jetable, avec un point de contrôle) et PowerShell 7 ou Windows PowerShell 5.1. Coche chaque manipulation une fois réussie : ta progression reste sur cet appareil. Les séances 7 et 8 demandent un abonnement Azure ou un tenant Microsoft 365 de test et sont facultatives.</p>
+      <div class="labs" id="labs">
+        <h4>Séance 1 : découvrir (parcours 1)</h4>
+        <label><input type="checkbox" data-k="1a"> Trouver une commande avec <code>Get-Command *service*</code>, puis lire son aide avec <code>Get-Help -Examples</code></label>
+        <label><input type="checkbox" data-k="1b"> Lister les propriétés d'un objet avec <code>Get-Process | Get-Member</code></label>
+        <label><input type="checkbox" data-k="1c"> Mettre l'aide à jour avec <code>Update-Help</code> et expliquer pourquoi elle n'est pas installée d'office</label>
+
+        <h4>Séance 2 : administrer (parcours 2)</h4>
+        <label><input type="checkbox" data-k="2a"> Lister les services arrêtés dont le démarrage est automatique</label>
+        <label><input type="checkbox" data-k="2b"> Lire les 20 derniers événements d'erreur du journal Système avec <code>Get-WinEvent</code></label>
+        <label><input type="checkbox" data-k="2c"> Créer un dossier, un fichier, puis les supprimer avec <code>-WhatIf</code> puis pour de vrai</label>
+
+        <h4>Séance 3 : le pipeline (parcours 3)</h4>
+        <label><input type="checkbox" data-k="3a"> Trouver les 5 processus qui consomment le plus de mémoire avec <code>Sort-Object</code> et <code>Select-Object</code></label>
+        <label><input type="checkbox" data-k="3b"> Exporter un résultat en CSV, puis le réimporter avec <code>Import-Csv</code></label>
+        <label><input type="checkbox" data-k="3c"> Expliquer pourquoi <code>Format-Table</code> doit être placé en fin de pipeline</label>
+
+        <h4>Séance 4 : fournisseurs et CIM (parcours 4 et 5)</h4>
+        <label><input type="checkbox" data-k="4a"> Parcourir le registre avec <code>cd HKLM:\</code> comme un dossier</label>
+        <label><input type="checkbox" data-k="4b"> Lire le système d'exploitation avec <code>Get-CimInstance Win32_OperatingSystem</code></label>
+        <label><input type="checkbox" data-k="4c"> Calculer l'espace libre de chaque disque en Go avec <code>Win32_LogicalDisk</code></label>
+
+        <h4>Séance 5 : scripts (parcours 6 et 7)</h4>
+        <label><input type="checkbox" data-k="5a"> Écrire une fonction avec un paramètre obligatoire et une validation (<code>ValidateSet</code>)</label>
+        <label><input type="checkbox" data-k="5b"> Encadrer une opération par <code>try/catch</code> avec <code>-ErrorAction Stop</code></label>
+        <label><input type="checkbox" data-k="5c"> Enregistrer un script <code>.ps1</code> et l'exécuter en comprenant la politique d'exécution</label>
+
+        <h4>Séance 6 : administration distante (parcours 8)</h4>
+        <label><input type="checkbox" data-k="6a"> Activer le remoting avec <code>Enable-PSRemoting</code> sur la VM</label>
+        <label><input type="checkbox" data-k="6b"> Ouvrir une session interactive avec <code>Enter-PSSession</code></label>
+        <label><input type="checkbox" data-k="6c"> Lancer une même commande sur deux machines avec <code>Invoke-Command -ComputerName</code></label>
+
+        <h4>Séance 7 : Azure (parcours 9, facultatif)</h4>
+        <label><input type="checkbox" data-k="7a"> Se connecter avec <code>Connect-AzAccount</code> et choisir l'abonnement</label>
+        <label><input type="checkbox" data-k="7b"> Créer puis supprimer un groupe de ressources</label>
+
+        <h4>Séance 8 : jobs et planification (parcours 10 et 11)</h4>
+        <label><input type="checkbox" data-k="8a"> Lancer un <code>Start-Job</code>, suivre avec <code>Get-Job</code>, lire avec <code>Receive-Job</code></label>
+        <label><input type="checkbox" data-k="8b"> Créer une tâche planifiée qui lance un script chaque jour</label>
+        <label><input type="checkbox" data-k="8c"> Relire les 10 pièges de la section précédente et en reproduire deux volontairement</label>
+        <p class="labprog" id="labprog"></p>
+      </div>
+
+      <h3>Auto-évaluation — clique pour voir la réponse</h3>
+      <div class="qr-list">
+        <details><summary>Quelle est la grande différence entre PowerShell et cmd ?</summary><p>PowerShell passe des objets entre les commandes, pas du simple texte.</p></details>
+        <details><summary>Quel est le trio de commandes pour s'orienter ?</summary><p>Get-Command pour trouver, Get-Help pour comprendre, Get-Member pour voir les propriétés et méthodes.</p></details>
+        <details><summary>À quoi sert -WhatIf ?</summary><p>À simuler une action sans la faire : à essayer avant toute suppression ou modification en masse.</p></details>
+        <details><summary>Quelle différence entre Where-Object et Select-Object ?</summary><p>Where-Object filtre des objets (lignes), Select-Object choisit des propriétés (colonnes) ou le nombre d'objets.</p></details>
+        <details><summary>Pourquoi filtrer le plus tôt possible dans un pipeline ?</summary><p>Moins d'objets à transporter : c'est plus rapide, et un paramètre -Filter filtre même côté serveur.</p></details>
+        <details><summary>Pourquoi placer Format-Table à la fin ?</summary><p>Les commandes Format-* produisent des objets de mise en forme, inutilisables ensuite par les autres commandes.</p></details>
+        <details><summary>Qu'est-ce qu'un fournisseur (provider) ?</summary><p>Un adaptateur qui expose une source de données comme un lecteur : système de fichiers, registre, certificats, variables.</p></details>
+        <details><summary>CIM ou WMI : lequel préférer ?</summary><p>CIM, plus récent, compatible avec le remoting (WS-Man) ; WMI utilise DCOM et reste pour l'ancien.</p></details>
+        <details><summary>Quelle différence entre un tableau et une table de hachage ?</summary><p>Un tableau est une liste ordonnée indexée par position ; une table de hachage associe une clé à une valeur.</p></details>
+        <details><summary>Comment se comparent deux valeurs ?</summary><p>Avec des opérateurs : -eq, -ne, -gt, -lt, -like, -match. Le signe = sert à affecter.</p></details>
+        <details><summary>Pourquoi un try/catch ne capte-t-il pas toujours l'erreur ?</summary><p>Les erreurs non bloquantes ne déclenchent pas catch : il faut -ErrorAction Stop.</p></details>
+        <details><summary>La politique d'exécution est-elle une protection de sécurité ?</summary><p>Non, c'est un garde-fou contre les exécutions accidentelles, facile à contourner ; RemoteSigned est le réglage courant.</p></details>
+        <details><summary>Quelle différence entre Enter-PSSession et Invoke-Command ?</summary><p>Enter-PSSession ouvre une session interactive sur une machine ; Invoke-Command exécute un bloc sur une ou plusieurs machines à la fois.</p></details>
+        <details><summary>Quel protocole et quel port utilise le remoting ?</summary><p>WinRM : 5985 en HTTP, 5986 en HTTPS.</p></details>
+        <details><summary>Quel module remplace MSOnline pour Microsoft 365 ?</summary><p>Microsoft Graph PowerShell (Connect-MgGraph).</p></details>
+        <details><summary>Que vérifier avant de créer des ressources Azure ?</summary><p>L'abonnement actif, avec Get-AzContext, pour ne pas créer au mauvais endroit.</p></details>
+        <details><summary>Comment récupérer le résultat d'un job ?</summary><p>Avec Receive-Job, une fois le job terminé (Get-Job pour suivre son état).</p></details>
+        <details><summary>Différence entre un job en arrière-plan et une tâche planifiée ?</summary><p>Le job s'exécute dans la session en cours et disparaît avec elle ; la tâche planifiée est enregistrée et se lance seule.</p></details>
+        <details><summary>Comment apprendre une commande inconnue ?</summary><p>Get-Command pour la trouver, Get-Help -Examples pour l'utiliser, Get-Member sur son résultat.</p></details>
+        <details><summary>Comment éviter un script fragile ?</summary><p>Valider les paramètres, gérer les erreurs, tester avec -WhatIf, journaliser et ne jamais écrire de mot de passe en clair.</p></details>
+      </div>
+    </div>
+  </div>
+
   <footer style="border-top:1px solid var(--line);padding-top:20px;font-size:.8rem;color:var(--muted)">
     Fiche de révision AZ-040T00 · Basée sur la documentation officielle Microsoft Learn ·
     <a href="https://learn.microsoft.com/fr-fr/training/courses/az-040t00" target="_blank" style="color:var(--accent);text-decoration:none">microsoft.com/learn</a>
@@ -1255,6 +1333,15 @@ $options  = <span class="cmdlet">New-ScheduledJobOption</span> <span class="para
     try { localStorage.setItem("ps-az040-theme", theme); } catch(e){}
     apply(theme);
   });
+})();
+</script>
+<script>
+(function(){
+  var K="certifs.psaz.labs",boxes=document.querySelectorAll("#labs input[type=checkbox]"),m={};
+  try{m=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){}
+  function prog(){var n=0;boxes.forEach(function(b){if(b.checked)n++});var p=document.getElementById("labprog");if(p)p.textContent=n+" / "+boxes.length+" manipulations réussies"}
+  boxes.forEach(function(b){b.checked=!!m[b.dataset.k];b.addEventListener("change",function(){if(b.checked)m[b.dataset.k]=1;else delete m[b.dataset.k];try{localStorage.setItem(K,JSON.stringify(m))}catch(e){}prog()})});
+  prog();
 })();
 </script>
 </body>
