@@ -5,6 +5,7 @@ window.QKEY = "terraform-assoc-004";
 
 // ── Métadonnées examen ──────────────────────────────────────────────────────
 window.QUIZ_META = {
+  cartes: "cartes.html",
   title: "Terraform Associate",
   code: "003/004",
   exam: "HashiCorp Certified: Terraform Associate",
@@ -23,7 +24,7 @@ window.QUIZ_META = {
 // ── Plan de révision 5 jours ────────────────────────────────────────────────
 window.QUIZ_PLAN = [
   {
-    d: 1,
+    d: 1,cartes:[{"id": "concept", "t": "Infrastructure as Code"}, {"id": "role", "t": "Pourquoi Terraform"}, {"id": "format", "t": "Domaines de l'examen"}],
     theme: "Infrastructure as Code & workflow Terraform",
     dom: ["D1 · IaC concepts", "D2 · Terraform purpose"],
     time: "≈ 1 h lecture + 45 min quiz",
@@ -46,7 +47,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 2,
+    d: 2,cartes:[{"id": "blocs", "t": "Blocs fondamentaux"}, {"id": "provider", "t": "Providers"}, {"id": "variables", "t": "Variables et sorties"}, {"id": "fonctions", "t": "Fonctions utiles"}, {"id": "boucles", "t": "count et for_each"}, {"id": "lifecycle", "t": "Cycle de vie"}, {"id": "provisioners", "t": "Provisioners"}],
     theme: "Langage HCL — providers, resources, variables",
     dom: ["D3 · HCL basics", "D4 · Terraform CLI"],
     time: "≈ 1 h lecture + 1 h quiz",
@@ -72,7 +73,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 3,
+    d: 3,cartes:[{"id": "role_state", "t": "Rôle du state"}, {"id": "backends", "t": "Backends distants"}, {"id": "lock", "t": "Verrouillage et versions"}, {"id": "workspaces", "t": "Workspaces CLI"}, {"id": "statecmd", "t": "Commandes autour du state"}],
     theme: "State Terraform — gestion et backends",
     dom: ["D5 · Terraform modules", "D6 · Terraform state"],
     time: "≈ 1 h lecture + 1 h quiz",
@@ -97,7 +98,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 4,
+    d: 4,cartes:[{"id": "mod", "t": "Modules et sources"}, {"id": "modver", "t": "Versions et structure"}, {"id": "modbp", "t": "Bonnes pratiques"}, {"id": "tfc", "t": "Terraform Cloud et Enterprise"}],
     theme: "Modules, registry et bonnes pratiques",
     dom: ["D5 · Modules", "D7 · Terraform Cloud"],
     time: "≈ 1 h lecture + 1 h quiz",
@@ -122,7 +123,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 5,
+    d: 5,cartes:[{"id": "pieges", "t": "Pièges fréquents"}, {"id": "workflow", "t": "Écrire, planifier, appliquer"}, {"id": "plan", "t": "Lire un plan"}, {"id": "init", "t": "Que fait init"}, {"id": "drift", "t": "Refresh et dérive"}, {"id": "depend", "t": "Dépendances"}, {"id": "env", "t": "Variables d'environnement"}],
     theme: "Révision générale & examen blanc",
     dom: ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8"],
     time: "60 min chrono + 30 min révision",
