@@ -4,6 +4,7 @@
 window.QKEY = "vmware-vsphere8";
 
 window.QUIZ_META = {
+  cartes: "cartes.html",
   "title": "VMware vSphere 8",
   "code": "2V0-21.23",
   "exam": "VMware Certified Professional – Data Center Virtualization (vSphere 8.x Professional 2V0-21.23)",
@@ -34,7 +35,7 @@ window.QUIZ_META = {
 
 window.QUIZ_PLAN = [
  {
-  "d": 1,
+  "d": 1,"cartes":[{"id": "composants", "t": "ESXi et vCenter"}, {"id": "inventaire", "t": "Inventaire et tailles"}, {"id": "sso", "t": "SSO et mode lié"}, {"id": "vcha", "t": "vCenter HA"}, {"id": "esxi", "t": "Installer ESXi"}, {"id": "vcsa", "t": "Installer le VCSA"}, {"id": "profils", "t": "Profils et assistants"}, {"id": "licences", "t": "Licences et bibliothèque"}],
   "theme": "Architecture, composants et installation",
   "dom": [
    "Sections 1, 2, 4"
@@ -77,7 +78,7 @@ window.QUIZ_PLAN = [
   ]
  },
  {
-  "d": 2,
+  "d": 2,"cartes":[{"id": "datastores", "t": "Types de datastores"}, {"id": "iscsi", "t": "iSCSI et chemins"}, {"id": "spbm", "t": "Politiques et API"}, {"id": "disques", "t": "Formats de disque"}, {"id": "vsan", "t": "vSAN OSA et ESA"}, {"id": "sdrs", "t": "Storage DRS et SIOC"}],
   "theme": "Stockage",
   "dom": [
    "Sections 1, 4, 7"
@@ -113,7 +114,7 @@ window.QUIZ_PLAN = [
   ]
  },
  {
-  "d": 3,
+  "d": 3,"cartes":[{"id": "vds", "t": "Standard ou distribué"}, {"id": "teaming", "t": "Regroupement de liens"}, {"id": "secureseau", "t": "Politique de sécurité"}, {"id": "vdsplus", "t": "Fonctions du vDS"}],
   "theme": "Réseau",
   "dom": [
    "Sections 1, 4, 5"
@@ -149,7 +150,7 @@ window.QUIZ_PLAN = [
   ]
  },
  {
-  "d": 4,
+  "d": 4,"cartes":[{"id": "vmotion", "t": "vMotion"}, {"id": "evc", "t": "EVC"}, {"id": "drs", "t": "DRS"}, {"id": "ha", "t": "vSphere HA"}, {"id": "ft", "t": "Fault Tolerance"}, {"id": "vcls", "t": "vCLS"}],
   "theme": "Clusters : vMotion, DRS, HA, FT, vCLS",
   "dom": [
    "Sections 1, 4, 7"
@@ -185,7 +186,7 @@ window.QUIZ_PLAN = [
   ]
  },
  {
-  "d": 5,
+  "d": 5,"cartes":[{"id": "fichiers", "t": "Fichiers d'une VM"}, {"id": "materiel", "t": "Matériel virtuel"}, {"id": "snap", "t": "Snapshots"}, {"id": "memoire", "t": "Mémoire"}, {"id": "cpu", "t": "CPU"}, {"id": "chiffre", "t": "Chiffrement des VM"}],
   "theme": "Machines virtuelles et ressources",
   "dom": [
    "Sections 1, 4, 5, 7"
@@ -222,7 +223,7 @@ window.QUIZ_PLAN = [
   ]
  },
  {
-  "d": 6,
+  "d": 6,"cartes":[{"id": "vlcm", "t": "vLCM"}, {"id": "upgrade", "t": "Mises à niveau"}, {"id": "backup", "t": "Sauvegarde et reprise"}, {"id": "auth", "t": "Rôles et autorisations"}, {"id": "lockdown", "t": "Durcir ESXi"}, {"id": "certs", "t": "Certificats"}, {"id": "perf", "t": "Graphiques et alarmes"}, {"id": "esxtop", "t": "esxtop"}, {"id": "symptomes", "t": "Diagnostic par symptôme"}],
   "theme": "Cycle de vie, sécurité, supervision",
   "dom": [
    "Sections 4, 5, 7"
@@ -266,7 +267,7 @@ window.QUIZ_PLAN = [
   ]
  },
  {
-  "d": 7,
+  "d": 7,"cartes":[{"id": "logs", "t": "Journaux"}, {"id": "scenar", "t": "Scénarios fréquents"}, {"id": "v8", "t": "Nouveautés de vSphere 8"}, {"id": "tanzu", "t": "vSphere with Tanzu"}, {"id": "v9", "t": "Vers vSphere 9"}],
   "theme": "Dépannage, nouveautés et examen mixte",
   "dom": [
    "Sections 5, 6, 7"
