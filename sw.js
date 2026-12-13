@@ -4,7 +4,7 @@
  * Permet l'installation PWA + notifications push (Feature 12).
  */
 
-const CACHE_NAME = 'certifs-v134';
+const CACHE_NAME = 'certifs-v135';
 // Contenu synchronisé hors ligne : jamais purgé lors d'une mise à jour
 const CONTENT_CACHE = 'certifs-content';
 
@@ -59,6 +59,7 @@ const PRECACHE = [
   "/Certifs/kcna/index.html",
   "/Certifs/kcna/questions.js",
   "/Certifs/kcna/fiche.html",
+  "/Certifs/kcna/cartes.html",
   "/Certifs/kcna/plan14.html",
   // DevOps Foundation
   "/Certifs/devops-foundation/index.html",

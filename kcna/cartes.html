@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#326CE5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Ctext%20y=%2228%22%20font-size=%2228%22%3E🧠%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../engine/cursor-k8s.css">
+<title>KCNA — Cartes mentales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f6f2; --sheet:#ffffff; --ink:#1a1a1a; --muted:#5f6068; --line:#d9d7cf; --accent:#326CE5;
+  --c1:#1d4ed8; --c2:#0f766e; --c3:#b45309; --c4:#7c3aed; --c5:#be123c; --c6:#4d7c0f; --c7:#0e7490; --c8:#a21caf;
+  --ok:#15803d; --ok-soft:#e3f3ea;
+  --f-head:"Bricolage Grotesque",system-ui,sans-serif; --f-body:"Public Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#101420; --sheet:#181e30; --ink:#e9edf8; --muted:#a0a9c4; --line:#2e3858; --accent:#8ea4ff;
+  --c1:#7aa2ff; --c2:#2dd4bf; --c3:#fbbf24; --c4:#b79cff; --c5:#fb7185; --c6:#a3e635; --c7:#22d3ee; --c8:#e879f9;
+  --ok:#5ccf95; --ok-soft:#163327; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#101420; --sheet:#181e30; --ink:#e9edf8; --muted:#a0a9c4; --line:#2e3858; --accent:#8ea4ff;
+  --c1:#7aa2ff; --c2:#2dd4bf; --c3:#fbbf24; --c4:#b79cff; --c5:#fb7185; --c6:#a3e635; --c7:#22d3ee; --c8:#e879f9;
+  --ok:#5ccf95; --ok-soft:#163327; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--f-body);
+  padding-block:16px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}
+.top a,.top button{font:500 .8rem var(--f-body);color:var(--muted);text-decoration:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.top a:hover,.top button:hover{color:var(--accent);border-color:var(--accent)}
+.top .l{display:flex;gap:8px;flex-wrap:wrap}
+h1{font:700 1.7rem/1.15 var(--f-head);margin:6px 0 4px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 14px;max-width:65ch}
+.prog{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:.85rem;color:var(--muted)}
+.prog .bar{flex:1;max-width:260px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);padding:8px 0;z-index:5}
+.chips a{font:500 .78rem var(--f-body);color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--sheet);border-radius:99px;padding:5px 11px;white-space:nowrap}
+.chips a:hover{border-color:var(--accent);color:var(--accent)}
+section{margin:22px 0 0;scroll-margin-top:70px}
+.card{scroll-margin-top:70px}
+section>h2{font:700 1.15rem var(--f-head);margin:0 0 2px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+section>h2 small{font:600 .74rem var(--f-body);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+section>p{margin:0 0 10px;color:var(--muted);font-size:.88rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:8px;--c:var(--c1)}
+.card:target{outline:3px solid var(--accent);outline-offset:2px}
+.card.done{border-color:var(--ok)}
+.card h3{font:700 1rem/1.25 var(--f-head);margin:0}
+.card svg{width:100%;height:auto;display:block}
+.tip{margin:0;font-size:.85rem;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--c) 11%,var(--sheet));border-left:4px solid var(--c)}
+.tip b{display:block;font:600 .68rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+.foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.foot a{font:600 .8rem var(--f-body);color:var(--accent);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot .rev{margin-left:auto;font:500 .78rem var(--f-body);border:1px solid var(--line);border-radius:8px;background:none;color:var(--muted);padding:4px 9px;cursor:pointer}
+.foot .rev[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg .lk{stroke:var(--line);stroke-width:2;fill:none}
+svg .nd{fill:color-mix(in srgb,var(--c) 13%,var(--sheet));stroke:var(--c);stroke-width:2}
+svg text{font:600 11.5px var(--f-body);fill:var(--ink);text-anchor:middle}
+svg .ct{fill:var(--c);stroke:none}
+svg .ctt{font:700 12.5px var(--f-head);fill:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) svg .ctt{fill:#101420}}
+:root[data-theme="dark"] svg .ctt{fill:#101420}
+@media (max-width:420px){.cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog .bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="l"><a href="index.html">← Quiz KCNA</a><a href="fiche.html">📄 Fiche</a></div>
+    <button id="themeToggle" type="button" aria-label="Changer de thème">🌙</button>
+  </div>
+  <h1>Cartes mentales KCNA</h1>
+  <p class="lead">Une carte par thème, à relire en 30 secondes avant de faire les questions. Touche « Revue » quand une carte est acquise : ta progression reste sur cet appareil.</p>
+  <div class="prog"><span id="progTxt">0 / 0 revues</span><span class="bar"><i id="progBar"></i></span></div>
+  <nav class="chips" aria-label="Domaines"></nav>
+  <main id="main"></main>
+</div>
+<script src="../engine/theme.js"></script>
+<script>
+/* Données : une carte = hub + satellites. Contenu tiré de fiche.html (programme de l'examen). */
+const SECTIONS=[
+ {id:"examen",t:"L'examen",w:"",c:2,cards:[
+  {id:"format",t:"Domaines de l'examen",hub:"KCNA",ref:"s1",n:["Bases Kubernetes : 44 %","Orchestration : 28 %","Livraison : 16 %","Cloud native : 12 %","90 min, environ 60 QCM","Réussite : 75 %","Pas de ligne de commande"],
+   tip:"C'est un examen de culture : vocabulaire, rôles des composants, écosystème CNCF."}]},
+ {id:"conteneurs",t:"Conteneurs et images",w:"domaine 1 · 44 %",c:1,cards:[
+  {id:"base",t:"Qu'est-ce qu'un conteneur",hub:"Conteneur",ref:"s2",n:["Processus isolé","Noyau partagé avec l'hôte","Namespaces : ce qu'il voit","Cgroups : ce qu'il consomme","Couches en overlay","Plus léger qu'une VM"],
+   tip:"Un conteneur n'embarque pas de noyau : c'est ce qui le rend rapide et léger."},
+  {id:"oci",t:"Images, registre, OCI",hub:"Image",ref:"s2",n:["Modèle en lecture seule","Chaque instruction = une couche","Registre : stocke et distribue","Tag : peut changer","Digest : immuable","OCI : format standard","Éviter latest en production"],
+   tip:"Pour garantir l'image exacte, utiliser le digest plutôt que le tag."},
+  {id:"runtime",t:"Runtimes et CRI",hub:"Runtime",ref:"s2",n:["CRI : API du kubelet","containerd et CRI-O : haut niveau","runc : bas niveau OCI","Dockershim supprimé en 1.24","Images Docker toujours valides","gVisor et Kata : plus d'isolation"],
+   tip:"Docker n'est plus appelé par Kubernetes, mais ses images restent utilisables."}]},
+ {id:"archi",t:"Architecture Kubernetes",w:"domaine 1 · 44 %",c:3,cards:[
+  {id:"composants",t:"Composants du cluster",hub:"Cluster",ref:"s3",n:["API server : seule porte d'entrée","etcd : état du cluster","Scheduler : choisit le nœud","Controller manager : contrôleurs","Cloud controller : lien au cloud","kubelet : agent du nœud","kube-proxy : règles des Services"],
+   tip:"Seul l'API server parle à etcd. Tous les autres passent par lui."},
+  {id:"interfaces",t:"Interfaces d'extension",hub:"Plugins",ref:"s3",n:["CRI : runtime de conteneurs","CNI : réseau des Pods","CSI : stockage","Calico, Cilium, Flannel","CRD : nouveau type d'objet","Opérateur : CRD plus contrôleur"],
+   tip:"Trois lettres pour trois domaines : C-R-I runtime, C-N-I réseau, C-S-I stockage."},
+  {id:"declaratif",t:"Modèle déclaratif",hub:"Déclaratif",ref:"s3",n:["État souhaité décrit","Boucle de correction","Contrôleurs corrigent l'écart","Le cluster s'auto-répare"],
+   tip:"Mot-clé d'examen : « état souhaité » ou « réconciliation » indique les contrôleurs."}]},
+ {id:"objets",t:"Objets et API",w:"domaine 1 · 44 %",c:4,cards:[
+  {id:"workloads",t:"Pod et contrôleurs",hub:"Objets",ref:"s4",n:["Pod : plus petite unité","ReplicaSet : maintient N Pods","Deployment : sans état, rolling update","StatefulSet : identité stable","DaemonSet : un Pod par nœud","Job et CronJob"],
+   tip:"Le Deployment gère des ReplicaSets, qui gèrent des Pods."},
+  {id:"multi",t:"Pods multi-conteneurs",hub:"Pod",ref:"s4",n:["Une seule IP par Pod","Volumes partagés","Init container : avant les autres","Sidecar : conteneur auxiliaire","restartPolicy : Always par défaut","Éphémère"],
+   tip:"Init container se termine avant le démarrage. Sidecar tourne à côté de l'application."},
+  {id:"orga",t:"Organisation et configuration",hub:"Config",ref:"s4",n:["Namespace : partition logique","Labels et sélecteurs","Annotations : non filtrantes","ConfigMap : non sensible","Secret : seulement en base64","Quatre champs racines du YAML"],
+   tip:"apiVersion, kind, metadata, spec : les quatre champs de tout objet."},
+  {id:"kubectl",t:"kubectl essentiel",hub:"kubectl",ref:"s4",n:["get et describe","logs et exec","apply -f : déclaratif","create et run : impératif","explain : documentation","kubeconfig : contexte et accès"],
+   tip:"Le déclaratif (apply) est la bonne pratique : il est versionnable."}]},
+ {id:"placement",t:"Ordonnancement et administration",w:"domaine 1 · 44 %",c:5,cards:[
+  {id:"sched",t:"Influencer le placement",hub:"Placement",ref:"s5",n:["nodeSelector : par étiquette","Affinité : règles fines","Anti-affinité : répartir","Taint : repousse","Toleration : autorise seulement","Topology spread : entre zones","nodeName : contourne le scheduler"],
+   tip:"Une toleration n'attire pas : pour attirer, utiliser l'affinité ou nodeSelector."},
+  {id:"qos",t:"Ressources et QoS",hub:"QoS",ref:"s5",n:["Requests : réservé par le scheduler","Limits : plafond","Mémoire dépassée : OOMKilled","Guaranteed : requests = limits","Burstable","BestEffort : évincé en premier","ResourceQuota : plafond du namespace","LimitRange : valeurs par défaut"],
+   tip:"Le scheduler ne regarde que les requests, jamais les limits."},
+  {id:"sondes",t:"Sondes de santé",hub:"Sondes",ref:"s5",n:["Liveness : redémarre le conteneur","Readiness : retire du Service","Startup : applications lentes","Échec readiness : pas de redémarrage"],
+   tip:"Redémarrer = liveness. Retirer du Service sans redémarrer = readiness."},
+  {id:"scale",t:"Mise à l'échelle",hub:"Échelle",ref:"s5",n:["HPA : nombre de Pods","VPA : taille des Pods","Cluster Autoscaler : nœuds","Serveur de métriques requis"],
+   tip:"Trois niveaux : plus de Pods, des Pods plus gros, plus de nœuds."},
+  {id:"admin",t:"Administration du cluster",hub:"Admin",ref:"s5",n:["kubeadm : mise à jour de version","Plan de contrôle puis nœuds","drain : évacuer un nœud","cordon : plus de planification","uncordon : rouvrir","Snapshot etcd : sauvegarde","Budget de disruption"],
+   tip:"Pour la maintenance d'un nœud : cordon ou drain, puis uncordon une fois terminé."}]},
+ {id:"reseau",t:"Réseau",w:"domaine 2 · 28 %",c:6,cards:[
+  {id:"modele",t:"Modèle réseau",hub:"Réseau",ref:"s6",n:["Une IP par Pod","Pods joignables sans NAT","Le CNI met cela en œuvre","IP de Pod éphémère","Service : IP virtuelle stable","CoreDNS : DNS du cluster"],
+   tip:"Les Pods meurent et changent d'IP : on passe donc toujours par un Service."},
+  {id:"services",t:"Types de Services",hub:"Service",ref:"s6",n:["ClusterIP : interne, défaut","NodePort : 30000 à 32767","LoadBalancer : équilibreur cloud","ExternalName : alias DNS","Headless : sans IP virtuelle","Headless pour StatefulSet"],
+   tip:"Headless (clusterIP: None) : le DNS renvoie directement les IP des Pods."},
+  {id:"ingress",t:"Ingress et Gateway API",hub:"Ingress",ref:"s6",n:["Routage HTTP par hôte et chemin","Contrôleur à installer","NGINX, Traefik","Gateway API : successeur","GatewayClass, Gateway, HTTPRoute"],
+   tip:"Service expose des Pods. Ingress route le HTTP vers des Services."},
+  {id:"netpol",t:"NetworkPolicy et maillage",hub:"Politique",ref:"s6",n:["Par défaut tout autorisé","Autorise seulement ce qui est listé","CNI compatible requis","Service mesh : Istio, Linkerd","mTLS et proxys sidecar"],
+   tip:"Sans CNI compatible, une NetworkPolicy n'a aucun effet."}]},
+ {id:"stockage",t:"Stockage",w:"domaine 2 · 28 %",c:7,cards:[
+  {id:"volumes",t:"Types de volumes",hub:"Volumes",ref:"s7",n:["emptyDir : vit avec le Pod","hostPath : dossier du nœud, à éviter","configMap et secret montés","PVC : stockage durable","Le conteneur perd ses données seul"],
+   tip:"emptyDir disparaît avec le Pod. Pour conserver : PersistentVolumeClaim."},
+  {id:"pvpvc",t:"PV, PVC, StorageClass",hub:"Stockage",ref:"s7",n:["PV : ressource du cluster","PVC : demande, dans un namespace","StorageClass : création dynamique","CSI : pilote de stockage","StatefulSet : un PVC par réplica"],
+   tip:"Le Pod réclame via un PVC, la StorageClass crée le PV à la demande."},
+  {id:"modes",t:"Accès et reprise",hub:"Accès",ref:"s7",n:["RWO : un nœud en écriture","ROX : plusieurs en lecture","RWX : plusieurs en écriture","RWOP : un seul Pod","Delete : supprime avec le PVC","Retain : conserve les données"],
+   tip:"Retain protège les données quand le PVC est supprimé."}]},
+ {id:"securite",t:"Sécurité",w:"domaine 2 · 28 %",c:8,cards:[
+  {id:"acces",t:"Contrôle d'accès à l'API",hub:"Accès",ref:"s8",n:["Étape 1 : qui es-tu","Autorisation : as-tu le droit","Admission : requête conforme","RBAC : droits permissifs seulement","Compte de service : identité du Pod","Moindre privilège"],
+   tip:"Il n'existe aucune règle de refus en RBAC : on n'ajoute que des droits."},
+  {id:"charge",t:"Protéger les workloads",hub:"Workload",ref:"s8",n:["Pod Security : 3 niveaux","privileged, baseline, restricted","runAsNonRoot","Système de fichiers en lecture seule","Secrets : chiffrer etcd","Kyverno et OPA Gatekeeper","Falco : détection à l'exécution","Trivy et cosign : scan et signature"],
+   tip:"base64 n'est pas du chiffrement : activer le chiffrement au repos d'etcd."},
+  {id:"4c",t:"Les 4C de la sécurité",hub:"4C",ref:"s8",n:["Cloud ou datacenter","Cluster","Conteneur","Code","Faille extérieure = risque intérieur"],
+   tip:"Quatre couches imbriquées : chacune dépend de la sécurité de celle qui l'entoure."}]},
+ {id:"depannage",t:"Dépannage",w:"domaine 2 · 28 %",c:3,cards:[
+  {id:"symptomes",t:"Symptômes et causes",hub:"Pannes",ref:"s9",n:["Pending : ressources","ImagePullBackOff : image","CrashLoopBackOff : crash","OOMKilled : limite mémoire","Config introuvable","NodeNotReady : kubelet","Hors Service : readiness"],
+   tip:"OOMKilled correspond à un code de sortie 137."},
+  {id:"outils",t:"Boîte à outils",hub:"Debug",ref:"s9",n:["describe : évènements","logs --previous : avant le crash","exec : entrer dans le Pod","port-forward : test local","debug : conteneur éphémère","top : consommation"],
+   tip:"Méthode : de l'extérieur vers l'intérieur. Service, endpoints, Pod, conteneur, nœud."}]},
+ {id:"livraison",t:"Livraison d'applications",w:"domaine 3 · 16 %",c:1,cards:[
+  {id:"ci",t:"CI/CD",hub:"CI/CD",ref:"s10",n:["CI : intégrer et tester","Livraison continue : prête à déployer","Déploiement continu : automatique","GitHub Actions, GitLab CI","Tekton : natif Kubernetes","Argo Workflows"],
+   tip:"Livraison continue : déclenchement manuel. Déploiement continu : tout est automatique."},
+  {id:"strat",t:"Stratégies de déploiement",hub:"Stratégie",ref:"s10",n:["Rolling update : défaut","Recreate : interruption de service","Blue/green : bascule du trafic","Canary : petite part du trafic","Réglage du rythme de mise à jour"],
+   tip:"Blue/green double le coût. Canary demande un routage fin du trafic."},
+  {id:"gitops",t:"GitOps",hub:"GitOps",ref:"s10",n:["Git : source de vérité","Déclaratif","Versionné et immuable","Tiré par un agent (pull)","Réconcilié en continu","Argo CD et Flux","Retour arrière : revert Git"],
+   tip:"Pull : un agent dans le cluster compare Git à l'état réel et corrige l'écart."},
+  {id:"paquets",t:"Helm, Kustomize, opérateurs",hub:"Packaging",ref:"s10",n:["Helm : chart plus values","Release versionnée","helm install, upgrade, rollback","Kustomize : base plus overlays","kubectl apply -k","Operator : exploitation encodée"],
+   tip:"Helm utilise des gabarits. Kustomize applique des patchs sans gabarit."}]},
+ {id:"cloudnative",t:"Architecture cloud native",w:"domaine 4 · 12 %",c:2,cards:[
+  {id:"principes",t:"Principes cloud native",hub:"Cloud native",ref:"s11",n:["Conteneurs et microservices","Machines immuables","API déclaratives","12 facteurs","Échelle horizontale","Serverless : jusqu'à zéro","DevOps, SRE, FinOps"],
+   tip:"Mise à l'échelle horizontale : plus d'instances, plutôt que des machines plus grosses."},
+  {id:"observ",t:"Observabilité",hub:"Observer",ref:"s11",n:["Métriques : Prometheus","Journaux : Fluentd, Loki","Traces : Jaeger, OpenTelemetry","Alertmanager : route les alertes","Grafana : pas un projet CNCF","SLI, SLO, SLA"],
+   tip:"SLI = mesure, SLO = objectif, SLA = engagement contractuel."},
+  {id:"cncf",t:"CNCF et communauté",hub:"CNCF",ref:"s11",n:["Sous la Linux Foundation","Neutre vis-à-vis des fournisseurs","Sandbox, Incubating, Graduated","TOC : comité technique","SIG : groupes par domaine","KubeCon : conférence phare"],
+   tip:"Kubernetes, Prometheus, Helm, Argo, Envoy et containerd sont diplômés."}]},
+ {id:"revision",t:"Pièges et mémo",w:"révision",c:4,cards:[
+  {id:"mots",t:"Mot-clé, réponse",hub:"Réflexes",ref:"s12",n:["Choisit le nœud : scheduler","Agent sur chaque nœud : kubelet","Un Pod par nœud : DaemonSet","Identité stable : StatefulSet","Gabarits : Helm","Pull depuis Git : GitOps","Métriques en pull : Prometheus"],
+   tip:"Lis les mots exacts : « laquelle n'est pas », « par défaut », « responsable de »."},
+  {id:"pieges",t:"Pièges classiques",hub:"Pièges",ref:"s12",n:["Secret : pas chiffré","Service n'est pas Ingress","Limits ne sont pas requests","Toleration n'attire pas","Pod n'est pas un conteneur","Grafana hors CNCF","RBAC n'a pas de refus"],
+   tip:"Relire cette carte juste avant l'examen blanc."},
+  {id:"projets",t:"Projets CNCF à connaître",hub:"Projets",ref:"s12",n:["Réseau : Cilium, Calico, CoreDNS","Maillage : Istio, Linkerd, Envoy","Stockage : Rook, Longhorn, Velero","Livraison : Argo, Flux, Helm","Sécurité : Falco, Kyverno, OPA","Registre : Harbor","KEDA : autoscaling par évènements"],
+   tip:"La maturité des projets évolue : la liste à jour est sur cncf.io/projects."}]}
+];
+const LS="certifs.kcna.cartes";
+function load(){try{return JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){return {}}}
+function save(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
+const done=load();
+function wrap(s,max){const L=[''];s.split(' ').forEach(x=>{const c=L[L.length-1];if((c+' '+x).trim().length>max&&c)L.push(x);else L[L.length-1]=(c+' '+x).trim()});return L}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function svg(c,col){
+  const N=c.n.length,big=N>5,W=420,H=N>=8?560:big?460:N===3?390:N>3?340:300,cx=W/2,cy=H/2;
+  const rx=big?142:N===3?130:112,ry=N>=8?222:big?170:N===3?135:N>3?112:92,bw=118;
+  let lines='',nodes='';
+  c.n.forEach((txt,i)=>{
+    const a=-Math.PI/2+i*2*Math.PI/N,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
+    lines+='<path class="lk" d="M'+cx+' '+cy+' L'+x.toFixed(1)+' '+y.toFixed(1)+'"/>';
+    const L=wrap(txt,15),h=Math.max(38,16+L.length*14);
+    nodes+='<g class="n"><rect class="nd" x="'+(x-bw/2).toFixed(1)+'" y="'+(y-h/2).toFixed(1)+'" width="'+bw+'" height="'+h+'" rx="9"/>';
+    L.forEach((l,j)=>{nodes+='<text x="'+x.toFixed(1)+'" y="'+(y-(L.length-1)*7+j*14+4).toFixed(1)+'">'+esc(l)+'</text>'});
+    nodes+='</g>';
+  });
+  let hub='<circle class="ct" cx="'+cx+'" cy="'+cy+'" r="47"/>';
+  const HL=wrap(c.hub,10);HL.forEach((l,j)=>{hub+='<text class="ctt" x="'+cx+'" y="'+(cy-(HL.length-1)*8+j*16+4)+'">'+esc(l)+'</text>'});
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Carte mentale : '+esc(c.t)+'. Centre : '+esc(c.hub)+'. Éléments : '+esc(c.n.join(', '))+'" style="--c:var(--c'+col+')">'+lines+hub+nodes+'</svg>';
+}
+const main=document.getElementById('main'),chips=document.querySelector('.chips');
+let total=0;
+SECTIONS.forEach(s=>{
+  const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.t;chips.appendChild(a);
+  const sec=document.createElement('section');sec.id=s.id;
+  sec.innerHTML='<h2>'+esc(s.t)+(s.w?' <small>'+esc(s.w)+'</small>':'')+'</h2><div class="cards"></div>';
+  const g=sec.querySelector('.cards');
+  s.cards.forEach(c=>{
+    total++;
+    const d=document.createElement('article');d.className='card';d.id=c.id;d.style.setProperty('--c','var(--c'+s.c+')');
+    d.innerHTML='<h3>'+esc(c.t)+'</h3>'+svg(c,s.c)+'<p class="tip"><b>À retenir</b>'+esc(c.tip)+'</p><div class="foot"><a href="fiche.html#'+c.ref+'">Fiche ›</a><a href="index.html">Quiz ›</a><button type="button" class="rev" aria-pressed="false">Revue</button></div>';
+    const b=d.querySelector('.rev');
+    const set=v=>{b.setAttribute('aria-pressed',v);b.textContent=v?'Revue ✓':'Revue';d.classList.toggle('done',v)};
+    set(!!done[c.id]);
+    b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';set(v);if(v)done[c.id]=1;else delete done[c.id];save(done);prog()};
+    g.appendChild(d);
+  });
+  main.appendChild(sec);
+});
+function prog(){const n=Object.keys(done).filter(k=>document.getElementById(k)).length;
+  document.getElementById('progTxt').textContent=n+' / '+total+' revues';
+  document.getElementById('progBar').style.width=(total?n/total*100:0)+'%'}
+prog();
+</script>
+</body>
+</html>
