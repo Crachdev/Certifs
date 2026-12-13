@@ -5,6 +5,7 @@ window.QKEY = "kubernetes-cka";
 
 // ── Métadonnées examen ──────────────────────────────────────────────────────
 window.QUIZ_META = {
+  cartes: "cartes.html",
   title: "Kubernetes CKA",
   code: "CKA",
   exam: "Certified Kubernetes Administrator",
@@ -24,7 +25,7 @@ window.QUIZ_META = {
 const _K8S = "https://kubernetes.io/docs/";
 window.QUIZ_PLAN = [
   {
-    d: 1,
+    d: 1,cartes:[{"id": "cp", "t": "Composants du cluster"}, {"id": "kubeadm", "t": "Installer avec kubeadm"}, {"id": "interfaces", "t": "Interfaces CNI, CRI, CSI"}, {"id": "ha", "t": "Haute disponibilité"}, {"id": "extend", "t": "Helm, Kustomize, CRD"}, {"id": "types", "t": "Types de workloads"}, {"id": "rollout", "t": "Mise à jour et rollback"}, {"id": "config", "t": "ConfigMap et Secret"}, {"id": "scale", "t": "Autoscaling"}, {"id": "sched", "t": "Placement des Pods"}, {"id": "res", "t": "Requests et limits"}],
     theme: "Architecture K8s & workloads de base",
     dom: ["Cluster Architecture · 25 %"],
     time: "≈ 1 h 15 lecture + 1 h quiz",
@@ -48,7 +49,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 2,
+    d: 2,cartes:[{"id": "svc", "t": "Types de Services"}, {"id": "ingress", "t": "Ingress"}, {"id": "netpol", "t": "NetworkPolicy"}, {"id": "dns", "t": "DNS du cluster"}],
     theme: "Réseau Kubernetes — services, ingress, DNS",
     dom: ["Networking · 20 %"],
     time: "≈ 1 h 15 lecture + 1 h quiz",
@@ -73,7 +74,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 3,
+    d: 3,cartes:[{"id": "pv", "t": "PV, PVC et StorageClass"}, {"id": "access", "t": "Modes d'accès"}, {"id": "reclaim", "t": "Politiques de reprise"}],
     theme: "Stockage — PV, PVC, StorageClasses",
     dom: ["Storage · 10 %"],
     time: "≈ 1 h lecture + 1 h quiz",
@@ -97,7 +98,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 4,
+    d: 4,cartes:[{"id": "rbac", "t": "Rôles et liaisons"}, {"id": "sa", "t": "Comptes de service"}],
     theme: "Sécurité K8s — RBAC, SecurityContext, TLS",
     dom: ["Security · 15 %"],
     time: "≈ 1 h lecture + 1 h quiz",
@@ -121,7 +122,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 5,
+    d: 5,cartes:[{"id": "methode", "t": "Méthode de diagnostic"}, {"id": "etats", "t": "États des Pods"}, {"id": "noeuds", "t": "Dépanner un nœud"}, {"id": "reseaudep", "t": "Dépanner le réseau"}, {"id": "etcd", "t": "Sauvegarde etcd"}, {"id": "kubectl", "t": "Gagner du temps"}, {"id": "jsonpath", "t": "Sorties formatées"}, {"id": "pieges", "t": "Pièges fréquents"}, {"id": "format", "t": "Domaines de l'examen"}],
     theme: "Troubleshooting & révision finale",
     dom: ["Troubleshooting · 30 %"],
     time: "120 min exercices pratiques + 30 min révision",
