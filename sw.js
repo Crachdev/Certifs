@@ -4,16 +4,58 @@
  * Permet l'installation PWA + notifications push (Feature 12).
  */
 
-const CACHE_NAME = 'certifs-v140';
+const CACHE_NAME = 'certifs-v142';
 // Contenu synchronisé hors ligne : jamais purgé lors d'une mise à jour
 const CONTENT_CACHE = 'certifs-content';
 
 // Assets à précacher au premier install (shell complet)
 const PRECACHE = [
+  // aws-devops-pro
+  "/Certifs/aws-devops-pro/index.html",
+  "/Certifs/aws-devops-pro/questions.js",
+  "/Certifs/aws-devops-pro/fiche.html",
+  "/Certifs/aws-devops-pro/cartes.html",
+  // aws-security-specialty
+  "/Certifs/aws-security-specialty/cartes.html",
+  // aws-soa-c03
+  "/Certifs/aws-soa-c03/index.html",
+  "/Certifs/aws-soa-c03/questions.js",
+  "/Certifs/aws-soa-c03/fiche.html",
+  "/Certifs/aws-soa-c03/cartes.html",
+  // docker-dca
+  "/Certifs/docker-dca/index.html",
+  "/Certifs/docker-dca/questions.js",
+  "/Certifs/docker-dca/fiche.html",
+  "/Certifs/docker-dca/cartes.html",
+  // kubernetes-cka
+  "/Certifs/kubernetes-cka/index.html",
+  "/Certifs/kubernetes-cka/questions.js",
+  "/Certifs/kubernetes-cka/fiche.html",
+  "/Certifs/kubernetes-cka/cartes.html",
+  // proxmox-devops
+  "/Certifs/proxmox-devops/index.html",
+  "/Certifs/proxmox-devops/fiche.html",
+  "/Certifs/proxmox-devops/cartes.html",
+  // proxmox-ve
+  "/Certifs/proxmox-ve/index.html",
+  "/Certifs/proxmox-ve/fiche.html",
+  "/Certifs/proxmox-ve/cartes.html",
+  "/Certifs/proxmox-ve/runbook.html",
+  "/Certifs/proxmox-ve/glossaire.html",
+  // ps-az040
+  "/Certifs/ps-az040/index.html",
+  "/Certifs/ps-az040/fiche.html",
+  "/Certifs/ps-az040/cartes.html",
+  // terraform-associate
+  "/Certifs/terraform-associate/index.html",
+  "/Certifs/terraform-associate/questions.js",
+  "/Certifs/terraform-associate/fiche.html",
+  "/Certifs/terraform-associate/cartes.html",
   "/Certifs/",
   "/Certifs/index.html",
   "/Certifs/engine/quiz.js",
   "/Certifs/engine/theme.js",
+  "/Certifs/engine/cartes-srs.js",
   "/Certifs/engine/cursor.css",
   "/Certifs/engine/cursor-aws.css",
   "/Certifs/engine/cursor-ms.css",
