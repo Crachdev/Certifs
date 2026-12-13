@@ -5,6 +5,7 @@ window.QKEY = "docker-dca";
 
 // ── Métadonnées examen ──────────────────────────────────────────────────────
 window.QUIZ_META = {
+  cartes: "cartes.html",
   title: "Docker DCA",
   code: "DCA",
   exam: "Docker Certified Associate",
@@ -23,7 +24,7 @@ window.QUIZ_META = {
 // ── Plan de révision 5 jours ────────────────────────────────────────────────
 window.QUIZ_PLAN = [
   {
-    d: 1,
+    d: 1,cartes:[{"id": "dockerfile", "t": "Instructions Dockerfile"}, {"id": "cmd", "t": "CMD et ENTRYPOINT"}, {"id": "argenv", "t": "ARG et ENV"}, {"id": "layers", "t": "Couches et multi-stage"}, {"id": "registry", "t": "Registry et tags"}, {"id": "imgcmd", "t": "Gérer les images"}],
     theme: "Images Docker — build, layers & registry",
     dom: ["Image Management · 20 %"],
     time: "≈ 1 h lecture + 1 h quiz",
@@ -47,7 +48,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 2,
+    d: 2,cartes:[{"id": "drivers", "t": "Pilotes réseau"}, {"id": "bridge", "t": "Bridge par défaut et défini"}, {"id": "publication", "t": "Publication des ports"}, {"id": "decouverte", "t": "Découverte de services"}, {"id": "overlay", "t": "Réseau overlay"}],
     theme: "Réseau Docker — drivers et communication",
     dom: ["Networking · 15 %"],
     time: "≈ 1 h lecture + 1 h quiz",
@@ -71,7 +72,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 3,
+    d: 3,cartes:[{"id": "types", "t": "Types de montage"}, {"id": "volumes", "t": "Commandes volumes"}, {"id": "pilotes", "t": "Pilotes de stockage"}, {"id": "isolation", "t": "Isolation du conteneur"}, {"id": "durcir", "t": "Durcissement"}, {"id": "confiance", "t": "Confiance des images"}, {"id": "sock", "t": "Socket du daemon"}],
     theme: "Stockage, volumes et sécurité",
     dom: ["Storage · 10 %", "Security · 15 %"],
     time: "≈ 1 h lecture + 1 h quiz",
@@ -95,7 +96,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 4,
+    d: 4,cartes:[{"id": "archi", "t": "Architecture du cluster"}, {"id": "services", "t": "Modes de service"}, {"id": "maj", "t": "Mises à jour et rollback"}, {"id": "secrets", "t": "Secrets et configs"}, {"id": "stack", "t": "Stacks et Compose"}],
     theme: "Orchestration Docker Swarm & Docker Compose",
     dom: ["Orchestration · 25 %"],
     time: "≈ 1 h 15 lecture + 1 h quiz",
@@ -120,7 +121,7 @@ window.QUIZ_PLAN = [
     ]
   },
   {
-    d: 5,
+    d: 5,cartes:[{"id": "conteneurs", "t": "Conteneurs au quotidien"}, {"id": "swarmcli", "t": "Commandes Swarm"}, {"id": "pieges", "t": "Pièges fréquents"}, {"id": "format", "t": "Domaines de l'examen"}],
     theme: "Révision générale & examen blanc",
     dom: ["Image", "Net", "Storage", "Security", "Orches", "Installa"],
     time: "90 min chrono + 30 min révision",
