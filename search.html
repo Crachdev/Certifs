@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a5c9a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Ctext%20y=%2228%22%20font-size=%2228%22%3E🔎%3C/text%3E%3C/svg%3E">
+<title>Recherche dans les fiches</title>
+<style>
+:root{--paper:#f4f6f8;--sheet:#fff;--ink:#15202b;--muted:#5b6876;--line:#d9e0e7;--accent:#1a5c9a;--mark:#fff1a8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0b0f14;--sheet:#111820;--ink:#dce8f2;--muted:#8097ae;--line:#1e2d3e;--accent:#60aaee;--mark:#5a4a00;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0b0f14;--sheet:#111820;--ink:#dce8f2;--muted:#8097ae;--line:#1e2d3e;--accent:#60aaee;--mark:#5a4a00;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Public Sans",system-ui,sans-serif;padding-block:16px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:820px;margin:0 auto}
+a{color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.top a{font-size:.85rem;text-decoration:none;color:var(--muted)}
+h1{font:700 1.7rem "Bricolage Grotesque",system-ui,sans-serif;margin:4px 0 6px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input,select{font:inherit;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-width:0}
+input{flex:1 1 220px}
+select{flex:0 1 240px}
+.count{color:var(--muted);font-size:.85rem;margin:12px 0 6px}
+.res{display:block;text-decoration:none;color:inherit;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px}
+.res:hover,.res:focus-visible{border-color:var(--accent);outline:none}
+.res small{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.02em;margin-bottom:2px}
+.res b{display:block;margin-bottom:2px}
+.res p{margin:0;font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.empty{color:var(--muted);padding:18px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="./">← Accueil</a></div>
+  <h1>🔎 Recherche dans les fiches</h1>
+  <p class="lead">Tape un ou plusieurs mots : la recherche porte sur toutes les fiches de tous les cours, sans accent ni majuscule.</p>
+  <div class="row">
+    <input id="q" type="search" placeholder="ex. quorum, cloud-init, RBAC…" autocomplete="off" autofocus aria-label="Recherche">
+    <select id="c" aria-label="Cours"><option value="">Tous les cours</option></select>
+  </div>
+  <div class="count" id="count" role="status" aria-live="polite"></div>
+  <div id="out"></div>
+</div>
+<script src="engine/theme.js"></script>
+<script>
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let DATA=null;const q=document.getElementById('q'),sel=document.getElementById('c'),out=document.getElementById('out'),cnt=document.getElementById('count');
+fetch('search-index.json').then(r=>r.json()).then(d=>{
+  DATA=d;d.items.forEach(i=>{i.nt=norm(i.t);i.nx=norm(i.x)});
+  Object.keys(d.certs).sort((a,b)=>d.certs[a].localeCompare(d.certs[b])).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=d.certs[k];sel.appendChild(o)});
+  const p=new URLSearchParams(location.search);if(p.get('q'))q.value=p.get('q');
+  run();
+}).catch(()=>{cnt.textContent='Index de recherche indisponible (hors ligne et jamais chargé).'});
+function snippet(it,toks){
+  const i=it.nx.search(new RegExp(toks.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')));
+  const a=Math.max(0,(i<0?0:i)-60),raw=it.x.slice(a,a+200);
+  let h=esc((a>0?'… ':'')+raw+(a+200<it.x.length?' …':''));
+  // surligne par comparaison sur texte sans accent (même longueur)
+  const nh=norm(h);let res='',pos=0;
+  const re=new RegExp(toks.map(t=>esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');let m;
+  while((m=re.exec(nh))){res+=h.slice(pos,m.index)+'<mark>'+h.slice(m.index,m.index+m[0].length)+'</mark>';pos=m.index+m[0].length;if(!m[0].length)re.lastIndex++}
+  return res+h.slice(pos);
+}
+function run(){
+  if(!DATA)return;
+  const toks=norm(q.value).split(/\s+/).filter(t=>t.length>1);
+  const c=sel.value;out.innerHTML='';
+  if(!toks.length){cnt.textContent=DATA.items.length+' sections indexées dans '+Object.keys(DATA.certs).length+' fiches.';return}
+  const res=[];
+  for(const it of DATA.items){
+    if(c&&it.c!==c)continue;
+    let s=0,ok=true;
+    for(const t of toks){
+      const inT=it.nt.includes(t);let n=0,p=-1;while((p=it.nx.indexOf(t,p+1))>=0&&n<10)n++;
+      if(!inT&&!n){ok=false;break}
+      s+=(inT?8:0)+n;
+    }
+    if(ok)res.push([s,it]);
+  }
+  res.sort((a,b)=>b[0]-a[0]);
+  cnt.textContent=res.length?(res.length>40?'40 premiers résultats sur '+res.length:res.length+' résultat'+(res.length>1?'s':'')):'';
+  if(!res.length){out.innerHTML='<p class="empty">Aucun résultat. Essaie un mot plus court ou un autre cours.</p>';return}
+  out.innerHTML=res.slice(0,40).map(([s,it])=>'<a class="res" href="'+it.c+'/fiche.html#'+encodeURIComponent(it.i)+'"><small>'+esc(DATA.certs[it.c]||it.c)+'</small><b>'+esc(it.t)+'</b><p>'+snippet(it,toks)+'</p></a>').join('');
+}
+let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,120)});sel.addEventListener('change',run);
+</script>
+</body>
+</html>
