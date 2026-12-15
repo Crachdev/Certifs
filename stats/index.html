@@ -57,6 +57,10 @@ h2{font-size:1.1rem;margin:0 0 14px}
   <div class="eyebrow">Crachdev / certifs</div>
   <h1>Mes statistiques</h1>
   <div class="card" id="today" style="margin-top:22px"></div>
+  <div class="card" id="remind"><h2>⏰ Rappel quotidien</h2>
+    <p class="note" style="margin:0 0 10px">Un site ne peut pas t'envoyer de notification quand il est fermé, surtout sur iPhone. Le plus fiable : ajouter un rappel récurrent à ton calendrier, qui te préviendra chaque jour.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label for="rtime">Heure</label><input type="time" id="rtime" value="19:00" style="font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)"><button class="back" id="rbtn" type="button" style="cursor:pointer">Ajouter à mon calendrier</button></div>
+    <p class="note" id="rmsg" style="margin:10px 0 0"></p></div>
   <div class="kpis" id="kpis"></div>
   <div class="card"><h2>Activité des 14 derniers jours</h2><div id="chart"></div><div class="legend"><span><i style="background:var(--ok)"></i>Bonnes réponses</span><span><i style="background:var(--ko)"></i>Erreurs</span></div><p class="note" id="chartNote"></p></div>
   <div class="card"><h2>À retravailler en priorité</h2><ul class="weak" id="weak"><li class="empty">Analyse en cours…</li></ul></div>
@@ -89,6 +93,26 @@ document.getElementById("kpis").innerHTML=
  `<div class="kpi"><span>Questions faites</span><b>${tot}</b><small>${data.length} certification${data.length>1?"s":""} entamée${data.length>1?"s":""}</small></div>`+
  `<div class="kpi"><span>Réussite</span><b>${tot?Math.round(okT/tot*100):0} %</b><small>${okT} bonnes réponses</small></div>`+
  `<div class="kpi"><span>Jours actifs</span><b>${days}</b><small>depuis le début du suivi</small></div>`;
+// ── Rappel quotidien : fichier calendrier (.ics) récurrent ──
+(function(){
+  function ics(hhmm){
+    const t=hhmm.split(":"),d=new Date(),ymd=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+    const url=location.href.replace(/stats\/.*$/,"");
+    return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Certifs//Rappel//FR","BEGIN:VEVENT","UID:certifs-rappel-"+ymd+"@certifs",
+      "DTSTAMP:"+ymd+"T000000Z","DTSTART:"+ymd+"T"+pad(+t[0])+pad(+t[1])+"00","DURATION:PT15M","RRULE:FREQ=DAILY",
+      "SUMMARY:Réviser mes certifications","DESCRIPTION:Objectif du jour et révisions à faire : "+url,"URL:"+url,
+      "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Réviser mes certifications","TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n")+"\r\n";
+  }
+  window.__icsRappel=ics;
+  document.getElementById("rbtn").onclick=function(){
+    const v=document.getElementById("rtime").value||"19:00",m=document.getElementById("rmsg");
+    try{
+      const u=URL.createObjectURL(new Blob([ics(v)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");
+      a.href=u;a.download="rappel-certifs.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
+      m.textContent="Fichier généré : ouvre-le pour l'ajouter à ton calendrier (rappel chaque jour à "+v.replace(":","h")+"). Pour l'arrêter, supprime la série dans ton calendrier.";
+    }catch(e){m.textContent="Impossible de générer le fichier sur ce navigateur."}
+  };
+})();
 // ── Aujourd'hui : objectif, à revoir, examen, prochaine action ──
 (function(){
   const el=document.getElementById("today"),now=Date.now(),esc=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;");
