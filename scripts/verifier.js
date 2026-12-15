@@ -17,7 +17,7 @@ for (const d of dirs) {
   const sb = { window: {}, console };
   try { vm.runInNewContext(src, sb, { timeout: 5000 }); } catch (e) { console.log(`✗ ${d} : chargement impossible (${e.message})`); errTotal++; continue; }
   const W = sb.window, data = W.QDATA || {};
-  const errs = [], warns = [], ids = new Map(), texts = new Map();
+  const errs = [], warns = [], ids = new Map(), texts = new Map(), qtexts = new Map();
   let total = 0, nWhy = 0, nKey = 0;
   for (const day of Object.keys(data)) {
     (data[day] || []).forEach((raw, i) => {
@@ -33,6 +33,9 @@ for (const d of dirs) {
       if (new Set(ans).size !== ans.length) errs.push(`${tag} : réponse répétée`);
       if (ans.length >= ch.length) errs.push(`${tag} : toutes les options sont correctes`);
       if (!x.exp || !String(x.exp).trim()) warns.push(`${tag} : pas d'explication`);
+      else if (String(x.exp).trim().length < 25) warns.push(`${tag} : explication très courte`);
+      const qk = String(x.q).toLowerCase().replace(/\s+/g, ' ').trim();
+      if (qtexts.has(qk) && !texts.has((String(x.q) + '|' + ch.map(c => String(c).trim().toLowerCase()).sort().join('|')).toLowerCase().replace(/\s+/g, ' '))) warns.push(`${tag} : même énoncé que ${qtexts.get(qk)} avec d'autres choix`); else if (!qtexts.has(qk)) qtexts.set(qk, tag);
       if (x.why !== undefined) {
         nWhy++;
         if (!Array.isArray(x.why) || x.why.length !== ch.length) errs.push(`${tag} : why (${x.why && x.why.length}) ≠ choix (${ch.length})`);
