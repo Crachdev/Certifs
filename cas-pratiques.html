@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a5c9a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Ctext%20y=%2228%22%20font-size=%2228%22%3E🛠%3C/text%3E%3C/svg%3E">
+<title>Cas pratiques de dépannage</title>
+<style>
+:root{--paper:#f4f6f8;--sheet:#fff;--ink:#15202b;--muted:#5b6876;--line:#d9e0e7;--accent:#1a5c9a;--ok:#1d7a4f;--ok-soft:#e3f3ea;--ko:#b4372f;--ko-soft:#f9e6e4;--code:#0f1720;--codeink:#d7e3ee;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0b0f14;--sheet:#111820;--ink:#dce8f2;--muted:#8097ae;--line:#1e2d3e;--accent:#60aaee;--ok:#5ccf95;--ok-soft:#163327;--ko:#f08a80;--ko-soft:#3a1d1b;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0b0f14;--sheet:#111820;--ink:#dce8f2;--muted:#8097ae;--line:#1e2d3e;--accent:#60aaee;--ok:#5ccf95;--ok-soft:#163327;--ko:#f08a80;--ko-soft:#3a1d1b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Public Sans",system-ui,sans-serif;padding-block:16px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto}
+a{color:var(--accent)}
+.top{display:flex;justify-content:space-between;margin-bottom:10px;font-size:.85rem}.top a{color:var(--muted);text-decoration:none}
+h1{font:700 1.7rem "Bricolage Grotesque",system-ui,sans-serif;margin:6px 0;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 14px}
+.list{display:grid;gap:10px}
+.sc{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.sc:hover,.sc:focus-visible{border-color:var(--accent);outline:none}
+.sc small{display:block;color:var(--muted);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+.sc b{display:block;margin:2px 0}
+.sc .st{float:right;font-size:.8rem;color:var(--ok)}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.panel h2{margin:0 0 6px;font:700 1.25rem "Bricolage Grotesque",system-ui,sans-serif}
+pre{background:var(--code);color:var(--codeink);border-radius:8px;padding:10px 12px;font:.8rem/1.45 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:10px 0}
+.q{font-weight:600;margin:12px 0 8px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ko{border-color:var(--ko);background:var(--ko-soft)}
+.opt:disabled{cursor:default}
+.why{font-size:.88rem;margin:-2px 0 10px;padding:8px 12px;border-left:3px solid var(--line);color:var(--muted)}
+.why.ok{border-color:var(--ok)}.why.ko{border-color:var(--ko)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{font:600 .9rem inherit;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:9px;padding:8px 14px;cursor:pointer}
+.btn.ghost{background:none;color:var(--accent)}
+.prog{font:600 .8rem ui-monospace,Menlo,monospace;color:var(--muted);margin-bottom:8px}
+.recap{background:var(--ok-soft);border:1px solid var(--ok);border-radius:10px;padding:10px 12px;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="./">← Accueil</a><a href="aide-memoire.html">📋 Aide-mémoires</a></div>
+  <h1>🛠 Cas pratiques de dépannage</h1>
+  <p class="lead">Une situation, des sorties de commandes réelles, et tu choisis la bonne action à chaque étape. Une mauvaise réponse t'explique le risque, sans conséquence.</p>
+  <div id="app"></div>
+</div>
+<script src="engine/theme.js"></script>
+<script>
+const S=[
+{id:"quorum",cat:"Proxmox VE",t:"Le cluster a perdu le quorum",
+ intro:"Cluster de 3 nœuds. Une coupure électrique a éteint pve2 et pve3. Sur pve1, l'interface web affiche les nœuds en rouge et les modifications sont refusées.",
+ steps:[
+ {q:"Quelle est la première commande à lancer sur pve1 ?",out:"# interface : « cluster not ready - no quorum? (500) »",opts:[
+  {t:"pvecm status",ok:1,why:"Elle montre le nombre de votes, si le cluster est quorate et quels nœuds sont attendus. On observe avant d'agir."},
+  {t:"pvecm expected 1",why:"C'est un secours qui force le quorum. Le faire avant de comprendre peut exposer à un cerveau divisé si les autres nœuds sont encore vivants mais isolés."},
+  {t:"Redémarrer pve1",why:"Cela ne rend pas les votes manquants et coupe les VM qui tournent encore sur pve1."}]},
+ {q:"pvecm status indique « Quorate: No », « Total votes: 1 », « Expected votes: 3 ». Les deux autres serveurs sont hors tension, l'électricité est rétablie. Que faire ?",opts:[
+  {t:"Rallumer pve2 et pve3 et attendre qu'ils rejoignent le cluster",ok:1,why:"Le quorum revient tout seul dès que la majorité des votes (2 sur 3) est de nouveau présente. C'est la solution propre."},
+  {t:"Supprimer pve2 et pve3 avec pvecm delnode",why:"Cela retire définitivement deux membres sains du cluster : une réparation lourde pour un simple problème d'alimentation."},
+  {t:"Réinstaller pve1",why:"Rien n'est cassé côté logiciel. Une réinstallation détruirait la configuration."}]},
+ {q:"Les nœuds sont revenus mais pve3 reste injoignable pendant des heures (matériel en panne). Vous devez redémarrer des VM sur pve1 et pve2 qui sont deux sur trois. Que constatez-vous ?",opts:[
+  {t:"pve1 et pve2 forment la majorité : le cluster est quorate sans pve3",ok:1,why:"2 votes sur 3 suffisent. Le cluster fonctionne normalement ; il faut seulement réparer pve3 à son rythme."},
+  {t:"Il faut impérativement pvecm expected 1",why:"Inutile : le quorum est déjà atteint avec deux votes."},
+  {t:"Le cluster reste bloqué tant que pve3 est absent",why:"Faux : la tolérance d'un cluster à 3 nœuds est de une panne."}]}],
+ recap:"Quorum = majorité des votes. On observe avec pvecm status, on rétablit les nœuds, et pvecm expected 1 reste un dernier recours."},
+{id:"migrfail",cat:"Proxmox VE",t:"La migration à chaud échoue",
+ intro:"Vous migrez une VM de pve1 vers pve2 avec « qm migrate 101 pve2 --online ». La tâche s'arrête sur une erreur.",
+ steps:[
+ {q:"Le message indique « can't migrate local disk 'local-lvm:vm-101-disk-0': can't live migrate attached local disks without with-local-disks option ». Quelle est la cause ?",opts:[
+  {t:"Le disque est sur un stockage local à pve1, absent de pve2",ok:1,why:"Sans stockage partagé, il faut copier le disque pendant la migration (option --with-local-disks) ou migrer d'abord le disque vers un stockage partagé."},
+  {t:"Le réseau de migration est trop lent",why:"La lenteur ne produit pas une erreur de disque local."},
+  {t:"La VM n'a pas l'agent invité",why:"L'agent n'est pas nécessaire pour migrer."}]},
+ {q:"Quelle solution choisir pour migrer à chaud sans stockage partagé ?",opts:[
+  {t:"qm migrate 101 pve2 --online --with-local-disks",ok:1,why:"Le disque est copié pendant que la VM tourne. La durée dépend de la taille du disque et du réseau."},
+  {t:"Éteindre le cluster",why:"Disproportionné."},
+  {t:"Supprimer le disque",why:"Vous perdriez les données."}]},
+ {q:"Cette fois l'erreur parle d'un lecteur CD relié à une ISO locale. Que faire ?",opts:[
+  {t:"Éjecter l'ISO, ou placer les ISO sur un stockage partagé",ok:1,why:"Une ISO présente seulement sur pve1 empêche la migration : on éjecte le média ou on partage le stockage."},
+  {t:"Ignorer l'erreur et relancer en boucle",why:"Elle se reproduira à l'identique."},
+  {t:"Redémarrer pve2",why:"Le problème vient de la VM, pas de pve2."}]}],
+ recap:"Migration à chaud : stockage partagé idéal, sinon --with-local-disks ; pas de média local attaché."},
+{id:"thinfull",cat:"Proxmox VE",t:"Le stockage LVM-thin est plein",
+ intro:"Plusieurs VM affichent des erreurs d'écriture. Les disques virtuels sont en provisionnement dynamique.",
+ steps:[
+ {q:"Que montre ‘lvs’ qui explique le problème ?",out:"LV          VG  Attr       LSize   Data%  Meta%\ndata        pve twi-aotz-- 800.00g 100.00 11.80",opts:[
+  {t:"Le pool thin est rempli à 100 %",ok:1,why:"Le surallouage est possible en thin, mais si les écritures remplissent réellement le pool, les VM reçoivent des erreurs d'entrée-sortie."},
+  {t:"Le pool est vide",why:"La colonne Data% indique 100 : il est plein."},
+  {t:"Les métadonnées sont saturées uniquement",why:"Meta% est à 11,8 %. C'est bien les données qui sont pleines."}]},
+ {q:"Premier geste pour reprendre la main ?",opts:[
+  {t:"Libérer de la place : supprimer des snapshots ou VM inutiles, ou étendre le pool",ok:1,why:"Il faut de l'espace réellement libre ; ensuite on relance les VM impactées."},
+  {t:"Redémarrer les VM en boucle",why:"Sans espace libre elles replantent."},
+  {t:"Augmenter la taille virtuelle des disques",why:"Cela aggrave le surallouage."}]},
+ {q:"Comment éviter que cela se reproduise ?",opts:[
+  {t:"Superviser Data% avec une alerte avant 80 %, et limiter le surallouage",ok:1,why:"Le thin est sûr tant qu'on surveille l'occupation réelle."},
+  {t:"Passer tous les disques en snapshots permanents",why:"Les snapshots consomment encore plus d'espace."},
+  {t:"Désactiver les sauvegardes",why:"Cela supprime la protection sans régler le problème."}]}],
+ recap:"Provisionnement dynamique = surveiller l'occupation réelle du pool."},
+{id:"pending",cat:"Kubernetes",t:"Un Pod reste en Pending",
+ intro:"Vous déployez une application. kubectl get pods affiche STATUS Pending depuis plusieurs minutes.",
+ steps:[
+ {q:"Quelle commande vous apprend pourquoi ?",opts:[
+  {t:"kubectl describe pod <nom>, section Events",ok:1,why:"Les Events du scheduler expliquent presque toujours un Pending."},
+  {t:"kubectl logs <nom>",why:"Le conteneur n'a jamais démarré : il n'y a pas de logs."},
+  {t:"kubectl delete pod <nom>",why:"Le Deployment le recréera dans le même état."}]},
+ {q:"Les Events disent : « 0/3 nodes are available: 3 Insufficient memory ». Que comprendre ?",out:"Requests: memory 16Gi",opts:[
+  {t:"Aucun nœud n'a 16 Gio de mémoire demandée disponible",ok:1,why:"Le scheduler place selon les requests. Il faut baisser la demande, libérer des ressources ou ajouter un nœud."},
+  {t:"L'image est introuvable",why:"Ce serait ImagePullBackOff, après le placement."},
+  {t:"Le Service est mal configuré",why:"Un Service n'empêche pas le placement du Pod."}]},
+ {q:"Autre cas : « node(s) had untolerated taint ». Quelle est la cause ?",opts:[
+  {t:"Les nœuds portent un taint que le Pod ne tolère pas",ok:1,why:"Un taint repousse les Pods sans toleration correspondante : on ajoute la toleration ou on utilise d'autres nœuds."},
+  {t:"Le quota de CPU est dépassé",why:"Un quota produit un autre message, à la création du Pod."},
+  {t:"Le DNS est cassé",why:"Cela touche le Pod déjà en marche, pas son placement."}]}],
+ recap:"Pending = scheduler : describe, Events, requests, taints et affinités."},
+{id:"crashloop",cat:"Kubernetes",t:"CrashLoopBackOff",
+ intro:"Un Pod redémarre sans cesse : STATUS CrashLoopBackOff, RESTARTS 7.",
+ steps:[
+ {q:"Où chercher la raison du plantage ?",opts:[
+  {t:"kubectl logs <pod> --previous",ok:1,why:"Le conteneur actuel vient de redémarrer : le journal utile est celui de l'exécution précédente."},
+  {t:"kubectl get nodes",why:"Les nœuds ne sont pas en cause ici."},
+  {t:"kubectl top pods",why:"Cela montre la consommation, pas la cause d'un crash."}]},
+ {q:"Le journal dit « DB_HOST is required ». Où est le défaut probable ?",opts:[
+  {t:"La variable n'est pas fournie : ConfigMap ou Secret absent ou mal référencé",ok:1,why:"L'application plante au démarrage faute de configuration. On vérifie kubectl describe pod et les références."},
+  {t:"Le Service n'a pas d'IP",why:"Ce n'est pas lié au démarrage du conteneur."},
+  {t:"Le disque du nœud est lent",why:"Cela ne produit pas ce message."}]},
+ {q:"Et si le Pod affiche « OOMKilled » ?",opts:[
+  {t:"La mémoire dépasse la limite : augmenter limits ou corriger la consommation",ok:1,why:"Le noyau tue le conteneur quand il dépasse sa limite de mémoire."},
+  {t:"Il manque un Ingress",why:"Sans rapport."},
+  {t:"Le tag de l'image est faux",why:"Ce serait ImagePullBackOff."}]}],
+ recap:"CrashLoop = l'application plante : logs --previous, configuration, limites."},
+{id:"noendpoints",cat:"Kubernetes",t:"Le Service ne répond pas",
+ intro:"Le Pod est Running et Ready, mais l'accès via le Service échoue.",
+ steps:[
+ {q:"Que vérifier en premier ?",opts:[
+  {t:"kubectl get endpoints <service>",ok:1,why:"Un Service sans endpoints ne cible aucun Pod : c'est l'indice le plus direct."},
+  {t:"Redémarrer le nœud",why:"Aucun élément ne pointe vers le nœud."},
+  {t:"Recréer le cluster",why:"Disproportionné."}]},
+ {q:"Les endpoints sont vides. Le Service a selector: app=web et le Pod a le label app=webapp. Que faire ?",opts:[
+  {t:"Aligner le selector et les labels",ok:1,why:"Le Service sélectionne les Pods par labels : une différence d'un caractère suffit à ne rien trouver."},
+  {t:"Augmenter les réplicas",why:"Plus de Pods mal étiquetés ne changent rien."},
+  {t:"Ouvrir le port 6443",why:"C'est le port de l'API, sans rapport."}]},
+ {q:"Les endpoints existent mais la connexion est refusée. Que contrôler ?",opts:[
+  {t:"Le targetPort du Service et le port réel du conteneur",ok:1,why:"Un targetPort différent du port d'écoute de l'application donne un refus de connexion."},
+  {t:"La version de kubectl",why:"Elle n'intervient pas dans le trafic."},
+  {t:"L'horloge du poste",why:"Sans rapport."}]}],
+ recap:"Service : endpoints, selector et labels, targetPort."},
+{id:"agentjoin",cat:"RKE2",t:"Un agent ne rejoint pas le cluster",
+ intro:"Vous installez un worker RKE2. Le service rke2-agent démarre puis boucle sur des erreurs.",
+ steps:[
+ {q:"Où lire la cause ?",opts:[
+  {t:"journalctl -u rke2-agent -f",ok:1,why:"Les journaux du service indiquent l'erreur réelle (connexion, jeton, certificat)."},
+  {t:"kubectl get pods",why:"Le nœud n'étant pas dans le cluster, ses Pods ne montrent rien d'utile."},
+  {t:"Réinstaller l'OS",why:"Prématuré : lisez d'abord les journaux."}]},
+ {q:"Le journal dit : « dial tcp 10.0.0.11:9345: connect: connection refused ». Cause probable ?",opts:[
+  {t:"Le port 9345 du server est bloqué ou injoignable",ok:1,why:"9345 sert à l'enregistrement des nœuds. On vérifie le pare-feu, l'adresse server dans config.yaml et que rke2-server tourne."},
+  {t:"Le port 80 est fermé",why:"Il n'est pas utilisé pour joindre le cluster."},
+  {t:"Le swap est actif",why:"Ce n'est pas lié à une connexion refusée."}]},
+ {q:"La connexion passe mais l'erreur devient « token … invalid ». Que corriger ?",opts:[
+  {t:"Le jeton dans config.yaml : reprendre celui du fichier server/token",ok:1,why:"Le jeton doit correspondre à celui du server (/var/lib/rancher/rke2/server/token)."},
+  {t:"Changer le nom de l'agent",why:"Le nom n'est pas le problème."},
+  {t:"Désactiver le CNI",why:"Sans rapport avec l'authentification."}]}],
+ recap:"Agent : journaux, port 9345, adresse du server, jeton."},
+{id:"restore",cat:"RKE2",t:"Restaurer un snapshot etcd sur un cluster à 3 servers",
+ intro:"Une erreur de manipulation a supprimé des ressources. Vous voulez restaurer un snapshot etcd récent sur un cluster de 3 servers.",
+ steps:[
+ {q:"Sur quel nœud effectuez-vous la restauration, et dans quel état ?",opts:[
+  {t:"Sur un seul server, service rke2-server arrêté",ok:1,why:"La restauration se fait sur un nœud, avec le service arrêté, par « rke2 server --cluster-reset --cluster-reset-restore-path=… »."},
+  {t:"Sur les 3 servers en même temps, services démarrés",why:"Plusieurs restaurations concurrentes créent des états incohérents."},
+  {t:"Sur un agent",why:"Les agents ne portent pas etcd."}]},
+ {q:"La restauration est terminée sur le premier server, qui redémarre. Que faire des deux autres servers ?",opts:[
+  {t:"Arrêter leur service, vider leur dossier server/db, puis les redémarrer pour rejoindre",ok:1,why:"Ils doivent repartir proprement de l'état restauré et se réenregistrer auprès du premier server."},
+  {t:"Les laisser tels quels",why:"Leur etcd garde l'ancien état et diverge du cluster restauré."},
+  {t:"Les supprimer et ne garder qu'un server",why:"Vous perdriez la haute disponibilité."}]},
+ {q:"Que contrôler une fois le cluster rétabli ?",opts:[
+  {t:"Les nœuds, les Pods système et les applications concernées, puis refaire un snapshot",ok:1,why:"On valide l'état et on crée un nouveau point de reprise."},
+  {t:"Rien, la restauration suffit",why:"Un test de validation est indispensable."},
+  {t:"Réinstaller RKE2",why:"Inutile après une restauration réussie."}]}],
+ recap:"Restauration : un server arrêté, cluster-reset, puis on resynchronise les autres."},
+{id:"diskfull",cat:"Linux",t:"Le disque /var est plein",
+ intro:"Un serveur Linux ne peut plus écrire : « No space left on device ». Les services plantent.",
+ steps:[
+ {q:"Première vérification ?",opts:[
+  {t:"df -h, puis du -xh /var | sort -h | tail",ok:1,why:"df confirme la partition pleine, du désigne les dossiers les plus gros."},
+  {t:"reboot",why:"Cela ne libère rien et peut empêcher le démarrage correct."},
+  {t:"rm -rf /var/*",why:"Destructif : vous supprimeriez des données et le système."}]},
+ {q:"Le dossier /var/log occupe 40 Go. Que faire ?",opts:[
+  {t:"Compresser ou purger les journaux anciens, puis régler logrotate",ok:1,why:"On libère l'espace et on corrige la cause : une rotation absente ou trop large."},
+  {t:"Désactiver tous les journaux",why:"On perd la visibilité nécessaire au dépannage."},
+  {t:"Supprimer /var/lib",why:"Cela contient des données applicatives."}]},
+ {q:"df affiche toujours 100 % alors que du ne trouve rien de gros. Que suspecter ?",opts:[
+  {t:"Un fichier supprimé encore ouvert par un processus (lsof +L1)",ok:1,why:"L'espace n'est rendu qu'à la fermeture du fichier : on redémarre le processus concerné."},
+  {t:"Le disque est défectueux",why:"Possible, mais ce cas classique est bien plus fréquent."},
+  {t:"Un problème de DNS",why:"Sans rapport."}]}],
+ recap:"Disque plein : df, du, logrotate, et lsof +L1 pour les fichiers supprimés."}
+];
+const app=document.getElementById('app'),K='certifs.cas';
+let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function home(){
+  app.innerHTML='<div class="list">'+S.map((s,i)=>{const r=st[s.id];return '<button class="sc" data-i="'+i+'"><small>'+esc(s.cat)+(r?' <span class="st">✓ '+r+' / '+s.steps.length+'</span>':'')+'</small><b>'+esc(s.t)+'</b><span style="color:var(--muted);font-size:.88rem">'+esc(s.intro)+'</span></button>'}).join('')+'</div>';
+  app.querySelectorAll('.sc').forEach(b=>b.onclick=()=>play(+b.dataset.i));
+}
+function play(i){
+  const s=S[i];let n=0,score=0,tried=false;
+  function step(){
+    if(n>=s.steps.length){
+      st[s.id]=Math.max(st[s.id]||0,score);save();
+      app.innerHTML='<div class="panel"><h2>'+esc(s.t)+' — terminé</h2><p>Réussi du premier coup : <b>'+score+' / '+s.steps.length+'</b>.</p><div class="recap"><b>À retenir.</b> '+esc(s.recap)+'</div><div class="nav"><button class="btn" id="re">Rejouer</button><button class="btn ghost" id="bk">Autres cas</button></div></div>';
+      document.getElementById('re').onclick=()=>play(i);document.getElementById('bk').onclick=home;return}
+    const x=s.steps[n];tried=false;
+    app.innerHTML='<div class="panel"><div class="prog">'+esc(s.cat)+' · étape '+(n+1)+' / '+s.steps.length+'</div><h2>'+esc(s.t)+'</h2>'+(n===0?'<p>'+esc(s.intro)+'</p>':'')+(x.out?'<pre>'+esc(x.out)+'</pre>':'')+'<p class="q">'+esc(x.q)+'</p><div id="o"></div><div id="f"></div><div class="nav"><button class="btn ghost" id="bk">Quitter</button></div></div>';
+    const o=document.getElementById('o');
+    x.opts.forEach(op=>{const b=document.createElement('button');b.className='opt';b.type='button';b.textContent=op.t;
+      b.onclick=()=>{
+        if(!tried&&op.ok)score++;tried=true;
+        const w=document.createElement('div');w.className='why '+(op.ok?'ok':'ko');w.textContent=(op.ok?'✅ ':'⚠️ ')+op.why;b.after(w);
+        b.classList.add(op.ok?'ok':'ko');b.disabled=true;
+        if(op.ok){o.querySelectorAll('.opt').forEach(e=>e.disabled=true);
+          const nx=document.createElement('button');nx.className='btn';nx.textContent=n+1<s.steps.length?'Étape suivante':'Terminer';nx.onclick=()=>{n++;step()};document.getElementById('f').appendChild(nx)}
+      };o.appendChild(b)});
+    document.getElementById('bk').onclick=home;
+  }
+  step();
+}
+home();
+</script>
+</body>
+</html>
