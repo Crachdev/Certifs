@@ -111,7 +111,7 @@ document.getElementById("kpis").innerHTML=
   else act={t:"Choisis un cours et réponds à "+goal+" questions pour démarrer la journée",h:"../index.html"};
   const pct=Math.min(100,Math.round(done/goal*100));
   el.innerHTML='<h2>🎯 Aujourd\'hui</h2>'+
-   '<div class="row" style="grid-template-columns:auto 1fr;gap:6px 14px"><b>'+done+' / '+goal+'</b><div class="bar"><i style="width:'+pct+'%"></i></div></div>'+
+   '<div class="row" style="grid-template-columns:auto 1fr;gap:6px 14px"><b>'+done+' / '+goal+'</b><div class="bar"><i style="width:'+pct+'%;background:var(--accent)"></i></div></div>'+
    (due.length?'<ul class="weak" style="margin-top:12px">'+due.map(d=>'<li><b>'+esc(d.c.n)+'</b> · '+(d.q?d.q+' question'+(d.q>1?'s':'')+' à revoir':'')+(d.q&&d.k?' · ':'')+(d.k?d.k+' carte'+(d.k>1?'s':'')+' à revoir':'')+'</li>').join('')+'</ul>':'<p class="note" style="margin:10px 0 0">Rien à revoir aujourd\'hui.</p>')+
    (ex?'<p style="margin:10px 0 0">📅 Prochain examen : <b>'+esc(ex.c.n)+'</b> '+(ex.n===0?'aujourd\'hui':'dans '+ex.n+' jour'+(ex.n>1?'s':''))+'</p>':'')+
    '<p style="margin:12px 0 0"><b>Prochaine action conseillée :</b> '+(act.h?'<a href="'+act.h+'">'+esc(act.t)+' →</a>':esc(act.t))+'</p>';
