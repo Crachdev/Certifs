@@ -56,6 +56,7 @@ h2{font-size:1.1rem;margin:0 0 14px}
   <div class="top"><a class="back" href="../index.html">← Accueil</a><button class="theme-btn" id="themeToggle" title="Basculer le thème">🌙</button></div>
   <div class="eyebrow">Crachdev / certifs</div>
   <h1>Mes statistiques</h1>
+  <div class="card" id="today" style="margin-top:22px"></div>
   <div class="kpis" id="kpis"></div>
   <div class="card"><h2>Activité des 14 derniers jours</h2><div id="chart"></div><div class="legend"><span><i style="background:var(--ok)"></i>Bonnes réponses</span><span><i style="background:var(--ko)"></i>Erreurs</span></div><p class="note" id="chartNote"></p></div>
   <div class="card"><h2>À retravailler en priorité</h2><ul class="weak" id="weak"><li class="empty">Analyse en cours…</li></ul></div>
@@ -88,6 +89,33 @@ document.getElementById("kpis").innerHTML=
  `<div class="kpi"><span>Questions faites</span><b>${tot}</b><small>${data.length} certification${data.length>1?"s":""} entamée${data.length>1?"s":""}</small></div>`+
  `<div class="kpi"><span>Réussite</span><b>${tot?Math.round(okT/tot*100):0} %</b><small>${okT} bonnes réponses</small></div>`+
  `<div class="kpi"><span>Jours actifs</span><b>${days}</b><small>depuis le début du suivi</small></div>`;
+// ── Aujourd'hui : objectif, à revoir, examen, prochaine action ──
+(function(){
+  const el=document.getElementById("today"),now=Date.now(),esc=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  let goal=parseInt(localStorage.getItem("certifs.goal"),10);if(!(goal>=1&&goal<=200))goal=10;
+  const done=(A[dkey(new Date())]||{n:0}).n;
+  const due=[];
+  CERTS.forEach(c=>{
+    const q=Object.values(ls("certifs.srs."+c.s,{})).filter(e=>e&&e.due<=now).length;
+    const k=Object.values(ls("certifs.cartes.srs."+c.dir,{})).filter(e=>e&&e.due<=now).length;
+    if(q||k)due.push({c,q,k});
+  });
+  const X=ls("certifs.exams",{});
+  const ex=Object.keys(X).map(k=>{const a=String(X[k]).split("-"),d=new Date(+a[0],+a[1]-1,+a[2]),t=new Date();t.setHours(0,0,0,0);return{k,n:Math.round((d-t)/864e5),c:CERTS.filter(c=>c.k===k)[0]};}).filter(x=>x.n>=0&&x.c).sort((a,b)=>a.n-b.n)[0];
+  let L=null;try{L=JSON.parse(localStorage.getItem("certifs.last")||"null")}catch(e){}
+  const last=L&&CERTS.filter(c=>c.s===L.k)[0];
+  let act;
+  if(due.length){const d=due.sort((a,b)=>(b.q+b.k)-(a.q+a.k))[0];act=d.q?{t:"Révise tes "+d.q+" question"+(d.q>1?"s":"")+" à revoir en "+d.c.n,h:"../"+d.c.dir+"/"}:{t:"Révise tes "+d.k+" carte"+(d.k>1?"s":"")+" mentale"+(d.k>1?"s":"")+" à revoir en "+d.c.n,h:"../"+d.c.dir+"/cartes.html"};}
+  else if(done<goal&&last)act={t:"Continue "+last.n+" : encore "+(goal-done)+" question"+(goal-done>1?"s":"")+" pour atteindre l'objectif",h:"../"+last.dir+"/"};
+  else if(done>=goal)act={t:"Objectif du jour atteint. Une carte mentale ou un examen blanc pour consolider ?",h:null};
+  else act={t:"Choisis un cours et réponds à "+goal+" questions pour démarrer la journée",h:"../index.html"};
+  const pct=Math.min(100,Math.round(done/goal*100));
+  el.innerHTML='<h2>🎯 Aujourd\'hui</h2>'+
+   '<div class="row" style="grid-template-columns:auto 1fr;gap:6px 14px"><b>'+done+' / '+goal+'</b><div class="bar"><i style="width:'+pct+'%"></i></div></div>'+
+   (due.length?'<ul class="weak" style="margin-top:12px">'+due.map(d=>'<li><b>'+esc(d.c.n)+'</b> · '+(d.q?d.q+' question'+(d.q>1?'s':'')+' à revoir':'')+(d.q&&d.k?' · ':'')+(d.k?d.k+' carte'+(d.k>1?'s':'')+' à revoir':'')+'</li>').join('')+'</ul>':'<p class="note" style="margin:10px 0 0">Rien à revoir aujourd\'hui.</p>')+
+   (ex?'<p style="margin:10px 0 0">📅 Prochain examen : <b>'+esc(ex.c.n)+'</b> '+(ex.n===0?'aujourd\'hui':'dans '+ex.n+' jour'+(ex.n>1?'s':''))+'</p>':'')+
+   '<p style="margin:12px 0 0"><b>Prochaine action conseillée :</b> '+(act.h?'<a href="'+act.h+'">'+esc(act.t)+' →</a>':esc(act.t))+'</p>';
+})();
 // graphique 14 jours
 (function(){
   const N=14,W=560,H=170,pl=6,pb=22,bw=(W-pl*2)/N;
