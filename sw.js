@@ -4,7 +4,7 @@
  * Permet l'installation PWA + notifications push (Feature 12).
  */
 
-const CACHE_NAME = 'certifs-v150';
+const CACHE_NAME = 'certifs-v151';
 // Contenu synchronisé hors ligne : jamais purgé lors d'une mise à jour
 const CONTENT_CACHE = 'certifs-content';
 
@@ -32,6 +32,10 @@ const PRECACHE = [
   "/Certifs/kubernetes-cka/questions.js",
   "/Certifs/kubernetes-cka/fiche.html",
   "/Certifs/kubernetes-cka/cartes.html",
+  // ansible
+  "/Certifs/ansible/index.html",
+  "/Certifs/ansible/fiche.html",
+  "/Certifs/ansible/cartes.html",
   // proxmox-devops
   "/Certifs/proxmox-devops/index.html",
   "/Certifs/proxmox-devops/fiche.html",
