@@ -211,6 +211,8 @@ details p{margin:4px 0 2px;font-size:.88rem;color:var(--ink)}
 
   <div class="info"><div class="info"><strong>Statut :</strong> les commandes sont des points de départ cohérents avec la documentation officielle, <strong>pas encore rejouées pas à pas sur ton labo</strong>. Les clés de dépôt et les versions changent : prends toujours les commandes d'installation sur jenkins.io.</div></div>
 
+  <div class="info" id="fil-conducteur"><strong>🧭 Fil conducteur du labo — étape 10 sur 11.</strong> Ce module se lit aussi seul. <strong>Pour le suivre seul, il faut :</strong> une VM de 4 Go (<a href="../proxmox-ve/fiche.html">Proxmox VE</a>) ; <a href="../gitlab/fiche.html">GitLab</a> utile pour le déclenchement par webhook.<br><strong>Avant :</strong> <a href="../gitlab/fiche.html">GitLab et Runner</a> (dépôt, pipelines, registre) &nbsp;·&nbsp; <strong>Après :</strong> <a href="../pipeline-labo/fiche.html">Pipeline de bout en bout</a> (tout assembler) &nbsp;·&nbsp; <a href="../parcours-devops/fiche.html">Voir tout le parcours</a></div>
+
   <div class="toc">
     <h4>Sommaire</h4>
     <div class="toc-grid">
@@ -248,7 +250,7 @@ details p{margin:4px 0 2px;font-size:.88rem;color:var(--ink)}
   <div class="section" id="s2">
     <div class="section-header"><span class="section-num">2</span><span class="section-title-text">Installer Jenkins</span><span class="section-nb">Installation</span></div>
     <div class="section-body">
-<div class="tags"><span class="tag">Java</span><span class="tag">apt</span><span class="tag">Premier démarrage</span></div><div class="info"><strong>Objectif :</strong> avoir Jenkins accessible sur le port 8080 avec un compte administrateur.</div><div class="warn"><strong>Prérequis :</strong> VM avec <strong>2 vCPU, 4 Go de RAM, 20 Go de disque</strong>. Jenkins est écrit en Java : il faut un Java compatible (Java 17 ou 21 selon la version de Jenkins).</div><h3>Étape 1 : Java</h3><div class="code-block"><code>sudo apt update
+<div class="tags"><span class="tag">Java</span><span class="tag">apt</span><span class="tag">Premier démarrage</span></div><div class="info"><strong>Objectif :</strong> avoir Jenkins accessible sur le port 8080 avec un compte administrateur.</div><div class="warn"><strong>Prérequis :</strong> VM créée sous <a href="../proxmox-ve/fiche.html">Proxmox</a> avec <strong>2 vCPU, 4 Go de RAM, 20 Go de disque</strong>. Jenkins est écrit en Java : il faut un Java compatible (Java 17 ou 21 selon la version de Jenkins).</div><h3>Étape 1 : Java</h3><div class="code-block"><code>sudo apt update
 sudo apt install -y fontconfig openjdk-17-jre
 java -version</code></div><h3>Étape 2 : dépôt et paquet Jenkins</h3><div class="warn"><strong>Important :</strong> la clé de signature du dépôt Jenkins a changé plusieurs fois. <strong>Copie les commandes exactes depuis la page officielle</strong> « Installing Jenkins, Debian/Ubuntu » plutôt que de te fier à un exemple ancien. Le schéma est toujours : ajouter la clé, ajouter le dépôt, <code>apt install jenkins</code>.</div><div class="code-block"><code><span class="comment"># Schéma (valeurs exactes sur jenkins.io)</span>
 <span class="comment">#  1. télécharger la clé de signature dans /etc/apt/keyrings/</span>

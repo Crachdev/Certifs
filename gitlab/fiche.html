@@ -211,6 +211,8 @@ details p{margin:4px 0 2px;font-size:.88rem;color:var(--ink)}
 
   <div class="info"><div class="info"><strong>Statut :</strong> les commandes sont des points de départ cohérents avec la documentation officielle, <strong>pas encore rejouées pas à pas sur ton labo</strong>. Les adresses de dépôts et les versions changent : vérifie-les dans la documentation GitLab avant de lancer.</div></div>
 
+  <div class="info" id="fil-conducteur"><strong>🧭 Fil conducteur du labo — étape 9 sur 11.</strong> Ce module se lit aussi seul. <strong>Pour le suivre seul, il faut :</strong> une VM de 4 Go (<a href="../proxmox-ve/fiche.html">Proxmox VE</a>) et les notions de <a href="../git-cicd/fiche.html">Git et CI/CD</a>.<br><strong>Avant :</strong> <a href="../rke2-rancher/fiche.html">RKE2 et Rancher</a> (cluster de production) &nbsp;·&nbsp; <strong>Après :</strong> <a href="../jenkins/fiche.html">Jenkins</a> (seconde famille de ci/cd) &nbsp;·&nbsp; <a href="../parcours-devops/fiche.html">Voir tout le parcours</a></div>
+
   <div class="toc">
     <h4>Sommaire</h4>
     <div class="toc-grid">
@@ -248,7 +250,7 @@ details p{margin:4px 0 2px;font-size:.88rem;color:var(--ink)}
   <div class="section" id="s2">
     <div class="section-header"><span class="section-num">2</span><span class="section-title-text">Installer GitLab sur une VM</span><span class="section-nb">Installation</span></div>
     <div class="section-body">
-<div class="tags"><span class="tag">Omnibus</span><span class="tag">VM</span><span class="tag">Premier démarrage</span></div><div class="info"><strong>Objectif :</strong> avoir un GitLab qui répond dans le navigateur, avec un compte administrateur sécurisé.</div><div class="warn"><strong>Avant de commencer :</strong> GitLab est gourmand. Prévois une VM avec <strong>2 à 4 vCPU, au moins 4 Go de RAM (8 Go sont plus confortables)</strong> et 30 Go de disque. Un nom DNS (ou une ligne dans le fichier <code>hosts</code> de ton PC) doit pointer vers la VM, par exemple <code>gitlab.lab.local</code>.</div><h3>Étape 1 : préparer le système</h3><div class="code-block"><code>sudo apt update
+<div class="tags"><span class="tag">Omnibus</span><span class="tag">VM</span><span class="tag">Premier démarrage</span></div><div class="info"><strong>Objectif :</strong> avoir un GitLab qui répond dans le navigateur, avec un compte administrateur sécurisé.</div><div class="warn"><strong>Avant de commencer :</strong> GitLab est gourmand. Crée une VM sous <a href="../proxmox-ve/fiche.html">Proxmox</a> (séance 1) avec <strong>2 à 4 vCPU, au moins 4 Go de RAM (8 Go sont plus confortables)</strong> et 30 Go de disque. Un nom DNS (ou une ligne dans le fichier <code>hosts</code> de ton PC) doit pointer vers la VM, par exemple <code>gitlab.lab.local</code>.</div><h3>Étape 1 : préparer le système</h3><div class="code-block"><code>sudo apt update
 sudo apt install -y curl openssh-server ca-certificates tzdata perl</code></div><h3>Étape 2 : ajouter le dépôt officiel et installer</h3><div class="code-block"><code><span class="comment"># Lis le script avant de l'exécuter (curl | bash donne les droits administrateur à un script distant)</span>
 curl -fsSL "https://packages.gitlab.com/install/repositories/gitlab/gitlab-ce/script.deb.sh" -o gitlab-repo.sh
 less gitlab-repo.sh
