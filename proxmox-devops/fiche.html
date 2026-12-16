@@ -268,10 +268,10 @@ curl -s -k -H "Authorization: PVEAPIToken=terraform@pve!tf=$PVE_TOKEN_SECRET" \
   "https://pve1.lab.local:8006/api2/json/cluster/resources?type=vm"
 
 <span class="comment"># Même chose en local sur un nœud, sans jeton (pvesh utilise l'identité de l'utilisateur)</span>
-pvesh get /cluster/resources --type vm --output-format json
+pvesh get /cluster/resources --type vm --output-format json  <span class="comment"># liste toutes les VM via l'API en ligne de commande</span>
 
 <span class="comment"># Cloner un modèle (écriture)</span>
-pvesh create /nodes/pve1/qemu/9000/clone --newid 201 --name web-01 --full 1
+pvesh create /nodes/pve1/qemu/9000/clone --newid 201 --name web-01 --full 1  <span class="comment"># clone le modèle 9000 en VM 201</span>
 
 <span class="comment"># Équivalent PowerShell 7</span>
 $h = @{ Authorization = "PVEAPIToken=terraform@pve!tf=$env:PVE_TOKEN_SECRET" }
@@ -287,18 +287,18 @@ Invoke-RestMethod -Uri "https://pve1.lab.local:8006/api2/json/cluster/resources?
       <div class="tags"><span class="tag">pveum</span><span class="tag">Jeton</span><span class="tag">Rôle</span><span class="tag">privsep</span></div>
       <div class="info"><strong>Règle :</strong> un outil d'automatisation n'utilise <strong>jamais</strong> <code>root@pam</code>. On crée un utilisateur de service, un <strong>rôle limité</strong>, un <strong>jeton</strong> par outil, et on affecte les droits sur le bon chemin (<code>/</code>, <code>/vms</code>, <code>/pool/NOM</code>…).</div>
       <div class="code-block"><code><span class="comment"># 1. Un rôle limité à l'approvisionnement de VM</span>
-pveum role add Provisioner --privs "VM.Allocate,VM.Clone,VM.Audit,VM.PowerMgmt,VM.Config.CPU,VM.Config.Memory,VM.Config.Disk,VM.Config.Network,VM.Config.Options,VM.Config.Cloudinit,VM.Config.CDROM,VM.Config.HWType,VM.GuestAgent.Audit,Datastore.Audit,Datastore.AllocateSpace,Sys.Audit,SDN.Use,Pool.Audit"
+pveum role add Provisioner --privs "VM.Allocate,VM.Clone,VM.Audit,VM.PowerMgmt,VM.Config.CPU,VM.Config.Memory,VM.Config.Disk,VM.Config.Network,VM.Config.Options,VM.Config.Cloudinit,VM.Config.CDROM,VM.Config.HWType,VM.GuestAgent.Audit,Datastore.Audit,Datastore.AllocateSpace,Sys.Audit,SDN.Use,Pool.Audit"  <span class="comment"># rôle avec seulement les privilèges nécessaires à Terraform</span>
 
 <span class="comment"># 2. Un utilisateur de service dans le realm « pve »</span>
-pveum user add terraform@pve --comment "Automatisation"
-pveum aclmod / --users terraform@pve --roles Provisioner
+pveum user add terraform@pve --comment "Automatisation"  <span class="comment"># compte dédié à l'automatisation</span>
+pveum aclmod / --users terraform@pve --roles Provisioner  <span class="comment"># droits du rôle pour l'utilisateur</span>
 
 <span class="comment"># 3. Un jeton AVEC séparation de privilèges (le secret n'est affiché qu'une fois)</span>
-pveum user token add terraform@pve tf --privsep 1
-pveum aclmod / --tokens 'terraform@pve!tf' --roles Provisioner
+pveum user token add terraform@pve tf --privsep 1  <span class="comment"># jeton d'API ; --privsep 1 le limite à ses propres droits</span>
+pveum aclmod / --tokens 'terraform@pve!tf' --roles Provisioner  <span class="comment"># donne les droits au jeton lui-même</span>
 
 <span class="comment"># Vérifier</span>
-pveum user token permissions terraform@pve tf</code></div>
+pveum user token permissions terraform@pve tf  <span class="comment"># vérifie les droits effectifs du jeton</span></code></div>
       <ul><li><strong>Séparation de privilèges (<code>privsep 1</code>)</strong> : le jeton n'a que ses propres ACL, <em>dans la limite</em> de ceux de l'utilisateur ; <strong>les deux doivent recevoir le rôle</strong></li><li>Sans séparation, le jeton hérite de <strong>tous</strong> les droits de l'utilisateur</li><li>Le secret ne s'affiche <strong>qu'une fois</strong> : le stocker immédiatement dans un coffre (Vault, gestionnaire de secrets de la CI, variable chiffrée)</li><li>Un jeton par outil et par environnement ; durée de vie (<code>--expire</code>) et rotation planifiées</li><li><strong>Proxmox 9 :</strong> le privilège <code>VM.Monitor</code> a été supprimé (remplacé par <code>Sys.Audit</code> et des droits fins) ; un ancien rôle copié de la version 8 peut échouer</li></ul>
       <div class="warn">Certaines opérations restent réservées à <code>root@pam</code> (conteneur privilégié avec options spéciales, passthrough PCI/USB sans mapping de ressources, certains paramètres de migration). Elles ne passent <strong>pas</strong> avec un jeton ordinaire : prévoir une voie dédiée plutôt que de donner root à tout le monde.</div>
     </div>
@@ -311,20 +311,21 @@ pveum user token permissions terraform@pve tf</code></div>
       <div class="tags"><span class="tag">qm</span><span class="tag">cloud-init</span><span class="tag">Template</span></div>
       <div class="info">Un <strong>modèle cloud-init</strong> est l'équivalent d'une image « dorée » : on le clone, et chaque clone reçoit son nom, son IP et sa clé SSH au premier démarrage. C'est la brique commune de Terraform, d'Ansible et de la migration.</div>
       <div class="code-block"><code><span class="comment"># Construire un modèle à partir d'une image cloud (séquence de la documentation)</span>
-wget https://cloud-images.ubuntu.com/…/…-server-cloudimg-amd64.img
-qm create 9000 --name tpl-ubuntu --memory 2048 --net0 virtio,bridge=vmbr0 --scsihw virtio-scsi-pci
-qm set 9000 --scsi0 local-lvm:0,import-from=/chemin/…-cloudimg-amd64.img
-qm set 9000 --ide2 local-lvm:cloudinit
-qm set 9000 --boot order=scsi0
-qm set 9000 --serial0 socket --vga serial0
-qm set 9000 --agent enabled=1
-qm template 9000
+wget https://cloud-images.ubuntu.com/…/…-server-cloudimg-amd64.img  <span class="comment"># télécharge l'image cloud officielle</span>
+qm create 9000 --name tpl-ubuntu --memory 2048 --net0 virtio,bridge=vmbr0 --scsihw virtio-scsi-pci  <span class="comment"># crée la VM qui deviendra le modèle</span>
+qm set 9000 --scsi0 local-lvm:0,import-from=/chemin/…-cloudimg-amd64.img  <span class="comment"># importe l'image comme disque</span>
+qm set 9000 --ide2 local-lvm:cloudinit  <span class="comment"># ajoute le lecteur cloud-init</span>
+qm set 9000 --boot order=scsi0  <span class="comment"># démarre sur le disque</span>
+qm set 9000 --serial0 socket --vga serial0  <span class="comment"># console série (nécessaire à l'image cloud)</span>
+qm set 9000 --agent enabled=1  <span class="comment"># active l'agent invité</span>
+qm template 9000  <span class="comment"># transforme la VM en modèle</span>
 
 <span class="comment"># Cloner et personnaliser</span>
-qm clone 9000 201 --name web-01 --full 1
-qm set 201 --ciuser ops --sshkeys ~/.ssh/id_ed25519.pub --ipconfig0 ip=192.168.10.51/24,gw=192.168.10.1 --nameserver 192.168.10.2
-qm resize 201 scsi0 +20G
-qm start 201</code></div>
+qm clone 9000 201 --name web-01 --full 1  <span class="comment"># clone complet du modèle</span>
+qm set 201 --ciuser ops --sshkeys ~/.ssh/id_ed25519.pub --ipconfig0 ip=192.168.10.51/24,gw=192.168.10.1 --nameserver 192.168.10.2  <span class="comment"># utilisateur, clé SSH, IP fixe et DNS de la VM (cloud-init)</span>
+qm resize 201 scsi0 +20G  <span class="comment"># agrandit le disque de 20 Go</span>
+qm start 201  <span class="comment"># démarre la VM</span></code></div><div class="info"><strong>Sortie attendue : qm list (après démarrage)</strong><div class="code-block"><code>VMID NAME    STATUS   MEM(MB)
+ 201 web-01  running  2048</code></div></div>
       <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Option cloud-init</th><th>Rôle</th></tr></thead><tbody><tr><td><code>ciuser</code> · <code>cipassword</code></td><td>Utilisateur par défaut (préférer les clés SSH au mot de passe)</td></tr><tr><td><code>sshkeys</code></td><td>Clé(s) publique(s) SSH du compte</td></tr><tr><td><code>ipconfig0</code> (…<code>n</code>)</td><td>Réseau de la carte <code>net0</code> : <code>ip=…/24,gw=…</code> ou <code>ip=dhcp</code></td></tr><tr><td><code>nameserver</code> · <code>searchdomain</code></td><td>DNS de la VM (sinon ceux de l'hôte)</td></tr><tr><td><code>cicustom</code></td><td>Fichiers utilisateur / réseau / vendor (<em>snippets</em>) pour aller plus loin</td></tr></tbody></table></div>
       <ul><li><strong>Si on modifie la config cloud-init après le premier démarrage</strong>, il faut <strong>régénérer</strong> l'image cloud-init (<code>qm cloudinit update 201</code>) puis redémarrer ; l'OS ne rejoue pas toujours tout seul</li><li>Installer <code>qemu-guest-agent</code> dans le modèle (via <code>cicustom</code> ou en personnalisant l'image) : indispensable pour que les outils lisent l'IP de la VM</li><li>Un modèle se <strong>clone en lien</strong> (rapide, dépend du modèle) ou en <strong>clone complet</strong> (indépendant) selon le stockage</li><li><strong>Windows :</strong> pas de cloud-init natif de la même façon ; utiliser sysprep + Packer pour les modèles</li></ul>
     </div>
@@ -346,7 +347,7 @@ qm start 201</code></div>
 }
 
 <span class="comment"># Squelette : à compléter avec les options exactes de la doc du plugin</span>
-source "proxmox-clone" "ubuntu" {
+source "proxmox-clone" "ubuntu" {  <span class="comment"># Packer part d'une VM existante</span>
   proxmox_url              = var.pve_url   <span class="comment"># https://pve1:8006/api2/json</span>
   username                 = var.pve_token_id     <span class="comment"># terraform@pve!packer</span>
   token                    = var.pve_token_secret <span class="comment"># jamais en clair dans le dépôt</span>
@@ -382,10 +383,10 @@ build {
   }
 }
 
-variable "pve_endpoint"  { type = string }
+variable "pve_endpoint"  { type = string }  <span class="comment"># variable fournie à l'exécution</span>
 variable "pve_api_token" { type = string, sensitive = true }  <span class="comment"># terraform@pve!tf=SECRET</span>
 
-provider "proxmox" {
+provider "proxmox" {  <span class="comment"># fournisseur Terraform pour Proxmox</span>
   endpoint  = var.pve_endpoint   <span class="comment"># https://pve1.lab.local:8006/</span>
   api_token = var.pve_api_token
   insecure  = false              <span class="comment"># true seulement en labo (certificat auto-signé)</span>
@@ -399,7 +400,7 @@ provider "proxmox" {
       <ul><li><strong>SSH n'est requis que pour</strong> : envoi de snippets / certains fichiers, import de disque par <code>source_file.path</code>, entrées <code>idmap</code> de conteneurs. Créer / modifier / supprimer VM et conteneurs, stockages, pools, utilisateurs : <strong>API seule</strong></li><li>Avec un jeton, le mot de passe SSH n'est <strong>pas</strong> hérité : charger une clé dans <code>ssh-agent</code> ou la déclarer dans le bloc <code>ssh</code> ; l'utilisateur SSH non root doit avoir <code>sudo</code> sans mot de passe sur les commandes nécessaires (règles strictes, <strong>pas</strong> de <code>sudo</code> libre sur <code>qm</code> ni de joker <code>*</code>)</li><li>TLS 1.3 est exigé par défaut sur l'API (<code>min_tls</code> pour assouplir)</li><li>Avec un jeton, garder <code>SDN.Audit</code> ou <code>SDN.Use</code> dans le rôle, sinon les ponts sont invisibles et le provider échoue (« interface not found »)</li></ul>
 
       <h3>Créer des VM par clonage du modèle</h3>
-      <div class="code-block"><code>resource "proxmox_virtual_environment_vm" "web" {
+      <div class="code-block"><code>resource "proxmox_virtual_environment_vm" "web" {  <span class="comment"># une VM décrite en code</span>
   for_each  = toset(["web-01", "web-02"])
   name      = each.key
   node_name = "pve1"
@@ -430,7 +431,7 @@ provider "proxmox" {
     iothread     = true
   }
 
-  network_device {
+  network_device {  <span class="comment"># carte réseau sur le pont indiqué</span>
     bridge = "vmbr0"
   }
 
@@ -450,13 +451,13 @@ provider "proxmox" {
 
       <h3>Le cycle de travail</h3>
       <div class="code-block"><code>terraform init       <span class="comment"># télécharge le provider</span>
-terraform fmt -recursive
-terraform validate
+terraform fmt -recursive  <span class="comment"># met en forme tous les fichiers</span>
+terraform validate  <span class="comment"># vérifie la syntaxe</span>
 terraform plan -out tfplan      <span class="comment"># lit l'API, montre ce qui changera</span>
 terraform apply tfplan          <span class="comment"># applique exactement ce plan</span>
 terraform destroy               <span class="comment"># supprime ce que Terraform gère (labo)</span>
 terraform import &lt;adresse&gt; &lt;id&gt; <span class="comment"># rattacher une VM déjà existante</span>
-terraform state list</code></div>
+terraform state list  <span class="comment"># liste ce que Terraform gère</span></code></div>
 
       <h3>Bonnes pratiques Terraform</h3>
       <ul><li><strong>État (<code>terraform.tfstate</code>)</strong> : il contient des données sensibles ; ne <strong>jamais</strong> le commiter. Utiliser un <strong>backend distant</strong> avec verrouillage et sauvegarde</li><li><code>.gitignore</code> : <code>*.tfstate*</code>, <code>.terraform/</code>, <code>*.tfvars</code> contenant des secrets, <code>tfplan</code></li><li>Secrets via variables d'environnement (<code>TF_VAR_…</code>, <code>PROXMOX_VE_API_TOKEN</code>) ou coffre-fort ; marquer les variables <code>sensitive = true</code></li><li><code>for_each</code> plutôt que <code>count</code> pour des VM nommées (retirer un élément ne décale pas les autres)</li><li><code>lifecycle { prevent_destroy = true }</code> sur les ressources critiques ; <code>ignore_changes</code> pour ce qu'Ansible ou l'exploitation modifie</li><li>Fixer les <strong>versions</strong> du provider (<code>~></code>) et commiter <code>.terraform.lock.hcl</code></li><li>Les <strong>modifications manuelles</strong> dans l'interface créent une <em>dérive</em> : <code>plan</code> la détecte</li></ul>
@@ -471,7 +472,7 @@ terraform state list</code></div>
       <div class="tags"><span class="tag">Modules</span><span class="tag">Inventaire dynamique</span><span class="tag">Playbooks</span><span class="tag">Hôtes</span></div>
       <div class="info">Deux usages distincts : (1) <strong>piloter l'API</strong> avec les modules Proxmox (créer / cloner / démarrer des VM) ; (2) <strong>configurer des machines</strong> (les hôtes Proxmox eux-mêmes, ou les invités) en SSH comme n'importe quel Linux. Les modules Proxmox sont dans la collection <strong>community.proxmox</strong>.</div>
       <div class="code-block"><code><span class="comment"># Installation (contrôleur Linux ou WSL2)</span>
-ansible-galaxy collection install community.proxmox
+ansible-galaxy collection install community.proxmox  <span class="comment"># installe les collections Ansible nécessaires</span>
 pip install proxmoxer requests     <span class="comment"># prérequis des modules API sur le contrôleur</span></code></div>
 
       <h3>Modules principaux</h3>
@@ -519,7 +520,7 @@ validate_certs: true
 want_facts: true
 
 <span class="comment"># Test</span>
-ansible-inventory -i lab.proxmox.yml --graph</code></div>
+ansible-inventory -i lab.proxmox.yml --graph  <span class="comment"># inventaire dynamique : affiche les groupes</span></code></div>
 
       <h3>Configurer les hôtes Proxmox eux-mêmes</h3>
       <div class="code-block"><code>- hosts: pve_nodes
@@ -596,10 +597,10 @@ ansible-inventory -i lab.proxmox.yml --graph</code></div>
       <div class="tags"><span class="tag">vzdump</span><span class="tag">pvesh</span><span class="tag">Notifications</span><span class="tag">Métriques</span></div>
       <div class="concept-grid"><div class="concept-card"><h4>Sauvegardes</h4><ul><li>Tâches planifiées (<em>Datacenter → Backup</em>) ou <code>vzdump</code></li><li><code>prune-backups</code> pour la rétention (<code>maxfiles</code> n'existe plus en 9)</li><li>Sauvegarde <strong>et</strong> test de restauration automatisé en labo</li><li><code>community.proxmox.proxmox_backup</code> pour lancer à la demande</li></ul></div><div class="concept-card"><h4>Supervision</h4><ul><li><em>Datacenter → Metric Server</em> : export vers InfluxDB ou Graphite</li><li>Alertes sur : quorum, stockage thin (Data%), espace de sauvegarde, tâches en échec</li><li>Journal : <code>journalctl</code>, <code>/var/log/pve/tasks/</code></li></ul></div><div class="concept-card"><h4>Scripts d'exploitation</h4><ul><li><code>pvesh get … --output-format json</code> + <code>jq</code> ou PowerShell</li><li>Rapports : VM sans sauvegarde, VM sans agent, snapshots anciens</li><li>Étiquettes (<em>tags</em>) pour classer : environnement, propriétaire, vague de migration</li></ul></div></div>
       <div class="code-block"><code><span class="comment"># Exemples utiles (nœud Proxmox)</span>
-pvesh get /cluster/resources --type vm --output-format json | jq -r '.[] | select(.status=="running") | [.vmid,.name,.node] | @tsv'
-qm list ; pct list
-vzdump 201 --storage pbs --mode snapshot --compress zstd
-vzdump --all 1 --storage pbs --prune-backups keep-daily=7,keep-weekly=4</code></div>
+pvesh get /cluster/resources --type vm --output-format json | jq -r '.[] | select(.status=="running") | [.vmid,.name,.node] | @tsv'  <span class="comment"># liste toutes les VM via l'API en ligne de commande</span>
+qm list ; pct list  <span class="comment"># VM et conteneurs</span>
+vzdump 201 --storage pbs --mode snapshot --compress zstd  <span class="comment"># sauvegarde la VM 201 vers PBS</span>
+vzdump --all 1 --storage pbs --prune-backups keep-daily=7,keep-weekly=4  <span class="comment"># sauvegarde toutes les VM ; --prune-backups garde 7 jours, 4 semaines</span></code></div>
       <div class="tip"><strong>Idée projet :</strong> un playbook de « conformité » qui vérifie chaque nuit que chaque VM est étiquetée, sauvegardée et dotée de l'agent, et signale les écarts.</div>
     </div>
   </div>
