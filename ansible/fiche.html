@@ -254,32 +254,34 @@ details p{margin:4px 0 2px;font-size:.88rem;color:var(--ink)}
     <div class="section-header"><span class="section-num">2</span><span class="section-title-text">Installer Ansible et préparer le poste</span><span class="section-nb">Prise en main</span></div>
     <div class="section-body">
 <div class="tags"><span class="tag">Installation</span><span class="tag">ansible.cfg</span><span class="tag">SSH</span></div><div class="info"><strong>Prérequis :</strong> un poste de contrôle <strong>Linux</strong> (ou WSL2 sous Windows). Les machines gérées ont SSH, Python 3 et un utilisateur avec <code>sudo</code>. Windows n'est pas supporté comme contrôleur.</div><div class="code-block"><code><span class="comment"># Poste de contrôle Debian / Ubuntu (ou WSL2)</span>
-sudo apt update &amp;&amp; sudo apt install -y python3-pip pipx git sshpass
-pipx install --include-deps ansible
-pipx ensurepath
-ansible --version
+sudo apt update &amp;&amp; sudo apt install -y python3-pip pipx git sshpass  <span class="comment"># installe Python, pipx (outils Python isolés), Git et sshpass</span>
+pipx install --include-deps ansible  <span class="comment"># installe Ansible dans son propre environnement isolé</span>
+pipx ensurepath  <span class="comment"># ajoute pipx au PATH ; ouvre un nouveau terminal ensuite</span>
+ansible --version  <span class="comment"># doit afficher la version et le chemin du fichier de configuration</span>
 
 <span class="comment"># Alternative RHEL / Rocky : le paquet de base</span>
-sudo dnf install -y ansible-core</code></div><h3>Clé SSH et accès sans mot de passe</h3><div class="code-block"><code>ssh-keygen -t ed25519 -C "ansible-controleur"
-ssh-copy-id ops@10.0.0.61
+sudo dnf install -y ansible-core  <span class="comment"># équivalent sur Rocky / RHEL</span></code></div><div class="info"><strong>Sortie attendue : ansible --version</strong><div class="code-block"><code>ansible [core 2.xx.x]
+  config file = /home/ops/mon-projet/ansible.cfg
+  python version = 3.x.x</code></div></div><h3>Clé SSH et accès sans mot de passe</h3><div class="code-block"><code>ssh-keygen -t ed25519 -C "ansible-controleur"  <span class="comment"># crée la paire de clés du contrôleur</span>
+ssh-copy-id ops@10.0.0.61  <span class="comment"># dépose la clé publique sur la machine gérée</span>
 ssh ops@10.0.0.61 sudo -n true<span class="comment">      # vérifie le sudo sans mot de passe</span></code></div><h3>Le fichier ansible.cfg du projet</h3><div class="code-block"><code><span class="comment"># ansible.cfg (à la racine du dépôt)</span>
 [defaults]
-inventory = inventory/hosts.yml
-remote_user = ops
-host_key_checking = True
-forks = 10
-interpreter_python = auto_silent
+inventory = inventory/hosts.yml  <span class="comment"># chemin de l'inventaire par défaut</span>
+remote_user = ops  <span class="comment"># utilisateur SSH utilisé sur les machines</span>
+host_key_checking = True  <span class="comment"># vérifie l'identité des machines (ne désactive pas en production)</span>
+forks = 10  <span class="comment"># nombre de machines traitées en parallèle</span>
+interpreter_python = auto_silent  <span class="comment"># détecte seul le Python de chaque machine</span>
 
 [privilege_escalation]
-become = True
+become = True  <span class="comment"># prend les droits administrateur (sudo)</span>
 become_method = sudo
-become_ask_pass = False</code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Ordre de recherche</th><th>Emplacement</th></tr></thead><tbody><tr><td>1</td><td>Variable d'environnement <code>ANSIBLE_CONFIG</code></td></tr><tr><td>2</td><td><code>./ansible.cfg</code> (dossier courant)</td></tr><tr><td>3</td><td><code>~/.ansible.cfg</code></td></tr><tr><td>4</td><td><code>/etc/ansible/ansible.cfg</code></td></tr></tbody></table></div><h3>Collections nécessaires</h3><div class="code-block"><code><span class="comment"># requirements.yml</span>
+become_ask_pass = False  <span class="comment"># ne demande pas de mot de passe sudo</span></code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Ordre de recherche</th><th>Emplacement</th></tr></thead><tbody><tr><td>1</td><td>Variable d'environnement <code>ANSIBLE_CONFIG</code></td></tr><tr><td>2</td><td><code>./ansible.cfg</code> (dossier courant)</td></tr><tr><td>3</td><td><code>~/.ansible.cfg</code></td></tr><tr><td>4</td><td><code>/etc/ansible/ansible.cfg</code></td></tr></tbody></table></div><h3>Collections nécessaires</h3><div class="code-block"><code><span class="comment"># requirements.yml</span>
 collections:
   - name: ansible.posix
   - name: community.general
   - name: community.proxmox
-  - name: kubernetes.core</code></div><div class="code-block"><code>ansible-galaxy collection install -r requirements.yml
-ansible-galaxy collection list | head</code></div><h3>Arborescence recommandée</h3><div class="code-block"><code>mon-projet/
+  - name: kubernetes.core</code></div><div class="code-block"><code>ansible-galaxy collection install -r requirements.yml  <span class="comment"># installe les collections listées dans le fichier</span>
+ansible-galaxy collection list | head  <span class="comment"># liste les collections installées</span></code></div><h3>Arborescence recommandée</h3><div class="code-block"><code>mon-projet/
 ├── ansible.cfg
 ├── requirements.yml
 ├── inventory/
@@ -302,28 +304,28 @@ ansible-galaxy collection list | head</code></div><h3>Arborescence recommandée<
     <div class="section-body">
 <div class="tags"><span class="tag">Inventaire</span><span class="tag">group_vars</span><span class="tag">Proxmox</span></div><h3>Inventaire statique en YAML</h3><div class="code-block"><code><span class="comment"># inventory/hosts.yml</span>
 all:
-  vars:
-    ansible_user: ops
-  children:
+  vars:  <span class="comment"># variables du playbook</span>
+    ansible_user: ops  <span class="comment"># utilisateur SSH pour tout le parc</span>
+  children:  <span class="comment"># groupes inclus dans ce groupe</span>
     linux:
-      children:
+      children:  <span class="comment"># groupes inclus dans ce groupe</span>
         web:
           hosts:
-            lin-01: { ansible_host: 10.0.0.61 }
-            lin-02: { ansible_host: 10.0.0.62 }
+            lin-01: { ansible_host: 10.0.0.61 }  <span class="comment"># adresse IP réelle de la machine</span>
+            lin-02: { ansible_host: 10.0.0.62 }  <span class="comment"># adresse IP réelle de la machine</span>
         db:
           hosts:
-            lin-03: { ansible_host: 10.0.0.63 }
+            lin-03: { ansible_host: 10.0.0.63 }  <span class="comment"># adresse IP réelle de la machine</span>
     windows:
       hosts:
-        win-01: { ansible_host: 10.0.0.71 }</code></div><h3>Même chose en INI</h3><div class="code-block"><code>[web]
+        win-01: { ansible_host: 10.0.0.71 }  <span class="comment"># adresse IP réelle de la machine</span></code></div><h3>Même chose en INI</h3><div class="code-block"><code>[web]
 lin-01 ansible_host=10.0.0.61
 lin-02 ansible_host=10.0.0.62
 
 [db]
 lin-03 ansible_host=10.0.0.63
 
-[linux:children]
+[linux:children]  <span class="comment"># le groupe linux contient les groupes web et db</span>
 web
 db</code></div><div class="info"><strong>Note :</strong> les plages s'écrivent <code>web[01:03]</code> pour <code>web01</code> à <code>web03</code>. Pour des IP différentes, déclare chaque machine avec son <code>ansible_host</code> pour rester lisible.</div><h3>Variables par groupe et par machine</h3><div class="code-block"><code><span class="comment"># inventory/group_vars/web.yml</span>
 http_port: 8080
@@ -332,16 +334,16 @@ paquets_web: [nginx]
 <span class="comment"># inventory/host_vars/lin-01.yml</span>
 http_port: 9090<span class="comment">          # priorité sur le groupe</span></code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Variable</th><th>Rôle</th></tr></thead><tbody><tr><td><code>ansible_host</code></td><td>Adresse réelle (si le nom n'est pas résolu)</td></tr><tr><td><code>ansible_user</code> / <code>ansible_port</code></td><td>Compte et port SSH</td></tr><tr><td><code>ansible_ssh_private_key_file</code></td><td>Clé privée à utiliser</td></tr><tr><td><code>ansible_become</code></td><td>Passer en administrateur (sudo)</td></tr><tr><td><code>ansible_python_interpreter</code></td><td>Chemin de Python sur la cible</td></tr><tr><td><code>ansible_connection</code></td><td><code>ssh</code> (défaut), <code>winrm</code>, <code>local</code></td></tr></tbody></table></div><h3>Choisir les machines : les motifs</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Motif</th><th>Signification</th></tr></thead><tbody><tr><td><code>all</code></td><td>Toutes les machines</td></tr><tr><td><code>web</code></td><td>Le groupe web</td></tr><tr><td><code>web:db</code></td><td>web OU db</td></tr><tr><td><code>linux:&amp;web</code></td><td>Dans linux ET dans web</td></tr><tr><td><code>all:!db</code></td><td>Tout sauf db</td></tr><tr><td><code>lin-01</code></td><td>Une seule machine</td></tr></tbody></table></div><div class="code-block"><code>ansible-inventory --graph<span class="comment">              # arbre des groupes</span>
 ansible-inventory --host lin-01<span class="comment">        # variables d'une machine</span>
-ansible web --list-hosts
-ansible-playbook site.yml --limit lin-01</code></div><h3>Inventaire dynamique avec Proxmox</h3><p>Quand les VM sont créées par code, on lit la liste depuis l'API Proxmox plutôt qu'à la main. Le fichier doit s'appeler <code>proxmox.yml</code> (ou finir par ce nom).</p><div class="code-block"><code><span class="comment"># inventory/proxmox.yml</span>
-plugin: community.proxmox.proxmox
+ansible web --list-hosts  <span class="comment"># liste les machines du groupe sans rien exécuter</span>
+ansible-playbook site.yml --limit lin-01  <span class="comment"># n'exécute que sur lin-01</span></code></div><h3>Inventaire dynamique avec Proxmox</h3><p>Quand les VM sont créées par code, on lit la liste depuis l'API Proxmox plutôt qu'à la main. Le fichier doit s'appeler <code>proxmox.yml</code> (ou finir par ce nom).</p><div class="code-block"><code><span class="comment"># inventory/proxmox.yml</span>
+plugin: community.proxmox.proxmox  <span class="comment"># inventaire dynamique : lit les VM depuis Proxmox</span>
 url: https://pve1.lab.local:8006
 user: ansible@pve
 token_id: inventaire
-token_secret: "{{ lookup('ansible.builtin.env', 'PVE_TOKEN_SECRET') }}"
+token_secret: "{{ lookup('ansible.builtin.env', 'PVE_TOKEN_SECRET') }}"  <span class="comment"># secret lu dans une variable d'environnement, jamais en clair</span>
 validate_certs: false<span class="comment">          # laboratoire seulement</span>
-want_facts: true</code></div><div class="code-block"><code>export PVE_TOKEN_SECRET='...'
-ansible-inventory -i inventory/proxmox.yml --graph</code></div><div class="warn"><strong>À valider :</strong> les noms d'options et les groupes générés (état, pool, type…) dépendent de la version de la collection. Lis <code>ansible-doc -t inventory community.proxmox.proxmox</code> sur ton poste avant d'aller plus loin. Un jeton en lecture seule suffit pour l'inventaire.</div>
+want_facts: true  <span class="comment"># récupère aussi des informations sur chaque VM</span></code></div><div class="code-block"><code>export PVE_TOKEN_SECRET='...'  <span class="comment"># à saisir dans le terminal, pas dans un fichier</span>
+ansible-inventory -i inventory/proxmox.yml --graph  <span class="comment"># affiche l'arbre des groupes et machines</span></code></div><div class="warn"><strong>À valider :</strong> les noms d'options et les groupes générés (état, pool, type…) dépendent de la version de la collection. Lis <code>ansible-doc -t inventory community.proxmox.proxmox</code> sur ton poste avant d'aller plus loin. Un jeton en lecture seule suffit pour l'inventaire.</div>
     </div>
   </div>
 
@@ -349,12 +351,15 @@ ansible-inventory -i inventory/proxmox.yml --graph</code></div><div class="warn"
   <div class="section" id="s4">
     <div class="section-header"><span class="section-num">4</span><span class="section-title-text">Commandes ad hoc et modules</span><span class="section-nb">Prise en main</span></div>
     <div class="section-body">
-<div class="tags"><span class="tag">Ad hoc</span><span class="tag">Modules</span><span class="tag">FQCN</span></div><p>Une commande <strong>ad hoc</strong> lance un seul module, sans playbook : pratique pour un test, une vérification ou une action rapide sur un parc.</p><div class="code-block"><code>ansible all -m ansible.builtin.ping
-ansible linux -b -m ansible.builtin.package -a "name=htop state=present"
-ansible linux -m ansible.builtin.setup -a "filter=ansible_distribution*"
-ansible web -b -m ansible.builtin.service -a "name=nginx state=restarted"
-ansible all -m ansible.builtin.command -a "uptime"
-ansible all -m ansible.builtin.copy -a "src=motd dest=/etc/motd" -b</code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Option</th><th>Effet</th></tr></thead><tbody><tr><td><code>-i</code></td><td>Choisir l'inventaire</td></tr><tr><td><code>-m</code></td><td>Module à appeler</td></tr><tr><td><code>-a</code></td><td>Arguments du module</td></tr><tr><td><code>-b</code></td><td>Devenir administrateur (become)</td></tr><tr><td><code>-K</code></td><td>Demander le mot de passe sudo</td></tr><tr><td><code>-u</code></td><td>Utilisateur de connexion</td></tr><tr><td><code>-f</code></td><td>Nombre de machines traitées en parallèle</td></tr><tr><td><code>-v</code> à <code>-vvvv</code></td><td>Plus de détails</td></tr></tbody></table></div><h3>Les modules les plus utiles</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Besoin</th><th>Module (nom complet)</th></tr></thead><tbody><tr><td>Installer un paquet</td><td><code>ansible.builtin.package</code> (générique), <code>apt</code>, <code>dnf</code></td></tr><tr><td>Démarrer un service</td><td><code>ansible.builtin.service</code>, <code>systemd_service</code></td></tr><tr><td>Fichiers et dossiers</td><td><code>copy</code>, <code>template</code>, <code>file</code>, <code>lineinfile</code>, <code>blockinfile</code></td></tr><tr><td>Comptes</td><td><code>ansible.builtin.user</code>, <code>group</code>, <code>ansible.posix.authorized_key</code></td></tr><tr><td>Télécharger</td><td><code>get_url</code>, <code>uri</code>, <code>unarchive</code>, <code>git</code></td></tr><tr><td>Tester un état</td><td><code>stat</code>, <code>wait_for</code>, <code>assert</code></td></tr><tr><td>Système</td><td><code>ansible.posix.sysctl</code>, <code>mount</code>, <code>firewalld</code>, <code>cron</code>, <code>hostname</code>, <code>reboot</code></td></tr><tr><td>Pare-feu Debian/Ubuntu</td><td><code>community.general.ufw</code></td></tr></tbody></table></div><h3>command, shell, raw, script</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Module</th><th>À savoir</th></tr></thead><tbody><tr><td><code>command</code></td><td>Lance un programme, sans interpréter les pipes ni les redirections ; plus sûr</td></tr><tr><td><code>shell</code></td><td>Passe par un shell : pipes, redirections, variables ; plus risqué</td></tr><tr><td><code>raw</code></td><td>Envoie la commande brute en SSH, sans Python (utile pour installer Python)</td></tr><tr><td><code>script</code></td><td>Copie puis exécute un script local sur la cible</td></tr></tbody></table></div><div class="code-block"><code>- name: Initialiser la base une seule fois
+<div class="tags"><span class="tag">Ad hoc</span><span class="tag">Modules</span><span class="tag">FQCN</span></div><p>Une commande <strong>ad hoc</strong> lance un seul module, sans playbook : pratique pour un test, une vérification ou une action rapide sur un parc.</p><div class="code-block"><code>ansible all -m ansible.builtin.ping  <span class="comment"># teste SSH et Python sur toutes les machines (réponse « pong »)</span>
+ansible linux -b -m ansible.builtin.package -a "name=htop state=present"  <span class="comment"># -b : avec droits administrateur ; -m : module ; -a : arguments</span>
+ansible linux -m ansible.builtin.setup -a "filter=ansible_distribution*"  <span class="comment"># affiche seulement les faits sur la distribution</span>
+ansible web -b -m ansible.builtin.service -a "name=nginx state=restarted"  <span class="comment"># redémarre le service sur le groupe web</span>
+ansible all -m ansible.builtin.command -a "uptime"  <span class="comment"># exécute une commande simple partout</span>
+ansible all -m ansible.builtin.copy -a "src=motd dest=/etc/motd" -b  <span class="comment"># copie un fichier du contrôleur vers les machines</span></code></div><div class="info"><strong>Sortie attendue : ping</strong><div class="code-block"><code>lin-01 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}</code></div></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Option</th><th>Effet</th></tr></thead><tbody><tr><td><code>-i</code></td><td>Choisir l'inventaire</td></tr><tr><td><code>-m</code></td><td>Module à appeler</td></tr><tr><td><code>-a</code></td><td>Arguments du module</td></tr><tr><td><code>-b</code></td><td>Devenir administrateur (become)</td></tr><tr><td><code>-K</code></td><td>Demander le mot de passe sudo</td></tr><tr><td><code>-u</code></td><td>Utilisateur de connexion</td></tr><tr><td><code>-f</code></td><td>Nombre de machines traitées en parallèle</td></tr><tr><td><code>-v</code> à <code>-vvvv</code></td><td>Plus de détails</td></tr></tbody></table></div><h3>Les modules les plus utiles</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Besoin</th><th>Module (nom complet)</th></tr></thead><tbody><tr><td>Installer un paquet</td><td><code>ansible.builtin.package</code> (générique), <code>apt</code>, <code>dnf</code></td></tr><tr><td>Démarrer un service</td><td><code>ansible.builtin.service</code>, <code>systemd_service</code></td></tr><tr><td>Fichiers et dossiers</td><td><code>copy</code>, <code>template</code>, <code>file</code>, <code>lineinfile</code>, <code>blockinfile</code></td></tr><tr><td>Comptes</td><td><code>ansible.builtin.user</code>, <code>group</code>, <code>ansible.posix.authorized_key</code></td></tr><tr><td>Télécharger</td><td><code>get_url</code>, <code>uri</code>, <code>unarchive</code>, <code>git</code></td></tr><tr><td>Tester un état</td><td><code>stat</code>, <code>wait_for</code>, <code>assert</code></td></tr><tr><td>Système</td><td><code>ansible.posix.sysctl</code>, <code>mount</code>, <code>firewalld</code>, <code>cron</code>, <code>hostname</code>, <code>reboot</code></td></tr><tr><td>Pare-feu Debian/Ubuntu</td><td><code>community.general.ufw</code></td></tr></tbody></table></div><h3>command, shell, raw, script</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Module</th><th>À savoir</th></tr></thead><tbody><tr><td><code>command</code></td><td>Lance un programme, sans interpréter les pipes ni les redirections ; plus sûr</td></tr><tr><td><code>shell</code></td><td>Passe par un shell : pipes, redirections, variables ; plus risqué</td></tr><tr><td><code>raw</code></td><td>Envoie la commande brute en SSH, sans Python (utile pour installer Python)</td></tr><tr><td><code>script</code></td><td>Copie puis exécute un script local sur la cible</td></tr></tbody></table></div><div class="code-block"><code>- name: Initialiser la base une seule fois
   ansible.builtin.command: /opt/app/init-db.sh
   args:
     creates: /var/lib/app/.init-done<span class="comment">     # ignoré si le fichier existe</span></code></div><div class="tip"><strong>Astuce :</strong> <code>ansible-doc ansible.builtin.copy</code> affiche l'aide et les exemples d'un module, hors ligne. <code>ansible-doc -l | grep proxmox</code> liste les modules d'une famille.</div><div class="info"><strong>Noms complets :</strong> écrire <code>ansible.builtin.copy</code> plutôt que <code>copy</code> (le « FQCN ») évite les confusions entre collections et reste valable dans les versions récentes.</div>
@@ -367,47 +372,49 @@ ansible all -m ansible.builtin.copy -a "src=motd dest=/etc/motd" -b</code></div>
     <div class="section-body">
 <div class="tags"><span class="tag">Playbook</span><span class="tag">Handlers</span><span class="tag">Check mode</span></div><div class="code-block"><code>---
 - name: Socle commun du parc Linux
-  hosts: linux
-  become: true
-  gather_facts: true
-  vars:
+  hosts: linux  <span class="comment"># machines ciblées : le groupe linux</span>
+  become: true  <span class="comment"># exécute avec les droits administrateur</span>
+  gather_facts: true  <span class="comment"># collecte les faits sur chaque machine avant les tâches</span>
+  vars:  <span class="comment"># variables du playbook</span>
     paquets_base: [vim, htop, curl, chrony]
-  tasks:
+  tasks:  <span class="comment"># liste des tâches, exécutées dans l'ordre</span>
     - name: Installer les paquets de base
       ansible.builtin.package:
         name: "{{ paquets_base }}"
-        state: present
+        state: present  <span class="comment"># installé (rien à faire s'il l'est déjà)</span>
 
     - name: Afficher la bannière de connexion
       ansible.builtin.copy:
         content: "Serveur géré par Ansible : ne pas modifier à la main\n"
         dest: /etc/motd
-        mode: "0644"
+        mode: "0644"  <span class="comment"># droits du fichier : lecture pour tous, écriture pour le propriétaire</span>
 
     - name: Activer la synchronisation de l'heure
       ansible.builtin.service:
-        name: "{{ 'chrony' if ansible_os_family == 'Debian' else 'chronyd' }}"
+        name: "{{ 'chrony' if ansible_os_family == 'Debian' else 'chronyd' }}"  <span class="comment"># nom du service choisi selon la famille de système</span>
         state: started
-        enabled: true</code></div><h3>Handlers : agir seulement en cas de changement</h3><div class="code-block"><code>  tasks:
+        enabled: true  <span class="comment"># démarre au démarrage de la machine</span></code></div><h3>Handlers : agir seulement en cas de changement</h3><div class="code-block"><code>  tasks:  <span class="comment"># liste des tâches, exécutées dans l'ordre</span>
     - name: Interdire la connexion root en SSH
-      ansible.builtin.lineinfile:
+      ansible.builtin.lineinfile:  <span class="comment"># modifie une ligne d'un fichier</span>
         path: /etc/ssh/sshd_config
-        regexp: '^#?PermitRootLogin'
-        line: PermitRootLogin no
+        regexp: '^#?PermitRootLogin'  <span class="comment"># ligne à retrouver (avec ou sans #)</span>
+        line: PermitRootLogin no  <span class="comment"># ligne à obtenir</span>
         validate: /usr/sbin/sshd -t -f %s<span class="comment">       # refuse un fichier invalide</span>
-      notify: Recharger sshd
+      notify: Recharger sshd  <span class="comment"># déclenche le handler seulement si la ligne a changé</span>
 
-  handlers:
+  handlers:  <span class="comment"># actions lancées à la fin, seulement si une tâche les a notifiées</span>
     - name: Recharger sshd
       ansible.builtin.service:
         name: sshd<span class="comment">                           # "ssh" sur certaines Debian/Ubuntu</span>
-        state: reloaded</code></div><ul><li>Un handler ne s'exécute <strong>qu'une fois</strong>, en fin de play, même s'il est notifié plusieurs fois</li><li><code>- ansible.builtin.meta: flush_handlers</code> force leur exécution immédiate</li></ul><h3>Lancer et contrôler</h3><div class="code-block"><code>ansible-playbook playbooks/site.yml --syntax-check
+        state: reloaded  <span class="comment"># recharge la configuration sans couper les connexions</span></code></div><ul><li>Un handler ne s'exécute <strong>qu'une fois</strong>, en fin de play, même s'il est notifié plusieurs fois</li><li><code>- ansible.builtin.meta: flush_handlers</code> force leur exécution immédiate</li></ul><h3>Lancer et contrôler</h3><div class="code-block"><code>ansible-playbook playbooks/site.yml --syntax-check  <span class="comment"># vérifie la syntaxe sans rien exécuter</span>
 ansible-playbook playbooks/site.yml --check --diff<span class="comment">     # simulation avec différences</span>
 ansible-playbook playbooks/site.yml<span class="comment">                    # application réelle</span>
 ansible-playbook playbooks/site.yml --limit lin-01
-ansible-playbook playbooks/site.yml --tags ssh
-ansible-playbook playbooks/site.yml --list-tasks
-ansible-playbook playbooks/site.yml --start-at-task "Activer la synchronisation de l'heure"</code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Compteur du récapitulatif</th><th>Signification</th></tr></thead><tbody><tr><td><code>ok</code></td><td>Tâche réussie (avec ou sans changement)</td></tr><tr><td><code>changed</code></td><td>Une modification a été faite</td></tr><tr><td><code>unreachable</code></td><td>Connexion impossible</td></tr><tr><td><code>failed</code></td><td>Tâche en erreur</td></tr><tr><td><code>skipped</code></td><td>Condition fausse, tâche ignorée</td></tr><tr><td><code>rescued</code> / <code>ignored</code></td><td>Erreur rattrapée par un bloc / ignorée volontairement</td></tr></tbody></table></div><div class="tip"><strong>Test d'idempotence :</strong> lance le playbook <strong>deux fois</strong>. Au second passage, le récapitulatif doit afficher <code>changed=0</code>. Sinon, une tâche modifie quelque chose à chaque fois : corrige-la.</div><div class="warn"><strong>Indentation :</strong> le YAML utilise des espaces (jamais de tabulation). Une erreur de décalage est la première cause d'échec ; <code>--syntax-check</code> et <code>ansible-lint</code> la repèrent avant l'exécution.</div>
+ansible-playbook playbooks/site.yml --tags ssh  <span class="comment"># n'exécute que les tâches marquées ssh</span>
+ansible-playbook playbooks/site.yml --list-tasks  <span class="comment"># liste les tâches sans les exécuter</span>
+ansible-playbook playbooks/site.yml --start-at-task "Activer la synchronisation de l'heure"  <span class="comment"># reprend à partir de cette tâche</span></code></div><div class="info"><strong>Sortie attendue : fin d'un playbook</strong><div class="code-block"><code>PLAY RECAP *******************
+lin-01 : ok=5  changed=3  unreachable=0  failed=0
+# deuxième passage : changed=0 (idempotence)</code></div></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Compteur du récapitulatif</th><th>Signification</th></tr></thead><tbody><tr><td><code>ok</code></td><td>Tâche réussie (avec ou sans changement)</td></tr><tr><td><code>changed</code></td><td>Une modification a été faite</td></tr><tr><td><code>unreachable</code></td><td>Connexion impossible</td></tr><tr><td><code>failed</code></td><td>Tâche en erreur</td></tr><tr><td><code>skipped</code></td><td>Condition fausse, tâche ignorée</td></tr><tr><td><code>rescued</code> / <code>ignored</code></td><td>Erreur rattrapée par un bloc / ignorée volontairement</td></tr></tbody></table></div><div class="tip"><strong>Test d'idempotence :</strong> lance le playbook <strong>deux fois</strong>. Au second passage, le récapitulatif doit afficher <code>changed=0</code>. Sinon, une tâche modifie quelque chose à chaque fois : corrige-la.</div><div class="warn"><strong>Indentation :</strong> le YAML utilise des espaces (jamais de tabulation). Une erreur de décalage est la première cause d'échec ; <code>--syntax-check</code> et <code>ansible-lint</code> la repèrent avant l'exécution.</div>
     </div>
   </div>
 
@@ -416,24 +423,24 @@ ansible-playbook playbooks/site.yml --start-at-task "Activer la synchronisation 
     <div class="section-header"><span class="section-num">6</span><span class="section-title-text">Variables, facts et priorité</span><span class="section-nb">Playbooks</span></div>
     <div class="section-body">
 <div class="tags"><span class="tag">Variables</span><span class="tag">Facts</span><span class="tag">register</span></div><h3>Définir et utiliser des variables</h3><div class="code-block"><code>- hosts: web
-  vars:
+  vars:  <span class="comment"># variables du playbook</span>
     http_port: 8080
-  vars_files:
+  vars_files:  <span class="comment"># charge des variables depuis des fichiers</span>
     - vars/commun.yml
-  tasks:
+  tasks:  <span class="comment"># liste des tâches, exécutées dans l'ordre</span>
     - name: Lire l'espace libre de /
       ansible.builtin.command: df -h --output=avail /
-      register: espace
+      register: espace  <span class="comment"># garde le résultat de la tâche dans la variable espace</span>
       changed_when: false<span class="comment">           # une lecture ne modifie rien</span>
 
     - name: Montrer le résultat
-      ansible.builtin.debug:
+      ansible.builtin.debug:  <span class="comment"># affiche un message (utile pour comprendre)</span>
         msg: "Port {{ http_port }} ; disque : {{ espace.stdout_lines[-1] }}"
 
     - name: Mémoriser une valeur calculée
-      ansible.builtin.set_fact:
-        nom_court: "{{ inventory_hostname | regex_replace('^lin-', '') }}"</code></div><div class="info"><strong>Guillemets :</strong> une valeur qui commence par <code>{{</code> doit être entourée de guillemets (<code>"{{ x }}"</code>), sinon le YAML est invalide.</div><h3>Les facts : ce qu'Ansible découvre seul</h3><div class="code-block"><code>ansible lin-01 -m ansible.builtin.setup | less
-ansible lin-01 -m ansible.builtin.setup -a "filter=ansible_default_ipv4"</code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Fact</th><th>Contenu</th></tr></thead><tbody><tr><td><code>ansible_os_family</code></td><td>Famille : Debian, RedHat, Suse, Windows…</td></tr><tr><td><code>ansible_distribution</code> / <code>ansible_distribution_version</code></td><td>Ubuntu, Rocky et leur version</td></tr><tr><td><code>ansible_default_ipv4.address</code></td><td>Adresse IP principale</td></tr><tr><td><code>ansible_memtotal_mb</code></td><td>Mémoire en Mo</td></tr><tr><td><code>ansible_processor_vcpus</code></td><td>Nombre de vCPU</td></tr><tr><td><code>ansible_mounts</code></td><td>Points de montage et tailles</td></tr></tbody></table></div><h3>Variables magiques utiles</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Variable</th><th>Rôle</th></tr></thead><tbody><tr><td><code>inventory_hostname</code></td><td>Nom de la machine dans l'inventaire</td></tr><tr><td><code>groups</code></td><td>Dictionnaire des groupes et de leurs membres</td></tr><tr><td><code>group_names</code></td><td>Groupes auxquels appartient la machine courante</td></tr><tr><td><code>hostvars</code></td><td>Variables et facts des autres machines</td></tr><tr><td><code>play_hosts</code></td><td>Machines du play en cours</td></tr></tbody></table></div><h3>Priorité : qui gagne ?</h3><div class="info"><strong>Principe :</strong> la définition <strong>la plus proche de l'exécution</strong> l'emporte. Ordre simplifié, du plus faible au plus fort :</div><ol><li><code>defaults/</code> d'un rôle (volontairement faible)</li><li>Inventaire : <code>group_vars/all</code>, puis groupes, puis <code>host_vars</code></li><li>Variables du play (<code>vars</code>, <code>vars_files</code>)</li><li><code>vars/</code> d'un rôle, variables de bloc et de tâche</li><li><code>set_fact</code> et <code>register</code></li><li><strong>Variables en ligne de commande <code>-e</code> : gagnent toujours</strong></li></ol><div class="tip"><strong>Bonne habitude :</strong> mets les valeurs par défaut dans <code>defaults/</code> du rôle et les valeurs propres à un environnement dans <code>group_vars/</code>. Utilise <code>-e</code> pour un test ponctuel, pas comme réglage durable.</div>
+      ansible.builtin.set_fact:  <span class="comment"># crée une variable pendant l'exécution</span>
+        nom_court: "{{ inventory_hostname | regex_replace('^lin-', '') }}"</code></div><div class="info"><strong>Guillemets :</strong> une valeur qui commence par <code>{{</code> doit être entourée de guillemets (<code>"{{ x }}"</code>), sinon le YAML est invalide.</div><h3>Les facts : ce qu'Ansible découvre seul</h3><div class="code-block"><code>ansible lin-01 -m ansible.builtin.setup | less  <span class="comment"># affiche tous les faits de la machine</span>
+ansible lin-01 -m ansible.builtin.setup -a "filter=ansible_default_ipv4"  <span class="comment"># affiche tous les faits de la machine</span></code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Fact</th><th>Contenu</th></tr></thead><tbody><tr><td><code>ansible_os_family</code></td><td>Famille : Debian, RedHat, Suse, Windows…</td></tr><tr><td><code>ansible_distribution</code> / <code>ansible_distribution_version</code></td><td>Ubuntu, Rocky et leur version</td></tr><tr><td><code>ansible_default_ipv4.address</code></td><td>Adresse IP principale</td></tr><tr><td><code>ansible_memtotal_mb</code></td><td>Mémoire en Mo</td></tr><tr><td><code>ansible_processor_vcpus</code></td><td>Nombre de vCPU</td></tr><tr><td><code>ansible_mounts</code></td><td>Points de montage et tailles</td></tr></tbody></table></div><h3>Variables magiques utiles</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Variable</th><th>Rôle</th></tr></thead><tbody><tr><td><code>inventory_hostname</code></td><td>Nom de la machine dans l'inventaire</td></tr><tr><td><code>groups</code></td><td>Dictionnaire des groupes et de leurs membres</td></tr><tr><td><code>group_names</code></td><td>Groupes auxquels appartient la machine courante</td></tr><tr><td><code>hostvars</code></td><td>Variables et facts des autres machines</td></tr><tr><td><code>play_hosts</code></td><td>Machines du play en cours</td></tr></tbody></table></div><h3>Priorité : qui gagne ?</h3><div class="info"><strong>Principe :</strong> la définition <strong>la plus proche de l'exécution</strong> l'emporte. Ordre simplifié, du plus faible au plus fort :</div><ol><li><code>defaults/</code> d'un rôle (volontairement faible)</li><li>Inventaire : <code>group_vars/all</code>, puis groupes, puis <code>host_vars</code></li><li>Variables du play (<code>vars</code>, <code>vars_files</code>)</li><li><code>vars/</code> d'un rôle, variables de bloc et de tâche</li><li><code>set_fact</code> et <code>register</code></li><li><strong>Variables en ligne de commande <code>-e</code> : gagnent toujours</strong></li></ol><div class="tip"><strong>Bonne habitude :</strong> mets les valeurs par défaut dans <code>defaults/</code> du rôle et les valeurs propres à un environnement dans <code>group_vars/</code>. Utilise <code>-e</code> pour un test ponctuel, pas comme réglage durable.</div>
     </div>
   </div>
 
@@ -444,26 +451,26 @@ ansible lin-01 -m ansible.builtin.setup -a "filter=ansible_default_ipv4"</code><
 <div class="tags"><span class="tag">when</span><span class="tag">loop</span><span class="tag">block</span></div><h3>Conditions avec when</h3><div class="code-block"><code>- name: Installer nginx sur Debian et Ubuntu seulement
   ansible.builtin.apt:
     name: nginx
-    state: present
-  when: ansible_os_family == "Debian"
+    state: present  <span class="comment"># installé (rien à faire s'il l'est déjà)</span>
+  when: ansible_os_family == "Debian"  <span class="comment"># seulement sur Debian et Ubuntu</span>
 
 - name: Plusieurs conditions (ET)
-  ansible.builtin.debug:
+  ansible.builtin.debug:  <span class="comment"># affiche un message (utile pour comprendre)</span>
     msg: "Gros serveur de base"
   when:
-    - "'db' in group_names"
-    - ansible_memtotal_mb | int &gt;= 4096</code></div><ul><li>Pas d'accolades dans <code>when</code> : c'est déjà une expression</li><li>Une liste de conditions = <strong>ET</strong> ; utilise <code>or</code> pour un OU</li><li><code>is defined</code>, <code>is not defined</code>, <code>is success</code>, <code>is failed</code> testent une variable ou un résultat</li></ul><h3>Boucles avec loop</h3><div class="code-block"><code>- name: Créer les comptes
+    - "'db' in group_names"  <span class="comment"># condition : la machine fait partie du groupe db</span>
+    - ansible_memtotal_mb | int &gt;= 4096  <span class="comment"># condition : au moins 4 Go de mémoire</span></code></div><ul><li>Pas d'accolades dans <code>when</code> : c'est déjà une expression</li><li>Une liste de conditions = <strong>ET</strong> ; utilise <code>or</code> pour un OU</li><li><code>is defined</code>, <code>is not defined</code>, <code>is success</code>, <code>is failed</code> testent une variable ou un résultat</li></ul><h3>Boucles avec loop</h3><div class="code-block"><code>- name: Créer les comptes
   ansible.builtin.user:
     name: "{{ item.nom }}"
     groups: "{{ item.groupes }}"
     shell: /bin/bash
-    state: present
-  loop:
+    state: present  <span class="comment"># installé (rien à faire s'il l'est déjà)</span>
+  loop:  <span class="comment"># répète la tâche pour chaque élément (item)</span>
     - { nom: alice, groupes: sudo }
     - { nom: bob,   groupes: users }
   loop_control:
     label: "{{ item.nom }}"<span class="comment">          # sortie plus lisible</span></code></div><h3>Blocs, erreurs et reprises</h3><div class="code-block"><code>- name: Mise à jour avec retour en arrière
-  block:
+  block:  <span class="comment"># groupe de tâches avec gestion d'erreur</span>
     - name: Installer la nouvelle version
       ansible.builtin.package: { name: app, state: latest }
     - name: Vérifier la santé
@@ -471,16 +478,16 @@ ansible lin-01 -m ansible.builtin.setup -a "filter=ansible_default_ipv4"</code><
         url: http://localhost:8080/health
         status_code: 200
       register: sante
-      until: sante.status == 200
-      retries: 5
-      delay: 10
-  rescue:
+      until: sante.status == 200  <span class="comment"># recommence jusqu'à ce que la santé soit bonne</span>
+      retries: 5  <span class="comment"># jusqu'à 5 tentatives</span>
+      delay: 10  <span class="comment"># 10 secondes entre deux tentatives</span>
+  rescue:  <span class="comment"># exécuté seulement si le bloc a échoué</span>
     - name: Revenir à l'état connu
-      ansible.builtin.debug:
+      ansible.builtin.debug:  <span class="comment"># affiche un message (utile pour comprendre)</span>
         msg: "Échec : retour arrière à prévoir"
-  always:
+  always:  <span class="comment"># exécuté dans tous les cas</span>
     - name: Tracer la fin
-      ansible.builtin.debug:
+      ansible.builtin.debug:  <span class="comment"># affiche un message (utile pour comprendre)</span>
         msg: "Opération terminée"</code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Mot-clé</th><th>Effet</th></tr></thead><tbody><tr><td><code>block</code> / <code>rescue</code> / <code>always</code></td><td>Groupe de tâches, reprise sur erreur, toujours exécuté</td></tr><tr><td><code>failed_when</code></td><td>Définir toi-même ce qui est un échec</td></tr><tr><td><code>changed_when</code></td><td>Définir ce qui compte comme un changement (<code>false</code> pour une lecture)</td></tr><tr><td><code>until</code> / <code>retries</code> / <code>delay</code></td><td>Réessayer jusqu'à ce qu'une condition soit vraie</td></tr><tr><td><code>ignore_errors</code></td><td>Continuer malgré l'erreur (à utiliser avec parcimonie)</td></tr><tr><td><code>any_errors_fatal</code></td><td>Arrêter tout le play dès qu'une machine échoue</td></tr></tbody></table></div><div class="warn"><strong>Prudence :</strong> <code>ignore_errors: true</code> masque de vrais problèmes. Préfère <code>failed_when</code> précis ou un bloc <code>rescue</code> qui réagit.</div>
     </div>
   </div>
@@ -490,11 +497,11 @@ ansible lin-01 -m ansible.builtin.setup -a "filter=ansible_default_ipv4"</code><
     <div class="section-header"><span class="section-num">8</span><span class="section-title-text">Modèles Jinja2 et filtres</span><span class="section-nb">Playbooks</span></div>
     <div class="section-body">
 <div class="tags"><span class="tag">Jinja2</span><span class="tag">template</span><span class="tag">Filtres</span></div><p>Le module <code>template</code> génère un fichier à partir d'un modèle Jinja2 (<code>.j2</code>) en y injectant variables et facts, puis le copie sur la cible.</p><div class="code-block"><code>- name: Générer le fichier hosts du parc
-  ansible.builtin.template:
+  ansible.builtin.template:  <span class="comment"># génère un fichier à partir d'un modèle Jinja2</span>
     src: hosts.j2
     dest: /etc/hosts
     owner: root
-    mode: "0644"
+    mode: "0644"  <span class="comment"># droits du fichier : lecture pour tous, écriture pour le propriétaire</span>
     backup: true<span class="comment">                # garde l'ancienne version</span></code></div><div class="code-block"><code>{# templates/hosts.j2 #}
 <span class="comment"># {{ ansible_managed }}</span>
 127.0.0.1 localhost
@@ -504,7 +511,7 @@ ansible lin-01 -m ansible.builtin.setup -a "filter=ansible_default_ipv4"</code><
 {% if http_port is defined %}
 <span class="comment"># port web : {{ http_port }}</span>
 {% endif %}</code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Syntaxe</th><th>Usage</th></tr></thead><tbody><tr><td><code>{{ variable }}</code></td><td>Afficher une valeur</td></tr><tr><td><code>{% for … %}</code></td><td>Boucle</td></tr><tr><td><code>{% if … %}</code></td><td>Condition</td></tr><tr><td><code>{# … #}</code></td><td>Commentaire</td></tr><tr><td><code>{{ x | filtre }}</code></td><td>Transformer une valeur</td></tr></tbody></table></div><h3>Filtres fréquents</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Filtre</th><th>Exemple et effet</th></tr></thead><tbody><tr><td><code>default</code></td><td><code>{{ port | default(80) }}</code> : valeur de repli</td></tr><tr><td><code>mandatory</code></td><td><code>{{ mot_de_passe | mandatory }}</code> : échoue si absent</td></tr><tr><td><code>join</code></td><td><code>{{ liste | join(",") }}</code></td></tr><tr><td><code>int</code>, <code>lower</code>, <code>upper</code></td><td>Conversion et casse</td></tr><tr><td><code>regex_replace</code></td><td>Remplacer avec une expression régulière</td></tr><tr><td><code>to_nice_yaml</code>, <code>to_json</code></td><td>Afficher une structure</td></tr><tr><td><code>password_hash("sha512")</code></td><td>Hacher un mot de passe pour <code>user</code> (nécessite <code>passlib</code> sur le contrôleur)</td></tr><tr><td><code>ternary</code></td><td><code>{{ actif | ternary("oui","non") }}</code></td></tr></tbody></table></div><div class="code-block"><code>- name: Lire une variable d'environnement du contrôleur
-  ansible.builtin.debug:
+  ansible.builtin.debug:  <span class="comment"># affiche un message (utile pour comprendre)</span>
     msg: "{{ lookup('ansible.builtin.env', 'HOME') }}"</code></div><div class="tip"><strong>Pour les fichiers de configuration :</strong> ajoute <code>validate</code> (par exemple <code>nginx -t -c %s</code>) pour ne jamais déployer un fichier invalide, et <code>backup: true</code> pour pouvoir revenir en arrière.</div><div class="info"><strong>Les lookups</strong> s'exécutent sur le <strong>contrôleur</strong>, pas sur la machine cible.</div>
     </div>
   </div>
@@ -513,7 +520,7 @@ ansible lin-01 -m ansible.builtin.setup -a "filter=ansible_default_ipv4"</code><
   <div class="section" id="s9">
     <div class="section-header"><span class="section-num">9</span><span class="section-title-text">Rôles, Galaxy et collections</span><span class="section-nb">Réutiliser</span></div>
     <div class="section-body">
-<div class="tags"><span class="tag">Rôles</span><span class="tag">Galaxy</span><span class="tag">Collections</span></div><p>Un <strong>rôle</strong> regroupe tout ce qu'il faut pour une responsabilité (par exemple « socle Linux »). On le réutilise partout, on le versionne, on le teste.</p><div class="code-block"><code>ansible-galaxy role init roles/base</code></div><div class="code-block"><code>roles/base/
+<div class="tags"><span class="tag">Rôles</span><span class="tag">Galaxy</span><span class="tag">Collections</span></div><p>Un <strong>rôle</strong> regroupe tout ce qu'il faut pour une responsabilité (par exemple « socle Linux »). On le réutilise partout, on le versionne, on le teste.</p><div class="code-block"><code>ansible-galaxy role init roles/base  <span class="comment"># crée l'arborescence standard d'un rôle</span></code></div><div class="code-block"><code>roles/base/
 ├── tasks/main.yml<span class="comment">        # les tâches</span>
 ├── handlers/main.yml<span class="comment">     # les handlers</span>
 ├── defaults/main.yml<span class="comment">     # valeurs par défaut (faibles, faciles à surcharger)</span>
@@ -522,30 +529,30 @@ ansible lin-01 -m ansible.builtin.setup -a "filter=ansible_default_ipv4"</code><
 ├── files/<span class="comment">                # fichiers statiques</span>
 ├── meta/main.yml<span class="comment">         # dépendances, métadonnées</span>
 └── README.md</code></div><div class="code-block"><code><span class="comment"># roles/base/defaults/main.yml</span>
-base_paquets: [vim, htop, curl, chrony]
+base_paquets: [vim, htop, curl, chrony]  <span class="comment"># valeur par défaut, modifiable par l'appelant</span>
 base_ssh_permit_root: "no"
 
 <span class="comment"># roles/base/tasks/main.yml</span>
 - name: Installer les paquets de base
   ansible.builtin.package:
     name: "{{ base_paquets }}"
-    state: present
+    state: present  <span class="comment"># installé (rien à faire s'il l'est déjà)</span>
 
 - name: Durcir SSH
   ansible.builtin.include_tasks: ssh.yml</code></div><div class="code-block"><code><span class="comment"># playbooks/site.yml</span>
 - hosts: linux
-  become: true
+  become: true  <span class="comment"># exécute avec les droits administrateur</span>
   roles:
-    - role: base
-      vars:
-        base_paquets: [vim, htop, curl, chrony, tmux]</code></div><div class="tip"><strong>Convention :</strong> préfixe les variables par le nom du rôle (<code>base_paquets</code>) pour éviter les collisions avec d'autres rôles.</div><h3>import ou include ?</h3><div class="cmdlet-table-wrap"><table class="compare-table"><thead><tr><th></th><th>import_* (statique)</th><th>include_* (dynamique)</th></tr></thead><tbody><tr><td>Lecture</td><td>Au chargement du playbook</td><td>Pendant l'exécution</td></tr><tr><td>Boucle sur l'inclusion</td><td>Impossible</td><td>Possible</td></tr><tr><td>Tags / when</td><td>Appliqués à chaque tâche importée</td><td>Appliqués à l'inclusion seule</td></tr><tr><td>Usage typique</td><td>Structure fixe</td><td>Choix selon une variable ou une boucle</td></tr></tbody></table></div><h3>Collections et dépendances</h3><div class="code-block"><code><span class="comment"># requirements.yml</span>
+    - role: base  <span class="comment"># applique le rôle base à ce groupe</span>
+      vars:  <span class="comment"># variables du playbook</span>
+        base_paquets: [vim, htop, curl, chrony, tmux]  <span class="comment"># valeur par défaut, modifiable par l'appelant</span></code></div><div class="tip"><strong>Convention :</strong> préfixe les variables par le nom du rôle (<code>base_paquets</code>) pour éviter les collisions avec d'autres rôles.</div><h3>import ou include ?</h3><div class="cmdlet-table-wrap"><table class="compare-table"><thead><tr><th></th><th>import_* (statique)</th><th>include_* (dynamique)</th></tr></thead><tbody><tr><td>Lecture</td><td>Au chargement du playbook</td><td>Pendant l'exécution</td></tr><tr><td>Boucle sur l'inclusion</td><td>Impossible</td><td>Possible</td></tr><tr><td>Tags / when</td><td>Appliqués à chaque tâche importée</td><td>Appliqués à l'inclusion seule</td></tr><tr><td>Usage typique</td><td>Structure fixe</td><td>Choix selon une variable ou une boucle</td></tr></tbody></table></div><h3>Collections et dépendances</h3><div class="code-block"><code><span class="comment"># requirements.yml</span>
 roles:
   - name: auteur.mon_role
     version: "1.0.0"
 collections:
   - name: community.proxmox
-  - name: kubernetes.core</code></div><div class="code-block"><code>ansible-galaxy install -r requirements.yml
-ansible-galaxy collection install -r requirements.yml</code></div><div class="warn"><strong>Prudence :</strong> un rôle ou une collection téléchargé vient d'un tiers. <strong>Fige la version</strong>, lis le code avant de l'exécuter avec des droits administrateur, et préfère les collections maintenues par des éditeurs reconnus. Les noms et versions ci-dessus sont des exemples à remplacer par ceux que tu valides.</div>
+  - name: kubernetes.core</code></div><div class="code-block"><code>ansible-galaxy install -r requirements.yml  <span class="comment"># installe les rôles listés</span>
+ansible-galaxy collection install -r requirements.yml  <span class="comment"># installe les collections listées dans le fichier</span></code></div><div class="warn"><strong>Prudence :</strong> un rôle ou une collection téléchargé vient d'un tiers. <strong>Fige la version</strong>, lis le code avant de l'exécuter avec des droits administrateur, et préfère les collections maintenues par des éditeurs reconnus. Les noms et versions ci-dessus sont des exemples à remplacer par ceux que tu valides.</div>
     </div>
   </div>
 
@@ -553,21 +560,21 @@ ansible-galaxy collection install -r requirements.yml</code></div><div class="wa
   <div class="section" id="s10">
     <div class="section-header"><span class="section-num">10</span><span class="section-title-text">Secrets avec Ansible Vault</span><span class="section-nb">Sécurité</span></div>
     <div class="section-body">
-<div class="tags"><span class="tag">Vault</span><span class="tag">Secrets</span><span class="tag">no_log</span></div><div class="info"><strong>Principe :</strong> Ansible Vault chiffre un fichier ou une valeur avec un mot de passe. Le dépôt Git peut alors contenir des secrets <strong>chiffrés</strong> sans fuite.</div><div class="code-block"><code>ansible-vault create inventory/group_vars/all/vault.yml
-ansible-vault edit inventory/group_vars/all/vault.yml
-ansible-vault view inventory/group_vars/all/vault.yml
-ansible-vault encrypt secrets.yml
-ansible-vault decrypt secrets.yml
-ansible-vault rekey inventory/group_vars/all/vault.yml<span class="comment">    # changer le mot de passe</span></code></div><h3>Chiffrer une seule valeur</h3><div class="code-block"><code>ansible-vault encrypt_string --stdin-name 'vault_db_password'
+<div class="tags"><span class="tag">Vault</span><span class="tag">Secrets</span><span class="tag">no_log</span></div><div class="info"><strong>Principe :</strong> Ansible Vault chiffre un fichier ou une valeur avec un mot de passe. Le dépôt Git peut alors contenir des secrets <strong>chiffrés</strong> sans fuite.</div><div class="code-block"><code>ansible-vault create inventory/group_vars/all/vault.yml  <span class="comment"># crée un fichier chiffré (mot de passe demandé)</span>
+ansible-vault edit inventory/group_vars/all/vault.yml  <span class="comment"># modifie un fichier chiffré</span>
+ansible-vault view inventory/group_vars/all/vault.yml  <span class="comment"># lit sans modifier</span>
+ansible-vault encrypt secrets.yml  <span class="comment"># chiffre un fichier existant</span>
+ansible-vault decrypt secrets.yml  <span class="comment"># déchiffre (à éviter : le secret redevient lisible)</span>
+ansible-vault rekey inventory/group_vars/all/vault.yml<span class="comment">    # changer le mot de passe</span></code></div><h3>Chiffrer une seule valeur</h3><div class="code-block"><code>ansible-vault encrypt_string --stdin-name 'vault_db_password'  <span class="comment"># chiffre une seule valeur à coller dans un fichier</span>
 <span class="comment"># saisir le secret, puis Ctrl-D : copier le bloc !vault | ... dans un fichier de variables</span></code></div><h3>Bon schéma : variables en clair qui pointent vers le secret</h3><div class="code-block"><code><span class="comment"># inventory/group_vars/db/vars.yml       (en clair, versionné)</span>
-db_password: "{{ vault_db_password }}"
+db_password: "{{ vault_db_password }}"  <span class="comment"># la variable visible renvoie à la valeur chiffrée</span>
 
 <span class="comment"># inventory/group_vars/db/vault.yml      (chiffré par ansible-vault)</span>
-vault_db_password: "..."</code></div><div class="code-block"><code>ansible-playbook site.yml --ask-vault-pass
+vault_db_password: "..."</code></div><div class="code-block"><code>ansible-playbook site.yml --ask-vault-pass  <span class="comment"># demande le mot de passe du Vault au lancement</span>
 ansible-playbook site.yml --vault-password-file ~/.vault_pass<span class="comment">     # fichier hors dépôt, droits 600</span></code></div><div class="code-block"><code>- name: Créer l'utilisateur applicatif
   ansible.builtin.user:
     name: app
-    password: "{{ db_password | password_hash('sha512') }}"
+    password: "{{ db_password | password_hash('sha512') }}"  <span class="comment"># transforme le mot de passe en empreinte (hash) avant de l'écrire</span>
   no_log: true<span class="comment">                  # n'affiche ni la valeur ni le résultat</span></code></div><ul><li>Ajoute <code>.vault_pass</code> au <code>.gitignore</code> <strong>avant</strong> le premier commit</li><li>Ne commite jamais un secret en clair « pour chiffrer plus tard » : il reste dans l'historique Git</li><li><code>no_log: true</code> sur toute tâche qui manipule un secret</li><li>En CI/CD, le mot de passe du Vault vient du coffre de secrets de la plateforme</li></ul><div class="warn"><strong>Limite :</strong> Vault protège les données <em>au repos</em> dans Git. Il ne remplace pas un vrai gestionnaire de secrets (HashiCorp Vault, coffre cloud) pour un usage en équipe avec rotation et audit : Ansible sait aussi les interroger par des plugins de recherche.</div>
     </div>
   </div>
@@ -581,29 +588,29 @@ ansible-playbook site.yml --vault-password-file ~/.vault_pass<span class="commen
     api_host: pve1.lab.local
     api_user: ansible@pve
     api_token_id: automation
-    api_token_secret: "{{ vault_pve_token }}"
+    api_token_secret: "{{ vault_pve_token }}"  <span class="comment"># jeton de l'API Proxmox, dans le Vault</span>
     node: pve1
     name: lin-04
-    clone: tpl-ubuntu
-    newid: 204
-    full: true
+    clone: tpl-ubuntu  <span class="comment"># modèle de VM à cloner</span>
+    newid: 204  <span class="comment"># numéro de la nouvelle VM</span>
+    full: true  <span class="comment"># clone complet (indépendant du modèle)</span>
     timeout: 300
-  delegate_to: localhost
-  no_log: true</code></div><h3>Snapshot avant une mise à jour</h3><div class="code-block"><code>- name: Snapshot avant mise à jour
+  delegate_to: localhost  <span class="comment"># l'appel à l'API part du contrôleur</span>
+  no_log: true  <span class="comment"># n'écrit pas le jeton dans les journaux</span></code></div><h3>Snapshot avant une mise à jour</h3><div class="code-block"><code>- name: Snapshot avant mise à jour
   community.proxmox.proxmox_snap:
     api_host: pve1.lab.local
     api_user: ansible@pve
     api_token_id: automation
-    api_token_secret: "{{ vault_pve_token }}"
+    api_token_secret: "{{ vault_pve_token }}"  <span class="comment"># jeton de l'API Proxmox, dans le Vault</span>
     vmid: 204
-    snapname: avant-maj
-    state: present
-  delegate_to: localhost
-  no_log: true</code></div><ul><li><code>state: rollback</code> revient au snapshot ; <code>absent</code> le supprime après validation</li><li>Les snapshots ne remplacent pas une sauvegarde (PBS) : ils vivent sur le même stockage</li><li>Utilise un compte et un jeton <strong>dédiés</strong>, limités par rôle à un pool de VM (voir la fiche Proxmox DevOps)</li></ul><div class="warn"><strong>À valider :</strong> les noms exacts des modules et des paramètres évoluent. Vérifie avec <code>ansible-doc community.proxmox.proxmox_kvm</code> sur ta version, puis teste d'abord sur une VM jetable.</div><h3>Gérer les hôtes Proxmox</h3><div class="code-block"><code>- hosts: pve_noeuds
-  become: true
+    snapname: avant-maj  <span class="comment"># nom de l'instantané</span>
+    state: present  <span class="comment"># installé (rien à faire s'il l'est déjà)</span>
+  delegate_to: localhost  <span class="comment"># l'appel à l'API part du contrôleur</span>
+  no_log: true  <span class="comment"># n'écrit pas le jeton dans les journaux</span></code></div><ul><li><code>state: rollback</code> revient au snapshot ; <code>absent</code> le supprime après validation</li><li>Les snapshots ne remplacent pas une sauvegarde (PBS) : ils vivent sur le même stockage</li><li>Utilise un compte et un jeton <strong>dédiés</strong>, limités par rôle à un pool de VM (voir la fiche Proxmox DevOps)</li></ul><div class="warn"><strong>À valider :</strong> les noms exacts des modules et des paramètres évoluent. Vérifie avec <code>ansible-doc community.proxmox.proxmox_kvm</code> sur ta version, puis teste d'abord sur une VM jetable.</div><h3>Gérer les hôtes Proxmox</h3><div class="code-block"><code>- hosts: pve_noeuds
+  become: true  <span class="comment"># exécute avec les droits administrateur</span>
   serial: 1<span class="comment">                       # un nœud à la fois : le quorum du cluster reste sain</span>
   roles:
-    - role: base</code></div><div class="warn"><strong>Cluster :</strong> ne redémarre jamais tous les nœuds en même temps et ne modifie pas <code>/etc/pve</code> à la main. <code>serial: 1</code> et un contrôle de santé entre chaque nœud protègent le quorum.</div><div class="info"><strong>Pour aller plus loin :</strong> <a href="../proxmox-devops/fiche.html">Proxmox DevOps</a> (jetons, cloud-init, Packer, Terraform) et <a href="../labo-iac/fiche.html">Labo IaC</a> (parc Linux, rôle RKE2).</div>
+    - role: base  <span class="comment"># applique le rôle base à ce groupe</span></code></div><div class="warn"><strong>Cluster :</strong> ne redémarre jamais tous les nœuds en même temps et ne modifie pas <code>/etc/pve</code> à la main. <code>serial: 1</code> et un contrôle de santé entre chaque nœud protègent le quorum.</div><div class="info"><strong>Pour aller plus loin :</strong> <a href="../proxmox-devops/fiche.html">Proxmox DevOps</a> (jetons, cloud-init, Packer, Terraform) et <a href="../labo-iac/fiche.html">Labo IaC</a> (parc Linux, rôle RKE2).</div>
     </div>
   </div>
 
@@ -612,23 +619,23 @@ ansible-playbook site.yml --vault-password-file ~/.vault_pass<span class="commen
     <div class="section-header"><span class="section-num">12</span><span class="section-title-text">Ansible sur Windows</span><span class="section-nb">Windows</span></div>
     <div class="section-body">
 <div class="tags"><span class="tag">Windows</span><span class="tag">WinRM</span><span class="tag">ansible.windows</span></div><div class="info"><strong>À retenir :</strong> le contrôleur reste <strong>Linux</strong>. Il pilote les serveurs Windows par <strong>WinRM</strong> (ou OpenSSH), avec la collection <code>ansible.windows</code> ; les modules portent le préfixe <code>win_</code>.</div><div class="code-block"><code><span class="comment"># inventory/group_vars/windows.yml</span>
-ansible_connection: winrm
+ansible_connection: winrm  <span class="comment"># Windows se pilote par WinRM, pas par SSH</span>
 ansible_port: 5986<span class="comment">                              # 5985 en HTTP (laboratoire)</span>
 ansible_winrm_transport: ntlm<span class="comment">                   # kerberos en domaine ; credssp si besoin de double saut</span>
 ansible_winrm_server_cert_validation: ignore<span class="comment">    # laboratoire seulement</span>
 ansible_user: Administrateur
-ansible_password: "{{ vault_win_password }}"</code></div><div class="code-block"><code>ansible windows -m ansible.windows.win_ping</code></div><div class="code-block"><code>- hosts: windows
-  tasks:
+ansible_password: "{{ vault_win_password }}"</code></div><div class="code-block"><code>ansible windows -m ansible.windows.win_ping  <span class="comment"># teste la connexion Windows</span></code></div><div class="code-block"><code>- hosts: windows
+  tasks:  <span class="comment"># liste des tâches, exécutées dans l'ordre</span>
     - name: Installer IIS
-      ansible.windows.win_feature:
+      ansible.windows.win_feature:  <span class="comment"># installe une fonctionnalité Windows</span>
         name: Web-Server
-        state: present
-        include_management_tools: true
+        state: present  <span class="comment"># installé (rien à faire s'il l'est déjà)</span>
+        include_management_tools: true  <span class="comment"># installe aussi la console d'administration</span>
       register: iis
 
     - name: Redémarrer si nécessaire
       ansible.windows.win_reboot:
-      when: iis.reboot_required
+      when: iis.reboot_required  <span class="comment"># redémarre seulement si l'installation le demande</span>
 
     - name: Démarrer le service web
       ansible.windows.win_service:
@@ -642,19 +649,19 @@ ansible_password: "{{ vault_win_password }}"</code></div><div class="code-block"
   <div class="section" id="s13">
     <div class="section-header"><span class="section-num">13</span><span class="section-title-text">Bonnes pratiques et industrialisation</span><span class="section-nb">Qualité</span></div>
     <div class="section-body">
-<div class="tags"><span class="tag">Qualité</span><span class="tag">CI/CD</span><span class="tag">Mises à jour</span></div><h3>Contrôles avant d'exécuter</h3><div class="code-block"><code>yamllint .
-ansible-lint
-ansible-playbook playbooks/site.yml --syntax-check
-ansible-playbook playbooks/site.yml --check --diff</code></div><ul><li><code>ansible-lint</code> signale les mauvaises pratiques : tâches sans nom, <code>command</code> à la place d'un module, nom de module non complet…</li><li><strong>Molecule</strong> teste un rôle de bout en bout (création d'une cible jetable, exécution, vérification, idempotence)</li><li><code>--check</code> n'est pas parfait : les tâches qui dépendent d'un état modifié par une autre tâche peuvent mal se simuler</li></ul><h3>Mises à jour progressives</h3><div class="code-block"><code>- hosts: linux
-  become: true
+<div class="tags"><span class="tag">Qualité</span><span class="tag">CI/CD</span><span class="tag">Mises à jour</span></div><h3>Contrôles avant d'exécuter</h3><div class="code-block"><code>yamllint .  <span class="comment"># vérifie la forme des fichiers YAML</span>
+ansible-lint  <span class="comment"># relève les mauvaises pratiques</span>
+ansible-playbook playbooks/site.yml --syntax-check  <span class="comment"># vérifie la syntaxe sans rien exécuter</span>
+ansible-playbook playbooks/site.yml --check --diff  <span class="comment"># simule et montre ce qui changerait, sans rien modifier</span></code></div><ul><li><code>ansible-lint</code> signale les mauvaises pratiques : tâches sans nom, <code>command</code> à la place d'un module, nom de module non complet…</li><li><strong>Molecule</strong> teste un rôle de bout en bout (création d'une cible jetable, exécution, vérification, idempotence)</li><li><code>--check</code> n'est pas parfait : les tâches qui dépendent d'un état modifié par une autre tâche peuvent mal se simuler</li></ul><h3>Mises à jour progressives</h3><div class="code-block"><code>- hosts: linux
+  become: true  <span class="comment"># exécute avec les droits administrateur</span>
   serial: 1<span class="comment">                       # une machine à la fois ; "30%" possible</span>
-  max_fail_percentage: 0
-  tasks:
+  max_fail_percentage: 0  <span class="comment"># arrête tout dès qu'une machine échoue</span>
+  tasks:  <span class="comment"># liste des tâches, exécutées dans l'ordre</span>
     - name: Mettre à jour (Debian et Ubuntu)
       ansible.builtin.apt:
-        update_cache: true
-        upgrade: dist
-      when: ansible_os_family == "Debian"
+        update_cache: true  <span class="comment"># met à jour la liste des paquets avant</span>
+        upgrade: dist  <span class="comment"># met à jour le système complètement</span>
+      when: ansible_os_family == "Debian"  <span class="comment"># seulement sur Debian et Ubuntu</span>
 
     - name: Mettre à jour (famille RedHat)
       ansible.builtin.dnf:
@@ -664,22 +671,22 @@ ansible-playbook playbooks/site.yml --check --diff</code></div><ul><li><code>ans
 
     - name: Un redémarrage est-il demandé ?
       ansible.builtin.stat:
-        path: /var/run/reboot-required
+        path: /var/run/reboot-required  <span class="comment"># fichier présent quand un redémarrage est nécessaire</span>
       register: reboot_flag
 
     - name: Redémarrer si nécessaire
       ansible.builtin.reboot:
-        reboot_timeout: 600
+        reboot_timeout: 600  <span class="comment"># attend jusqu'à 10 minutes le retour de la machine</span>
       when: reboot_flag.stat.exists</code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Mot-clé</th><th>Usage</th></tr></thead><tbody><tr><td><code>serial</code></td><td>Traiter les machines par lots</td></tr><tr><td><code>max_fail_percentage</code></td><td>Arrêter si trop de machines échouent</td></tr><tr><td><code>run_once</code></td><td>Exécuter une seule fois pour tout le groupe</td></tr><tr><td><code>delegate_to</code></td><td>Exécuter la tâche sur une autre machine (répartiteur, localhost)</td></tr><tr><td><code>throttle</code></td><td>Limiter le parallélisme d'une tâche</td></tr><tr><td><code>any_errors_fatal</code></td><td>Tout arrêter à la première erreur</td></tr></tbody></table></div><h3>Vitesse</h3><div class="code-block"><code><span class="comment"># ansible.cfg</span>
 [defaults]
-forks = 20
-gathering = smart
-fact_caching = jsonfile
+forks = 20  <span class="comment"># plus de machines en parallèle (si le contrôleur suit)</span>
+gathering = smart  <span class="comment"># ne recollecte pas les faits déjà connus</span>
+fact_caching = jsonfile  <span class="comment"># garde les faits dans des fichiers</span>
 fact_caching_connection = .facts
 fact_caching_timeout = 3600
 
 [ssh_connection]
-pipelining = True</code></div><ul><li><code>gather_facts: false</code> quand les facts ne servent pas</li><li>Le cache de facts accélère les relances mais peut servir des informations anciennes</li><li>Pipelining : peut exiger l'absence de <code>requiretty</code> dans sudoers</li></ul><h3>Pipeline type</h3><ol><li>Push sur une branche : <code>yamllint</code> et <code>ansible-lint</code></li><li>Test sur un environnement jetable : <code>--check --diff</code>, puis application et second passage (<code>changed=0</code>)</li><li>Relecture et fusion</li><li>Déploiement : préproduction, puis production avec approbation</li></ol><div class="info"><strong>Industrialiser :</strong> <strong>AWX</strong> (projet communautaire) et <strong>Red Hat Ansible Automation Platform</strong> (version supportée) ajoutent une interface web, des droits par équipe, des identifiants centralisés, des journaux et des planifications. Pour démarrer, un simple pipeline Git suffit. Voir la fiche <a href="../git-cicd/fiche.html">Git et CI/CD</a>.</div>
+pipelining = True  <span class="comment"># moins d'allers-retours SSH, plus rapide</span></code></div><ul><li><code>gather_facts: false</code> quand les facts ne servent pas</li><li>Le cache de facts accélère les relances mais peut servir des informations anciennes</li><li>Pipelining : peut exiger l'absence de <code>requiretty</code> dans sudoers</li></ul><h3>Pipeline type</h3><ol><li>Push sur une branche : <code>yamllint</code> et <code>ansible-lint</code></li><li>Test sur un environnement jetable : <code>--check --diff</code>, puis application et second passage (<code>changed=0</code>)</li><li>Relecture et fusion</li><li>Déploiement : préproduction, puis production avec approbation</li></ol><div class="info"><strong>Industrialiser :</strong> <strong>AWX</strong> (projet communautaire) et <strong>Red Hat Ansible Automation Platform</strong> (version supportée) ajoutent une interface web, des droits par équipe, des identifiants centralisés, des journaux et des planifications. Pour démarrer, un simple pipeline Git suffit. Voir la fiche <a href="../git-cicd/fiche.html">Git et CI/CD</a>.</div>
     </div>
   </div>
 
@@ -699,26 +706,29 @@ ansible lin-01 -m ansible.builtin.setup | less<span class="comment">    # facts 
   <div class="section" id="s15">
     <div class="section-header"><span class="section-num">15</span><span class="section-title-text">AWX : une interface pour Ansible</span><span class="section-nb">Industrialisation</span></div>
     <div class="section-body">
-<div class="tags"><span class="tag">AWX</span><span class="tag">Operator</span><span class="tag">Job template</span><span class="tag">RBAC</span></div><div class="info"><strong>Objectif :</strong> lancer tes playbooks depuis une interface web partagée, avec des droits, un historique et des secrets centralisés, au lieu de les lancer depuis ton poste.</div><p>AWX est le projet open source qui sert de base à Ansible Automation Platform (AAP) de Red Hat. Il ajoute à Ansible : une interface web, une API, des droits par équipe, un stockage chiffré des secrets, un planificateur et un historique de toutes les exécutions.</p><div class="warn"><strong>À aborder après les séances 1 à 8 :</strong> AWX demande un cluster Kubernetes. Tu as déjà RKE2 dans le labo (<a href="../labo-iac/fiche.html">Labo IaC</a>, <a href="../rke2-rancher/fiche.html">RKE2 et Rancher</a>) : c'est l'occasion de le réutiliser. Prévois au moins <strong>2 vCPU et 6 Go de RAM libres</strong> sur le cluster.</div><h3>Les mots d'AWX</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Objet AWX</th><th>Ce que c'est</th><th>Équivalent en ligne de commande</th></tr></thead><tbody><tr><td>Organization</td><td>Le grand regroupement (société, équipe)</td><td>—</td></tr><tr><td>Project</td><td>Un dépôt Git qui contient playbooks et rôles</td><td>Ton dépôt <code>ansible-lab</code></td></tr><tr><td>Inventory</td><td>Machines et groupes, éventuellement synchronisés depuis Proxmox</td><td><code>-i inventaire</code></td></tr><tr><td>Credential</td><td>Secret chiffré : clé SSH, mot de passe, Vault, jeton Git</td><td>Clé SSH, <code>--vault-password-file</code></td></tr><tr><td>Job Template</td><td>Playbook + inventaire + credentials + options</td><td>Une commande <code>ansible-playbook</code> complète</td></tr><tr><td>Workflow</td><td>Enchaînement de templates avec succès/échec</td><td>Un script qui lance plusieurs playbooks</td></tr><tr><td>Survey</td><td>Formulaire de variables au lancement</td><td><code>-e variable=valeur</code></td></tr><tr><td>Schedule</td><td>Lancement automatique à heure fixe</td><td><code>cron</code></td></tr><tr><td>Execution Environment</td><td>Conteneur qui embarque Ansible et ses collections</td><td>Ton environnement Python local</td></tr></tbody></table></div><h3>Installer AWX sur RKE2 avec l'Operator</h3><p>AWX s'installe avec un <strong>Operator</strong> : un programme qui tourne dans le cluster et crée, met à jour et surveille AWX à partir d'un objet décrivant l'installation.</p><ol><li>Prépare un espace dédié et un accès : <code>kubectl create namespace awx</code>.</li><li>Installe l'Operator en suivant le dépôt officiel <code>awx-operator</code> (méthode Helm ou kustomize : prends la version <em>actuelle</em> sur la page du projet).</li><li>Crée un objet <code>AWX</code> qui décrit ton instance.</li><li>Attends que les pods passent à <code>Running</code>.</li><li>Récupère le mot de passe administrateur et ouvre l'interface.</li></ol><div class="code-block"><code>kubectl create namespace awx
+<div class="tags"><span class="tag">AWX</span><span class="tag">Operator</span><span class="tag">Job template</span><span class="tag">RBAC</span></div><div class="info"><strong>Objectif :</strong> lancer tes playbooks depuis une interface web partagée, avec des droits, un historique et des secrets centralisés, au lieu de les lancer depuis ton poste.</div><p>AWX est le projet open source qui sert de base à Ansible Automation Platform (AAP) de Red Hat. Il ajoute à Ansible : une interface web, une API, des droits par équipe, un stockage chiffré des secrets, un planificateur et un historique de toutes les exécutions.</p><div class="warn"><strong>À aborder après les séances 1 à 8 :</strong> AWX demande un cluster Kubernetes. Tu as déjà RKE2 dans le labo (<a href="../labo-iac/fiche.html">Labo IaC</a>, <a href="../rke2-rancher/fiche.html">RKE2 et Rancher</a>) : c'est l'occasion de le réutiliser. Prévois au moins <strong>2 vCPU et 6 Go de RAM libres</strong> sur le cluster.</div><h3>Les mots d'AWX</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Objet AWX</th><th>Ce que c'est</th><th>Équivalent en ligne de commande</th></tr></thead><tbody><tr><td>Organization</td><td>Le grand regroupement (société, équipe)</td><td>—</td></tr><tr><td>Project</td><td>Un dépôt Git qui contient playbooks et rôles</td><td>Ton dépôt <code>ansible-lab</code></td></tr><tr><td>Inventory</td><td>Machines et groupes, éventuellement synchronisés depuis Proxmox</td><td><code>-i inventaire</code></td></tr><tr><td>Credential</td><td>Secret chiffré : clé SSH, mot de passe, Vault, jeton Git</td><td>Clé SSH, <code>--vault-password-file</code></td></tr><tr><td>Job Template</td><td>Playbook + inventaire + credentials + options</td><td>Une commande <code>ansible-playbook</code> complète</td></tr><tr><td>Workflow</td><td>Enchaînement de templates avec succès/échec</td><td>Un script qui lance plusieurs playbooks</td></tr><tr><td>Survey</td><td>Formulaire de variables au lancement</td><td><code>-e variable=valeur</code></td></tr><tr><td>Schedule</td><td>Lancement automatique à heure fixe</td><td><code>cron</code></td></tr><tr><td>Execution Environment</td><td>Conteneur qui embarque Ansible et ses collections</td><td>Ton environnement Python local</td></tr></tbody></table></div><h3>Installer AWX sur RKE2 avec l'Operator</h3><p>AWX s'installe avec un <strong>Operator</strong> : un programme qui tourne dans le cluster et crée, met à jour et surveille AWX à partir d'un objet décrivant l'installation.</p><ol><li>Prépare un espace dédié et un accès : <code>kubectl create namespace awx</code>.</li><li>Installe l'Operator en suivant le dépôt officiel <code>awx-operator</code> (méthode Helm ou kustomize : prends la version <em>actuelle</em> sur la page du projet).</li><li>Crée un objet <code>AWX</code> qui décrit ton instance.</li><li>Attends que les pods passent à <code>Running</code>.</li><li>Récupère le mot de passe administrateur et ouvre l'interface.</li></ol><div class="code-block"><code>kubectl create namespace awx  <span class="comment"># espace dédié à AWX</span>
 
 <span class="comment"># Objet décrivant l'instance (fichier awx-lab.yml)</span>
 apiVersion: awx.ansible.com/v1beta1
-kind: AWX
+kind: AWX  <span class="comment"># objet géré par l'Operator : décrit une instance AWX</span>
 metadata:
   name: awx-lab
   namespace: awx
 spec:
-  service_type: ClusterIP
-  ingress_type: ingress
-  hostname: awx.lab.local
+  service_type: ClusterIP  <span class="comment"># accessible seulement dans le cluster, via l'Ingress</span>
+  ingress_type: ingress  <span class="comment"># utilise l'Ingress de RKE2</span>
+  hostname: awx.lab.local  <span class="comment"># nom DNS d'accès</span>
   postgres_storage_class: &lt;ta-classe-de-stockage&gt;
 
-kubectl apply -f awx-lab.yml
-kubectl -n awx get awx
-kubectl -n awx get pods -w
+kubectl apply -f awx-lab.yml  <span class="comment"># l'Operator crée alors tous les composants</span>
+kubectl -n awx get awx  <span class="comment"># état de l'instance</span>
+kubectl -n awx get pods -w  <span class="comment"># suit les pods ; -w : en direct (Ctrl+C pour sortir)</span>
 
 <span class="comment"># Mot de passe du compte admin</span>
-kubectl -n awx get secret awx-lab-admin-password -o jsonpath="{.data.password}" | base64 -d; echo</code></div><div class="info"><strong>Ce qu'il faut avoir avant :</strong> une <strong>classe de stockage</strong> (pour la base PostgreSQL), un <strong>Ingress</strong> (RKE2 fournit un contrôleur nginx) et un nom DNS qui pointe vers le cluster. Si un des trois manque, les pods restent en <code>Pending</code> ou l'interface est injoignable.</div><div class="warn"><strong>À valider :</strong> les noms de champs et les versions de l'Operator évoluent. Compare avec la documentation du projet <code>awx-operator</code> avant d'appliquer, et ne copie pas de version trouvée sur un blog.</div><h3>Premier job, étape par étape</h3><ol><li><strong>Credential</strong> : type « Machine » avec l'utilisateur et la clé SSH privée de ton labo. Elle est chiffrée, personne ne peut la relire.</li><li><strong>Credential</strong> « Source Control » si ton dépôt Git est privé (jeton en lecture).</li><li><strong>Project</strong> : URL de ton dépôt <code>ansible-lab</code>. Lance une synchronisation ; l'état doit passer à « Successful ».</li><li><strong>Inventory</strong> : crée-le, ajoute un groupe et tes deux VM (ou une source « Proxmox » ).</li><li><strong>Job Template</strong> : choisis le projet, le playbook (<code>site.yml</code>), l'inventaire et le credential Machine. Coche « Prompt on launch » pour <code>limit</code> si tu veux cibler une machine.</li><li>Clique sur la fusée : la sortie s'affiche en direct, comme dans ton terminal.</li></ol><div class="tip"><strong>Vérifier :</strong> relance le même template : le second passage doit afficher <code>changed=0</code>. L'historique conserve la sortie des deux.</div><h3>Aller plus loin</h3><ul><li><strong>Workflow</strong> : « snapshot Proxmox, puis mise à jour, puis vérification » ; en cas d'échec, un autre template restaure.</li><li><strong>Survey</strong> : un formulaire propose à un collègue de choisir la cible sans toucher au code.</li><li><strong>Droits (RBAC)</strong> : donne à une équipe le droit d'<em>exécuter</em> un template, sans lui montrer le credential.</li><li><strong>Notifications</strong> : un message à la fin d'un job (courriel, webhook).</li><li><strong>API et CLI</strong> : tout se pilote par <code>/api/v2/</code> ; un pipeline CI/CD peut lancer un template avec un appel HTTP et un jeton. Voir le module <a href="../pipeline-labo/fiche.html">Pipeline de bout en bout</a>.</li><li><strong>Execution Environments</strong> : si ton playbook a besoin d'une collection ou d'une bibliothèque Python précise, tu l'embarques dans une image de conteneur.</li></ul><div class="info"><strong>Plus léger ?</strong> si tu veux seulement une interface pour lancer des playbooks sans Kubernetes, des outils plus simples existent (par exemple Semaphore). Ils sont moins complets mais s'installent en quelques minutes ; AWX reste la référence que l'on rencontre en entreprise (sous la forme AAP).</div><div class="tip"><strong>Tu sais maintenant :</strong> à quoi sert AWX, ses objets principaux, comment l'installer sur RKE2 avec l'Operator et lancer un premier job template.</div>
+kubectl -n awx get secret awx-lab-admin-password -o jsonpath="{.data.password}" | base64 -d; echo  <span class="comment"># lit et décode le mot de passe admin ; le compte est admin</span></code></div><div class="info"><strong>Sortie attendue : pods AWX</strong><div class="code-block"><code>awx-operator-controller-manager-...   2/2  Running
+awx-lab-postgres-15-0                  1/1  Running
+awx-lab-task-...                       4/4  Running
+awx-lab-web-...                        3/3  Running</code></div></div><div class="info"><strong>Ce qu'il faut avoir avant :</strong> une <strong>classe de stockage</strong> (pour la base PostgreSQL), un <strong>Ingress</strong> (RKE2 fournit un contrôleur nginx) et un nom DNS qui pointe vers le cluster. Si un des trois manque, les pods restent en <code>Pending</code> ou l'interface est injoignable.</div><div class="warn"><strong>À valider :</strong> les noms de champs et les versions de l'Operator évoluent. Compare avec la documentation du projet <code>awx-operator</code> avant d'appliquer, et ne copie pas de version trouvée sur un blog.</div><h3>Premier job, étape par étape</h3><ol><li><strong>Credential</strong> : type « Machine » avec l'utilisateur et la clé SSH privée de ton labo. Elle est chiffrée, personne ne peut la relire.</li><li><strong>Credential</strong> « Source Control » si ton dépôt Git est privé (jeton en lecture).</li><li><strong>Project</strong> : URL de ton dépôt <code>ansible-lab</code>. Lance une synchronisation ; l'état doit passer à « Successful ».</li><li><strong>Inventory</strong> : crée-le, ajoute un groupe et tes deux VM (ou une source « Proxmox » ).</li><li><strong>Job Template</strong> : choisis le projet, le playbook (<code>site.yml</code>), l'inventaire et le credential Machine. Coche « Prompt on launch » pour <code>limit</code> si tu veux cibler une machine.</li><li>Clique sur la fusée : la sortie s'affiche en direct, comme dans ton terminal.</li></ol><div class="tip"><strong>Vérifier :</strong> relance le même template : le second passage doit afficher <code>changed=0</code>. L'historique conserve la sortie des deux.</div><h3>Aller plus loin</h3><ul><li><strong>Workflow</strong> : « snapshot Proxmox, puis mise à jour, puis vérification » ; en cas d'échec, un autre template restaure.</li><li><strong>Survey</strong> : un formulaire propose à un collègue de choisir la cible sans toucher au code.</li><li><strong>Droits (RBAC)</strong> : donne à une équipe le droit d'<em>exécuter</em> un template, sans lui montrer le credential.</li><li><strong>Notifications</strong> : un message à la fin d'un job (courriel, webhook).</li><li><strong>API et CLI</strong> : tout se pilote par <code>/api/v2/</code> ; un pipeline CI/CD peut lancer un template avec un appel HTTP et un jeton. Voir le module <a href="../pipeline-labo/fiche.html">Pipeline de bout en bout</a>.</li><li><strong>Execution Environments</strong> : si ton playbook a besoin d'une collection ou d'une bibliothèque Python précise, tu l'embarques dans une image de conteneur.</li></ul><div class="info"><strong>Plus léger ?</strong> si tu veux seulement une interface pour lancer des playbooks sans Kubernetes, des outils plus simples existent (par exemple Semaphore). Ils sont moins complets mais s'installent en quelques minutes ; AWX reste la référence que l'on rencontre en entreprise (sous la forme AAP).</div><div class="tip"><strong>Tu sais maintenant :</strong> à quoi sert AWX, ses objets principaux, comment l'installer sur RKE2 avec l'Operator et lancer un premier job template.</div>
     </div>
   </div>
 
