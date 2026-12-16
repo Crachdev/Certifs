@@ -329,10 +329,10 @@ details p{margin:4px 0 2px;font-size:.88rem;color:var(--ink)}
 
       <h3>Commandes du quotidien</h3>
       <div class="code-block"><code><span class="comment"># Lire</span>
-kubectl get nodes -o wide
+kubectl get nodes -o wide  <span class="comment"># liste les nœuds ; -o wide ajoute IP et version</span>
 kubectl get pods -A                       <span class="comment"># -A = tous les namespaces</span>
-kubectl get deploy,svc,ing -n monapp
-kubectl get pod web-1 -o yaml
+kubectl get deploy,svc,ing -n monapp  <span class="comment"># plusieurs types d'objets d'un coup ; -n choisit l'espace de noms</span>
+kubectl get pod web-1 -o yaml  <span class="comment"># affiche l'objet complet au format YAML</span>
 kubectl describe pod web-1                 <span class="comment"># événements en bas : la 1re chose à lire</span>
 kubectl logs web-1 -c app --tail=100 -f    <span class="comment"># -p = conteneur précédent</span>
 kubectl explain deployment.spec.strategy   <span class="comment"># documentation intégrée</span>
@@ -340,18 +340,18 @@ kubectl explain deployment.spec.strategy   <span class="comment"># documentation
 <span class="comment"># Écrire</span>
 kubectl apply -f dossier/                   <span class="comment"># déclaratif (recommandé)</span>
 kubectl diff -f dossier/                    <span class="comment"># voir avant d'appliquer</span>
-kubectl delete -f dossier/
-kubectl create deployment web --image=nginx --replicas=3 --dry-run=client -o yaml &gt; web.yaml
-kubectl scale deploy web --replicas=5
-kubectl rollout status deploy/web ; kubectl rollout undo deploy/web
-kubectl set image deploy/web app=nginx:1.27
+kubectl delete -f dossier/  <span class="comment"># supprime tout ce que décrivent les fichiers du dossier</span>
+kubectl create deployment web --image=nginx --replicas=3 --dry-run=client -o yaml &gt; web.yaml  <span class="comment"># génère le YAML sans rien créer (--dry-run=client)</span>
+kubectl scale deploy web --replicas=5  <span class="comment"># change le nombre de copies</span>
+kubectl rollout status deploy/web ; kubectl rollout undo deploy/web  <span class="comment"># suit la mise à jour, puis revient en arrière</span>
+kubectl set image deploy/web app=nginx:1.27  <span class="comment"># change l'image d'un conteneur : déclenche une mise à jour</span>
 
 <span class="comment"># Entrer / tester</span>
-kubectl exec -it web-1 -- sh
-kubectl port-forward svc/web 8080:80
-kubectl run tmp --rm -it --image=busybox -- sh
+kubectl exec -it web-1 -- sh  <span class="comment"># ouvre un shell dans le pod (-it : interactif)</span>
+kubectl port-forward svc/web 8080:80  <span class="comment"># port local 8080 vers le port 80 du service</span>
+kubectl run tmp --rm -it --image=busybox -- sh  <span class="comment"># pod jetable pour tester ; --rm le supprime à la sortie</span>
 kubectl top nodes ; kubectl top pods         <span class="comment"># nécessite metrics-server</span>
-kubectl api-resources ; kubectl api-versions</code></div>
+kubectl api-resources ; kubectl api-versions  <span class="comment"># types d'objets connus du cluster</span></code></div>
 
       <h3>Anatomie d'un manifeste</h3>
       <div class="code-block"><code>apiVersion: apps/v1          <span class="comment"># groupe d'API / version</span>
@@ -409,9 +409,9 @@ spec:
     <div class="section-body">
       <div class="tags"><span class="tag">ConfigMap</span><span class="tag">Secret</span><span class="tag">Labels</span><span class="tag">Annotations</span></div>
       <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Objet</th><th>Contenu</th><th>Remarques</th></tr></thead><tbody><tr><td><strong>ConfigMap</strong></td><td>Configuration non sensible (clé=valeur, fichiers)</td><td>Injectée en variables d'environnement ou montée en fichiers ; les fichiers montés sont mis à jour, pas les variables</td></tr><tr><td><strong>Secret</strong></td><td>Données sensibles (mots de passe, jetons, certificats)</td><td><strong>Encodé en base64, pas chiffré</strong> : sécuriser via RBAC, chiffrement d'etcd au repos, ou un gestionnaire externe (Vault, External Secrets, Sealed Secrets)</td></tr></tbody></table></div>
-      <div class="code-block"><code>kubectl create configmap app-conf --from-file=app.properties
+      <div class="code-block"><code>kubectl create configmap app-conf --from-file=app.properties  <span class="comment"># crée une configuration à partir d'un fichier</span>
 kubectl create secret generic db --from-literal=password='…'   <span class="comment"># évite d'écrire le secret dans un fichier</span>
-kubectl get secret db -o jsonpath='{.data.password}' | base64 -d</code></div>
+kubectl get secret db -o jsonpath='{.data.password}' | base64 -d  <span class="comment"># extrait un champ ; base64 -d le décode</span></code></div>
       <ul><li><strong>Labels</strong> : identifient et sélectionnent (<code>app</code>, <code>tier</code>, <code>env</code>) ; les Services et Deployments s'en servent. <strong>Annotations</strong> : métadonnées non sélectionnables (outils, liens)</li><li>Libellés recommandés : <code>app.kubernetes.io/name</code>, <code>/instance</code>, <code>/version</code>, <code>/component</code></li><li><strong>Immutabilité</strong> : un ConfigMap/Secret <code>immutable: true</code> évite les changements accidentels</li><li>Un changement de ConfigMap ne redémarre <strong>pas</strong> les Pods : utiliser un hash en annotation (Helm <code>checksum/config</code>) ou <code>kubectl rollout restart</code></li></ul>
     </div>
   </div>
@@ -476,8 +476,8 @@ spec:
       <h3>Maintenance des nœuds et quotas</h3>
       <div class="code-block"><code>kubectl cordon w1               <span class="comment"># plus de nouveaux Pods sur ce nœud</span>
 kubectl drain w1 --ignore-daemonsets --delete-emptydir-data   <span class="comment"># évacue proprement</span>
-kubectl uncordon w1
-kubectl taint nodes w1 dedicated=db:NoSchedule</code></div>
+kubectl uncordon w1  <span class="comment"># remet le nœud en service</span>
+kubectl taint nodes w1 dedicated=db:NoSchedule  <span class="comment"># réserve le nœud : seuls les pods tolérants viennent</span></code></div>
       <ul><li><strong>PodDisruptionBudget (PDB)</strong> : nombre minimum de Pods toujours disponibles pendant un <code>drain</code> (sans PDB, une évacuation peut tout couper)</li><li><strong>ResourceQuota</strong> : plafonne un namespace (CPU, mémoire, nombre d'objets) ; <strong>LimitRange</strong> : valeurs par défaut et bornes par conteneur</li><li><strong>HPA</strong> (Horizontal Pod Autoscaler) : ajuste les réplicas selon CPU / mémoire / métriques ; <strong>VPA</strong> : ajuste requests ; <strong>Cluster Autoscaler</strong> / Karpenter : ajoutent des nœuds (cloud)</li><li>HPA exige des <strong>requests</strong> définies et <strong>metrics-server</strong></li></ul>
     </div>
   </div>
@@ -492,10 +492,10 @@ kubectl taint nodes w1 dedicated=db:NoSchedule</code></div>
 
       <h3>RBAC : qui peut faire quoi</h3>
       <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Objet</th><th>Portée</th><th>Rôle</th></tr></thead><tbody><tr><td><code>Role</code></td><td>Un namespace</td><td>Liste de droits (verbes sur des ressources)</td></tr><tr><td><code>ClusterRole</code></td><td>Tout le cluster (ou réutilisable)</td><td>Droits cluster ou modèle à lier par namespace</td></tr><tr><td><code>RoleBinding</code></td><td>Un namespace</td><td>Attribue un Role / ClusterRole à un utilisateur, groupe ou ServiceAccount</td></tr><tr><td><code>ClusterRoleBinding</code></td><td>Tout le cluster</td><td>Attribution globale</td></tr><tr><td><code>ServiceAccount</code></td><td>Un namespace</td><td>Identité d'un <strong>Pod</strong> pour appeler l'API</td></tr></tbody></table></div>
-      <div class="code-block"><code>kubectl create role pod-reader --verb=get,list,watch --resource=pods -n monapp
-kubectl create rolebinding lire --role=pod-reader --user=alice -n monapp
+      <div class="code-block"><code>kubectl create role pod-reader --verb=get,list,watch --resource=pods -n monapp  <span class="comment"># droits : lire les pods seulement</span>
+kubectl create rolebinding lire --role=pod-reader --user=alice -n monapp  <span class="comment"># donne ce rôle à un utilisateur</span>
 kubectl auth can-i delete pods -n monapp --as alice     <span class="comment"># tester un droit</span>
-kubectl auth can-i --list -n monapp</code></div>
+kubectl auth can-i --list -n monapp  <span class="comment"># liste ce que l'utilisateur peut faire</span></code></div>
       <div class="concept-grid"><div class="concept-card"><h4>Bonnes pratiques RBAC</h4><ul><li>Principe du <strong>moindre privilège</strong> ; éviter <code>cluster-admin</code> et les jokers (<code>*</code>)</li><li>Passer par des <strong>groupes</strong> (AD / OIDC) plutôt que des utilisateurs individuels</li><li><code>automountServiceAccountToken: false</code> si le Pod n'appelle pas l'API</li></ul></div><div class="concept-card"><h4>Pod Security Admission</h4><ul><li>Trois profils : <strong>privileged</strong>, <strong>baseline</strong>, <strong>restricted</strong></li><li>Appliqué par label de namespace : <code>pod-security.kubernetes.io/enforce=restricted</code></li><li>Remplace les PodSecurityPolicies (supprimées)</li></ul></div><div class="concept-card"><h4>securityContext conseillé</h4><ul><li><code>runAsNonRoot: true</code>, UID non nul</li><li><code>allowPrivilegeEscalation: false</code></li><li><code>readOnlyRootFilesystem: true</code></li><li><code>capabilities: drop: [ALL]</code>, <code>seccompProfile: RuntimeDefault</code></li></ul></div></div>
       <ul><li><strong>Chaîne d'approvisionnement</strong> : images signées et scannées, registre privé, pas de <code>latest</code></li><li><strong>Secrets</strong> : chiffrement au repos d'etcd, RBAC strict sur <code>secrets</code>, gestionnaire externe</li><li><strong>Réseau</strong> : NetworkPolicies, pas d'API exposée sur Internet</li><li><strong>Audit</strong> de l'API et référentiel <strong>CIS Kubernetes Benchmark</strong> (outils : kube-bench, kubescape, Trivy)</li></ul>
     </div>
@@ -508,13 +508,13 @@ kubectl auth can-i --list -n monapp</code></div>
       <div class="tags"><span class="tag">Helm</span><span class="tag">Kustomize</span><span class="tag">Argo CD</span><span class="tag">Flux</span></div>
       <figure class="fig"><svg viewBox="0 0 560 260" role="img" aria-label="Helm, Kustomize et GitOps"><defs><marker id="ar203" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="f-ar" d="M0 0 L10 5 L0 10 z"/></marker><marker id="ar203s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-ar" d="M10 0 L0 5 L10 10 z"/></marker></defs><rect class="f-n" x="0" y="10" width="170" height="56" rx="7"/><text class="f-t" x="85.0" y="34.5" text-anchor="middle">Helm</text><text class="f-ts" x="85.0" y="50.5" text-anchor="middle">chart + values.yaml</text><rect class="f-n" x="195" y="10" width="170" height="56" rx="7"/><text class="f-t" x="280.0" y="34.5" text-anchor="middle">Kustomize</text><text class="f-ts" x="280.0" y="50.5" text-anchor="middle">base + overlays</text><rect class="f-ac" x="390" y="10" width="170" height="56" rx="7"/><text class="f-tw" x="475.0" y="34.5" text-anchor="middle">GitOps</text><text class="f-tws" x="475.0" y="50.5" text-anchor="middle">Argo CD · Flux</text><path class="f-a" d="M85 66 L85 112" marker-end="url(#ar203)"/><path class="f-a" d="M280 66 L280 112" marker-end="url(#ar203)"/><path class="f-a" d="M475 66 L475 112" marker-end="url(#ar203)"/><rect class="f-wn" x="40" y="112" width="480" height="40" rx="7"/><text class="f-t" x="280.0" y="136.5" text-anchor="middle">Manifestes YAML</text><path class="f-a" d="M280 152 L280 194" marker-end="url(#ar203)"/><text class="f-ts" x="304.0" y="167.0" text-anchor="middle">apply</text><rect class="f-ok" x="160" y="194" width="240" height="48" rx="7"/><text class="f-t" x="280.0" y="222.5" text-anchor="middle">Cluster Kubernetes</text><text class="f-ts" x="93" y="92" text-anchor="start">modèle + variables</text><text class="f-ts" x="288" y="92" text-anchor="start">patchs par environnement</text><text class="f-ts" x="483" y="92" text-anchor="start">Git = vérité</text></svg><figcaption>Helm et Kustomize fabriquent les manifestes ; GitOps les applique depuis Git et corrige les dérives.</figcaption></figure>
       <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Outil</th><th>Principe</th><th>Quand</th></tr></thead><tbody><tr><td><strong>Helm</strong></td><td>Gestionnaire de paquets : <em>charts</em> modélisés (Go templates) + <code>values.yaml</code> ; releases versionnées</td><td>Installer des logiciels tiers (cert-manager, Rancher, Prometheus…) et packager ses applications</td></tr><tr><td><strong>Kustomize</strong></td><td>Superpositions (<code>base</code> + <code>overlays</code>) de YAML, sans templates ; intégré à <code>kubectl -k</code></td><td>Variantes dev / prod d'un même manifeste</td></tr><tr><td><strong>Argo CD</strong> / <strong>Flux</strong></td><td><strong>GitOps</strong> : le cluster se synchronise sur Git (état voulu = dépôt)</td><td>Déploiement continu, détection de dérive, retour arrière par <code>git revert</code></td></tr></tbody></table></div>
-      <div class="code-block"><code>helm repo add jetstack https://charts.jetstack.io &amp;&amp; helm repo update
-helm search repo cert-manager
-helm show values jetstack/cert-manager &gt; values.yaml
-helm install cert-manager jetstack/cert-manager -n cert-manager --create-namespace --set crds.enabled=true
-helm upgrade --install monapp ./chart -f values-prod.yaml -n monapp
-helm list -A ; helm history monapp -n monapp ; helm rollback monapp 1 -n monapp
-helm template ./chart -f values.yaml | kubectl apply --dry-run=server -f -</code></div>
+      <div class="code-block"><code>helm repo add jetstack https://charts.jetstack.io &amp;&amp; helm repo update  <span class="comment"># déclare un dépôt de charts</span>
+helm search repo cert-manager  <span class="comment"># cherche un chart</span>
+helm show values jetstack/cert-manager &gt; values.yaml  <span class="comment"># affiche les valeurs réglables</span>
+helm install cert-manager jetstack/cert-manager -n cert-manager --create-namespace --set crds.enabled=true  <span class="comment"># installe le chart ; --create-namespace crée l'espace de noms</span>
+helm upgrade --install monapp ./chart -f values-prod.yaml -n monapp  <span class="comment"># installe ou met à jour ; -f ajoute un fichier de valeurs</span>
+helm list -A ; helm history monapp -n monapp ; helm rollback monapp 1 -n monapp  <span class="comment"># toutes les installations, tous espaces de noms</span>
+helm template ./chart -f values.yaml | kubectl apply --dry-run=server -f -  <span class="comment"># génère le YAML sans installer</span></code></div>
       <ul><li>Toujours <strong>fixer la version du chart</strong> (<code>--version</code>) et conserver les <code>values</code> dans Git</li><li>Les <strong>CRD</strong> posent problème aux mises à jour Helm : lire les notes de version du chart</li><li><code>helm template</code> + revue du résultat avant un déploiement sensible</li></ul>
     </div>
   </div>
@@ -601,8 +601,8 @@ kubectl run dns --rm -it --image=busybox:1.36 -- nslookup web.monapp.svc.cluster
       <h3>HPA : ajuster le nombre de réplicas</h3>
       <p>Le <strong>Horizontal Pod Autoscaler</strong> mesure l'utilisation (CPU, mémoire ou métrique personnalisée) et modifie le nombre de réplicas d'un Deployment. Il a besoin du <code>metrics-server</code>.</p>
       <div class="code-block"><code><span class="comment"># Version rapide</span>
-kubectl autoscale deployment web --min=2 --max=10 --cpu-percent=70
-kubectl get hpa -w
+kubectl autoscale deployment web --min=2 --max=10 --cpu-percent=70  <span class="comment"># autoscaling : de 2 à 10 pods selon 70 % de CPU</span>
+kubectl get hpa -w  <span class="comment"># suit l'autoscaler en direct (-w = watch)</span>
 
 <span class="comment"># Version déclarative (autoscaling/v2)</span>
 apiVersion: autoscaling/v2
@@ -761,13 +761,13 @@ spec:
       <div class="info"><strong>Méthode :</strong> on remonte toujours du plus visible au plus profond : l'état (<code>get</code>), les événements (<code>describe</code>), les journaux (<code>logs</code>), puis l'intérieur du conteneur (<code>exec</code> ou <code>debug</code>). Ne rien changer avant d'avoir compris.</div>
 
       <h3>La boîte à outils du diagnostic</h3>
-      <div class="code-block"><code>kubectl get pods -A -o wide
+      <div class="code-block"><code>kubectl get pods -A -o wide  <span class="comment"># tous les pods, tous espaces de noms, avec nœud et IP</span>
 kubectl describe pod web-7d4b9c-abcde         <span class="comment"># section Events en bas</span>
-kubectl get events --sort-by=.lastTimestamp
+kubectl get events --sort-by=.lastTimestamp  <span class="comment"># derniers événements, triés par date</span>
 kubectl logs web-7d4b9c-abcde -c app --previous <span class="comment"># journal du conteneur précédent</span>
 kubectl exec -it web-7d4b9c-abcde -- sh
-kubectl debug -it pod/web-7d4b9c-abcde --image=busybox --target=app
-kubectl get endpointslices -l kubernetes.io/service-name=web
+kubectl debug -it pod/web-7d4b9c-abcde --image=busybox --target=app  <span class="comment"># conteneur de debug collé à un pod existant</span>
+kubectl get endpointslices -l kubernetes.io/service-name=web  <span class="comment"># adresses réelles derrière un service</span>
 kubectl run -it --rm dns --image=busybox:1.36 --restart=Never -- nslookup web</code></div>
 
       <h3>Sept scénarios classiques</h3>
@@ -814,15 +814,15 @@ kubectl config use-context &lt;contexte&gt;      <span class="comment"># à chaq
       <div class="info"><strong>Argo CD</strong> est un outil GitOps : il surveille un dépôt Git et applique son contenu au cluster, puis signale et corrige les écarts. Rancher offre un équivalent intégré, <strong>Fleet</strong> (voir <a href='../rke2-rancher/fiche.html'>fiche RKE2 et Rancher</a>).</div>
 
       <h3>Installer Argo CD en labo</h3>
-      <div class="code-block"><code>kubectl create namespace argocd
-kubectl apply -n argocd --server-side -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
-kubectl -n argocd get pods
+      <div class="code-block"><code>kubectl create namespace argocd  <span class="comment"># espace de noms pour Argo CD</span>
+kubectl apply -n argocd --server-side -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml  <span class="comment"># installe Argo CD depuis son manifeste officiel</span>
+kubectl -n argocd get pods  <span class="comment"># vérifie que les pods démarrent</span>
 
 <span class="comment"># Mot de passe initial de l'utilisateur admin</span>
-kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d
+kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d  <span class="comment"># mot de passe initial de l'admin, décodé</span>
 
 <span class="comment"># Accéder à l'interface sur https://localhost:8080</span>
-kubectl -n argocd port-forward svc/argocd-server 8080:443</code></div>
+kubectl -n argocd port-forward svc/argocd-server 8080:443  <span class="comment"># accès à l'interface sur https://localhost:8080</span></code></div>
       <div class="tip">Pour un usage réel, installe plutôt une version précise (manifeste ou chart Helm) et change le mot de passe administrateur, puis supprime le secret initial.</div>
 
       <h3>Une première application</h3>
@@ -866,18 +866,18 @@ spec:
     <div class="section-body">
       <div class="tags"><span class="tag">10 séances</span><span class="tag">Débutant</span><span class="tag">kind</span><span class="tag">Dépannage</span></div>
       <div class="info"><strong>Comment utiliser ce parcours.</strong> Chaque séance dure 1 à 2 heures et s'ouvre en cliquant sur sa ligne : objectif, étapes dans l'ordre, commandes, critère de réussite, erreurs fréquentes. Fais <strong>une séance à la fois</strong>, versionne tes fichiers YAML dans Git et note chaque erreur (symptôme, cause, correction). Le cluster est jetable : en cas de doute, détruis-le et recrée-le. Les adresses d'installation et les versions évoluent : en cas d'écart, la documentation officielle fait foi.</div>
-<details><summary><strong>Séance 0 : Préparer le poste de travail</strong> · ≈ 1 h</summary><p><strong>Objectif.</strong> avoir Docker, kubectl et kind installés sur une machine Linux de labo.</p><p><strong>Avant de commencer.</strong> une VM Ubuntu Server (la tienne sur Proxmox convient : 2 vCPU, 4 Go de RAM, 30 Go de disque). Docker Desktop avec WSL2 fonctionne aussi sur Windows.</p><h4>Pas à pas</h4><ol><li><strong>Comprends l'outil choisi</strong> : *kind* fait tourner des « nœuds » Kubernetes sous forme de conteneurs Docker. C'est jetable : tu peux détruire et recréer un cluster en une minute. Alternatives : minikube, K3s (un vrai serveur léger), Rancher Desktop.</li><li>Installe Docker, ajoute ton utilisateur au groupe <code>docker</code>, puis reconnecte-toi.</li><li>Installe <code>kubectl</code> (le client en ligne de commande) et <code>kind</code> en suivant les pages d'installation officielles, qui donnent la version à jour.</li><li>Ajoute l'alias <code>k</code> et la complétion pour aller plus vite : tu taperas <code>k get pods</code> au lieu de <code>kubectl get pods</code>.</li><li>Crée un dossier <code>k8s-labo</code> et initialise-le avec Git : tous tes fichiers YAML y seront versionnés.</li></ol><div class="code-block"><code>sudo apt update &amp;&amp; sudo apt install -y docker.io git curl
-sudo usermod -aG docker $USER      # puis se reconnecter
-docker run --rm hello-world
+<details><summary><strong>Séance 0 : Préparer le poste de travail</strong> · ≈ 1 h</summary><p><strong>Objectif.</strong> avoir Docker, kubectl et kind installés sur une machine Linux de labo.</p><p><strong>Avant de commencer.</strong> une VM Ubuntu Server (la tienne sur Proxmox convient : 2 vCPU, 4 Go de RAM, 30 Go de disque). Docker Desktop avec WSL2 fonctionne aussi sur Windows.</p><h4>Pas à pas</h4><ol><li><strong>Comprends l'outil choisi</strong> : *kind* fait tourner des « nœuds » Kubernetes sous forme de conteneurs Docker. C'est jetable : tu peux détruire et recréer un cluster en une minute. Alternatives : minikube, K3s (un vrai serveur léger), Rancher Desktop.</li><li>Installe Docker, ajoute ton utilisateur au groupe <code>docker</code>, puis reconnecte-toi.</li><li>Installe <code>kubectl</code> (le client en ligne de commande) et <code>kind</code> en suivant les pages d'installation officielles, qui donnent la version à jour.</li><li>Ajoute l'alias <code>k</code> et la complétion pour aller plus vite : tu taperas <code>k get pods</code> au lieu de <code>kubectl get pods</code>.</li><li>Crée un dossier <code>k8s-labo</code> et initialise-le avec Git : tous tes fichiers YAML y seront versionnés.</li></ol><div class="code-block"><code>sudo apt update &amp;&amp; sudo apt install -y docker.io git curl  <span class="comment"># installe Docker, Git et curl</span>
+sudo usermod -aG docker $USER      # puis se reconnecter  <span class="comment"># autorise ton utilisateur à utiliser Docker</span>
+docker run --rm hello-world  <span class="comment"># test : Docker fonctionne</span>
 
 <span class="comment"># kubectl et kind : voir kubernetes.io/docs/tasks/tools et kind.sigs.k8s.io</span>
-kubectl version --client
+kubectl version --client  <span class="comment"># vérifie que kubectl est installé</span>
 kind version
 
-echo 'alias k=kubectl' &gt;&gt; ~/.bashrc
-echo 'source &lt;(kubectl completion bash)' &gt;&gt; ~/.bashrc
-echo 'complete -o default -F __start_kubectl k' &gt;&gt; ~/.bashrc
-mkdir ~/k8s-labo &amp;&amp; cd ~/k8s-labo &amp;&amp; git init</code></div><div class="tip"><strong>Tu as réussi si :</strong> <code>docker run hello-world</code> réussit et <code>kubectl version --client</code> et <code>kind version</code> affichent une version.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>« permission denied » sur Docker : tu ne t'es pas reconnecté après <code>usermod</code>.</li><li>Machine trop petite : un cluster kind de 3 nœuds demande environ 4 Go de RAM.</li><li>Mélanger plusieurs clusters : vérifie toujours le contexte avec <code>kubectl config current-context</code>.</li></ul></div><p><strong>Pour aller plus loin.</strong> lis la section 2 de cette fiche (panorama K8s, K3s, RKE2, K9s) pour situer kind parmi les distributions.</p></details>
+echo 'alias k=kubectl' &gt;&gt; ~/.bashrc  <span class="comment"># raccourci : k à la place de kubectl</span>
+echo 'source &lt;(kubectl completion bash)' &gt;&gt; ~/.bashrc  <span class="comment"># active la complétion avec Tab</span>
+echo 'complete -o default -F __start_kubectl k' &gt;&gt; ~/.bashrc  <span class="comment"># la complétion marche aussi pour k</span>
+mkdir ~/k8s-labo &amp;&amp; cd ~/k8s-labo &amp;&amp; git init  <span class="comment"># dossier de travail du labo, suivi par Git</span></code></div><div class="tip"><strong>Tu as réussi si :</strong> <code>docker run hello-world</code> réussit et <code>kubectl version --client</code> et <code>kind version</code> affichent une version.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>« permission denied » sur Docker : tu ne t'es pas reconnecté après <code>usermod</code>.</li><li>Machine trop petite : un cluster kind de 3 nœuds demande environ 4 Go de RAM.</li><li>Mélanger plusieurs clusters : vérifie toujours le contexte avec <code>kubectl config current-context</code>.</li></ul></div><p><strong>Pour aller plus loin.</strong> lis la section 2 de cette fiche (panorama K8s, K3s, RKE2, K9s) pour situer kind parmi les distributions.</p></details>
 <details><summary><strong>Séance 1 : Créer un cluster et en faire le tour</strong> · ≈ 1 h</summary><p><strong>Objectif.</strong> créer un cluster à 3 nœuds et savoir lire ce qu'il contient.</p><p><strong>Avant de commencer.</strong> séance 0 terminée.</p><h4>Pas à pas</h4><ol><li>Crée le fichier <code>kind-config.yaml</code> ci-dessous : un nœud de contrôle (le « cerveau ») et deux nœuds de travail (les « bras »). Les ports 80, 443 et 30080 sont ouverts vers ta machine pour les séances sur le réseau.</li><li>Crée le cluster, puis liste les nœuds. Ils sont <code>Ready</code> quand tout est prêt.</li><li>Regarde ce que Kubernetes a lancé pour lui-même : <code>kubectl get pods -A</code>. Chaque Pod du namespace <code>kube-system</code> est un composant (API, scheduler, DNS, réseau).</li><li>Découvre l'aide intégrée : <code>kubectl api-resources</code> (tous les types d'objets) et <code>kubectl explain pod.spec.containers</code> (la documentation de chaque champ).</li><li>Constate que les nœuds sont des conteneurs avec <code>docker ps</code>. Détruis puis recrée le cluster pour te familiariser avec le cycle.</li></ol><div class="code-block"><code><span class="comment"># kind-config.yaml</span>
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
@@ -895,38 +895,41 @@ nodes:
   - { containerPort: 30080, hostPort: 30080 }
 - role: worker
 - role: worker</code></div><div class="code-block"><code>kind create cluster --name labo --config kind-config.yaml
-kubectl cluster-info --context kind-labo
-kubectl get nodes -o wide
-kubectl get pods -A
-kubectl api-resources | head -20
-kubectl explain pod.spec.containers | head -30
-docker ps
+kubectl cluster-info --context kind-labo  <span class="comment"># adresse de l'API du cluster</span>
+kubectl get nodes -o wide  <span class="comment"># liste les nœuds ; -o wide ajoute IP et version</span>
+kubectl get pods -A  <span class="comment"># tous les pods du cluster</span>
+kubectl api-resources | head -20  <span class="comment"># types d'objets connus du cluster</span>
+kubectl explain pod.spec.containers | head -30  <span class="comment"># documentation intégrée d'un champ</span>
+docker ps  <span class="comment"># kind fait tourner les nœuds comme des conteneurs</span>
 kind delete cluster --name labo   # puis recréer</code></div><div class="tip"><strong>Tu as réussi si :</strong> <code>kubectl get nodes</code> montre 3 nœuds <code>Ready</code> et tu peux dire à quoi servent l'API, etcd, le scheduler et CoreDNS dans <code>kube-system</code>.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>« connection refused » : le cluster n'est pas démarré ou le contexte pointe sur un autre cluster.</li><li>Port déjà utilisé sur la machine : change les <code>hostPort</code> du fichier.</li><li>Se perdre dans les sorties : ajoute <code>-o wide</code> pour plus de colonnes et <code>-n &lt;namespace&gt;</code> pour cibler.</li></ul></div><p><strong>Pour aller plus loin.</strong> installe K9s, l'interface en terminal, pour naviguer plus vite entre les ressources.</p></details>
-<details><summary><strong>Séance 2 : Le Pod : l'unité de base</strong> · ≈ 1 h</summary><p><strong>Objectif.</strong> lancer, observer et supprimer un Pod, en commande puis en YAML.</p><p><strong>Avant de commencer.</strong> cluster <code>labo</code> actif.</p><h4>Pas à pas</h4><ol><li>Lance un Pod nginx, suis son démarrage (<code>-w</code> met à jour l'affichage) et regarde la colonne <code>STATUS</code>.</li><li>Inspecte-le : <code>describe</code> donne l'état détaillé et surtout les <strong>événements</strong> en bas de page ; <code>logs</code> donne la sortie du conteneur.</li><li>Entre dans le conteneur avec <code>exec</code>, puis ouvre-le sur ta machine avec <code>port-forward</code> et teste avec <code>curl</code>.</li><li>Passe au <strong>déclaratif</strong> : génère le YAML sans rien créer (<code>--dry-run=client -o yaml</code>), enregistre-le dans un fichier, modifie-le et applique-le.</li><li>Supprime le Pod : il <strong>ne revient pas</strong>. Seul un Deployment (séance 3) recrée des Pods.</li></ol><div class="code-block"><code>kubectl run web --image=nginx:1.27 --port=80
-kubectl get pods -w
-kubectl describe pod web
-kubectl logs web
+<details><summary><strong>Séance 2 : Le Pod : l'unité de base</strong> · ≈ 1 h</summary><p><strong>Objectif.</strong> lancer, observer et supprimer un Pod, en commande puis en YAML.</p><p><strong>Avant de commencer.</strong> cluster <code>labo</code> actif.</p><h4>Pas à pas</h4><ol><li>Lance un Pod nginx, suis son démarrage (<code>-w</code> met à jour l'affichage) et regarde la colonne <code>STATUS</code>.</li><li>Inspecte-le : <code>describe</code> donne l'état détaillé et surtout les <strong>événements</strong> en bas de page ; <code>logs</code> donne la sortie du conteneur.</li><li>Entre dans le conteneur avec <code>exec</code>, puis ouvre-le sur ta machine avec <code>port-forward</code> et teste avec <code>curl</code>.</li><li>Passe au <strong>déclaratif</strong> : génère le YAML sans rien créer (<code>--dry-run=client -o yaml</code>), enregistre-le dans un fichier, modifie-le et applique-le.</li><li>Supprime le Pod : il <strong>ne revient pas</strong>. Seul un Deployment (séance 3) recrée des Pods.</li></ol><div class="code-block"><code>kubectl run web --image=nginx:1.27 --port=80  <span class="comment"># crée un pod nginx</span>
+kubectl get pods -w  <span class="comment"># suit l'état en direct ; Ctrl+C pour quitter</span>
+kubectl describe pod web  <span class="comment"># détails et événements du pod</span>
+kubectl logs web  <span class="comment"># journal du conteneur</span>
 kubectl exec -it web -- sh
-kubectl port-forward pod/web 8080:80 &amp;
-curl -s localhost:8080 | head -5
+kubectl port-forward pod/web 8080:80 &amp;  <span class="comment"># tunnel en arrière-plan vers le pod</span>
+curl -s localhost:8080 | head -5  <span class="comment"># teste la page via le tunnel</span>
 
-kubectl run web2 --image=nginx:1.27 --dry-run=client -o yaml &gt; pod.yaml
-kubectl apply -f pod.yaml
-kubectl delete pod web web2</code></div><div class="tip"><strong>Tu as réussi si :</strong> tu sais lire <code>describe</code> et les journaux, et expliquer pourquoi un Pod supprimé ne revient pas.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li><code>ImagePullBackOff</code> : nom ou étiquette d'image faux (essaie <code>nginx:nexistepas</code> pour le provoquer, puis lis les événements).</li><li>Indentation du YAML : deux espaces, jamais de tabulation.</li><li>Oublier <code>-n &lt;namespace&gt;</code> : la ressource est dans un autre namespace.</li></ul></div><p><strong>Pour aller plus loin.</strong> ajoute un deuxième conteneur dans le même Pod et lis les journaux de chacun avec <code>-c</code>.</p></details>
-<details><summary><strong>Séance 3 : Deployment : réplicas, mise à jour et retour arrière</strong> · ≈ 1 h 30</summary><p><strong>Objectif.</strong> faire gérer plusieurs copies d'une application par Kubernetes, la mettre à jour et revenir en arrière.</p><p><strong>Avant de commencer.</strong> séance 2 terminée.</p><h4>Pas à pas</h4><ol><li>Crée un Deployment de 3 réplicas, puis regarde les trois niveaux d'objets : Deployment, ReplicaSet, Pods.</li><li><strong>Auto-réparation</strong> : supprime un Pod et regarde un autre apparaître immédiatement.</li><li>Change le nombre de réplicas (<code>scale</code>), puis mets à jour l'image : Kubernetes remplace les Pods <strong>progressivement</strong>.</li><li>Suis la mise à jour avec <code>rollout status</code>, consulte l'historique, et reviens en arrière avec <code>rollout undo</code>.</li><li><strong>Mise à jour ratée</strong> : donne une image inexistante. Les anciens Pods continuent de servir pendant que les nouveaux échouent : c'est le rôle de la stratégie <code>RollingUpdate</code>. Annule ensuite.</li><li>Écris le même Deployment en YAML, avec les étiquettes (<code>labels</code>) et le sélecteur : le lien entre Deployment et Pods repose sur eux.</li></ol><div class="code-block"><code>kubectl create deployment web --image=nginx:1.26 --replicas=3
-kubectl get deploy,rs,pods -l app=web
-kubectl delete pod $(kubectl get pod -l app=web -o name | head -1)
-kubectl scale deployment web --replicas=5
-kubectl set image deployment/web nginx=nginx:1.27
-kubectl rollout status deployment/web
-kubectl rollout history deployment/web
-kubectl set image deployment/web nginx=nginx:nexistepas
-kubectl rollout undo deployment/web
+kubectl run web2 --image=nginx:1.27 --dry-run=client -o yaml &gt; pod.yaml  <span class="comment"># prépare un fichier pod.yaml sans créer</span>
+kubectl apply -f pod.yaml  <span class="comment"># crée l'objet décrit (déclaratif)</span>
+kubectl delete pod web web2  <span class="comment"># supprime les deux pods</span></code></div><div class="info"><strong>Sortie attendue : création du pod</strong><div class="code-block"><code>pod/web created
+# puis, avec get pods -w :
+web   0/1   ContainerCreating   0   2s
+web   1/1   Running             0   6s</code></div></div><div class="tip"><strong>Tu as réussi si :</strong> tu sais lire <code>describe</code> et les journaux, et expliquer pourquoi un Pod supprimé ne revient pas.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li><code>ImagePullBackOff</code> : nom ou étiquette d'image faux (essaie <code>nginx:nexistepas</code> pour le provoquer, puis lis les événements).</li><li>Indentation du YAML : deux espaces, jamais de tabulation.</li><li>Oublier <code>-n &lt;namespace&gt;</code> : la ressource est dans un autre namespace.</li></ul></div><p><strong>Pour aller plus loin.</strong> ajoute un deuxième conteneur dans le même Pod et lis les journaux de chacun avec <code>-c</code>.</p></details>
+<details><summary><strong>Séance 3 : Deployment : réplicas, mise à jour et retour arrière</strong> · ≈ 1 h 30</summary><p><strong>Objectif.</strong> faire gérer plusieurs copies d'une application par Kubernetes, la mettre à jour et revenir en arrière.</p><p><strong>Avant de commencer.</strong> séance 2 terminée.</p><h4>Pas à pas</h4><ol><li>Crée un Deployment de 3 réplicas, puis regarde les trois niveaux d'objets : Deployment, ReplicaSet, Pods.</li><li><strong>Auto-réparation</strong> : supprime un Pod et regarde un autre apparaître immédiatement.</li><li>Change le nombre de réplicas (<code>scale</code>), puis mets à jour l'image : Kubernetes remplace les Pods <strong>progressivement</strong>.</li><li>Suis la mise à jour avec <code>rollout status</code>, consulte l'historique, et reviens en arrière avec <code>rollout undo</code>.</li><li><strong>Mise à jour ratée</strong> : donne une image inexistante. Les anciens Pods continuent de servir pendant que les nouveaux échouent : c'est le rôle de la stratégie <code>RollingUpdate</code>. Annule ensuite.</li><li>Écris le même Deployment en YAML, avec les étiquettes (<code>labels</code>) et le sélecteur : le lien entre Deployment et Pods repose sur eux.</li></ol><div class="code-block"><code>kubectl create deployment web --image=nginx:1.26 --replicas=3  <span class="comment"># Deployment de 3 pods nginx 1.26</span>
+kubectl get deploy,rs,pods -l app=web  <span class="comment"># Deployment, ReplicaSet et pods ; -l filtre par étiquette</span>
+kubectl delete pod $(kubectl get pod -l app=web -o name | head -1)  <span class="comment"># supprime un pod : le Deployment le recrée</span>
+kubectl scale deployment web --replicas=5  <span class="comment"># change le nombre de copies</span>
+kubectl set image deployment/web nginx=nginx:1.27  <span class="comment"># change l'image d'un conteneur : déclenche une mise à jour</span>
+kubectl rollout status deployment/web  <span class="comment"># attend la fin de la mise à jour</span>
+kubectl rollout history deployment/web  <span class="comment"># historique des révisions</span>
+kubectl set image deployment/web nginx=nginx:nexistepas  <span class="comment"># change l'image d'un conteneur : déclenche une mise à jour</span>
+kubectl rollout undo deployment/web  <span class="comment"># revient à la révision précédente</span>
 
-kubectl create deployment web --image=nginx:1.27 --replicas=3 --dry-run=client -o yaml &gt; deploy.yaml</code></div><div class="tip"><strong>Tu as réussi si :</strong> tu observes l'auto-réparation, une mise à jour sans interruption et un retour arrière réussi.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Le sélecteur du Deployment ne correspond pas aux étiquettes du modèle de Pod : la création est refusée.</li><li>Modifier un Pod à la main : le Deployment le remplacera, change toujours le Deployment.</li><li>Croire que <code>rollout undo</code> restaure les données : il ne revient que sur le modèle de Pod.</li></ul></div><p><strong>Pour aller plus loin.</strong> règle <code>maxSurge</code> et <code>maxUnavailable</code> et observe la différence (section 5).</p></details>
-<details><summary><strong>Séance 4 : Réseau : Service, DNS et Ingress</strong> · ≈ 2 h</summary><p><strong>Objectif.</strong> donner une adresse stable à des Pods qui changent, puis les exposer à l'extérieur.</p><p><strong>Avant de commencer.</strong> séance 3 terminée (Deployment <code>web</code>).</p><h4>Pas à pas</h4><ol><li><strong>Service ClusterIP</strong> : expose le Deployment. Le Service donne une adresse et un nom DNS stables, et répartit le trafic entre les Pods.</li><li>Teste <strong>de l'intérieur du cluster</strong> avec un Pod jetable : le nom <code>web</code> se résout grâce au DNS du cluster.</li><li><strong>NodePort</strong> : crée un Service de type NodePort sur le port 30080 (voir le YAML) : grâce à la configuration de la séance 1, <code>curl localhost:30080</code> fonctionne.</li><li><strong>Ingress</strong> : installe un contrôleur Ingress, puis crée une règle qui envoie <code>web.lab.local</code> vers le Service. Teste avec l'en-tête <code>Host</code>.</li><li>Provoque la panne classique : change l'étiquette dans le sélecteur du Service, puis regarde <code>get endpoints</code> : la liste est vide, donc plus de trafic.</li></ol><div class="code-block"><code>kubectl expose deployment web --port=80
-kubectl get svc,endpoints web
-kubectl run tmp --rm -it --image=busybox:1.36 --restart=Never -- wget -qO- http://web
+kubectl create deployment web --image=nginx:1.27 --replicas=3 --dry-run=client -o yaml &gt; deploy.yaml</code></div><div class="info"><strong>Sortie attendue : retour arrière</strong><div class="code-block"><code>deployment.apps/web rolled back</code></div></div><div class="tip"><strong>Tu as réussi si :</strong> tu observes l'auto-réparation, une mise à jour sans interruption et un retour arrière réussi.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Le sélecteur du Deployment ne correspond pas aux étiquettes du modèle de Pod : la création est refusée.</li><li>Modifier un Pod à la main : le Deployment le remplacera, change toujours le Deployment.</li><li>Croire que <code>rollout undo</code> restaure les données : il ne revient que sur le modèle de Pod.</li></ul></div><p><strong>Pour aller plus loin.</strong> règle <code>maxSurge</code> et <code>maxUnavailable</code> et observe la différence (section 5).</p></details>
+<details><summary><strong>Séance 4 : Réseau : Service, DNS et Ingress</strong> · ≈ 2 h</summary><p><strong>Objectif.</strong> donner une adresse stable à des Pods qui changent, puis les exposer à l'extérieur.</p><p><strong>Avant de commencer.</strong> séance 3 terminée (Deployment <code>web</code>).</p><h4>Pas à pas</h4><ol><li><strong>Service ClusterIP</strong> : expose le Deployment. Le Service donne une adresse et un nom DNS stables, et répartit le trafic entre les Pods.</li><li>Teste <strong>de l'intérieur du cluster</strong> avec un Pod jetable : le nom <code>web</code> se résout grâce au DNS du cluster.</li><li><strong>NodePort</strong> : crée un Service de type NodePort sur le port 30080 (voir le YAML) : grâce à la configuration de la séance 1, <code>curl localhost:30080</code> fonctionne.</li><li><strong>Ingress</strong> : installe un contrôleur Ingress, puis crée une règle qui envoie <code>web.lab.local</code> vers le Service. Teste avec l'en-tête <code>Host</code>.</li><li>Provoque la panne classique : change l'étiquette dans le sélecteur du Service, puis regarde <code>get endpoints</code> : la liste est vide, donc plus de trafic.</li></ol><div class="code-block"><code>kubectl expose deployment web --port=80  <span class="comment"># crée un Service devant les pods</span>
+kubectl get svc,endpoints web  <span class="comment"># le service et les pods derrière lui</span>
+kubectl run tmp --rm -it --image=busybox:1.36 --restart=Never -- wget -qO- http://web  <span class="comment"># pod jetable pour tester ; --rm le supprime à la sortie</span>
 
 <span class="comment"># service-nodeport.yaml</span>
 apiVersion: v1
@@ -936,8 +939,8 @@ spec:
   type: NodePort
   selector: { app: web }
   ports: [{ port: 80, targetPort: 80, nodePort: 30080 }]</code></div><div class="code-block"><code><span class="comment"># Contrôleur Ingress pour kind : vérifie l'adresse dans la documentation de kind</span>
-kubectl apply -f https://kind.sigs.k8s.io/examples/ingress/deploy-ingress-nginx.yaml
-kubectl -n ingress-nginx wait --for=condition=ready pod -l app.kubernetes.io/component=controller --timeout=120s
+kubectl apply -f https://kind.sigs.k8s.io/examples/ingress/deploy-ingress-nginx.yaml  <span class="comment"># installe le contrôleur Ingress nginx</span>
+kubectl -n ingress-nginx wait --for=condition=ready pod -l app.kubernetes.io/component=controller --timeout=120s  <span class="comment"># attend que le contrôleur soit prêt</span>
 
 <span class="comment"># ingress.yaml</span>
 apiVersion: networking.k8s.io/v1
@@ -951,10 +954,10 @@ spec:
       paths:
       - { path: /, pathType: Prefix, backend: { service: { name: web, port: { number: 80 } } } }
 
-kubectl apply -f ingress.yaml
-curl -H 'Host: web.lab.local' http://localhost/</code></div><div class="tip"><strong>Tu as réussi si :</strong> le Service répond depuis un Pod, depuis <code>localhost:30080</code> et par l'Ingress avec le nom d'hôte, et tu sais diagnostiquer un Service sans endpoints.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Service sans <code>endpoints</code> : le sélecteur ne correspond à aucun Pod, ou les Pods ne sont pas <code>Ready</code>.</li><li>Ingress sans effet : pas de contrôleur installé, ou mauvaise <code>ingressClassName</code>.</li><li>Confondre <code>port</code>, <code>targetPort</code> et <code>nodePort</code> : le premier est celui du Service, le deuxième celui du conteneur, le troisième celui ouvert sur les nœuds.</li></ul></div><p><strong>Pour aller plus loin.</strong> la section 7 de cette fiche décrit les NetworkPolicy, l'Ingress et la Gateway API.</p></details>
-<details><summary><strong>Séance 5 : ConfigMap et Secret</strong> · ≈ 1 h</summary><p><strong>Objectif.</strong> séparer la configuration du code et manipuler des données sensibles.</p><p><strong>Avant de commencer.</strong> séance 4 terminée.</p><h4>Pas à pas</h4><ol><li>Crée une <strong>ConfigMap</strong> avec deux valeurs et un <strong>Secret</strong> avec un mot de passe.</li><li>Monte-les dans un Pod, une fois en <strong>variables d'environnement</strong> et une fois en <strong>fichiers</strong>.</li><li>Constate que le Secret n'est qu'<strong>encodé en base64</strong>, pas chiffré : <code>base64 -d</code> le lit tout de suite.</li><li>Modifie la ConfigMap : le fichier monté se met à jour au bout d'environ une minute, mais pas la variable d'environnement. Pour la prendre en compte, <code>rollout restart</code>.</li></ol><div class="code-block"><code>kubectl create configmap app-config --from-literal=MODE=lab --from-literal=NIVEAU=debug
-kubectl create secret generic app-secret --from-literal=MOT_DE_PASSE='Lab-1234'
+kubectl apply -f ingress.yaml  <span class="comment"># crée la règle d'accès HTTP</span>
+curl -H 'Host: web.lab.local' http://localhost/  <span class="comment"># simule le nom DNS sans toucher au fichier hosts</span></code></div><div class="tip"><strong>Tu as réussi si :</strong> le Service répond depuis un Pod, depuis <code>localhost:30080</code> et par l'Ingress avec le nom d'hôte, et tu sais diagnostiquer un Service sans endpoints.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Service sans <code>endpoints</code> : le sélecteur ne correspond à aucun Pod, ou les Pods ne sont pas <code>Ready</code>.</li><li>Ingress sans effet : pas de contrôleur installé, ou mauvaise <code>ingressClassName</code>.</li><li>Confondre <code>port</code>, <code>targetPort</code> et <code>nodePort</code> : le premier est celui du Service, le deuxième celui du conteneur, le troisième celui ouvert sur les nœuds.</li></ul></div><p><strong>Pour aller plus loin.</strong> la section 7 de cette fiche décrit les NetworkPolicy, l'Ingress et la Gateway API.</p></details>
+<details><summary><strong>Séance 5 : ConfigMap et Secret</strong> · ≈ 1 h</summary><p><strong>Objectif.</strong> séparer la configuration du code et manipuler des données sensibles.</p><p><strong>Avant de commencer.</strong> séance 4 terminée.</p><h4>Pas à pas</h4><ol><li>Crée une <strong>ConfigMap</strong> avec deux valeurs et un <strong>Secret</strong> avec un mot de passe.</li><li>Monte-les dans un Pod, une fois en <strong>variables d'environnement</strong> et une fois en <strong>fichiers</strong>.</li><li>Constate que le Secret n'est qu'<strong>encodé en base64</strong>, pas chiffré : <code>base64 -d</code> le lit tout de suite.</li><li>Modifie la ConfigMap : le fichier monté se met à jour au bout d'environ une minute, mais pas la variable d'environnement. Pour la prendre en compte, <code>rollout restart</code>.</li></ol><div class="code-block"><code>kubectl create configmap app-config --from-literal=MODE=lab --from-literal=NIVEAU=debug  <span class="comment"># crée une configuration à partir d'un fichier</span>
+kubectl create secret generic app-secret --from-literal=MOT_DE_PASSE='Lab-1234'  <span class="comment"># secret (encodé base64, pas chiffré)</span>
 kubectl get secret app-secret -o jsonpath='{.data.MOT_DE_PASSE}' | base64 -d ; echo
 
 <span class="comment"># pod-config.yaml</span>
@@ -971,8 +974,8 @@ spec:
     volumeMounts: [{ name: cfg, mountPath: /config }]
   volumes: [{ name: cfg, configMap: { name: app-config } }]
 
-kubectl apply -f pod-config.yaml
-kubectl logs demo-config</code></div><div class="tip"><strong>Tu as réussi si :</strong> le Pod affiche les variables et les fichiers, et tu as lu le Secret en clair avec <code>base64 -d</code>.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li><code>CreateContainerConfigError</code> : la ConfigMap ou le Secret référencé n'existe pas ou n'a pas la clé demandée.</li><li>Mettre un vrai mot de passe dans un fichier YAML versionné : ne le fais jamais (section 19 sur la gestion des secrets).</li><li>Croire que base64 protège : il faut chiffrer les Secrets (au repos) et limiter leur accès (RBAC).</li></ul></div><p><strong>Pour aller plus loin.</strong> la section 6 et la section 19 présentent Sealed Secrets, SOPS et External Secrets.</p></details>
+kubectl apply -f pod-config.yaml  <span class="comment"># pod qui lit la config et le secret</span>
+kubectl logs demo-config  <span class="comment"># affiche les valeurs reçues par le pod</span></code></div><div class="tip"><strong>Tu as réussi si :</strong> le Pod affiche les variables et les fichiers, et tu as lu le Secret en clair avec <code>base64 -d</code>.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li><code>CreateContainerConfigError</code> : la ConfigMap ou le Secret référencé n'existe pas ou n'a pas la clé demandée.</li><li>Mettre un vrai mot de passe dans un fichier YAML versionné : ne le fais jamais (section 19 sur la gestion des secrets).</li><li>Croire que base64 protège : il faut chiffrer les Secrets (au repos) et limiter leur accès (RBAC).</li></ul></div><p><strong>Pour aller plus loin.</strong> la section 6 et la section 19 présentent Sealed Secrets, SOPS et External Secrets.</p></details>
 <details><summary><strong>Séance 6 : Stockage persistant : PVC et StatefulSet</strong> · ≈ 1 h 30</summary><p><strong>Objectif.</strong> prouver qu'une donnée survit à la suppression d'un Pod.</p><p><strong>Avant de commencer.</strong> séance 5 terminée. kind fournit une StorageClass <code>standard</code> par défaut.</p><h4>Pas à pas</h4><ol><li>Regarde les classes de stockage : <code>kubectl get storageclass</code>.</li><li>Crée un <strong>PVC</strong> de 1 Gio, un Pod qui y écrit un fichier, puis <strong>supprime le Pod</strong> et recrée-le : le fichier est toujours là.</li><li>Observe les trois objets : PVC (la demande), PV (le volume créé automatiquement) et StorageClass.</li><li>Crée un <strong>StatefulSet</strong> de 3 réplicas avec <code>volumeClaimTemplates</code> : chaque Pod a un nom stable (<code>db-0</code>, <code>db-1</code>, <code>db-2</code>) et <strong>son propre</strong> volume.</li><li>Supprime <code>db-1</code> : il revient avec le même nom et le même volume.</li></ol><div class="code-block"><code><span class="comment"># pvc-pod.yaml</span>
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -992,10 +995,10 @@ spec:
     volumeMounts: [{ name: d, mountPath: /data }]
   volumes: [{ name: d, persistentVolumeClaim: { claimName: donnees } }]
 
-kubectl apply -f pvc-pod.yaml
-kubectl get storageclass,pv,pvc
-kubectl delete pod ecrivain &amp;&amp; kubectl apply -f pvc-pod.yaml
-kubectl logs ecrivain      # deux lignes : la donnée a survécu</code></div><div class="tip"><strong>Tu as réussi si :</strong> le fichier contient deux dates après la recréation du Pod, et le StatefulSet garde un volume par réplica.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>PVC en <code>Pending</code> : pas de StorageClass par défaut, ou aucun pilote de stockage disponible.</li><li>Le stockage de kind est <strong>local au nœud</strong> : ce n'est pas de la haute disponibilité, c'est un exercice.</li><li>Supprimer le PVC supprime souvent le volume (<code>reclaimPolicy: Delete</code>) : sauvegarde avant.</li></ul></div><p><strong>Pour aller plus loin.</strong> la fiche RKE2 et Rancher (section 13 bis) compare Longhorn et NetApp Trident pour le stockage de production.</p></details>
+kubectl apply -f pvc-pod.yaml  <span class="comment"># pod + volume persistant</span>
+kubectl get storageclass,pv,pvc  <span class="comment"># classe de stockage, volume et demande de volume</span>
+kubectl delete pod ecrivain &amp;&amp; kubectl apply -f pvc-pod.yaml  <span class="comment"># le pod disparaît, le volume reste</span>
+kubectl logs ecrivain      # deux lignes : la donnée a survécu</code></div><div class="info"><strong>Sortie attendue : volume persistant</strong><div class="code-block"><code>pvc/data   Bound   pvc-3f…   1Gi   RWO   standard</code></div></div><div class="tip"><strong>Tu as réussi si :</strong> le fichier contient deux dates après la recréation du Pod, et le StatefulSet garde un volume par réplica.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>PVC en <code>Pending</code> : pas de StorageClass par défaut, ou aucun pilote de stockage disponible.</li><li>Le stockage de kind est <strong>local au nœud</strong> : ce n'est pas de la haute disponibilité, c'est un exercice.</li><li>Supprimer le PVC supprime souvent le volume (<code>reclaimPolicy: Delete</code>) : sauvegarde avant.</li></ul></div><p><strong>Pour aller plus loin.</strong> la fiche RKE2 et Rancher (section 13 bis) compare Longhorn et NetApp Trident pour le stockage de production.</p></details>
 <details><summary><strong>Séance 7 : Sondes et ressources : démarrer, rester en vie, ne pas tout manger</strong> · ≈ 1 h 30</summary><p><strong>Objectif.</strong> comprendre pourquoi un Pod redémarre, est retiré du trafic ou reste en attente.</p><p><strong>Avant de commencer.</strong> séance 3 terminée.</p><h4>Pas à pas</h4><ol><li>Ajoute à un Deployment une <strong>readinessProbe</strong> (le Pod reçoit-il du trafic ?) et une <strong>livenessProbe</strong> (faut-il le redémarrer ?).</li><li><strong>Casse la readiness</strong> (chemin <code>/nope</code>) : le Pod reste <code>Running</code> mais <code>0/1</code>, il n'est plus dans les <code>endpoints</code> du Service.</li><li><strong>Casse la liveness</strong> : la colonne <code>RESTARTS</code> augmente à chaque échec.</li><li>Définis des <strong>requests</strong> et des <strong>limits</strong> mémoire très basses avec une image qui consomme de la mémoire : le Pod est tué en <code>OOMKilled</code>, visible dans <code>describe</code>.</li><li>Demande beaucoup trop de CPU : le Pod reste <code>Pending</code> et l'événement explique <code>Insufficient cpu</code>.</li></ol><div class="code-block"><code><span class="comment"># readiness cassée : à appliquer dans un Deployment</span>
 readinessProbe: { httpGet: { path: /nope, port: 80 }, periodSeconds: 5 }
 livenessProbe:  { httpGet: { path: /,     port: 80 }, initialDelaySeconds: 5 }
@@ -1003,15 +1006,15 @@ resources: { requests: { cpu: 50m, memory: 32Mi }, limits: { memory: 64Mi } }
 
 <span class="comment"># OOMKilled</span>
 kubectl run gourmand --image=polinux/stress --restart=Never --overrides='{"spec":{"containers":[{"name":"gourmand","image":"polinux/stress","command":["stress","--vm","1","--vm-bytes","200M","--vm-hang","1"],"resources":{"limits":{"memory":"64Mi"}}}]}}'
-kubectl describe pod gourmand | grep -A5 'Last State'
+kubectl describe pod gourmand | grep -A5 'Last State'  <span class="comment"># cherche OOMKilled dans Last State</span>
 
 <span class="comment"># Pending</span>
 kubectl run trop --image=nginx --overrides='{"spec":{"containers":[{"name":"trop","image":"nginx","resources":{"requests":{"cpu":"100"}}}]}}'
-kubectl get events --sort-by=.lastTimestamp | tail</code></div><div class="tip"><strong>Tu as réussi si :</strong> tu sais associer un symptôme (<code>0/1</code>, <code>RESTARTS</code>, <code>OOMKilled</code>, <code>Pending</code>) à sa cause.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Probe trop agressive : un démarrage lent est tué avant d'être prêt. Utilise une <strong>startupProbe</strong>.</li><li>Pas de <code>requests</code> : le scheduler place les Pods au hasard sur les ressources.</li><li>Limite mémoire trop basse : <code>OOMKilled</code> en boucle.</li></ul></div><p><strong>Pour aller plus loin.</strong> lis la section 9 (Ordonnancement et ressources) et la section 17 (HPA, VPA, PDB).</p></details>
-<details><summary><strong>Séance 8 : Droits RBAC et isolation réseau</strong> · ≈ 1 h 30</summary><p><strong>Objectif.</strong> limiter qui peut faire quoi, et qui peut parler à qui.</p><p><strong>Avant de commencer.</strong> séance 3 terminée.</p><h4>Pas à pas</h4><ol><li>Crée un namespace <code>dev</code>, un <strong>ServiceAccount</strong> <code>ci</code>, un <strong>Role</strong> qui lit seulement les Pods, et un <strong>RoleBinding</strong> qui relie les deux.</li><li>Vérifie avec <code>auth can-i</code> : lire les Pods est autorisé, les supprimer est refusé.</li><li><strong>NetworkPolicy</strong> : par défaut, tous les Pods se parlent. Applique une règle « tout refuser en entrée » dans <code>dev</code>, puis autorise seulement le trafic venant des Pods étiquetés <code>role=frontend</code>.</li><li>Teste avec deux Pods jetables, un étiqueté <code>frontend</code> et l'autre non.</li><li>Si la règle « tout refuser » ne bloque rien, ton CNI n'applique peut-être pas les NetworkPolicy : installe Calico ou Cilium (cluster kind avec <code>disableDefaultCNI: true</code>).</li></ol><div class="code-block"><code>kubectl create namespace dev
-kubectl -n dev create serviceaccount ci
-kubectl -n dev create role lecteur --verb=get,list --resource=pods
-kubectl -n dev create rolebinding ci-lecteur --role=lecteur --serviceaccount=dev:ci
+kubectl get events --sort-by=.lastTimestamp | tail  <span class="comment"># derniers événements, triés par date</span></code></div><div class="tip"><strong>Tu as réussi si :</strong> tu sais associer un symptôme (<code>0/1</code>, <code>RESTARTS</code>, <code>OOMKilled</code>, <code>Pending</code>) à sa cause.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Probe trop agressive : un démarrage lent est tué avant d'être prêt. Utilise une <strong>startupProbe</strong>.</li><li>Pas de <code>requests</code> : le scheduler place les Pods au hasard sur les ressources.</li><li>Limite mémoire trop basse : <code>OOMKilled</code> en boucle.</li></ul></div><p><strong>Pour aller plus loin.</strong> lis la section 9 (Ordonnancement et ressources) et la section 17 (HPA, VPA, PDB).</p></details>
+<details><summary><strong>Séance 8 : Droits RBAC et isolation réseau</strong> · ≈ 1 h 30</summary><p><strong>Objectif.</strong> limiter qui peut faire quoi, et qui peut parler à qui.</p><p><strong>Avant de commencer.</strong> séance 3 terminée.</p><h4>Pas à pas</h4><ol><li>Crée un namespace <code>dev</code>, un <strong>ServiceAccount</strong> <code>ci</code>, un <strong>Role</strong> qui lit seulement les Pods, et un <strong>RoleBinding</strong> qui relie les deux.</li><li>Vérifie avec <code>auth can-i</code> : lire les Pods est autorisé, les supprimer est refusé.</li><li><strong>NetworkPolicy</strong> : par défaut, tous les Pods se parlent. Applique une règle « tout refuser en entrée » dans <code>dev</code>, puis autorise seulement le trafic venant des Pods étiquetés <code>role=frontend</code>.</li><li>Teste avec deux Pods jetables, un étiqueté <code>frontend</code> et l'autre non.</li><li>Si la règle « tout refuser » ne bloque rien, ton CNI n'applique peut-être pas les NetworkPolicy : installe Calico ou Cilium (cluster kind avec <code>disableDefaultCNI: true</code>).</li></ol><div class="code-block"><code>kubectl create namespace dev  <span class="comment"># espace de noms isolé</span>
+kubectl -n dev create serviceaccount ci  <span class="comment"># compte de service pour un automate</span>
+kubectl -n dev create role lecteur --verb=get,list --resource=pods  <span class="comment"># rôle : lire les pods</span>
+kubectl -n dev create rolebinding ci-lecteur --role=lecteur --serviceaccount=dev:ci  <span class="comment"># relie le rôle au compte de service</span>
 kubectl auth can-i list pods   -n dev --as=system:serviceaccount:dev:ci   # yes
 kubectl auth can-i delete pods -n dev --as=system:serviceaccount:dev:ci   # no
 
@@ -1026,14 +1029,15 @@ kind: NetworkPolicy
 metadata: { name: allow-frontend, namespace: dev }
 spec:
   podSelector: { matchLabels: { app: api } }
-  ingress: [{ from: [{ podSelector: { matchLabels: { role: frontend } } }] }]</code></div><div class="tip"><strong>Tu as réussi si :</strong> <code>auth can-i</code> répond yes puis no, et seul le Pod <code>frontend</code> joint l'API.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Donner <code>cluster-admin</code> « pour que ça marche » : c'est l'erreur de sécurité numéro 1.</li><li>Une NetworkPolicy n'a aucun effet si le CNI ne l'applique pas.</li><li>Oublier le namespace dans la commande : les droits sont par namespace.</li></ul></div><p><strong>Pour aller plus loin.</strong> la section 10 (RBAC et Pod Security) détaille les rôles, ClusterRoles et la politique <code>restricted</code>.</p></details>
-<details><summary><strong>Séance 9 : Pannes volontaires : apprendre à dépanner</strong> · ≈ 2 h</summary><p><strong>Objectif.</strong> reconnaître six pannes classiques et appliquer toujours la même méthode.</p><p><strong>Avant de commencer.</strong> séances 3, 4 et 5 terminées. Détruis chaque panne avant la suivante.</p><h4>Pas à pas</h4><ol><li><strong>Méthode</strong> : <code>get</code> (que se passe-t-il ?), <code>describe</code> (pourquoi ? regarde les événements), <code>logs</code> (que dit l'application ?), <code>exec</code> (que voit-on dedans ?).</li><li>Provoque chacune des pannes du tableau ci-dessous, lis le symptôme et corrige-la.</li><li><strong>Nœud en panne</strong> : arrête un nœud de travail avec <code>docker stop</code> ; il passe <code>NotReady</code>, puis ses Pods sont replacés ailleurs après environ 5 minutes. Relance-le.</li><li><strong>Maintenance planifiée</strong> : <code>drain</code> déplace proprement les Pods, <code>uncordon</code> remet le nœud en service.</li></ol><div class="code-block"><code>kubectl drain labo-worker --ignore-daemonsets --delete-emptydir-data
-kubectl get pods -o wide
-kubectl uncordon labo-worker
+  ingress: [{ from: [{ podSelector: { matchLabels: { role: frontend } } }] }]</code></div><div class="info"><strong>Sortie attendue : droits du compte de service</strong><div class="code-block"><code>yes
+no</code></div></div><div class="tip"><strong>Tu as réussi si :</strong> <code>auth can-i</code> répond yes puis no, et seul le Pod <code>frontend</code> joint l'API.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Donner <code>cluster-admin</code> « pour que ça marche » : c'est l'erreur de sécurité numéro 1.</li><li>Une NetworkPolicy n'a aucun effet si le CNI ne l'applique pas.</li><li>Oublier le namespace dans la commande : les droits sont par namespace.</li></ul></div><p><strong>Pour aller plus loin.</strong> la section 10 (RBAC et Pod Security) détaille les rôles, ClusterRoles et la politique <code>restricted</code>.</p></details>
+<details><summary><strong>Séance 9 : Pannes volontaires : apprendre à dépanner</strong> · ≈ 2 h</summary><p><strong>Objectif.</strong> reconnaître six pannes classiques et appliquer toujours la même méthode.</p><p><strong>Avant de commencer.</strong> séances 3, 4 et 5 terminées. Détruis chaque panne avant la suivante.</p><h4>Pas à pas</h4><ol><li><strong>Méthode</strong> : <code>get</code> (que se passe-t-il ?), <code>describe</code> (pourquoi ? regarde les événements), <code>logs</code> (que dit l'application ?), <code>exec</code> (que voit-on dedans ?).</li><li>Provoque chacune des pannes du tableau ci-dessous, lis le symptôme et corrige-la.</li><li><strong>Nœud en panne</strong> : arrête un nœud de travail avec <code>docker stop</code> ; il passe <code>NotReady</code>, puis ses Pods sont replacés ailleurs après environ 5 minutes. Relance-le.</li><li><strong>Maintenance planifiée</strong> : <code>drain</code> déplace proprement les Pods, <code>uncordon</code> remet le nœud en service.</li></ol><div class="code-block"><code>kubectl drain labo-worker --ignore-daemonsets --delete-emptydir-data  <span class="comment"># vide le nœud avant maintenance</span>
+kubectl get pods -o wide  <span class="comment"># vérifie où les pods ont été replanifiés</span>
+kubectl uncordon labo-worker  <span class="comment"># remet le nœud en service</span>
 
-docker stop labo-worker2
-kubectl get nodes -w            # NotReady au bout d'environ 40 s
-docker start labo-worker2</code></div><div class="tip"><strong>Tu as réussi si :</strong> tu as diagnostiqué les six pannes en suivant <code>get</code>, <code>describe</code>, <code>logs</code> et <code>exec</code>, et tu sais vider un nœud proprement.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Redémarrer au hasard au lieu de lire les événements : la cause est presque toujours dans <code>describe</code>.</li><li>Oublier <code>--previous</code> pour lire les journaux d'un conteneur qui vient de planter.</li><li><code>drain</code> bloqué par un PodDisruptionBudget : c'est voulu, regarde la section 17.</li></ul></div><p><strong>Pour aller plus loin.</strong> fais le chrono de la section 21 (entraînement type CKA) et passe ensuite à la fiche RKE2 et Rancher.</p></details>
+docker stop labo-worker2  <span class="comment"># simule la panne d'un nœud</span>
+kubectl get nodes -w            # NotReady au bout d'environ 40 s  <span class="comment"># suit les nœuds en direct</span>
+docker start labo-worker2  <span class="comment"># le nœud revient</span></code></div><div class="tip"><strong>Tu as réussi si :</strong> tu as diagnostiqué les six pannes en suivant <code>get</code>, <code>describe</code>, <code>logs</code> et <code>exec</code>, et tu sais vider un nœud proprement.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Redémarrer au hasard au lieu de lire les événements : la cause est presque toujours dans <code>describe</code>.</li><li>Oublier <code>--previous</code> pour lire les journaux d'un conteneur qui vient de planter.</li><li><code>drain</code> bloqué par un PodDisruptionBudget : c'est voulu, regarde la section 17.</li></ul></div><p><strong>Pour aller plus loin.</strong> fais le chrono de la section 21 (entraînement type CKA) et passe ensuite à la fiche RKE2 et Rancher.</p></details>
 <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Panne à provoquer</th><th>Comment</th><th>Symptôme</th><th>Où regarder, comment corriger</th></tr></thead><tbody>
 <tr><td><code>ImagePullBackOff</code></td><td>Image `nginx:nexistepas`</td><td>Pod en <code>ErrImagePull</code> puis <code>ImagePullBackOff</code></td><td><code>describe pod</code> : événement « not found » ; corrige le nom ou l'étiquette</td></tr>
 <tr><td><code>CrashLoopBackOff</code></td><td><code>kubectl run crash --image=busybox -- sh -c "exit 1"</code></td><td><code>RESTARTS</code> augmente</td><td><code>logs --previous</code> ; corrige la commande ou la configuration</td></tr>
