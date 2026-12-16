@@ -17,9 +17,9 @@ L'accueil regroupe le contenu en 9 familles. Deux types de cartes : **🎓 Certi
 | Anthropic | 🎓 Claude Certified Associate CCAO-F (393) |
 | ITIL | 🎓 ITIL 5 Foundation (519, 10 jours) |
 | DevOps | 🎓 GitHub Foundations (400), Terraform (250), CKA (250), Docker DCA (250), KCNA (360), DevOps Foundation (421) |
-| SysOps | 🎓 VMware vSphere 8 VCP-DCV (329, fiche + labos + commandes) · 📘 Proxmox VE, Proxmox DevOps, Ansible, Linux, Kubernetes, RKE2 et Rancher |
+| SysOps | 🎓 VMware vSphere 8 VCP-DCV (329, fiche + labos + commandes) · 📘 Proxmox VE (avec labo PBS), Proxmox DevOps, Ansible (avec AWX), Linux, Kubernetes, RKE2 et Rancher |
 | Réseau & sécurité | à venir : CCNA |
-| Lab Infra SysOps | 📘 Parcours Proxmox et DevOps, Git et CI/CD, Supervision, Labo IaC |
+| Lab Infra SysOps | 📘 Parcours Proxmox et DevOps, Git et CI/CD, Supervision, Labo IaC, GitLab et Runner, Jenkins, Pipeline CI/CD de bout en bout |
 | Archives | AI-900 (retirée, remplacée par AI-901) |
 
 ## Structure
