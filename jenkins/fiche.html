@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3b5b8c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Certifs">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../engine/cursor.css">
+<title>Jenkins — fiche et labo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Ctext%20y=%2228%22%20font-size=%2228%22%3E🧰%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --paper:#f4f6f8;--sheet:#ffffff;--ink:#15202b;--muted:#5b6876;--line:#d9e0e7;
+  --accent:#3b5b8c;--accent-soft:#e5ecf8;
+  --ps:#2b2f36;--ps-mid:#3b5b8c;--ps-light:#f6d9b8;
+  --ok:#1d7a4f;--ok-soft:#e3f3ea;--ko:#b4372f;--ko-soft:#f9e6e4;
+  --warn:#8a5a00;--warn-soft:#fff3cd;
+  --f-display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --f-body:"Public Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0a0e14;--sheet:#111820;--ink:#dce8f2;--muted:#8097ae;--line:#1e2d3e;
+  --accent:#9dbcf0;--accent-soft:#1b2740;
+  --ps:#3a3f48;--ps-mid:#9dbcf0;--ps-light:#1b2740;
+  --ok:#5ccf95;--ok-soft:#163327;--ko:#f08a80;--ko-soft:#3a1d1b;
+  --warn:#e0a030;--warn-soft:#2a1f00;
+  color-scheme:dark
+}}
+:root[data-theme="dark"]{
+  --paper:#0a0e14;--sheet:#111820;--ink:#dce8f2;--muted:#8097ae;--line:#1e2d3e;
+  --accent:#9dbcf0;--accent-soft:#1b2740;
+  --ps:#3a3f48;--ps-mid:#9dbcf0;--ps-light:#1b2740;
+  --ok:#5ccf95;--ok-soft:#163327;--ko:#f08a80;--ko-soft:#3a1d1b;
+  --warn:#e0a030;--warn-soft:#2a1f00;
+  color-scheme:dark
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.6 var(--f-body);margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 80px}
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:1.8rem;font-weight:700}
+h2{font-size:1.25rem;font-weight:700;margin-bottom:14px}
+h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+h4{font-size:.9rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;font-family:var(--f-mono)}
+p{margin:6px 0 10px}
+.eyebrow{font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+
+/* Header */
+.top-bar{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:20px;border-bottom:2px solid var(--ink);margin-bottom:28px}
+.home-link{display:inline-flex;align-items:center;gap:5px;font:500 .72rem var(--f-mono);color:var(--muted);text-decoration:none;letter-spacing:.04em;margin-bottom:8px;opacity:.75;transition:opacity .15s}
+.home-link:hover{opacity:1;color:var(--accent)}
+.top-actions{display:flex;gap:8px;align-items:center}
+details{border:1px solid var(--line);border-radius:7px;padding:9px 14px;margin:8px 0;background:var(--sheet)}
+summary{cursor:var(--cur-hand,pointer);font-weight:600;font-size:.92rem}
+details[open] summary{color:var(--accent);margin-bottom:6px}
+details p{margin:4px 0 2px;font-size:.88rem;color:var(--ink)}
+.theme-btn{background:none;border:1px solid var(--line);border-radius:6px;padding:6px 10px;color:var(--muted);cursor:var(--cur-hand,pointer);font:500 .82rem var(--f-body);transition:border-color .15s,color .15s}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* PS Banner */
+.ps-banner{background:var(--ps);border-radius:10px;padding:20px 24px;margin-bottom:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.ps-banner-left .label{font:600 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:4px}
+.ps-banner-left h1{color:#fff;font-size:1.5rem}
+.ps-banner-left p{color:rgba(255,255,255,.7);font-size:.88rem;margin:4px 0 0}
+.ps-stats{display:flex;gap:16px;flex-wrap:wrap}
+.ps-stat{background:rgba(255,255,255,.1);border-radius:8px;padding:10px 16px;text-align:center;min-width:80px}
+.ps-stat b{display:block;font:700 1.3rem var(--f-mono);color:#fff}
+.ps-stat span{font-size:.7rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.05em}
+
+/* Sommaire rapide */
+.toc{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:28px}
+.toc h4{margin-bottom:10px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:5px;text-decoration:none;color:var(--ink);font-size:.85rem;transition:background .15s}
+.toc-item:hover{background:var(--accent-soft);color:var(--accent)}
+.toc-num{font:600 .7rem var(--f-mono);background:var(--ps-light);color:var(--ps-mid);padding:1px 6px;border-radius:3px;min-width:28px;text-align:center}
+
+/* Sections */
+.section{background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.section-header{background:var(--ps);padding:14px 20px;display:flex;align-items:center;gap:12px}
+.section-num{font:700 .75rem var(--f-mono);background:rgba(255,255,255,.18);color:#fff;padding:3px 8px;border-radius:4px}
+.section-title-text{font:700 1rem var(--f-display);color:#fff;flex:1}
+.section-nb{font:500 .7rem var(--f-mono);color:rgba(255,255,255,.55)}
+.section-body{padding:20px}
+
+/* Blocs de contenu */
+.concept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:16px}
+.concept-card{border:1px solid var(--line);border-radius:7px;padding:12px 14px}
+.concept-card h4{color:var(--accent);margin-bottom:6px;font-size:.82rem}
+.concept-card ul,.concept-card p{margin:0;padding-left:1.1em;font-size:.88rem}
+.concept-card ul li{margin:2px 0}
+.concept-card.warn{border-left:3px solid var(--warn);border-color:var(--warn)}
+.concept-card.warn h4{color:var(--warn)}
+
+/* Cmdlets */
+.cmdlet-table{width:100%;border-collapse:collapse;font-size:.86rem;margin-bottom:16px}
+.cmdlet-table th{text-align:left;padding:7px 10px;background:var(--accent-soft);color:var(--accent);font:600 .72rem var(--f-mono);letter-spacing:.05em;border-bottom:2px solid var(--line)}
+.cmdlet-table td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmdlet-table tr:last-child td{border-bottom:0}
+.cmdlet-table td:first-child{font:500 .85rem var(--f-mono);color:var(--accent);white-space:nowrap}
+.cmdlet-table td:last-child{color:var(--muted)}
+.cmdlet-table td:nth-child(2){color:var(--ink)}
+.cmdlet-table-wrap{overflow-x:auto;border-radius:6px;border:1px solid var(--line)}
+
+/* Code blocks */
+.code-block{background:var(--ps);border-radius:7px;padding:14px 16px;margin:12px 0;overflow-x:auto}
+.code-block code{font:500 .85rem var(--f-mono);color:#f6d9b8;white-space:pre;display:block;line-height:1.6}
+.code-block .comment{color:rgba(255,255,255,.4)}
+.code-block .keyword{color:#9cdcfe}
+.code-block .string{color:#ce9178}
+.code-block .cmdlet{color:#dcdcaa}
+.code-block .param{color:#9cdcfe}
+
+/* Astuce / Attention */
+.tip{background:var(--ok-soft);border-left:3px solid var(--ok);border-radius:0 6px 6px 0;padding:10px 14px;margin:12px 0;font-size:.88rem}
+.tip strong{color:var(--ok)}
+.warn{background:var(--warn-soft);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;padding:10px 14px;margin:12px 0;font-size:.88rem}
+.warn strong{color:var(--warn)}
+.info{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:10px 14px;margin:12px 0;font-size:.88rem}
+.info strong{color:var(--accent)}
+
+/* Tags */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tag{font:500 .72rem var(--f-mono);padding:2px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.tag.admin{background:var(--ok-soft);color:var(--ok)}
+.tag.cloud{background:#e5ecf8;color:#3b5b8c}
+.tag.script{background:#f3e8ff;color:#6b21a8}
+
+/* Comparatif */
+.compare-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:10px 0}
+.compare-table th{padding:7px 10px;text-align:left;border-bottom:2px solid var(--line);font:600 .72rem var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.compare-table td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.compare-table tr:last-child td{border-bottom:0}
+.compare-table td:first-child{font:600 .85rem var(--f-mono);white-space:nowrap}
+
+/* Responsive */
+@media(max-width:640px){
+  .wrap{padding:16px 12px 60px}
+  h1{font-size:1.3rem}
+  .ps-banner{padding:14px 16px}
+  .ps-banner-left h1{font-size:1.2rem}
+  .ps-stats{gap:8px}
+  .ps-stat{padding:8px 10px;min-width:64px}
+  .ps-stat b{font-size:1rem}
+  .concept-grid{grid-template-columns:1fr}
+  .toc-grid{grid-template-columns:1fr}
+  .section-body{padding:14px}
+  .cmdlet-table td,.cmdlet-table th{padding:5px 7px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* --- Schémas SVG --- */
+.fig{margin:16px 0;padding:12px 10px 10px;background:var(--sheet);border:1px solid var(--line);border-radius:8px}
+.fig svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.fig figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:8px;line-height:1.4}
+.fig .f-n{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.fig .f-nb{fill:var(--paper);stroke:var(--line);stroke-width:1.4}
+.fig .f-ok{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.4}
+.fig .f-ko{fill:var(--ko-soft);stroke:var(--ko);stroke-width:1.4}
+.fig .f-wn{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.4}
+.fig .f-ac{fill:var(--accent);stroke:var(--accent);stroke-width:1.4}
+.fig .f-g{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 4}
+.fig .f-t{fill:var(--ink);font:600 13px var(--f-body)}
+.fig .f-ts{fill:var(--muted);font:500 11px var(--f-body)}
+.fig .f-tw{fill:var(--sheet);font:700 13px var(--f-body)}
+.fig .f-tm{fill:var(--ink);font:500 12px var(--f-mono)}
+.fig .f-tg{fill:var(--muted);font:700 11px var(--f-body);letter-spacing:.04em}
+.fig .f-a{stroke:var(--muted);stroke-width:1.6;fill:none}
+.fig .f-ad{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.fig .f-ar{fill:var(--muted)}
+.fig .f-tws{fill:var(--sheet);opacity:.9;font:500 11px var(--f-body)}
+/* --- /Schémas SVG --- */
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top-bar">
+    <div>
+      <a href="../" class="home-link">← Accueil</a>
+      <div class="eyebrow">Lab Infra · CI/CD</div>
+      <h1>Jenkins — pipelines pour débutant</h1>
+    </div>
+    <div class="top-actions">
+      <a href="cartes.html" class="theme-btn" style="text-decoration:none">🧠 Cartes</a>
+      <button class="theme-btn" id="themeToggle" title="Basculer le thème">🌙</button>
+    </div>
+  </div>
+
+  <div class="ps-banner">
+    <div class="ps-banner-left">
+      <div class="label">Module guidé pour débutant</div>
+      <h1>Jenkins</h1>
+      <p>Installer Jenkins, écrire des Jenkinsfile, utiliser des agents et des secrets, déployer. Chaque étape est expliquée avec un point de contrôle.</p>
+    </div>
+    <div class="ps-stats">
+      <div class="ps-stat"><b>13</b><span>Sections</span></div>
+      <div class="ps-stat"><b>8</b><span>Séances</span></div>
+      <div class="ps-stat"><b>24</b><span>Q/R</span></div>
+    </div>
+  </div>
+
+  <div class="info"><div class="info"><strong>Statut :</strong> les commandes sont des points de départ cohérents avec la documentation officielle, <strong>pas encore rejouées pas à pas sur ton labo</strong>. Les clés de dépôt et les versions changent : prends toujours les commandes d'installation sur jenkins.io.</div></div>
+
+  <div class="toc">
+    <h4>Sommaire</h4>
+    <div class="toc-grid">
+      <a href="#s1" class="toc-item"><span class="toc-num">1</span>Panorama</a>
+      <a href="#s2" class="toc-item"><span class="toc-num">2</span>Installer</a>
+      <a href="#s3" class="toc-item"><span class="toc-num">3</span>Plugins et sécurité</a>
+      <a href="#s4" class="toc-item"><span class="toc-num">4</span>Premiers pas</a>
+      <a href="#s5" class="toc-item"><span class="toc-num">5</span>Pipeline et Git</a>
+      <a href="#s6" class="toc-item"><span class="toc-num">6</span>Jenkinsfile</a>
+      <a href="#s7" class="toc-item"><span class="toc-num">7</span>Agents</a>
+      <a href="#s8" class="toc-item"><span class="toc-num">8</span>Identifiants</a>
+      <a href="#s9" class="toc-item"><span class="toc-num">9</span>Déclencheurs</a>
+      <a href="#s10" class="toc-item"><span class="toc-num">10</span>Pipeline complet</a>
+      <a href="#s11" class="toc-item"><span class="toc-num">11</span>Exploitation</a>
+      <a href="#s12" class="toc-item"><span class="toc-num">12</span>Dépannage</a>
+      <a href="#s13" class="toc-item"><span class="toc-num">13</span>Labo et Q/R</a>
+    </div>
+  </div>
+
+  <!-- S1 -->
+  <div class="section" id="s1">
+    <div class="section-header"><span class="section-num">1</span><span class="section-title-text">Panorama : ce que fait Jenkins</span><span class="section-nb">Principes</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Jenkins</span><span class="tag">CI/CD</span><span class="tag">Vocabulaire</span></div><div class="info"><strong>Objectif :</strong> comprendre le rôle de Jenkins, sa différence avec GitLab CI, et ce que tu vas construire.</div><p>Jenkins est un serveur d'automatisation très répandu en entreprise. Il récupère le code, puis exécute des étapes décrites dans un fichier <code>Jenkinsfile</code> : tester, construire, publier, déployer. Il ne contient pas de dépôt Git : il se branche sur le tien (GitLab, GitHub…).</p><figure class="fig"><svg viewBox="0 0 560 210" role="img" aria-label="Jenkins : un contrôleur qui distribue les builds à des agents"><defs><marker id="arJ" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="f-ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="f-nb" x="8" y="70" width="100" height="64" rx="8"/><text class="f-t" x="58" y="98" text-anchor="middle">Git</text><text class="f-ts" x="58" y="116" text-anchor="middle">Jenkinsfile</text>
+<rect class="f-n" x="160" y="20" width="190" height="150" rx="10"/><text class="f-t" x="255" y="46" text-anchor="middle">Contrôleur Jenkins</text><text class="f-ts" x="255" y="76" text-anchor="middle">interface web</text><text class="f-ts" x="255" y="96" text-anchor="middle">plugins</text><text class="f-ts" x="255" y="116" text-anchor="middle">file d'attente</text><text class="f-ts" x="255" y="136" text-anchor="middle">identifiants</text>
+<rect class="f-nb" x="410" y="14" width="140" height="56" rx="8"/><text class="f-t" x="480" y="38" text-anchor="middle">Agent 1</text><text class="f-ts" x="480" y="56" text-anchor="middle">Docker</text>
+<rect class="f-nb" x="410" y="98" width="140" height="56" rx="8"/><text class="f-t" x="480" y="122" text-anchor="middle">Agent 2</text><text class="f-ts" x="480" y="140" text-anchor="middle">SSH, Linux</text>
+<path class="f-a" d="M108 102 L158 102" marker-end="url(#arJ)"/><path class="f-a" d="M352 60 L408 44" marker-end="url(#arJ)"/><path class="f-a" d="M352 120 L408 124" marker-end="url(#arJ)"/>
+<text class="f-ts" x="280" y="198" text-anchor="middle">Le contrôleur décide ; les agents exécutent le travail</text></svg><figcaption>Jenkins sépare le contrôleur (qui orchestre) et les agents (qui travaillent).</figcaption></figure><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Mot</th><th>Sens simple</th></tr></thead><tbody><tr><td>Contrôleur</td><td>Le serveur Jenkins : interface, configuration, file d'attente</td></tr><tr><td>Agent (nœud)</td><td>Machine ou conteneur qui exécute réellement les étapes</td></tr><tr><td>Job</td><td>Une tâche configurée dans Jenkins</td></tr><tr><td>Pipeline</td><td>Un job décrit par du code (Jenkinsfile)</td></tr><tr><td>Stage / step</td><td>Étape du pipeline / commande à l'intérieur</td></tr><tr><td>Plugin</td><td>Extension qui ajoute une fonction (Git, Docker, etc.)</td></tr><tr><td>Credential</td><td>Secret stocké et chiffré par Jenkins</td></tr><tr><td>JENKINS_HOME</td><td>Dossier qui contient toute la configuration</td></tr></tbody></table></div><h3>Jenkins ou GitLab CI ?</h3><div class="cmdlet-table-wrap"><table class="compare-table"><thead><tr><th></th><th>Jenkins</th><th>GitLab CI</th></tr></thead><tbody><tr><td>Installation</td><td>Serveur à part</td><td>Intégré à GitLab</td></tr><tr><td>Configuration</td><td>Interface + Jenkinsfile</td><td>Un seul <code>.gitlab-ci.yml</code></td></tr><tr><td>Extensions</td><td>Des milliers de plugins</td><td>Moins nombreux, plus intégrés</td></tr><tr><td>Où on le rencontre</td><td>Anciens et grands parcs</td><td>Équipes qui utilisent déjà GitLab</td></tr></tbody></table></div><div class="info"><strong>Pourquoi apprendre les deux ?</strong> tu rencontreras les deux en mission. Les idées (étapes, agents, secrets, artefacts) sont les mêmes : une fois l'une comprise, l'autre est simple à lire.</div><div class="tip"><strong>Tu sais maintenant :</strong> ce que sont un contrôleur, un agent, un pipeline, et où Jenkins se situe face à GitLab CI.</div>
+    </div>
+  </div>
+
+  <!-- S2 -->
+  <div class="section" id="s2">
+    <div class="section-header"><span class="section-num">2</span><span class="section-title-text">Installer Jenkins</span><span class="section-nb">Installation</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Java</span><span class="tag">apt</span><span class="tag">Premier démarrage</span></div><div class="info"><strong>Objectif :</strong> avoir Jenkins accessible sur le port 8080 avec un compte administrateur.</div><div class="warn"><strong>Prérequis :</strong> VM avec <strong>2 vCPU, 4 Go de RAM, 20 Go de disque</strong>. Jenkins est écrit en Java : il faut un Java compatible (Java 17 ou 21 selon la version de Jenkins).</div><h3>Étape 1 : Java</h3><div class="code-block"><code>sudo apt update
+sudo apt install -y fontconfig openjdk-17-jre
+java -version</code></div><h3>Étape 2 : dépôt et paquet Jenkins</h3><div class="warn"><strong>Important :</strong> la clé de signature du dépôt Jenkins a changé plusieurs fois. <strong>Copie les commandes exactes depuis la page officielle</strong> « Installing Jenkins, Debian/Ubuntu » plutôt que de te fier à un exemple ancien. Le schéma est toujours : ajouter la clé, ajouter le dépôt, <code>apt install jenkins</code>.</div><div class="code-block"><code><span class="comment"># Schéma (valeurs exactes sur jenkins.io)</span>
+<span class="comment">#  1. télécharger la clé de signature dans /etc/apt/keyrings/</span>
+<span class="comment">#  2. créer /etc/apt/sources.list.d/jenkins.list</span>
+sudo apt update
+sudo apt install -y jenkins
+sudo systemctl enable --now jenkins
+systemctl status jenkins</code></div><h3>Étape 3 : premier accès</h3><div class="code-block"><code>sudo cat /var/lib/jenkins/secrets/initialAdminPassword</code></div><ol><li>Ouvre <code>http://adresse-de-la-vm:8080</code>.</li><li>Colle le mot de passe initial.</li><li>Choisis « Install suggested plugins ».</li><li>Crée ton compte administrateur.</li><li>Confirme l'URL de Jenkins : elle sert dans les liens et les webhooks.</li></ol><div class="tip"><strong>Alternative en conteneur :</strong> pour tester vite, <code>docker run -p 8080:8080 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts-jdk17</code>. Le volume garde ta configuration. Pour le labo, préfère la VM : elle ressemble à ce que tu verras en entreprise.</div><div class="warn"><strong>Sécurité :</strong> n'expose jamais Jenkins sur Internet sans HTTPS et sans compte fort. Il peut exécuter des commandes : c'est une cible de choix.</div><div class="tip"><strong>Tu sais maintenant :</strong> installer Jenkins, retrouver le mot de passe initial et créer ton compte.</div>
+    </div>
+  </div>
+
+  <!-- S3 -->
+  <div class="section" id="s3">
+    <div class="section-header"><span class="section-num">3</span><span class="section-title-text">Plugins, sécurité et réglages de départ</span><span class="section-nb">Configuration</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Plugins</span><span class="tag">Sécurité</span><span class="tag">Rôles</span></div><div class="info"><strong>Objectif :</strong> mettre en place une configuration saine avant de créer le moindre job.</div><ul><li><strong>Manage Jenkins, Plugins</strong> : installe seulement ce dont tu as besoin (Git, Pipeline, Credentials Binding, Docker Pipeline, Role-based Authorization Strategy si besoin).</li><li><strong>Security</strong> : désactive les connexions anonymes, active l'autorisation « Logged-in users can do anything » pour le labo, puis passe aux rôles si plusieurs personnes.</li><li><strong>Nodes, Built-In Node</strong> : mets « Number of executors » à <code>0</code> pour que le contrôleur ne lance aucun build (voir la section sur les agents).</li><li>Garde Jenkins et ses plugins <strong>à jour</strong> : les failles de plugins sont fréquentes.</li></ul><div class="info"><strong>Pourquoi 0 exécuteur sur le contrôleur ?</strong> un build exécute du code. S'il tourne sur le contrôleur, il peut lire ses secrets. Les builds vont sur des agents.</div><div class="tip"><strong>Après chaque mise à jour de plugin :</strong> relance un pipeline de test. Un plugin incompatible est la première cause de panne après une mise à jour.</div><div class="tip"><strong>Tu sais maintenant :</strong> où se règlent la sécurité, les plugins et les exécuteurs, et pourquoi on les règle tôt.</div>
+    </div>
+  </div>
+
+  <!-- S4 -->
+  <div class="section" id="s4">
+    <div class="section-header"><span class="section-num">4</span><span class="section-title-text">Ton premier job puis ton premier pipeline</span><span class="section-nb">Premiers pas</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Freestyle</span><span class="tag">Pipeline</span><span class="tag">Console</span></div><div class="info"><strong>Objectif :</strong> lancer un build, lire sa sortie, puis écrire un pipeline minimal.</div><h3>A. Un job simple (pour comprendre)</h3><ol><li><strong>New Item</strong>, nom <code>premier-job</code>, type <strong>Freestyle project</strong>.</li><li>Section Build : ajoute « Execute shell » avec <code>echo "Bonjour depuis Jenkins"; date</code>.</li><li>Enregistre, clique sur <strong>Build Now</strong>, puis ouvre le build et <strong>Console Output</strong>.</li></ol><h3>B. Un pipeline (la bonne méthode)</h3><ol><li><strong>New Item</strong>, nom <code>premier-pipeline</code>, type <strong>Pipeline</strong>.</li><li>Colle le script ci-dessous dans « Pipeline script », enregistre et lance.</li></ol><div class="code-block"><code>pipeline {
+  agent any
+  stages {
+    stage('Bonjour') {
+      steps {
+        echo 'Premier pipeline'
+        sh 'uname -a'
+      }
+    }
+    stage('Fin') {
+      steps { echo 'Terminé' }
+    }
+  }
+}</code></div>Jenkins affiche vue des étapes (« Stage View ») : une colonne par étape, verte si elle réussit.<div class="info"><strong>Freestyle ou Pipeline ?</strong> les jobs freestyle se configurent à la souris et se relisent mal. Un pipeline est du code versionné dans Git : on peut le relire, le comparer, revenir en arrière. En pratique, on n'utilise plus que des pipelines.</div><div class="tip"><strong>Tu sais maintenant :</strong> lancer un build, lire la console, et lire un pipeline déclaratif minimal.</div>
+    </div>
+  </div>
+
+  <!-- S5 -->
+  <div class="section" id="s5">
+    <div class="section-header"><span class="section-num">5</span><span class="section-title-text">Pipeline stocké dans Git</span><span class="section-nb">SCM</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Pipeline from SCM</span><span class="tag">Multibranch</span><span class="tag">Jenkinsfile</span></div><div class="info"><strong>Objectif :</strong> faire vivre le Jenkinsfile dans le dépôt, avec le code qu'il construit.</div><ol><li>Dans ton projet GitLab <code>hello-app</code>, crée un fichier <code>Jenkinsfile</code> à la racine (même contenu que ci-dessus).</li><li>Dans Jenkins : <strong>New Item</strong>, type <strong>Pipeline</strong>, section Pipeline : « Pipeline script from SCM », SCM : Git.</li><li>Renseigne l'URL du dépôt et un <strong>credential</strong> (voir la section sur les secrets). Branche : <code>*/main</code>. Script Path : <code>Jenkinsfile</code>.</li><li>Lance un build : Jenkins clone le dépôt et exécute le fichier.</li></ol><div class="info"><strong>Multibranch :</strong> un job « Multibranch Pipeline » découvre seul les branches et les merge requests qui contiennent un Jenkinsfile, et crée un pipeline pour chacune. C'est le modèle recommandé pour une équipe.</div><div class="tip"><strong>Si le clone échoue :</strong> vérifie que la VM Jenkins résout le nom du serveur Git, que le credential est correct, et que l'utilisateur <code>jenkins</code> (et non toi) a accès. Teste avec <code>sudo -u jenkins git ls-remote &lt;url&gt;</code>.</div><div class="tip"><strong>Tu sais maintenant :</strong> stocker le Jenkinsfile dans Git et relier Jenkins au dépôt.</div>
+    </div>
+  </div>
+
+  <!-- S6 -->
+  <div class="section" id="s6">
+    <div class="section-header"><span class="section-num">6</span><span class="section-title-text">Le Jenkinsfile déclaratif en détail</span><span class="section-nb">Jenkinsfile</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Déclaratif</span><span class="tag">when</span><span class="tag">post</span><span class="tag">parallel</span></div><div class="info"><strong>Objectif :</strong> connaître les blocs qui reviennent dans presque tous les Jenkinsfile.</div><div class="code-block"><code>pipeline {
+  agent { docker { image 'node:20-alpine' } }
+  options { timeout(time: 15, unit: 'MINUTES'); disableConcurrentBuilds() }
+  parameters { choice(name: 'CIBLE', choices: ['test', 'prod'], description: 'Où déployer') }
+  environment { APP = 'hello-app' }
+
+  stages {
+    stage('Installer') { steps { sh 'npm ci' } }
+    stage('Contrôles') {
+      parallel {
+        stage('Tests')  { steps { sh 'npm test' } }
+        stage('Style')  { steps { sh 'npm run lint' } }
+      }
+    }
+    stage('Déployer') {
+      when { branch 'main' }
+      steps {
+        input message: "Déployer en ${params.CIBLE} ?"
+        echo "Déploiement de ${env.APP}"
+      }
+    }
+  }
+  post {
+    always  { archiveArtifacts artifacts: 'rapport/**', allowEmptyArchive: true }
+    failure { echo 'Échec : regarde la console' }
+  }
+}</code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Bloc</th><th>Rôle</th></tr></thead><tbody><tr><td><code>agent</code></td><td>Où s'exécute le pipeline ou l'étape (nœud, conteneur)</td></tr><tr><td><code>options</code></td><td>Délai maximal, pas de builds simultanés, nombre de builds gardés…</td></tr><tr><td><code>parameters</code></td><td>Valeurs choisies au lancement</td></tr><tr><td><code>environment</code></td><td>Variables disponibles dans les étapes</td></tr><tr><td><code>when</code></td><td>Condition pour exécuter une étape (branche, paramètre…)</td></tr><tr><td><code>parallel</code></td><td>Étapes lancées en même temps</td></tr><tr><td><code>input</code></td><td>Pause : un humain valide</td></tr><tr><td><code>post</code></td><td>Actions selon le résultat : always, success, failure…</td></tr></tbody></table></div><div class="warn"><strong>Guillemets :</strong> dans <code>sh</code>, les guillemets simples n'interprètent pas les variables Groovy ; les doubles le font. Pour un secret, utilise toujours les guillemets simples (voir la section sur les identifiants).</div><div class="tip"><strong>Valider avant de lancer :</strong> Jenkins propose « Pipeline Syntax » (générateur de code) et un linter déclaratif. Une accolade oubliée est l'erreur numéro un.</div><div class="tip"><strong>Tu sais maintenant :</strong> structurer un Jenkinsfile : agent, options, paramètres, conditions, parallélisme, validation humaine et post-actions.</div>
+    </div>
+  </div>
+
+  <!-- S7 -->
+  <div class="section" id="s7">
+    <div class="section-header"><span class="section-num">7</span><span class="section-title-text">Agents : où les builds s'exécutent</span><span class="section-nb">Agents</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Agent SSH</span><span class="tag">Agent Docker</span><span class="tag">Exécuteurs</span></div><div class="info"><strong>Objectif :</strong> sortir les builds du contrôleur et les faire tourner sur des agents.</div><div class="info"><strong>Deux idées :</strong> un <strong>agent permanent</strong> est une VM toujours allumée que Jenkins pilote. Un <strong>agent Docker</strong> est un conteneur créé pour un build puis supprimé : propre à chaque fois, rien à entretenir.</div><h3>Ajouter un agent par SSH</h3><ol><li>Sur la VM agent : installer Java, créer un utilisateur <code>jenkins</code>, déposer la clé publique.</li><li>Jenkins : <strong>Manage Jenkins, Nodes, New Node</strong>, type permanent, répertoire <code>/home/jenkins/agent</code>, étiquette <code>linux</code>.</li><li>Méthode de lancement : « Launch agents via SSH », hôte et credential, puis « Save ». Le nœud doit passer en ligne.</li></ol><div class="code-block"><code>pipeline {
+  agent { label 'linux' }          // exécute sur un agent portant l'étiquette linux
+  stages { stage('Test') { steps { sh 'hostname' } } }
+}</code></div><ul><li><strong>Étiquettes</strong> (labels) : décrivent ce que sait faire l'agent (<code>docker</code>, <code>linux</code>, <code>windows</code>).</li><li><strong>Exécuteurs</strong> : nombre de builds simultanés sur l'agent ; commence à 2.</li><li>Un agent qui sait lancer Docker permet <code>agent { docker { … } }</code> : chaque étape tourne dans l'image de ton choix.</li></ul><div class="tip"><strong>Tu sais maintenant :</strong> la différence entre contrôleur et agent, ajouter un agent SSH et cibler un agent avec une étiquette.</div>
+    </div>
+  </div>
+
+  <!-- S8 -->
+  <div class="section" id="s8">
+    <div class="section-header"><span class="section-num">8</span><span class="section-title-text">Identifiants et secrets</span><span class="section-nb">Secrets</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Credentials</span><span class="tag">withCredentials</span><span class="tag">Masquage</span></div><div class="info"><strong>Objectif :</strong> utiliser un mot de passe, un jeton ou une clé sans jamais l'écrire dans le code.</div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Type</th><th>Usage</th></tr></thead><tbody><tr><td>Username with password</td><td>Accès à un registre, à une API</td></tr><tr><td>Secret text</td><td>Jeton unique</td></tr><tr><td>SSH Username with private key</td><td>Cloner, se connecter à une machine</td></tr><tr><td>Secret file</td><td>kubeconfig, certificat</td></tr></tbody></table></div><ol><li><strong>Manage Jenkins, Credentials, Global, Add Credentials</strong>.</li><li>Donne un <strong>ID</strong> clair (par exemple <code>registre-gitlab</code>).</li><li>Utilise-le dans le Jenkinsfile avec <code>withCredentials</code>.</li></ol><div class="code-block"><code>stage('Publier') {
+  steps {
+    withCredentials([usernamePassword(credentialsId: 'registre-gitlab',
+                     usernameVariable: 'REG_USER', passwordVariable: 'REG_PASS')]) {
+      sh 'echo "$REG_PASS" | docker login -u "$REG_USER" --password-stdin registry.lab.local:5050'
+    }
+  }
+}</code></div><div class="warn"><strong>Guillemets simples pour les secrets :</strong> avec <code>sh '…$REG_PASS…'</code> c'est le shell qui lit la variable : Jenkins peut la masquer dans les journaux. Avec des guillemets doubles, Groovy insère la valeur dans la commande : fuite possible.</div><div class="info"><strong>Masqué, pas magique :</strong> Jenkins remplace la valeur par des étoiles dans la console, mais un script malveillant peut quand même la lire. Donne les secrets aux jobs de confiance seulement.</div><div class="tip"><strong>Tu sais maintenant :</strong> stocker un secret dans Jenkins et l'utiliser proprement dans un pipeline.</div>
+    </div>
+  </div>
+
+  <!-- S9 -->
+  <div class="section" id="s9">
+    <div class="section-header"><span class="section-num">9</span><span class="section-title-text">Déclencher les builds : webhooks et planification</span><span class="section-nb">Déclenchement</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Webhook</span><span class="tag">Cron</span><span class="tag">Polling</span></div><div class="info"><strong>Objectif :</strong> lancer les pipelines automatiquement à chaque push.</div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Méthode</th><th>Comment</th><th>Quand</th></tr></thead><tbody><tr><td>Webhook</td><td>Le serveur Git appelle Jenkins à chaque push</td><td>Le meilleur choix : immédiat</td></tr><tr><td>Polling SCM</td><td>Jenkins interroge Git régulièrement</td><td>Si le webhook est impossible</td></tr><tr><td>Planification (cron)</td><td>Exécution à heure fixe</td><td>Tests de nuit, nettoyages</td></tr><tr><td>Manuel</td><td>Bouton Build ou Build with Parameters</td><td>Déploiements validés</td></tr></tbody></table></div><ul><li>Côté GitLab : <strong>Settings, Webhooks</strong>, URL <code>http://jenkins.lab.local:8080/project/premier-pipeline</code>, événement « Push events » (plugin GitLab ou « Generic Webhook Trigger » selon ton choix).</li><li>Côté Jenkins : dans le job, cocher le déclencheur correspondant au plugin.</li><li>Planification : <code>triggers { cron('H 2 * * *') }</code> ; le <code>H</code> étale les départs pour éviter que tout démarre en même temps.</li></ul><div class="warn"><strong>Réseau :</strong> le serveur Git doit pouvoir joindre Jenkins (port 8080 ou HTTPS). Si GitLab refuse les adresses locales, autorise-les dans Admin, Settings, Network, « Outbound requests ».</div><div class="warn"><strong>À valider :</strong> le chemin exact du webhook dépend du plugin utilisé : suis la documentation du plugin choisi.</div><div class="tip"><strong>Tu sais maintenant :</strong> déclencher un pipeline par webhook, par planification ou à la main.</div>
+    </div>
+  </div>
+
+  <!-- S10 -->
+  <div class="section" id="s10">
+    <div class="section-header"><span class="section-num">10</span><span class="section-title-text">Un pipeline d'application complet</span><span class="section-nb">Application</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Tests</span><span class="tag">Image</span><span class="tag">Registre</span><span class="tag">Déploiement</span></div><div class="info"><strong>Objectif :</strong> assembler les blocs précédents en un pipeline réaliste : tester, construire une image, la publier, la déployer.</div><div class="code-block"><code>pipeline {
+  agent { label 'docker' }
+  environment {
+    IMAGE = "registry.lab.local:5050/lab/hello-app"
+    TAG   = "${env.GIT_COMMIT.take(8)}"
+  }
+  stages {
+    stage('Tests') { steps { sh 'make test' } }
+    stage('Image') { steps { sh 'docker build -t $IMAGE:$TAG .' } }
+    stage('Publier') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'registre-gitlab',
+                         usernameVariable: 'U', passwordVariable: 'P')]) {
+          sh 'echo "$P" | docker login -u "$U" --password-stdin registry.lab.local:5050'
+          sh 'docker push $IMAGE:$TAG'
+        }
+      }
+    }
+    stage('Déployer') {
+      when { branch 'main' }
+      steps {
+        withCredentials([file(credentialsId: 'kubeconfig-lab', variable: 'KUBECONFIG')]) {
+          sh 'kubectl -n hello set image deployment/hello app=$IMAGE:$TAG'
+          sh 'kubectl -n hello rollout status deployment/hello --timeout=120s'
+        }
+      }
+    }
+  }
+  post { always { sh 'docker logout registry.lab.local:5050 || true' } }
+}</code></div><ul><li><strong>Un tag par commit</strong> : on sait ce qui tourne et on peut revenir en arrière.</li><li><code>rollout status</code> fait échouer le pipeline si le déploiement ne devient pas sain.</li><li>Quand plusieurs projets se ressemblent, une <strong>bibliothèque partagée</strong> (shared library) évite de copier le même Jenkinsfile partout : à découvrir une fois à l'aise.</li></ul><div class="info"><strong>La suite :</strong> le module <a href="../pipeline-labo/fiche.html">Pipeline de bout en bout</a> reprend cette idée et la déroule complètement, avec GitLab, Jenkins et RKE2.</div><div class="tip"><strong>Tu sais maintenant :</strong> lire un pipeline complet et savoir à quoi sert chaque étape.</div>
+    </div>
+  </div>
+
+  <!-- S11 -->
+  <div class="section" id="s11">
+    <div class="section-header"><span class="section-num">11</span><span class="section-title-text">Exploitation : sauvegarde, configuration en code, mises à jour</span><span class="section-nb">Exploitation</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">JENKINS_HOME</span><span class="tag">JCasC</span><span class="tag">PBS</span></div><div class="info"><strong>Objectif :</strong> retrouver ton Jenkins après un incident et l'entretenir sans casse.</div><ul><li><strong>Sauvegarde</strong> : tout est dans <code>/var/lib/jenkins</code> (JENKINS_HOME). Sauvegarde-le, ou mieux, sauvegarde la VM avec Proxmox Backup Server.</li><li><strong>Configuration as Code (JCasC)</strong> : un fichier YAML décrit la configuration de Jenkins (sécurité, nœuds, credentials). On peut reconstruire un Jenkins identique à partir de Git.</li><li><strong>Mises à jour</strong> : snapshot de la VM, mise à jour de Jenkins puis des plugins, test d'un pipeline.</li><li><strong>Disque</strong> : limite le nombre de builds conservés (<code>buildDiscarder</code>) et nettoie les espaces de travail.</li></ul><div class="code-block"><code>options { buildDiscarder(logRotator(numToKeepStr: '20')) }
+
+<span class="comment"># Sauvegarde simple du dossier de travail</span>
+sudo systemctl stop jenkins
+sudo tar czf /sauvegarde/jenkins-$(date +%F).tgz /var/lib/jenkins
+sudo systemctl start jenkins</code></div><div class="tip"><strong>Restaurer :</strong> arrête Jenkins, remets le dossier, redémarre. Teste-le au moins une fois sur une VM de test.</div><div class="tip"><strong>Tu sais maintenant :</strong> où se trouve l'état de Jenkins, comment le sauvegarder et pourquoi la configuration en code aide.</div>
+    </div>
+  </div>
+
+  <!-- S12 -->
+  <div class="section" id="s12">
+    <div class="section-header"><span class="section-num">12</span><span class="section-title-text">Dépannage</span><span class="section-nb">Dépannage</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Erreurs</span><span class="tag">Diagnostic</span></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Symptôme</th><th>Cause probable</th><th>Piste</th></tr></thead><tbody><tr><td>Jenkins ne démarre pas</td><td>Mauvaise version de Java, port pris</td><td><code>journalctl -u jenkins -e</code>, <code>java -version</code></td></tr><tr><td>Build en attente : « Waiting for next available executor »</td><td>Aucun agent ne porte l'étiquette demandée</td><td>Nœuds en ligne ? étiquette correcte ?</td></tr><tr><td><code>Permission denied</code> avec Docker</td><td>L'utilisateur jenkins n'est pas dans le groupe docker</td><td><code>sudo usermod -aG docker jenkins</code>, redémarrer l'agent</td></tr><tr><td><code>command not found</code></td><td>Outil absent sur l'agent</td><td>Installer l'outil ou utiliser un agent Docker adapté</td></tr><tr><td>Erreur de syntaxe Groovy</td><td>Accolade ou guillemet oublié</td><td>Lire le message : il donne la ligne</td></tr><tr><td>Clone Git refusé</td><td>Credential absent ou mauvais</td><td><code>sudo -u jenkins git ls-remote</code></td></tr><tr><td>Interface très lente</td><td>Trop de plugins, trop de builds gardés</td><td>Nettoyer, augmenter la mémoire</td></tr><tr><td>Plugin en échec après mise à jour</td><td>Version incompatible</td><td>Revenir via le snapshot de la VM</td></tr></tbody></table></div><div class="code-block"><code>sudo journalctl -u jenkins -f<span class="comment">            # journaux du contrôleur</span>
+sudo -u jenkins -i<span class="comment">                        # se mettre dans la peau de l'utilisateur jenkins</span></code></div><div class="tip"><strong>Méthode :</strong> lis la console du build de haut en bas : l'erreur utile est souvent juste avant le premier « ERROR ». Reproduis ensuite la commande à la main sur l'agent.</div>
+    </div>
+  </div>
+
+  <!-- S13 -->
+  <div class="section" id="s13">
+    <div class="section-header"><span class="section-num">13</span><span class="section-title-text">Plan de labo et Q/R</span><span class="section-nb">Pratique</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Pratique</span><span class="tag">24 questions</span></div><h3>Plan en 8 séances</h3><ol><li><strong>Séance 1 :</strong> VM Jenkins, installation, compte administrateur, sécurité de base</li><li><strong>Séance 2 :</strong> premier job freestyle puis premier pipeline</li><li><strong>Séance 3 :</strong> Jenkinsfile dans Git, pipeline depuis le dépôt</li><li><strong>Séance 4 :</strong> agent SSH, étiquettes, 0 exécuteur sur le contrôleur</li><li><strong>Séance 5 :</strong> credentials et <code>withCredentials</code></li><li><strong>Séance 6 :</strong> webhook GitLab vers Jenkins</li><li><strong>Séance 7 :</strong> pipeline complet : test, image, registre, déploiement</li><li><strong>Séance 8 :</strong> sauvegarde PBS, restauration, mise à jour avec snapshot</li></ol><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Livrable</th><th>Critère de réussite</th></tr></thead><tbody><tr><td>Jenkins opérationnel</td><td>Accessible, sécurisé, contrôleur sans exécuteur</td></tr><tr><td>Pipeline dans Git</td><td>Se déclenche à chaque push</td></tr><tr><td>Agent</td><td>En ligne, ciblé par étiquette</td></tr><tr><td>Image publiée</td><td>Étiquetée par commit dans le registre</td></tr><tr><td>Restauration testée</td><td>Jenkins retrouvé sur une VM de test</td></tr></tbody></table></div><div class="info"><strong>Pour la suite :</strong> compare avec le <a href="../gitlab/fiche.html">module GitLab</a> : même chaîne, autre outil. Le <a href="../pipeline-labo/fiche.html">labo de bout en bout</a> utilise les deux.</div><h3>Auto-évaluation : clique pour voir la réponse</h3><div class="qr-list"><details><summary>Que fait le contrôleur Jenkins, et que font les agents ?</summary><p>Le contrôleur orchestre (interface, configuration, file d'attente) ; les agents exécutent les builds.</p></details><details><summary>Pourquoi mettre 0 exécuteur sur le contrôleur ?</summary><p>Pour qu'aucun build ne tourne là où se trouvent les secrets et la configuration.</p></details><details><summary>Qu'est-ce qu'un Jenkinsfile ?</summary><p>Un fichier qui décrit le pipeline sous forme de code, versionné dans le dépôt.</p></details><details><summary>Pipeline déclaratif ou scripté ?</summary><p>Le déclaratif est structuré et plus simple pour débuter ; le scripté (Groovy complet) est plus libre mais plus difficile à relire.</p></details><details><summary>À quoi sert un plugin ?</summary><p>À ajouter des fonctions (Git, Docker, notifications…) ; il faut les tenir à jour.</p></details><details><summary>Où est le mot de passe administrateur initial ?</summary><p>Dans <code>/var/lib/jenkins/secrets/initialAdminPassword</code>.</p></details><details><summary>Où Jenkins stocke-t-il sa configuration ?</summary><p>Dans JENKINS_HOME, par défaut <code>/var/lib/jenkins</code>.</p></details><details><summary>Que fait <code>agent { label 'linux' }</code> ?</summary><p>Il exécute le pipeline sur un agent portant l'étiquette linux.</p></details><details><summary>Qu'apporte un agent Docker ?</summary><p>Un environnement propre à chaque build, sans rien installer à la main sur la machine.</p></details><details><summary>Pourquoi des guillemets simples avec un secret dans <code>sh</code> ?</summary><p>Pour que le shell lise la variable et que Jenkins puisse la masquer, au lieu d'insérer la valeur dans la commande.</p></details><details><summary>Quel type de credential pour un kubeconfig ?</summary><p>Un « Secret file », exposé par <code>withCredentials([file(…)])</code>.</p></details><details><summary>Quelle différence entre webhook et polling ?</summary><p>Le webhook est poussé par le serveur Git à chaque push ; le polling interroge Git régulièrement.</p></details><details><summary>À quoi sert <code>when { branch 'main' }</code> ?</summary><p>À n'exécuter l'étape que sur la branche main.</p></details><details><summary>À quoi sert <code>input</code> ?</summary><p>À mettre le pipeline en pause jusqu'à une validation humaine.</p></details><details><summary>Que fait <code>parallel</code> ?</summary><p>Il lance plusieurs étapes en même temps.</p></details><details><summary>Que contient le bloc <code>post</code> ?</summary><p>Des actions selon le résultat : always, success, failure, etc.</p></details><details><summary>Pourquoi un pipeline vaut mieux qu'un job freestyle ?</summary><p>Il est du code : relisible, versionné, réutilisable.</p></details><details><summary>Qu'est-ce qu'un job Multibranch ?</summary><p>Un job qui crée un pipeline par branche ou merge request contenant un Jenkinsfile.</p></details><details><summary>Comment limiter l'espace disque utilisé ?</summary><p><code>buildDiscarder</code> et nettoyage des espaces de travail.</p></details><details><summary>Que faire avant une mise à jour de Jenkins ?</summary><p>Snapshot de la VM et sauvegarde de JENKINS_HOME, puis test d'un pipeline.</p></details><details><summary>Qu'est-ce que JCasC ?</summary><p>Jenkins Configuration as Code : la configuration décrite en YAML et versionnée.</p></details><details><summary>Pourquoi taguer l'image par commit ?</summary><p>Pour savoir quel code tourne et revenir en arrière facilement.</p></details><details><summary>Que vérifie <code>kubectl rollout status</code> ?</summary><p>Que le déploiement devient sain ; sinon le pipeline échoue.</p></details><details><summary>Pourquoi ne pas exposer Jenkins sur Internet ?</summary><p>Il exécute des commandes et détient des secrets : c'est une cible très attaquée.</p></details></div>
+    </div>
+  </div>
+
+  <footer style="border-top:1px solid var(--line);padding-top:20px;font-size:.8rem;color:var(--muted)">
+    <a href="https://www.jenkins.io/doc/" target="_blank" style="color:var(--accent);text-decoration:none">Documentation Jenkins</a> · <a href="https://www.jenkins.io/doc/book/pipeline/syntax/" target="_blank" style="color:var(--accent);text-decoration:none">Syntaxe du pipeline</a>
+  </footer>
+
+</div>
+<script>
+(function(){
+  const btn = document.getElementById("themeToggle");
+  const root = document.documentElement;
+  let theme = "auto";
+  try { theme = localStorage.getItem("jenkins-theme") || "auto"; } catch(e){}
+  function apply(t){
+    if(t==="dark"){ root.setAttribute("data-theme","dark"); btn.textContent="☀️"; }
+    else if(t==="light"){ root.setAttribute("data-theme","light"); btn.textContent="🌙"; }
+    else { root.removeAttribute("data-theme"); btn.textContent="🌙"; }
+  }
+  apply(theme);
+  btn.addEventListener("click", function(){
+    theme = theme==="auto"||theme==="light" ? "dark" : "light";
+    try { localStorage.setItem("jenkins-theme", theme); } catch(e){}
+    apply(theme);
+  });
+})();
+</script>
+</body>
+</html>

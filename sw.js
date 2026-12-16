@@ -4,7 +4,7 @@
  * Permet l'installation PWA + notifications push (Feature 12).
  */
 
-const CACHE_NAME = 'certifs-v154';
+const CACHE_NAME = 'certifs-v155';
 // Contenu synchronisé hors ligne : jamais purgé lors d'une mise à jour
 const CONTENT_CACHE = 'certifs-content';
 
@@ -36,6 +36,10 @@ const PRECACHE = [
   "/Certifs/gitlab/index.html",
   "/Certifs/gitlab/fiche.html",
   "/Certifs/gitlab/cartes.html",
+  // jenkins
+  "/Certifs/jenkins/index.html",
+  "/Certifs/jenkins/fiche.html",
+  "/Certifs/jenkins/cartes.html",
   // ansible
   "/Certifs/ansible/index.html",
   "/Certifs/ansible/fiche.html",
