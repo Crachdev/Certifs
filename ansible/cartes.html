@@ -123,13 +123,15 @@ const SECTIONS=[
    tip:"Un snapshot n'est pas une sauvegarde : il reste sur le même stockage."},
   {id:"win",t:"Ansible sur Windows",hub:"Windows",ref:"s12",n:["Contrôleur Linux","WinRM ou SSH","Modules win_*","win_feature","Kerberos en domaine","Certificat valide"],
    tip:"N'ignore pas la validation du certificat en production."}]},
- {id:"ops",t:"Exploitation",w:"sections 13 et 14",c:7,cards:[
+ {id:"ops",t:"Exploitation",w:"sections 13 à 15",c:7,cards:[
   {id:"quality",t:"Qualité avant exécution",hub:"Qualité",ref:"s13",n:["yamllint","ansible-lint","syntax-check","check et diff","Molecule","Pipeline Git"],
    tip:"Lint, simulation, test jetable, puis production avec approbation."},
   {id:"rolling",t:"Mises à jour progressives",hub:"Rolling",ref:"s13",n:["serial par lots","Seuil d'échecs","Redémarrage conditionnel","delegate_to","run_once","Test avant prod"],
    tip:"Traite les machines par lots pour garder le service."},
   {id:"debug",t:"Dépannage",hub:"Erreurs",ref:"s14",n:["UNREACHABLE","Clé SSH refusée","sudo sans mot de passe","Python introuvable","Collection absente","YAML mal indenté","Variable absente"],
-   tip:"Isole une machine, augmente -v, puis reproduis en SSH."}]}
+   tip:"Isole une machine, augmente -v, puis reproduis en SSH."},
+  {id:"awx",t:"AWX et industrialisation",hub:"AWX",ref:"s15",n:["Operator sur RKE2","Projet Git","Inventaire","Credentials chiffrés","Job template","Workflow","Droits RBAC","API /api/v2"],
+   tip:"AWX donne interface, droits et historique à tes playbooks."}]}
 ];
 const LS="certifs.ansible.cartes";
 function load(){try{return JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){return {}}}
