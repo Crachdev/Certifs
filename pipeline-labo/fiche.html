@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#9a3b78">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Certifs">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../engine/cursor.css">
+<title>Pipeline CI/CD de bout en bout — fiche et labo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Ctext%20y=%2228%22%20font-size=%2228%22%3E🔗%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --paper:#f4f6f8;--sheet:#ffffff;--ink:#15202b;--muted:#5b6876;--line:#d9e0e7;
+  --accent:#9a3b78;--accent-soft:#f8e6f0;
+  --ps:#2b2f36;--ps-mid:#9a3b78;--ps-light:#f6d9b8;
+  --ok:#1d7a4f;--ok-soft:#e3f3ea;--ko:#b4372f;--ko-soft:#f9e6e4;
+  --warn:#8a5a00;--warn-soft:#fff3cd;
+  --f-display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --f-body:"Public Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0a0e14;--sheet:#111820;--ink:#dce8f2;--muted:#8097ae;--line:#1e2d3e;
+  --accent:#f0a0d0;--accent-soft:#3a1a2e;
+  --ps:#3a3f48;--ps-mid:#f0a0d0;--ps-light:#3a1a2e;
+  --ok:#5ccf95;--ok-soft:#163327;--ko:#f08a80;--ko-soft:#3a1d1b;
+  --warn:#e0a030;--warn-soft:#2a1f00;
+  color-scheme:dark
+}}
+:root[data-theme="dark"]{
+  --paper:#0a0e14;--sheet:#111820;--ink:#dce8f2;--muted:#8097ae;--line:#1e2d3e;
+  --accent:#f0a0d0;--accent-soft:#3a1a2e;
+  --ps:#3a3f48;--ps-mid:#f0a0d0;--ps-light:#3a1a2e;
+  --ok:#5ccf95;--ok-soft:#163327;--ko:#f08a80;--ko-soft:#3a1d1b;
+  --warn:#e0a030;--warn-soft:#2a1f00;
+  color-scheme:dark
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.6 var(--f-body);margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 80px}
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:1.8rem;font-weight:700}
+h2{font-size:1.25rem;font-weight:700;margin-bottom:14px}
+h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+h4{font-size:.9rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;font-family:var(--f-mono)}
+p{margin:6px 0 10px}
+.eyebrow{font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+
+/* Header */
+.top-bar{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:20px;border-bottom:2px solid var(--ink);margin-bottom:28px}
+.home-link{display:inline-flex;align-items:center;gap:5px;font:500 .72rem var(--f-mono);color:var(--muted);text-decoration:none;letter-spacing:.04em;margin-bottom:8px;opacity:.75;transition:opacity .15s}
+.home-link:hover{opacity:1;color:var(--accent)}
+.top-actions{display:flex;gap:8px;align-items:center}
+details{border:1px solid var(--line);border-radius:7px;padding:9px 14px;margin:8px 0;background:var(--sheet)}
+summary{cursor:var(--cur-hand,pointer);font-weight:600;font-size:.92rem}
+details[open] summary{color:var(--accent);margin-bottom:6px}
+details p{margin:4px 0 2px;font-size:.88rem;color:var(--ink)}
+.theme-btn{background:none;border:1px solid var(--line);border-radius:6px;padding:6px 10px;color:var(--muted);cursor:var(--cur-hand,pointer);font:500 .82rem var(--f-body);transition:border-color .15s,color .15s}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* PS Banner */
+.ps-banner{background:var(--ps);border-radius:10px;padding:20px 24px;margin-bottom:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.ps-banner-left .label{font:600 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:4px}
+.ps-banner-left h1{color:#fff;font-size:1.5rem}
+.ps-banner-left p{color:rgba(255,255,255,.7);font-size:.88rem;margin:4px 0 0}
+.ps-stats{display:flex;gap:16px;flex-wrap:wrap}
+.ps-stat{background:rgba(255,255,255,.1);border-radius:8px;padding:10px 16px;text-align:center;min-width:80px}
+.ps-stat b{display:block;font:700 1.3rem var(--f-mono);color:#fff}
+.ps-stat span{font-size:.7rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.05em}
+
+/* Sommaire rapide */
+.toc{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:28px}
+.toc h4{margin-bottom:10px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:5px;text-decoration:none;color:var(--ink);font-size:.85rem;transition:background .15s}
+.toc-item:hover{background:var(--accent-soft);color:var(--accent)}
+.toc-num{font:600 .7rem var(--f-mono);background:var(--ps-light);color:var(--ps-mid);padding:1px 6px;border-radius:3px;min-width:28px;text-align:center}
+
+/* Sections */
+.section{background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.section-header{background:var(--ps);padding:14px 20px;display:flex;align-items:center;gap:12px}
+.section-num{font:700 .75rem var(--f-mono);background:rgba(255,255,255,.18);color:#fff;padding:3px 8px;border-radius:4px}
+.section-title-text{font:700 1rem var(--f-display);color:#fff;flex:1}
+.section-nb{font:500 .7rem var(--f-mono);color:rgba(255,255,255,.55)}
+.section-body{padding:20px}
+
+/* Blocs de contenu */
+.concept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:16px}
+.concept-card{border:1px solid var(--line);border-radius:7px;padding:12px 14px}
+.concept-card h4{color:var(--accent);margin-bottom:6px;font-size:.82rem}
+.concept-card ul,.concept-card p{margin:0;padding-left:1.1em;font-size:.88rem}
+.concept-card ul li{margin:2px 0}
+.concept-card.warn{border-left:3px solid var(--warn);border-color:var(--warn)}
+.concept-card.warn h4{color:var(--warn)}
+
+/* Cmdlets */
+.cmdlet-table{width:100%;border-collapse:collapse;font-size:.86rem;margin-bottom:16px}
+.cmdlet-table th{text-align:left;padding:7px 10px;background:var(--accent-soft);color:var(--accent);font:600 .72rem var(--f-mono);letter-spacing:.05em;border-bottom:2px solid var(--line)}
+.cmdlet-table td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmdlet-table tr:last-child td{border-bottom:0}
+.cmdlet-table td:first-child{font:500 .85rem var(--f-mono);color:var(--accent);white-space:nowrap}
+.cmdlet-table td:last-child{color:var(--muted)}
+.cmdlet-table td:nth-child(2){color:var(--ink)}
+.cmdlet-table-wrap{overflow-x:auto;border-radius:6px;border:1px solid var(--line)}
+
+/* Code blocks */
+.code-block{background:var(--ps);border-radius:7px;padding:14px 16px;margin:12px 0;overflow-x:auto}
+.code-block code{font:500 .85rem var(--f-mono);color:#f6d9b8;white-space:pre;display:block;line-height:1.6}
+.code-block .comment{color:rgba(255,255,255,.4)}
+.code-block .keyword{color:#9cdcfe}
+.code-block .string{color:#ce9178}
+.code-block .cmdlet{color:#dcdcaa}
+.code-block .param{color:#9cdcfe}
+
+/* Astuce / Attention */
+.tip{background:var(--ok-soft);border-left:3px solid var(--ok);border-radius:0 6px 6px 0;padding:10px 14px;margin:12px 0;font-size:.88rem}
+.tip strong{color:var(--ok)}
+.warn{background:var(--warn-soft);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;padding:10px 14px;margin:12px 0;font-size:.88rem}
+.warn strong{color:var(--warn)}
+.info{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:10px 14px;margin:12px 0;font-size:.88rem}
+.info strong{color:var(--accent)}
+
+/* Tags */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tag{font:500 .72rem var(--f-mono);padding:2px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.tag.admin{background:var(--ok-soft);color:var(--ok)}
+.tag.cloud{background:#f8e6f0;color:#9a3b78}
+.tag.script{background:#f3e8ff;color:#6b21a8}
+
+/* Comparatif */
+.compare-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:10px 0}
+.compare-table th{padding:7px 10px;text-align:left;border-bottom:2px solid var(--line);font:600 .72rem var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.compare-table td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.compare-table tr:last-child td{border-bottom:0}
+.compare-table td:first-child{font:600 .85rem var(--f-mono);white-space:nowrap}
+
+/* Responsive */
+@media(max-width:640px){
+  .wrap{padding:16px 12px 60px}
+  h1{font-size:1.3rem}
+  .ps-banner{padding:14px 16px}
+  .ps-banner-left h1{font-size:1.2rem}
+  .ps-stats{gap:8px}
+  .ps-stat{padding:8px 10px;min-width:64px}
+  .ps-stat b{font-size:1rem}
+  .concept-grid{grid-template-columns:1fr}
+  .toc-grid{grid-template-columns:1fr}
+  .section-body{padding:14px}
+  .cmdlet-table td,.cmdlet-table th{padding:5px 7px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* --- Schémas SVG --- */
+.fig{margin:16px 0;padding:12px 10px 10px;background:var(--sheet);border:1px solid var(--line);border-radius:8px}
+.fig svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.fig figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:8px;line-height:1.4}
+.fig .f-n{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.fig .f-nb{fill:var(--paper);stroke:var(--line);stroke-width:1.4}
+.fig .f-ok{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.4}
+.fig .f-ko{fill:var(--ko-soft);stroke:var(--ko);stroke-width:1.4}
+.fig .f-wn{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.4}
+.fig .f-ac{fill:var(--accent);stroke:var(--accent);stroke-width:1.4}
+.fig .f-g{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 4}
+.fig .f-t{fill:var(--ink);font:600 13px var(--f-body)}
+.fig .f-ts{fill:var(--muted);font:500 11px var(--f-body)}
+.fig .f-tw{fill:var(--sheet);font:700 13px var(--f-body)}
+.fig .f-tm{fill:var(--ink);font:500 12px var(--f-mono)}
+.fig .f-tg{fill:var(--muted);font:700 11px var(--f-body);letter-spacing:.04em}
+.fig .f-a{stroke:var(--muted);stroke-width:1.6;fill:none}
+.fig .f-ad{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.fig .f-ar{fill:var(--muted)}
+.fig .f-tws{fill:var(--sheet);opacity:.9;font:500 11px var(--f-body)}
+/* --- /Schémas SVG --- */
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top-bar">
+    <div>
+      <a href="../" class="home-link">← Accueil</a>
+      <div class="eyebrow">Lab Infra · Fil rouge</div>
+      <h1>Pipeline CI/CD de bout en bout — du push à RKE2</h1>
+    </div>
+    <div class="top-actions">
+      <a href="cartes.html" class="theme-btn" style="text-decoration:none">🧠 Cartes</a>
+      <button class="theme-btn" id="themeToggle" title="Basculer le thème">🌙</button>
+    </div>
+  </div>
+
+  <div class="ps-banner">
+    <div class="ps-banner-left">
+      <div class="label">Labo fil rouge pour débutant</div>
+      <h1>Pipeline CI/CD</h1>
+      <p>Une petite application traverse toute la chaîne du labo : GitLab, registre, scan, RKE2, retour arrière et supervision. On commence à la main, puis on automatise.</p>
+    </div>
+    <div class="ps-stats">
+      <div class="ps-stat"><b>14</b><span>Sections</span></div>
+      <div class="ps-stat"><b>8</b><span>Séances</span></div>
+      <div class="ps-stat"><b>25</b><span>Q/R</span></div>
+    </div>
+  </div>
+
+  <div class="info"><div class="info"><strong>Statut :</strong> les exemples sont des points de départ cohérents avec la documentation officielle, <strong>pas encore rejoués pas à pas sur ton labo</strong>. Noms d'images, versions et options évoluent : vérifie-les avant de lancer. Prérequis : modules GitLab, Labo IaC (RKE2) et, pour la variante, Jenkins.</div></div>
+
+  <div class="toc">
+    <h4>Sommaire</h4>
+    <div class="toc-grid">
+      <a href="#s1" class="toc-item"><span class="toc-num">1</span>Vue d'ensemble</a>
+      <a href="#s2" class="toc-item"><span class="toc-num">2</span>Check-list</a>
+      <a href="#s3" class="toc-item"><span class="toc-num">3</span>Application</a>
+      <a href="#s4" class="toc-item"><span class="toc-num">4</span>Manifestes</a>
+      <a href="#s5" class="toc-item"><span class="toc-num">5</span>À la main</a>
+      <a href="#s6" class="toc-item"><span class="toc-num">6</span>Compte limité</a>
+      <a href="#s7" class="toc-item"><span class="toc-num">7</span>Pipeline GitLab</a>
+      <a href="#s8" class="toc-item"><span class="toc-num">8</span>Variante Jenkins</a>
+      <a href="#s9" class="toc-item"><span class="toc-num">9</span>Helm</a>
+      <a href="#s10" class="toc-item"><span class="toc-num">10</span>Retour arrière</a>
+      <a href="#s11" class="toc-item"><span class="toc-num">11</span>AWX et sauvegardes</a>
+      <a href="#s12" class="toc-item"><span class="toc-num">12</span>Supervision</a>
+      <a href="#s13" class="toc-item"><span class="toc-num">13</span>Dépannage</a>
+      <a href="#s14" class="toc-item"><span class="toc-num">14</span>Labo et Q/R</a>
+    </div>
+  </div>
+
+  <!-- S1 -->
+  <div class="section" id="s1">
+    <div class="section-header"><span class="section-num">1</span><span class="section-title-text">Le fil rouge : ce que tu vas construire</span><span class="section-nb">Vue d'ensemble</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Fil rouge</span><span class="tag">CI/CD</span><span class="tag">RKE2</span></div><div class="info"><strong>Objectif :</strong> voir le chemin complet avant de commencer, pour savoir à quoi sert chaque brique des modules précédents.</div><p>Ce module n'introduit presque rien de nouveau : il <strong>assemble</strong> ce que tu as appris. Une petite application web passe de ton poste à ton cluster RKE2, automatiquement, en vérifiant son bon fonctionnement à chaque étape.</p><figure class="fig"><svg viewBox="0 0 600 250" role="img" aria-label="Pipeline de bout en bout : du push au déploiement sur RKE2"><defs><marker id="arP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="f-ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="f-nb" x="6" y="20" width="84" height="50" rx="8"/><text class="f-t" x="48" y="42" text-anchor="middle">Toi</text><text class="f-ts" x="48" y="58" text-anchor="middle">git push</text>
+<rect class="f-n" x="120" y="20" width="110" height="50" rx="8"/><text class="f-t" x="175" y="42" text-anchor="middle">GitLab</text><text class="f-ts" x="175" y="58" text-anchor="middle">dépôt, MR</text>
+<rect class="f-nb" x="262" y="20" width="110" height="50" rx="8"/><text class="f-t" x="317" y="42" text-anchor="middle">Runner</text><text class="f-ts" x="317" y="58" text-anchor="middle">ou Jenkins</text>
+<rect class="f-nb" x="404" y="20" width="190" height="50" rx="8"/><text class="f-t" x="499" y="40" text-anchor="middle">1 test · 2 build</text><text class="f-ts" x="499" y="58" text-anchor="middle">3 scan · 4 push image</text>
+<rect class="f-n" x="262" y="112" width="110" height="50" rx="8"/><text class="f-t" x="317" y="134" text-anchor="middle">Registre</text><text class="f-ts" x="317" y="150" text-anchor="middle">image:tag</text>
+<rect class="f-ok" x="404" y="112" width="190" height="50" rx="8"/><text class="f-t" x="499" y="134" text-anchor="middle">RKE2 : déploiement</text><text class="f-ts" x="499" y="150" text-anchor="middle">kubectl ou Helm</text>
+<rect class="f-nb" x="120" y="112" width="110" height="50" rx="8"/><text class="f-t" x="175" y="134" text-anchor="middle">AWX</text><text class="f-ts" x="175" y="150" text-anchor="middle">si besoin</text>
+<rect class="f-nb" x="404" y="196" width="190" height="42" rx="8"/><text class="f-t" x="499" y="221" text-anchor="middle">Supervision</text>
+<rect class="f-nb" x="120" y="196" width="110" height="42" rx="8"/><text class="f-t" x="175" y="221" text-anchor="middle">PBS</text>
+<path class="f-a" d="M90 45 L118 45" marker-end="url(#arP)"/><path class="f-a" d="M230 45 L260 45" marker-end="url(#arP)"/><path class="f-a" d="M372 45 L402 45" marker-end="url(#arP)"/><path class="f-a" d="M317 72 L317 110" marker-end="url(#arP)"/><path class="f-a" d="M372 137 L402 137" marker-end="url(#arP)"/><path class="f-a" d="M499 164 L499 194" marker-end="url(#arP)"/><path class="f-a" d="M262 137 L232 137" marker-end="url(#arP)"/></svg><figcaption>De gauche à droite : le code, le pipeline, l'image, le cluster, puis la surveillance.</figcaption></figure><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Brique</th><th>Module où tu l'as vue</th><th>Rôle ici</th></tr></thead><tbody><tr><td>Proxmox</td><td><a href="../proxmox-ve/fiche.html">Proxmox VE</a></td><td>Héberge toutes les VM du labo</td></tr><tr><td>Linux, réseau, DNS</td><td><a href="../labo-iac/fiche.html">Labo IaC</a></td><td>Les VM et leurs noms</td></tr><tr><td>RKE2 (et Rancher)</td><td><a href="../labo-iac/fiche.html">Labo IaC</a></td><td>Cluster où l'application tourne</td></tr><tr><td>GitLab et runner</td><td><a href="../gitlab/fiche.html">GitLab</a></td><td>Dépôt, pipeline, registre</td></tr><tr><td>Jenkins (variante)</td><td><a href="../jenkins/fiche.html">Jenkins</a></td><td>Même pipeline, autre outil</td></tr><tr><td>Ansible et AWX</td><td><a href="../ansible/fiche.html">Ansible</a></td><td>Tâches de configuration après déploiement</td></tr><tr><td>PBS</td><td><a href="../proxmox-ve/fiche.html">Proxmox VE</a></td><td>Sauvegarde des VM GitLab et Jenkins</td></tr><tr><td>Supervision</td><td><a href="../supervision/index.html">Supervision</a></td><td>Vérifier que l'application répond</td></tr></tbody></table></div><div class="info"><strong>Comment avancer :</strong> dans l'ordre. D'abord tout faire <strong>à la main</strong> (sections 3 à 5) pour comprendre, ensuite automatiser (sections 6 à 8). Une automatisation qu'on n'a jamais faite à la main est très difficile à dépanner.</div><div class="tip"><strong>Tu sais maintenant :</strong> le chemin complet d'un changement et le rôle de chaque brique du labo.</div>
+    </div>
+  </div>
+
+  <!-- S2 -->
+  <div class="section" id="s2">
+    <div class="section-header"><span class="section-num">2</span><span class="section-title-text">Avant de commencer : la check-list</span><span class="section-nb">Prérequis</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Prérequis</span><span class="tag">Check-list</span></div><div class="info"><strong>Objectif :</strong> ne pas perdre de temps à cause d'un prérequis manquant.</div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>À vérifier</th><th>Commande ou test</th><th>Attendu</th></tr></thead><tbody><tr><td>Cluster RKE2 sain</td><td><code>kubectl get nodes</code></td><td>Tous les nœuds en <code>Ready</code></td></tr><tr><td>Stockage et Ingress</td><td><code>kubectl get storageclass</code> et <code>kubectl -n kube-system get pods | grep ingress</code></td><td>Une classe de stockage, un contrôleur Ingress en <code>Running</code></td></tr><tr><td>GitLab accessible</td><td>Ouvrir <code>http://gitlab.lab.local</code></td><td>Page de connexion</td></tr><tr><td>Runner en ligne</td><td>Settings, CI/CD, Runners</td><td>Pastille verte</td></tr><tr><td>Registre activé</td><td><code>docker login registry.lab.local:5050</code> depuis le runner</td><td>Login réussi</td></tr><tr><td>Le runner voit le cluster</td><td><code>curl -k https://&lt;api-rke2&gt;:9345</code> ou <code>nc -vz &lt;api-rke2&gt; 6443</code></td><td>Connexion ouverte</td></tr><tr><td>Noms DNS</td><td><code>getent hosts app.lab.local</code></td><td>L'adresse de ton Ingress</td></tr></tbody></table></div><div class="warn"><strong>Ressources :</strong> GitLab (4 à 8 Go), runner (2 Go), cluster RKE2 (selon ton labo) : vérifie la mémoire de ton hôte Proxmox avant de tout allumer. Éteins Jenkins et AWX tant que tu n'en as pas besoin.</div><div class="tip"><strong>Prends un instantané Proxmox</strong> de chaque VM (GitLab, runner, nœuds RKE2) avant de commencer : tu pourras revenir à cet état si une section tourne mal.</div><div class="tip"><strong>Tu sais maintenant :</strong> l'état de départ attendu du labo.</div>
+    </div>
+  </div>
+
+  <!-- S3 -->
+  <div class="section" id="s3">
+    <div class="section-header"><span class="section-num">3</span><span class="section-title-text">L'application d'exemple</span><span class="section-nb">Application</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Python</span><span class="tag">Dockerfile</span><span class="tag">Tests</span></div><div class="info"><strong>Objectif :</strong> avoir une petite application à déployer, avec un test, sans te perdre dans le code.</div><p>L'application est volontairement minuscule : une page qui renvoie un message et un point de contrôle <code>/health</code>. Ce qui compte, c'est le chemin, pas le code.</p><h3>Dans un nouveau projet GitLab <code>lab/hello-app</code></h3><div class="code-block"><code><span class="comment"># app.py</span>
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import os
+
+VERSION = os.environ.get("APP_VERSION", "dev")
+
+class H(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == "/health":
+            self.send_response(200); self.end_headers(); self.wfile.write(b"ok")
+        else:
+            self.send_response(200); self.end_headers()
+            self.wfile.write(("Bonjour depuis le labo, version %s\n" % VERSION).encode())
+
+if __name__ == "__main__":
+    HTTPServer(("0.0.0.0", 8080), H).serve_forever()</code></div><div class="code-block"><code><span class="comment"># test_app.py</span>
+import app
+def test_version_par_defaut():
+    assert app.VERSION == "dev"</code></div><div class="code-block"><code><span class="comment"># Dockerfile</span>
+FROM python:3.12-slim
+WORKDIR /srv
+COPY app.py .
+ARG APP_VERSION=dev
+ENV APP_VERSION=$APP_VERSION
+USER 10001
+EXPOSE 8080
+CMD ["python", "app.py"]</code></div><h3>Test en local</h3><div class="code-block"><code>python3 -m pytest -q<span class="comment">                      # si pytest est installé, sinon : python3 -c "import app"</span>
+docker build -t hello-app:local .
+docker run --rm -p 8080:8080 hello-app:local
+curl http://localhost:8080/health<span class="comment">       # doit répondre : ok</span></code></div><div class="info"><strong>Pourquoi <code>USER 10001</code> ?</strong> par défaut un conteneur tourne en administrateur. Un utilisateur sans droits limite les dégâts si l'application est compromise ; beaucoup de clusters l'exigent.</div><div class="warn"><strong>À valider :</strong> le nom de l'image de base (<code>python:3.12-slim</code>) est un exemple : choisis une version maintenue et fige-la.</div><div class="tip"><strong>Tu sais maintenant :</strong> l'application, son test, son Dockerfile et comment vérifier qu'elle répond avant tout déploiement.</div>
+    </div>
+  </div>
+
+  <!-- S4 -->
+  <div class="section" id="s4">
+    <div class="section-header"><span class="section-num">4</span><span class="section-title-text">Les manifestes Kubernetes</span><span class="section-nb">Kubernetes</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Deployment</span><span class="tag">Service</span><span class="tag">Ingress</span><span class="tag">Probes</span></div><div class="info"><strong>Objectif :</strong> décrire comment l'application tourne dans le cluster.</div><div class="code-block"><code><span class="comment"># k8s/app.yml</span>
+<span class="comment"># Le namespace « hello » est créé à part (voir la section suivante)</span>
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: hello, namespace: hello }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: hello } }
+  strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  template:
+    metadata: { labels: { app: hello } }
+    spec:
+      imagePullSecrets: [ { name: gitlab-registre } ]
+      containers:
+        - name: app
+          image: registry.lab.local:5050/lab/hello-app:PLACEHOLDER
+          ports: [ { containerPort: 8080 } ]
+          readinessProbe: { httpGet: { path: /health, port: 8080 }, periodSeconds: 5 }
+          livenessProbe:  { httpGet: { path: /health, port: 8080 }, initialDelaySeconds: 10 }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits:   { cpu: 200m, memory: 128Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: hello, namespace: hello }
+spec:
+  selector: { app: hello }
+  ports: [ { port: 80, targetPort: 8080 } ]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: { name: hello, namespace: hello }
+spec:
+  rules:
+    - host: app.lab.local
+      http:
+        paths:
+          - { path: /, pathType: Prefix, backend: { service: { name: hello, port: { number: 80 } } } }</code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Élément</th><th>Pourquoi il est là</th></tr></thead><tbody><tr><td><code>replicas: 2</code></td><td>Deux copies : on peut en perdre une</td></tr><tr><td><code>maxUnavailable: 0</code></td><td>Pendant une mise à jour, jamais moins de pods qu'avant</td></tr><tr><td><code>readinessProbe</code></td><td>Le trafic n'arrive qu'à un pod prêt</td></tr><tr><td><code>livenessProbe</code></td><td>Un pod bloqué est redémarré</td></tr><tr><td><code>resources</code></td><td>Évite qu'une application monopolise un nœud</td></tr><tr><td><code>imagePullSecrets</code></td><td>Autorise la lecture du registre privé</td></tr></tbody></table></div><div class="tip"><strong>Pourquoi PLACEHOLDER ?</strong> le tag sera remplacé par le tag du commit à chaque pipeline. Ne laisse jamais <code>latest</code>.</div><div class="tip"><strong>Tu sais maintenant :</strong> lire un manifeste complet et expliquer le rôle des sondes, des ressources et de la stratégie de mise à jour.</div>
+    </div>
+  </div>
+
+  <!-- S5 -->
+  <div class="section" id="s5">
+    <div class="section-header"><span class="section-num">5</span><span class="section-title-text">Premier déploiement à la main</span><span class="section-nb">À la main</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">docker push</span><span class="tag">kubectl apply</span><span class="tag">Vérification</span></div><div class="info"><strong>Objectif :</strong> réussir une fois sans automatisation. Si ça marche ici, le pipeline n'aura plus qu'à reproduire les mêmes gestes.</div><ol><li>Construis et envoie l'image au registre.</li><li>Crée le secret qui permet au cluster de lire le registre.</li><li>Applique les manifestes avec le bon tag.</li><li>Vérifie, puis teste depuis ton poste.</li></ol><div class="code-block"><code><span class="comment"># 1. Image</span>
+docker login registry.lab.local:5050
+docker build -t registry.lab.local:5050/lab/hello-app:v1 .
+docker push registry.lab.local:5050/lab/hello-app:v1
+
+<span class="comment"># 2. Secret de lecture du registre (deploy token avec read_registry)</span>
+kubectl create namespace hello
+kubectl -n hello create secret docker-registry gitlab-registre \
+  --docker-server=registry.lab.local:5050 \
+  --docker-username=&lt;nom-du-token&gt; --docker-password=&lt;valeur&gt;
+
+<span class="comment"># 3. Déploiement</span>
+sed 's#:PLACEHOLDER#:v1#' k8s/app.yml | kubectl apply -f -
+
+<span class="comment"># 4. Vérification</span>
+kubectl -n hello rollout status deployment/hello
+kubectl -n hello get pods,svc,ingress
+curl http://app.lab.local/health</code></div><div class="warn"><strong>Registre en HTTP :</strong> si ton registre n'est pas en HTTPS, les nœuds RKE2 doivent le déclarer comme non sécurisé (fichier <code>/etc/rancher/rke2/registries.yaml</code>, puis redémarrage de l'agent). Sinon les pods restent en <code>ImagePullBackOff</code>. En production, utilise du HTTPS.</div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Symptôme</th><th>Cause probable</th></tr></thead><tbody><tr><td><code>ImagePullBackOff</code></td><td>Secret absent ou faux, registre en HTTP non déclaré, nom d'image erroné</td></tr><tr><td><code>CrashLoopBackOff</code></td><td>L'application s'arrête : <code>kubectl logs</code></td></tr><tr><td>Pods <code>Running</code> mais non prêts</td><td>La sonde <code>/health</code> échoue</td></tr><tr><td><code>curl</code> sans réponse</td><td>Nom DNS ou Ingress : <code>kubectl describe ingress</code></td></tr></tbody></table></div><div class="tip"><strong>Tu sais maintenant :</strong> le chemin complet fait à la main et les trois erreurs de départ les plus courantes.</div>
+    </div>
+  </div>
+
+  <!-- S6 -->
+  <div class="section" id="s6">
+    <div class="section-header"><span class="section-num">6</span><span class="section-title-text">Un compte limité pour déployer</span><span class="section-nb">Sécurité</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">ServiceAccount</span><span class="tag">RBAC</span><span class="tag">kubeconfig</span></div><div class="info"><strong>Objectif :</strong> donner au pipeline le droit de déployer dans <em>un</em> espace, et rien d'autre.</div><div class="warn"><strong>Ne mets jamais le kubeconfig administrateur dans GitLab.</strong> Si le pipeline est détourné, c'est tout le cluster qui l'est. On crée un compte qui n'a des droits que sur l'espace <code>hello</code>.</div><div class="code-block"><code><span class="comment"># deploy-rbac.yml</span>
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: deployer, namespace: hello }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { name: deployer, namespace: hello }
+rules:
+  - apiGroups: ["", "apps", "networking.k8s.io"]
+    resources: ["deployments", "services", "ingresses", "pods", "replicasets"]
+    verbs: ["get", "list", "watch", "create", "update", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: deployer, namespace: hello }
+subjects: [ { kind: ServiceAccount, name: deployer, namespace: hello } ]
+roleRef: { kind: Role, name: deployer, apiGroup: rbac.authorization.k8s.io }
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: deployer-token
+  namespace: hello
+  annotations: { kubernetes.io/service-account.name: deployer }
+type: kubernetes.io/service-account-token</code></div><div class="code-block"><code>kubectl apply -f deploy-rbac.yml
+TOKEN=$(kubectl -n hello get secret deployer-token -o jsonpath='{.data.token}' | base64 -d)
+CA=$(kubectl -n hello get secret deployer-token -o jsonpath='{.data.ca\.crt}')
+SERVER=https://&lt;adresse-api-rke2&gt;:6443
+
+cat &gt; kubeconfig-deployer &lt;&lt;EOF
+apiVersion: v1
+kind: Config
+clusters: [ { name: lab, cluster: { server: $SERVER, certificate-authority-data: $CA } } ]
+users:    [ { name: deployer, user: { token: $TOKEN } } ]
+contexts: [ { name: lab, context: { cluster: lab, user: deployer, namespace: hello } } ]
+current-context: lab
+EOF
+
+KUBECONFIG=./kubeconfig-deployer kubectl get pods<span class="comment">              # autorisé</span>
+KUBECONFIG=./kubeconfig-deployer kubectl get nodes<span class="comment">             # refusé : parfait</span></code></div><div class="info"><strong>Où le ranger ?</strong> dans GitLab : Settings, CI/CD, Variables, type <strong>File</strong>, nom <code>KUBECONFIG_LAB</code>, cases <strong>Protect</strong> cochée. Efface ensuite le fichier de ton poste. Pense à le renouveler régulièrement.</div><div class="warn"><strong>À valider :</strong> le secret de type <code>service-account-token</code> est un jeton durable, pratique en labo. En production, préfère des jetons de courte durée ou une identité fédérée.</div><div class="tip"><strong>Tu sais maintenant :</strong> créer un compte limité à un espace, fabriquer son kubeconfig et le stocker comme variable protégée.</div>
+    </div>
+  </div>
+
+  <!-- S7 -->
+  <div class="section" id="s7">
+    <div class="section-header"><span class="section-num">7</span><span class="section-title-text">Le pipeline GitLab complet</span><span class="section-nb">GitLab CI</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">test</span><span class="tag">build</span><span class="tag">scan</span><span class="tag">deploy</span></div><div class="info"><strong>Objectif :</strong> automatiser exactement ce que tu as fait à la main.</div><div class="code-block"><code><span class="comment"># .gitlab-ci.yml</span>
+stages: [tester, construire, securiser, deployer]
+
+variables:
+  IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+
+tests:
+  stage: tester
+  image: python:3.12-slim
+  script:
+    - pip install pytest
+    - python -m pytest -q
+
+construire:
+  stage: construire
+  image: docker:27
+  services: [docker:27-dind]
+  variables: { DOCKER_TLS_CERTDIR: "/certs" }
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker build --build-arg APP_VERSION=$CI_COMMIT_SHORT_SHA -t "$IMAGE" .
+    - docker push "$IMAGE"
+
+scan-image:
+  stage: securiser
+  image: { name: aquasec/trivy:&lt;version-validee&gt;, entrypoint: [""] }
+  script:
+    - trivy image --severity HIGH,CRITICAL --exit-code 0 "$IMAGE"<span class="comment">     # passe à 1 quand tu es prêt à bloquer</span>
+  allow_failure: true
+
+deployer-test:
+  stage: deployer
+  image: { name: bitnami/kubectl:&lt;version-validee&gt;, entrypoint: [""] }
+  environment: { name: test, url: http://app.lab.local }
+  script:
+    - export KUBECONFIG=$KUBECONFIG_LAB
+    - sed "s#:PLACEHOLDER#:$CI_COMMIT_SHORT_SHA#" k8s/app.yml | kubectl apply -f -
+    - kubectl -n hello rollout status deployment/hello --timeout=120s
+    - wget -qO- http://app.lab.local/health | grep -q ok
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</code></div><ol><li>Pousse sur une branche : seuls <code>tests</code>, <code>construire</code> et <code>scan-image</code> tournent.</li><li>Fusionne dans <code>main</code> : le déploiement s'exécute.</li><li>Ouvre <strong>Operate, Environments</strong> : le déploiement et son lien y sont listés.</li><li>Modifie le message dans <code>app.py</code>, pousse : la page change sans que tu touches au cluster.</li></ol><div class="tip"><strong>Test final intégré :</strong> le dernier <code>wget</code> vérifie que l'application répond. Si ce n'est pas le cas, le pipeline est rouge et tu le vois tout de suite.</div><div class="warn"><strong>Namespace et secret :</strong> le namespace <code>hello</code> et le secret du registre doivent exister avant ; le compte limité ne sait pas les créer. C'est volontaire : le manifeste ne contient donc pas d'objet Namespace.</div><div class="tip"><strong>Tu sais maintenant :</strong> un pipeline complet et comment lire chaque étape.</div>
+    </div>
+  </div>
+
+  <!-- S8 -->
+  <div class="section" id="s8">
+    <div class="section-header"><span class="section-num">8</span><span class="section-title-text">Variante : le même pipeline avec Jenkins</span><span class="section-nb">Jenkins</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Jenkinsfile</span><span class="tag">Agent</span><span class="tag">Credentials</span></div><div class="info"><strong>Objectif :</strong> constater que les étapes sont identiques et que seul l'outil change.</div><div class="code-block"><code>pipeline {
+  agent { label 'docker' }
+  environment {
+    IMAGE = "registry.lab.local:5050/lab/hello-app:${env.GIT_COMMIT.take(8)}"
+  }
+  stages {
+    stage('Tests') {
+      steps { sh 'docker run --rm -v "$PWD":/srv -w /srv python:3.12-slim sh -c "pip install -q pytest &amp;&amp; python -m pytest -q"' }
+    }
+    stage('Construire') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'registre-gitlab', usernameVariable: 'U', passwordVariable: 'P')]) {
+          sh 'echo "$P" | docker login -u "$U" --password-stdin registry.lab.local:5050'
+          sh 'docker build --build-arg APP_VERSION=${GIT_COMMIT} -t $IMAGE . &amp;&amp; docker push $IMAGE'
+        }
+      }
+    }
+    stage('Déployer') {
+      when { branch 'main' }
+      steps {
+        withCredentials([file(credentialsId: 'kubeconfig-lab', variable: 'KUBECONFIG')]) {
+          sh 'sed "s#:PLACEHOLDER#:${GIT_COMMIT:0:8}#" k8s/app.yml | kubectl apply -f -'
+          sh 'kubectl -n hello rollout status deployment/hello --timeout=120s'
+        }
+      }
+    }
+  }
+}</code></div><div class="cmdlet-table-wrap"><table class="compare-table"><thead><tr><th>Étape</th><th>GitLab CI</th><th>Jenkins</th></tr></thead><tbody><tr><td>Définition</td><td><code>.gitlab-ci.yml</code></td><td><code>Jenkinsfile</code></td></tr><tr><td>Exécution</td><td>Runner</td><td>Agent</td></tr><tr><td>Secret</td><td>Variable masquée, type File</td><td>Credential, <code>withCredentials</code></td></tr><tr><td>Conteneur de build</td><td><code>image:</code></td><td><code>agent { docker }</code> ou <code>docker run</code></td></tr><tr><td>Déclenchement</td><td>Natif</td><td>Webhook</td></tr></tbody></table></div><div class="info"><strong>Pourquoi comparer ?</strong> en mission, l'outil est déjà choisi. Savoir transposer un pipeline d'un outil à l'autre est plus utile que maîtriser un seul des deux.</div><div class="warn"><strong>Agent :</strong> l'agent <code>docker</code> doit avoir Docker et <code>kubectl</code> installés, et l'utilisateur <code>jenkins</code> dans le groupe <code>docker</code>.</div><div class="tip"><strong>Tu sais maintenant :</strong> transposer un pipeline de GitLab CI vers Jenkins et inversement.</div>
+    </div>
+  </div>
+
+  <!-- S9 -->
+  <div class="section" id="s9">
+    <div class="section-header"><span class="section-num">9</span><span class="section-title-text">Helm et déploiements propres</span><span class="section-nb">Helm</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Helm</span><span class="tag">atomic</span><span class="tag">Valeurs</span></div><div class="info"><strong>Objectif :</strong> remplacer le <code>sed</code> par un outil prévu pour paramétrer et revenir en arrière.</div><div class="info"><strong>Helm en une phrase :</strong> un « chart » est un modèle de manifestes avec des variables ; <code>helm upgrade --install</code> installe ou met à jour une « release » et garde son historique.</div><div class="code-block"><code>helm create hello<span class="comment">                    # génère un chart de départ ; garde seulement ce dont tu as besoin</span>
+
+<span class="comment"># values.yaml (extrait)</span>
+<span class="comment">#   image:</span>
+<span class="comment">#     repository: registry.lab.local:5050/lab/hello-app</span>
+<span class="comment">#     tag: ""</span>
+<span class="comment">#   replicaCount: 2</span>
+
+helm upgrade --install hello ./hello -n hello \
+  --set image.tag=$CI_COMMIT_SHORT_SHA \
+  --atomic --timeout 2m
+helm -n hello history hello</code></div><ul><li><code>--atomic</code> : si le déploiement échoue, Helm revient automatiquement à la version précédente.</li><li><code>helm -n hello rollback hello 1</code> : retour à une révision précise.</li><li>Le compte limité doit aussi avoir le droit de gérer les secrets Helm de son espace (Helm y stocke l'historique).</li></ul><div class="tip"><strong>Débutant ?</strong> termine d'abord le labo avec <code>kubectl apply</code>. Passe à Helm dans un second temps, une fois que tu comprends ce qu'il remplace.</div><div class="warn"><strong>À valider :</strong> <code>helm create</code> produit un modèle plus complet que nécessaire ; adapte-le et vérifie avec <code>helm template</code> avant de déployer.</div><div class="tip"><strong>Tu sais maintenant :</strong> ce que Helm apporte : paramétrage, historique et retour arrière automatique.</div>
+    </div>
+  </div>
+
+  <!-- S10 -->
+  <div class="section" id="s10">
+    <div class="section-header"><span class="section-num">10</span><span class="section-title-text">Retour arrière : revenir en 5 minutes</span><span class="section-nb">Sécurité</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Rollback</span><span class="tag">Revert</span><span class="tag">Test</span></div><div class="info"><strong>Objectif :</strong> savoir défaire un déploiement raté. C'est ce qui rend les déploiements sereins.</div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Niveau</th><th>Commande</th><th>Quand</th></tr></thead><tbody><tr><td>Kubernetes</td><td><code>kubectl -n hello rollout undo deployment/hello</code></td><td>Urgence : revient à la version précédente tout de suite</td></tr><tr><td>Helm</td><td><code>helm -n hello rollback hello</code></td><td>Si tu déploies avec Helm</td></tr><tr><td>Git</td><td><code>git revert &lt;commit&gt;</code> puis push</td><td>Solution durable : le pipeline redéploie la version saine</td></tr><tr><td>Image</td><td>Redéployer un ancien tag</td><td>Les tags par commit restent dans le registre</td></tr></tbody></table></div><ol><li>Introduis volontairement une erreur : une sonde qui échoue (<code>/sante</code> au lieu de <code>/health</code>).</li><li>Pousse : le pipeline doit s'arrêter au <code>rollout status</code> et rester rouge ; les anciens pods continuent de servir grâce à <code>maxUnavailable: 0</code>.</li><li>Corrige avec <code>git revert</code> et vérifie que le pipeline repasse au vert.</li></ol><div class="tip"><strong>Réflexe :</strong> en cas de doute en production, <strong>d'abord revenir en arrière</strong>, ensuite chercher la cause.</div><div class="info"><strong>Ce que le retour arrière ne défait pas :</strong> les modifications de données (base de données, fichiers). Prévoir une sauvegarde avant toute migration de données.</div><div class="tip"><strong>Tu sais maintenant :</strong> revenir à une version saine par trois chemins et pourquoi les tags par commit le permettent.</div>
+    </div>
+  </div>
+
+  <!-- S11 -->
+  <div class="section" id="s11">
+    <div class="section-header"><span class="section-num">11</span><span class="section-title-text">Ansible, AWX et sauvegardes autour de la chaîne</span><span class="section-nb">Industrialisation</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">AWX</span><span class="tag">API</span><span class="tag">PBS</span></div><div class="info"><strong>Objectif :</strong> relier le pipeline aux autres briques du labo.</div><h3>Déclencher un job AWX depuis le pipeline</h3><div class="code-block"><code><span class="comment"># Dans le pipeline, après le déploiement (jeton AWX en variable masquée AWX_TOKEN)</span>
+lancer-awx:
+  stage: deployer
+  image: { name: curlimages/curl:&lt;version-validee&gt;, entrypoint: [""] }
+  script:
+    - &gt;
+      curl -fsS -X POST -H "Authorization: Bearer $AWX_TOKEN" -H "Content-Type: application/json"
+      -d '{"extra_vars": {"version": "'"$CI_COMMIT_SHORT_SHA"'"}}'
+      https://awx.lab.local/api/v2/job_templates/&lt;id&gt;/launch/
+  needs: [deployer-test]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</code></div><ul><li>Utile pour la configuration hors Kubernetes (VM, équipements) qui accompagne l'application.</li><li>Le job AWX doit pouvoir être relancé sans effet (idempotence) : voir le module <a href="../ansible/fiche.html#s15">Ansible, section AWX</a>.</li><li>Utilise un jeton AWX limité à l'exécution de ce template, et pour que <code>extra_vars</code> soit accepté, active « Prompt on launch » sur le template.</li></ul><h3>Sauvegarder la chaîne elle-même</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>À protéger</th><th>Comment</th></tr></thead><tbody><tr><td>VM GitLab, runner, Jenkins, nœuds RKE2</td><td>Tâche de sauvegarde Proxmox vers PBS (séance 7 bis de la <a href="../proxmox-ve/fiche.html#s26b">fiche Proxmox</a>)</td></tr><tr><td>Configuration GitLab</td><td><code>gitlab-backup</code> + <code>gitlab.rb</code> + <code>gitlab-secrets.json</code></td></tr><tr><td>État du cluster</td><td>Sauvegarde etcd de RKE2 (instantanés)</td></tr><tr><td>Manifestes et pipelines</td><td>Déjà dans Git : c'est l'avantage du « tout en code »</td></tr></tbody></table></div><div class="warn"><strong>Tester :</strong> éteins la VM du runner, restaure-la depuis PBS, relance un pipeline. C'est le vrai test de ton plan de reprise.</div><div class="tip"><strong>Tu sais maintenant :</strong> déclencher AWX depuis un pipeline et sauvegarder les briques de la chaîne.</div>
+    </div>
+  </div>
+
+  <!-- S12 -->
+  <div class="section" id="s12">
+    <div class="section-header"><span class="section-num">12</span><span class="section-title-text">Vérifier et surveiller</span><span class="section-nb">Supervision</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Smoke test</span><span class="tag">Alerte</span><span class="tag">Prometheus</span></div><div class="info"><strong>Objectif :</strong> savoir que ça marche après le déploiement, et être prévenu si ça cesse de marcher.</div><ul><li><strong>Test de fumée</strong> (smoke test) dans le pipeline : une requête sur <code>/health</code> après le déploiement.</li><li><strong>Sondes Kubernetes</strong> : readiness et liveness déjà en place.</li><li><strong>Supervision externe</strong> : une vérification régulière de <code>http://app.lab.local/health</code> depuis ton outil de supervision, avec une alerte si elle échoue deux fois de suite (voir le <a href="../supervision/index.html">module Supervision</a>).</li><li><strong>Métriques</strong> : si Prometheus est installé, surveille le nombre de redémarrages de pods et le taux d'erreurs.</li></ul><div class="code-block"><code>kubectl -n hello get pods -o wide
+kubectl -n hello top pods<span class="comment">                 # nécessite metrics-server</span>
+kubectl -n hello get events --sort-by=.lastTimestamp | tail</code></div><div class="tip"><strong>Boucle complète :</strong> casse volontairement l'application (sonde en erreur), constate que le pipeline est rouge, que l'alerte arrive, puis répare par retour arrière. Tu as alors prouvé toute la chaîne.</div><div class="tip"><strong>Tu sais maintenant :</strong> vérifier à trois niveaux : pipeline, cluster et supervision externe.</div>
+    </div>
+  </div>
+
+  <!-- S13 -->
+  <div class="section" id="s13">
+    <div class="section-header"><span class="section-num">13</span><span class="section-title-text">Dépannage</span><span class="section-nb">Dépannage</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Erreurs</span><span class="tag">Méthode</span></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Où ça casse</th><th>Symptôme</th><th>Piste</th></tr></thead><tbody><tr><td>Pipeline</td><td>Pending</td><td>Runner absent ou tags (module GitLab)</td></tr><tr><td>Tests</td><td><code>No module named pytest</code></td><td>Installer pytest dans le job</td></tr><tr><td>Build</td><td><code>Cannot connect to the Docker daemon</code></td><td>dind absent, runner non privilégié</td></tr><tr><td>Push</td><td><code>denied: access forbidden</code></td><td>Identifiants du registre, droits du projet</td></tr><tr><td>Déploiement</td><td><code>forbidden</code> sur une ressource</td><td>Role trop étroit : ajouter le verbe ou la ressource utile</td></tr><tr><td>Déploiement</td><td><code>Unable to connect to the server</code></td><td>Pare-feu, adresse de l'API, certificat</td></tr><tr><td>Pods</td><td><code>ImagePullBackOff</code></td><td>Secret, registre non sécurisé, tag inexistant</td></tr><tr><td>Pods</td><td><code>CrashLoopBackOff</code></td><td><code>kubectl logs</code>, variable manquante</td></tr><tr><td>Accès</td><td>404 ou aucune réponse</td><td>Ingress, nom DNS, contrôleur Ingress</td></tr><tr><td>Retour arrière</td><td><code>rollout undo</code> sans effet</td><td>Aucune révision précédente : redéployer un ancien tag</td></tr></tbody></table></div><div class="code-block"><code>kubectl -n hello describe pod &lt;pod&gt;<span class="comment">        # événements en bas</span>
+kubectl -n hello logs &lt;pod&gt; --previous<span class="comment">      # journaux avant le redémarrage</span>
+kubectl auth can-i create deployments -n hello --as=system:serviceaccount:hello:deployer</code></div><div class="tip"><strong>Méthode :</strong> remonte la chaîne dans l'ordre : pipeline, image, accès au cluster, pods, réseau. Ne cherche pas en bas avant d'avoir validé en haut.</div>
+    </div>
+  </div>
+
+  <!-- S14 -->
+  <div class="section" id="s14">
+    <div class="section-header"><span class="section-num">14</span><span class="section-title-text">Plan de labo, livrable et Q/R</span><span class="section-nb">Pratique</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Pratique</span><span class="tag">25 questions</span></div><h3>Plan en 8 séances</h3><ol><li><strong>Séance 1 :</strong> vérifier la check-list, prendre des instantanés, créer le projet <code>hello-app</code></li><li><strong>Séance 2 :</strong> écrire application, test, Dockerfile ; vérifier en local</li><li><strong>Séance 3 :</strong> manifestes et premier déploiement à la main sur RKE2</li><li><strong>Séance 4 :</strong> compte limité, kubeconfig, variable protégée</li><li><strong>Séance 5 :</strong> pipeline GitLab : tests, build, scan, déploiement</li><li><strong>Séance 6 :</strong> retour arrière : casser puis réparer</li><li><strong>Séance 7 :</strong> variante Jenkins, comparaison</li><li><strong>Séance 8 :</strong> Helm, appel AWX, supervision et test de restauration PBS</li></ol><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Livrable</th><th>Critère de réussite</th></tr></thead><tbody><tr><td>Dépôt <code>hello-app</code></td><td>Code, Dockerfile, manifestes, pipeline, README</td></tr><tr><td>Pipeline vert</td><td>Un push sur main met l'application à jour sans intervention</td></tr><tr><td>Compte limité</td><td><code>kubectl get nodes</code> refusé, <code>get pods</code> autorisé</td></tr><tr><td>Retour arrière démontré</td><td>Panne volontaire, retour en moins de 5 minutes</td></tr><tr><td>Schéma et journal</td><td>Une page qui décrit la chaîne et les erreurs rencontrées</td></tr></tbody></table></div><div class="info"><strong>Pour la présentation :</strong> ce labo est un bon sujet d'entretien : tu peux montrer un schéma, le dépôt, un pipeline vert et un retour arrière en direct.</div><h3>Auto-évaluation : clique pour voir la réponse</h3><div class="qr-list"><details><summary>Pourquoi faire le déploiement à la main avant de l'automatiser ?</summary><p>Pour comprendre chaque geste ; une automatisation jamais faite à la main est très difficile à dépanner.</p></details><details><summary>Pourquoi un tag d'image par commit ?</summary><p>Pour savoir exactement quel code tourne et pouvoir revenir à une version précise.</p></details><details><summary>Pourquoi ne pas mettre le kubeconfig administrateur dans GitLab ?</summary><p>Si le pipeline est détourné, tout le cluster l'est ; on utilise un compte limité à un espace.</p></details><details><summary>Qu'est-ce qu'un ServiceAccount ?</summary><p>Une identité utilisée par des programmes dans Kubernetes, à laquelle on donne des droits via Role et RoleBinding.</p></details><details><summary>Différence entre Role et ClusterRole ?</summary><p>Role : droits dans un espace de noms. ClusterRole : droits sur tout le cluster.</p></details><details><summary>À quoi sert <code>readinessProbe</code> ?</summary><p>À n'envoyer du trafic qu'aux pods prêts.</p></details><details><summary>À quoi sert <code>livenessProbe</code> ?</summary><p>À redémarrer un pod bloqué.</p></details><details><summary>Que garantit <code>maxUnavailable: 0</code> ?</summary><p>Pendant une mise à jour, il n'y a jamais moins de pods disponibles qu'avant.</p></details><details><summary>Que signifie <code>ImagePullBackOff</code> ?</summary><p>Le nœud n'arrive pas à télécharger l'image : secret, registre ou nom erroné.</p></details><details><summary>Que fait <code>kubectl rollout status</code> ?</summary><p>Il attend la fin du déploiement et échoue s'il ne devient pas sain.</p></details><details><summary>Comment revenir en arrière immédiatement ?</summary><p><code>kubectl rollout undo</code> (ou <code>helm rollback</code>) ; puis <code>git revert</code> pour corriger durablement.</p></details><details><summary>Que fait <code>helm upgrade --install --atomic</code> ?</summary><p>Installe ou met à jour la release et revient seul à la version précédente en cas d'échec.</p></details><details><summary>Pourquoi une variable GitLab de type File pour un kubeconfig ?</summary><p>GitLab écrit le contenu dans un fichier et donne son chemin : pratique pour <code>KUBECONFIG</code>.</p></details><details><summary>Pourquoi protéger cette variable ?</summary><p>Pour qu'elle ne soit fournie qu'aux branches protégées.</p></details><details><summary>Quelles étapes minimales dans un pipeline d'application ?</summary><p>Tests, construction d'image, publication, déploiement, vérification.</p></details><details><summary>Que contrôle un scan d'image ?</summary><p>Les failles connues dans les composants de l'image.</p></details><details><summary>Pourquoi un utilisateur non administrateur dans le Dockerfile ?</summary><p>Pour limiter les dégâts en cas de compromission du conteneur.</p></details><details><summary>Comment un pipeline peut-il lancer un job AWX ?</summary><p>Par un appel POST sur <code>/api/v2/job_templates/&lt;id&gt;/launch/</code> avec un jeton limité.</p></details><details><summary>Pourquoi sauvegarder aussi GitLab, le runner et RKE2 ?</summary><p>Si la chaîne tombe, on ne peut plus déployer ; ses briques doivent être restaurables.</p></details><details><summary>Qu'est-ce qu'un test de fumée ?</summary><p>Une vérification rapide, après déploiement, que l'application répond.</p></details><details><summary>Que se passe-t-il si la sonde échoue pendant un déploiement ?</summary><p>Les nouveaux pods ne deviennent pas prêts, le déploiement échoue et les anciens pods continuent de servir.</p></details><details><summary>Que ne défait pas un retour arrière ?</summary><p>Les changements de données (base, fichiers) : sauvegarder avant toute migration.</p></details><details><summary>Pourquoi un registre en HTTP pose-t-il problème à RKE2 ?</summary><p>Les nœuds exigent HTTPS par défaut : il faut déclarer le registre dans <code>registries.yaml</code> ou passer en HTTPS.</p></details><details><summary>Comment vérifier les droits d'un compte de service ?</summary><p><code>kubectl auth can-i … --as=system:serviceaccount:espace:compte</code>.</p></details><details><summary>Dans quel ordre dépanner la chaîne ?</summary><p>Du début vers la fin : pipeline, image, accès au cluster, pods, réseau.</p></details></div>
+    </div>
+  </div>
+
+  <footer style="border-top:1px solid var(--line);padding-top:20px;font-size:.8rem;color:var(--muted)">
+    <a href="https://docs.gitlab.com/ee/ci/" target="_blank" style="color:var(--accent);text-decoration:none">GitLab CI/CD</a> · <a href="https://kubernetes.io/docs/home/" target="_blank" style="color:var(--accent);text-decoration:none">Kubernetes</a> · <a href="https://helm.sh/docs/" target="_blank" style="color:var(--accent);text-decoration:none">Helm</a>
+  </footer>
+
+</div>
+<script>
+(function(){
+  const btn = document.getElementById("themeToggle");
+  const root = document.documentElement;
+  let theme = "auto";
+  try { theme = localStorage.getItem("pipeline-labo-theme") || "auto"; } catch(e){}
+  function apply(t){
+    if(t==="dark"){ root.setAttribute("data-theme","dark"); btn.textContent="☀️"; }
+    else if(t==="light"){ root.setAttribute("data-theme","light"); btn.textContent="🌙"; }
+    else { root.removeAttribute("data-theme"); btn.textContent="🌙"; }
+  }
+  apply(theme);
+  btn.addEventListener("click", function(){
+    theme = theme==="auto"||theme==="light" ? "dark" : "light";
+    try { localStorage.setItem("pipeline-labo-theme", theme); } catch(e){}
+    apply(theme);
+  });
+})();
+</script>
+</body>
+</html>
