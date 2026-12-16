@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#bf4b14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Certifs">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../engine/cursor.css">
+<title>GitLab et Runner — fiche et labo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Ctext%20y=%2228%22%20font-size=%2228%22%3E🦊%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --paper:#f4f6f8;--sheet:#ffffff;--ink:#15202b;--muted:#5b6876;--line:#d9e0e7;
+  --accent:#bf4b14;--accent-soft:#fdeee3;
+  --ps:#2b2f36;--ps-mid:#bf4b14;--ps-light:#f6d9b8;
+  --ok:#1d7a4f;--ok-soft:#e3f3ea;--ko:#b4372f;--ko-soft:#f9e6e4;
+  --warn:#8a5a00;--warn-soft:#fff3cd;
+  --f-display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --f-body:"Public Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0a0e14;--sheet:#111820;--ink:#dce8f2;--muted:#8097ae;--line:#1e2d3e;
+  --accent:#ffa06a;--accent-soft:#3b2116;
+  --ps:#3a3f48;--ps-mid:#ffa06a;--ps-light:#3b2116;
+  --ok:#5ccf95;--ok-soft:#163327;--ko:#f08a80;--ko-soft:#3a1d1b;
+  --warn:#e0a030;--warn-soft:#2a1f00;
+  color-scheme:dark
+}}
+:root[data-theme="dark"]{
+  --paper:#0a0e14;--sheet:#111820;--ink:#dce8f2;--muted:#8097ae;--line:#1e2d3e;
+  --accent:#ffa06a;--accent-soft:#3b2116;
+  --ps:#3a3f48;--ps-mid:#ffa06a;--ps-light:#3b2116;
+  --ok:#5ccf95;--ok-soft:#163327;--ko:#f08a80;--ko-soft:#3a1d1b;
+  --warn:#e0a030;--warn-soft:#2a1f00;
+  color-scheme:dark
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.6 var(--f-body);margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 80px}
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:1.8rem;font-weight:700}
+h2{font-size:1.25rem;font-weight:700;margin-bottom:14px}
+h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+h4{font-size:.9rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;font-family:var(--f-mono)}
+p{margin:6px 0 10px}
+.eyebrow{font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+
+/* Header */
+.top-bar{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:20px;border-bottom:2px solid var(--ink);margin-bottom:28px}
+.home-link{display:inline-flex;align-items:center;gap:5px;font:500 .72rem var(--f-mono);color:var(--muted);text-decoration:none;letter-spacing:.04em;margin-bottom:8px;opacity:.75;transition:opacity .15s}
+.home-link:hover{opacity:1;color:var(--accent)}
+.top-actions{display:flex;gap:8px;align-items:center}
+details{border:1px solid var(--line);border-radius:7px;padding:9px 14px;margin:8px 0;background:var(--sheet)}
+summary{cursor:var(--cur-hand,pointer);font-weight:600;font-size:.92rem}
+details[open] summary{color:var(--accent);margin-bottom:6px}
+details p{margin:4px 0 2px;font-size:.88rem;color:var(--ink)}
+.theme-btn{background:none;border:1px solid var(--line);border-radius:6px;padding:6px 10px;color:var(--muted);cursor:var(--cur-hand,pointer);font:500 .82rem var(--f-body);transition:border-color .15s,color .15s}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* PS Banner */
+.ps-banner{background:var(--ps);border-radius:10px;padding:20px 24px;margin-bottom:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.ps-banner-left .label{font:600 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:4px}
+.ps-banner-left h1{color:#fff;font-size:1.5rem}
+.ps-banner-left p{color:rgba(255,255,255,.7);font-size:.88rem;margin:4px 0 0}
+.ps-stats{display:flex;gap:16px;flex-wrap:wrap}
+.ps-stat{background:rgba(255,255,255,.1);border-radius:8px;padding:10px 16px;text-align:center;min-width:80px}
+.ps-stat b{display:block;font:700 1.3rem var(--f-mono);color:#fff}
+.ps-stat span{font-size:.7rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.05em}
+
+/* Sommaire rapide */
+.toc{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:28px}
+.toc h4{margin-bottom:10px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:5px;text-decoration:none;color:var(--ink);font-size:.85rem;transition:background .15s}
+.toc-item:hover{background:var(--accent-soft);color:var(--accent)}
+.toc-num{font:600 .7rem var(--f-mono);background:var(--ps-light);color:var(--ps-mid);padding:1px 6px;border-radius:3px;min-width:28px;text-align:center}
+
+/* Sections */
+.section{background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.section-header{background:var(--ps);padding:14px 20px;display:flex;align-items:center;gap:12px}
+.section-num{font:700 .75rem var(--f-mono);background:rgba(255,255,255,.18);color:#fff;padding:3px 8px;border-radius:4px}
+.section-title-text{font:700 1rem var(--f-display);color:#fff;flex:1}
+.section-nb{font:500 .7rem var(--f-mono);color:rgba(255,255,255,.55)}
+.section-body{padding:20px}
+
+/* Blocs de contenu */
+.concept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:16px}
+.concept-card{border:1px solid var(--line);border-radius:7px;padding:12px 14px}
+.concept-card h4{color:var(--accent);margin-bottom:6px;font-size:.82rem}
+.concept-card ul,.concept-card p{margin:0;padding-left:1.1em;font-size:.88rem}
+.concept-card ul li{margin:2px 0}
+.concept-card.warn{border-left:3px solid var(--warn);border-color:var(--warn)}
+.concept-card.warn h4{color:var(--warn)}
+
+/* Cmdlets */
+.cmdlet-table{width:100%;border-collapse:collapse;font-size:.86rem;margin-bottom:16px}
+.cmdlet-table th{text-align:left;padding:7px 10px;background:var(--accent-soft);color:var(--accent);font:600 .72rem var(--f-mono);letter-spacing:.05em;border-bottom:2px solid var(--line)}
+.cmdlet-table td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmdlet-table tr:last-child td{border-bottom:0}
+.cmdlet-table td:first-child{font:500 .85rem var(--f-mono);color:var(--accent);white-space:nowrap}
+.cmdlet-table td:last-child{color:var(--muted)}
+.cmdlet-table td:nth-child(2){color:var(--ink)}
+.cmdlet-table-wrap{overflow-x:auto;border-radius:6px;border:1px solid var(--line)}
+
+/* Code blocks */
+.code-block{background:var(--ps);border-radius:7px;padding:14px 16px;margin:12px 0;overflow-x:auto}
+.code-block code{font:500 .85rem var(--f-mono);color:#f6d9b8;white-space:pre;display:block;line-height:1.6}
+.code-block .comment{color:rgba(255,255,255,.4)}
+.code-block .keyword{color:#9cdcfe}
+.code-block .string{color:#ce9178}
+.code-block .cmdlet{color:#dcdcaa}
+.code-block .param{color:#9cdcfe}
+
+/* Astuce / Attention */
+.tip{background:var(--ok-soft);border-left:3px solid var(--ok);border-radius:0 6px 6px 0;padding:10px 14px;margin:12px 0;font-size:.88rem}
+.tip strong{color:var(--ok)}
+.warn{background:var(--warn-soft);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;padding:10px 14px;margin:12px 0;font-size:.88rem}
+.warn strong{color:var(--warn)}
+.info{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:10px 14px;margin:12px 0;font-size:.88rem}
+.info strong{color:var(--accent)}
+
+/* Tags */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tag{font:500 .72rem var(--f-mono);padding:2px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.tag.admin{background:var(--ok-soft);color:var(--ok)}
+.tag.cloud{background:#fdeee3;color:#bf4b14}
+.tag.script{background:#f3e8ff;color:#6b21a8}
+
+/* Comparatif */
+.compare-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:10px 0}
+.compare-table th{padding:7px 10px;text-align:left;border-bottom:2px solid var(--line);font:600 .72rem var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.compare-table td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.compare-table tr:last-child td{border-bottom:0}
+.compare-table td:first-child{font:600 .85rem var(--f-mono);white-space:nowrap}
+
+/* Responsive */
+@media(max-width:640px){
+  .wrap{padding:16px 12px 60px}
+  h1{font-size:1.3rem}
+  .ps-banner{padding:14px 16px}
+  .ps-banner-left h1{font-size:1.2rem}
+  .ps-stats{gap:8px}
+  .ps-stat{padding:8px 10px;min-width:64px}
+  .ps-stat b{font-size:1rem}
+  .concept-grid{grid-template-columns:1fr}
+  .toc-grid{grid-template-columns:1fr}
+  .section-body{padding:14px}
+  .cmdlet-table td,.cmdlet-table th{padding:5px 7px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* --- Schémas SVG --- */
+.fig{margin:16px 0;padding:12px 10px 10px;background:var(--sheet);border:1px solid var(--line);border-radius:8px}
+.fig svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.fig figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:8px;line-height:1.4}
+.fig .f-n{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.fig .f-nb{fill:var(--paper);stroke:var(--line);stroke-width:1.4}
+.fig .f-ok{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.4}
+.fig .f-ko{fill:var(--ko-soft);stroke:var(--ko);stroke-width:1.4}
+.fig .f-wn{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.4}
+.fig .f-ac{fill:var(--accent);stroke:var(--accent);stroke-width:1.4}
+.fig .f-g{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 4}
+.fig .f-t{fill:var(--ink);font:600 13px var(--f-body)}
+.fig .f-ts{fill:var(--muted);font:500 11px var(--f-body)}
+.fig .f-tw{fill:var(--sheet);font:700 13px var(--f-body)}
+.fig .f-tm{fill:var(--ink);font:500 12px var(--f-mono)}
+.fig .f-tg{fill:var(--muted);font:700 11px var(--f-body);letter-spacing:.04em}
+.fig .f-a{stroke:var(--muted);stroke-width:1.6;fill:none}
+.fig .f-ad{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.fig .f-ar{fill:var(--muted)}
+.fig .f-tws{fill:var(--sheet);opacity:.9;font:500 11px var(--f-body)}
+/* --- /Schémas SVG --- */
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top-bar">
+    <div>
+      <a href="../" class="home-link">← Accueil</a>
+      <div class="eyebrow">Lab Infra · CI/CD</div>
+      <h1>GitLab et Runner — du premier push au registre d'images</h1>
+    </div>
+    <div class="top-actions">
+      <a href="cartes.html" class="theme-btn" style="text-decoration:none">🧠 Cartes</a>
+      <button class="theme-btn" id="themeToggle" title="Basculer le thème">🌙</button>
+    </div>
+  </div>
+
+  <div class="ps-banner">
+    <div class="ps-banner-left">
+      <div class="label">Module guidé pour débutant</div>
+      <h1>GitLab</h1>
+      <p>Installer son propre GitLab sur Proxmox, y brancher un runner et écrire ses premiers pipelines. Chaque étape est expliquée, avec un point de contrôle.</p>
+    </div>
+    <div class="ps-stats">
+      <div class="ps-stat"><b>13</b><span>Sections</span></div>
+      <div class="ps-stat"><b>8</b><span>Séances</span></div>
+      <div class="ps-stat"><b>24</b><span>Q/R</span></div>
+    </div>
+  </div>
+
+  <div class="info"><div class="info"><strong>Statut :</strong> les commandes sont des points de départ cohérents avec la documentation officielle, <strong>pas encore rejouées pas à pas sur ton labo</strong>. Les adresses de dépôts et les versions changent : vérifie-les dans la documentation GitLab avant de lancer.</div></div>
+
+  <div class="toc">
+    <h4>Sommaire</h4>
+    <div class="toc-grid">
+      <a href="#s1" class="toc-item"><span class="toc-num">1</span>Panorama</a>
+      <a href="#s2" class="toc-item"><span class="toc-num">2</span>Installer GitLab</a>
+      <a href="#s3" class="toc-item"><span class="toc-num">3</span>Groupe et projet</a>
+      <a href="#s4" class="toc-item"><span class="toc-num">4</span>Merge requests</a>
+      <a href="#s5" class="toc-item"><span class="toc-num">5</span>Rôles et jetons</a>
+      <a href="#s6" class="toc-item"><span class="toc-num">6</span>Runner</a>
+      <a href="#s7" class="toc-item"><span class="toc-num">7</span>Premier pipeline</a>
+      <a href="#s8" class="toc-item"><span class="toc-num">8</span>Variables et règles</a>
+      <a href="#s9" class="toc-item"><span class="toc-num">9</span>Registre et images</a>
+      <a href="#s10" class="toc-item"><span class="toc-num">10</span>Sécurité du pipeline</a>
+      <a href="#s11" class="toc-item"><span class="toc-num">11</span>Exploitation</a>
+      <a href="#s12" class="toc-item"><span class="toc-num">12</span>Dépannage</a>
+      <a href="#s13" class="toc-item"><span class="toc-num">13</span>Labo et Q/R</a>
+    </div>
+  </div>
+
+  <!-- S1 -->
+  <div class="section" id="s1">
+    <div class="section-header"><span class="section-num">1</span><span class="section-title-text">Panorama : ce que fait GitLab</span><span class="section-nb">Principes</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">GitLab</span><span class="tag">CI/CD</span><span class="tag">Vocabulaire</span></div><div class="info"><strong>Objectif :</strong> comprendre à quoi sert GitLab, comment il se compare à GitHub, et ce que tu vas construire dans ce module.</div><p>GitLab réunit au même endroit : le dépôt Git, la revue de code (merge requests), les pipelines CI/CD, un registre d'images de conteneurs et la gestion des secrets. Les équipes d'infrastructure l'installent souvent <strong>chez elles</strong>, sur leurs serveurs.</p><figure class="fig"><svg viewBox="0 0 560 220" role="img" aria-label="Du développeur au déploiement avec GitLab et un runner"><defs><marker id="arG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="f-ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="f-nb" x="8" y="70" width="110" height="64" rx="8"/><text class="f-t" x="63" y="98" text-anchor="middle">Toi</text><text class="f-ts" x="63" y="116" text-anchor="middle">git push</text>
+<rect class="f-n" x="170" y="20" width="200" height="160" rx="10"/><text class="f-t" x="270" y="46" text-anchor="middle">Serveur GitLab</text><text class="f-ts" x="270" y="74" text-anchor="middle">dépôts Git</text><text class="f-ts" x="270" y="94" text-anchor="middle">merge requests</text><text class="f-ts" x="270" y="114" text-anchor="middle">pipelines (.gitlab-ci.yml)</text><text class="f-ts" x="270" y="134" text-anchor="middle">registre d'images</text><text class="f-ts" x="270" y="154" text-anchor="middle">variables et secrets</text>
+<rect class="f-nb" x="425" y="20" width="127" height="64" rx="8"/><text class="f-t" x="488" y="48" text-anchor="middle">Runner</text><text class="f-ts" x="488" y="66" text-anchor="middle">exécute les jobs</text>
+<rect class="f-nb" x="425" y="116" width="127" height="64" rx="8"/><text class="f-t" x="488" y="144" text-anchor="middle">Cible</text><text class="f-ts" x="488" y="162" text-anchor="middle">VM, RKE2…</text>
+<path class="f-a" d="M118 102 L168 102" marker-end="url(#arG)"/><path class="f-a" d="M372 52 L423 52" marker-end="url(#arG)"/><path class="f-a" d="M488 86 L488 114" marker-end="url(#arG)"/>
+<text class="f-ts" x="280" y="208" text-anchor="middle">Un push déclenche un pipeline : le runner le lit, exécute les jobs, puis déploie</text></svg><figcaption>Le chemin d'un changement : push, pipeline, runner, cible.</figcaption></figure><h3>Vocabulaire</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Mot</th><th>Sens simple</th></tr></thead><tbody><tr><td>Instance</td><td>Un serveur GitLab complet</td></tr><tr><td>Groupe</td><td>Un dossier qui regroupe des projets et des droits</td></tr><tr><td>Projet</td><td>Un dépôt Git et tout ce qui l'entoure</td></tr><tr><td>Merge request (MR)</td><td>Proposition de fusion d'une branche, avec revue</td></tr><tr><td>Pipeline</td><td>Suite d'étapes lancée à chaque changement</td></tr><tr><td>Stage / job</td><td>Étape (stage) qui contient une ou plusieurs tâches (jobs)</td></tr><tr><td>Runner</td><td>Le programme qui exécute les jobs</td></tr><tr><td>Artefact</td><td>Fichier produit par un job et gardé pour la suite</td></tr><tr><td>Environnement</td><td>Une cible de déploiement : test, préproduction, production</td></tr></tbody></table></div><h3>Équivalences si tu connais GitHub</h3><div class="cmdlet-table-wrap"><table class="compare-table"><thead><tr><th>GitHub</th><th>GitLab</th></tr></thead><tbody><tr><td>Pull request</td><td>Merge request</td></tr><tr><td>GitHub Actions (<code>.github/workflows/*.yml</code>)</td><td>GitLab CI/CD (un seul <code>.gitlab-ci.yml</code> à la racine)</td></tr><tr><td>Runner hébergé par GitHub</td><td>Runner que tu installes toi-même (ou ceux de gitlab.com)</td></tr><tr><td>Organisation</td><td>Groupe</td></tr><tr><td>GHCR</td><td>Container Registry intégré</td></tr></tbody></table></div><div class="info"><strong>Notre choix pour le labo :</strong> GitLab <strong>Community Edition</strong> (gratuite) installé sur une VM Proxmox. Tu apprends ainsi l'installation, la sauvegarde et la mise à jour, pas seulement l'utilisation.</div><div class="tip"><strong>Tu sais maintenant :</strong> ce qu'est un pipeline, un runner, un job, et comment GitLab se situe par rapport à GitHub.</div>
+    </div>
+  </div>
+
+  <!-- S2 -->
+  <div class="section" id="s2">
+    <div class="section-header"><span class="section-num">2</span><span class="section-title-text">Installer GitLab sur une VM</span><span class="section-nb">Installation</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Omnibus</span><span class="tag">VM</span><span class="tag">Premier démarrage</span></div><div class="info"><strong>Objectif :</strong> avoir un GitLab qui répond dans le navigateur, avec un compte administrateur sécurisé.</div><div class="warn"><strong>Avant de commencer :</strong> GitLab est gourmand. Prévois une VM avec <strong>2 à 4 vCPU, au moins 4 Go de RAM (8 Go sont plus confortables)</strong> et 30 Go de disque. Un nom DNS (ou une ligne dans le fichier <code>hosts</code> de ton PC) doit pointer vers la VM, par exemple <code>gitlab.lab.local</code>.</div><h3>Étape 1 : préparer le système</h3><div class="code-block"><code>sudo apt update
+sudo apt install -y curl openssh-server ca-certificates tzdata perl</code></div><h3>Étape 2 : ajouter le dépôt officiel et installer</h3><div class="code-block"><code><span class="comment"># Lis le script avant de l'exécuter (curl | bash donne les droits administrateur à un script distant)</span>
+curl -fsSL "https://packages.gitlab.com/install/repositories/gitlab/gitlab-ce/script.deb.sh" -o gitlab-repo.sh
+less gitlab-repo.sh
+sudo bash gitlab-repo.sh
+
+sudo EXTERNAL_URL="http://gitlab.lab.local" apt install -y gitlab-ce</code></div><div class="info"><strong>Pourquoi EXTERNAL_URL ?</strong> c'est l'adresse que GitLab écrit dans ses liens et ses pages. Si elle est fausse, les clones et les runners échouent plus tard. L'installation prend plusieurs minutes : c'est normal.</div><h3>Étape 3 : premier accès</h3><div class="code-block"><code>sudo cat /etc/gitlab/initial_root_password<span class="comment">     # mot de passe initial, supprimé automatiquement après 24 h</span></code></div><ol><li>Ouvre <code>http://gitlab.lab.local</code>, connecte-toi avec l'utilisateur <code>root</code>.</li><li>Change tout de suite le mot de passe (profil, Password).</li><li>Crée <strong>ton propre compte</strong> administrateur pour le quotidien et garde <code>root</code> pour les urgences.</li><li>Admin, Settings, General, Sign-up restrictions : désactive les inscriptions libres.</li></ol><h3>Les commandes d'exploitation à connaître</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Commande</th><th>Usage</th></tr></thead><tbody><tr><td><code>sudo gitlab-ctl status</code></td><td>État de chaque composant</td></tr><tr><td><code>sudo gitlab-ctl reconfigure</code></td><td>Applique <code>/etc/gitlab/gitlab.rb</code> (à chaque changement de config)</td></tr><tr><td><code>sudo gitlab-ctl restart</code></td><td>Redémarre les services</td></tr><tr><td><code>sudo gitlab-ctl tail</code></td><td>Suit les journaux</td></tr><tr><td><code>sudo gitlab-rake gitlab:check</code></td><td>Vérification de santé</td></tr></tbody></table></div><div class="warn"><strong>HTTPS :</strong> en laboratoire, le HTTP suffit pour apprendre. Pour un usage réel, passe en HTTPS (<code>external_url 'https://…'</code> et un certificat de ton autorité interne dans <code>/etc/gitlab/ssl/</code>). Let's Encrypt ne fonctionne que pour un nom public.</div><div class="warn"><strong>À valider :</strong> les adresses de scripts et les paquets évoluent ; compare avec la page d'installation officielle de GitLab pour ta distribution.</div><div class="tip"><strong>Tu sais maintenant :</strong> installer GitLab, trouver le mot de passe initial, sécuriser l'accès et utiliser les commandes de base.</div>
+    </div>
+  </div>
+
+  <!-- S3 -->
+  <div class="section" id="s3">
+    <div class="section-header"><span class="section-num">3</span><span class="section-title-text">Premier groupe et premier projet</span><span class="section-nb">Prise en main</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Groupe</span><span class="tag">Projet</span><span class="tag">SSH</span></div><div class="info"><strong>Objectif :</strong> créer un groupe et un projet, puis envoyer ton premier commit.</div><ol><li>Menu New, <strong>New group</strong> : nom <code>lab</code>. Un groupe sert à regrouper des projets et des droits.</li><li>Dans le groupe : <strong>New project, Create blank project</strong> : nom <code>hello-app</code>, coche « Initialize with a README ».</li><li>Génère une clé SSH sur ton poste (voir ci-dessous) et colle la partie publique dans <strong>Preferences, SSH Keys</strong>.</li><li>Copie l'adresse SSH du projet (bouton Clone) et clone-le.</li></ol><div class="code-block"><code>ssh-keygen -t ed25519 -C "moi@gitlab-lab"
+cat ~/.ssh/id_ed25519.pub<span class="comment">              # à copier dans GitLab</span>
+ssh -T git@gitlab.lab.local<span class="comment">            # doit répondre "Welcome to GitLab"</span>
+
+git clone git@gitlab.lab.local:lab/hello-app.git
+cd hello-app
+echo "# hello-app" &gt; NOTES.md
+git add NOTES.md
+git commit -m "Ajout des notes"
+git push</code></div><div class="info"><strong>Branche par défaut :</strong> <code>main</code>. Dans <strong>Settings, Repository, Branch rules</strong> (ou Protected branches), protège <code>main</code> : personne ne pousse directement, tout passe par une merge request.</div><div class="tip"><strong>Si le clone échoue :</strong> vérifie que le nom <code>gitlab.lab.local</code> se résout, que la clé publique est bien ajoutée, et que tu utilises l'adresse SSH (et non HTTP).</div><div class="tip"><strong>Tu sais maintenant :</strong> créer un groupe et un projet, cloner et pousser avec une clé SSH, protéger la branche principale.</div>
+    </div>
+  </div>
+
+  <!-- S4 -->
+  <div class="section" id="s4">
+    <div class="section-header"><span class="section-num">4</span><span class="section-title-text">Merge requests : travailler en sécurité</span><span class="section-nb">Collaboration</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Merge request</span><span class="tag">Revue</span><span class="tag">Protection</span></div><div class="info"><strong>Objectif :</strong> adopter le geste de base d'une équipe : une branche, une merge request, une relecture, une fusion.</div><div class="code-block"><code>git switch -c feature/bannière
+echo "Bonjour" &gt; bannière.txt
+git add bannière.txt &amp;&amp; git commit -m "Ajout de la bannière"
+git push -u origin feature/bannière<span class="comment">     # GitLab affiche un lien pour créer la merge request</span></code></div><ol><li>Ouvre le lien affiché : <strong>Create merge request</strong>, écris un titre clair et une description.</li><li>Une autre personne (ou toi, en rôle de relecteur) lit les changements, commente ligne par ligne.</li><li>Quand le pipeline est vert et la relecture faite : <strong>Merge</strong>.</li></ol><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Réglage (Settings, Merge requests)</th><th>Effet</th></tr></thead><tbody><tr><td>Pipelines must succeed</td><td>Interdit la fusion si le pipeline est rouge</td></tr><tr><td>Delete source branch</td><td>Nettoie la branche après fusion</td></tr><tr><td>Squash commits</td><td>Réunit les commits de la branche en un seul</td></tr><tr><td>All threads must be resolved</td><td>Impose de traiter les remarques</td></tr></tbody></table></div><div class="info"><strong>Approbations :</strong> exiger l'accord d'un nombre précis de relecteurs dépend de l'édition de GitLab. En édition gratuite, la règle « pipeline vert + remarques traitées » reste un bon garde-fou.</div><div class="tip"><strong>Tu sais maintenant :</strong> le cycle branche, merge request, revue, fusion, et les réglages qui le protègent.</div>
+    </div>
+  </div>
+
+  <!-- S5 -->
+  <div class="section" id="s5">
+    <div class="section-header"><span class="section-num">5</span><span class="section-title-text">Utilisateurs, rôles et jetons</span><span class="section-nb">Sécurité</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Rôles</span><span class="tag">2FA</span><span class="tag">Jetons</span></div><div class="info"><strong>Objectif :</strong> donner à chacun juste les droits nécessaires et utiliser des jetons sans mettre de secrets en danger.</div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Rôle</th><th>Peut notamment</th></tr></thead><tbody><tr><td>Guest</td><td>Lire (selon la visibilité du projet)</td></tr><tr><td>Reporter</td><td>Lire le code, gérer les tickets</td></tr><tr><td>Developer</td><td>Pousser des branches, créer des MR, lancer des pipelines</td></tr><tr><td>Maintainer</td><td>Gérer le projet, les variables, les runners, fusionner sur les branches protégées</td></tr><tr><td>Owner</td><td>Tout, y compris supprimer le groupe</td></tr></tbody></table></div><ul><li>Les droits donnés à un <strong>groupe</strong> s'héritent dans tous ses projets.</li><li>Active l'<strong>authentification à deux facteurs</strong> pour les comptes administrateurs.</li><li>Donne le rôle le plus bas qui permet de travailler (principe du moindre privilège).</li></ul><h3>Quel jeton pour quel besoin ?</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Jeton</th><th>Usage</th><th>Conseil</th></tr></thead><tbody><tr><td>Personal access token</td><td>Un script agit en ton nom</td><td>Droits minimaux, date d'expiration</td></tr><tr><td>Project access token</td><td>Un robot lié à un projet</td><td>Préféré aux jetons personnels pour l'automatisation</td></tr><tr><td>Deploy token</td><td>Lire le registre ou cloner depuis un serveur</td><td>Droits <code>read_registry</code> seulement</td></tr><tr><td><code>CI_JOB_TOKEN</code></td><td>Donné automatiquement à chaque job</td><td>Rien à créer, vit le temps du job</td></tr></tbody></table></div><div class="warn"><strong>Règle d'or :</strong> un jeton ne se colle jamais dans le code ni dans un message. Il va dans une <strong>variable masquée</strong> (voir plus loin) et il expire.</div><div class="tip"><strong>Tu sais maintenant :</strong> les rôles, l'héritage des droits, et le bon jeton pour chaque usage.</div>
+    </div>
+  </div>
+
+  <!-- S6 -->
+  <div class="section" id="s6">
+    <div class="section-header"><span class="section-num">6</span><span class="section-title-text">Installer et enregistrer un runner</span><span class="section-nb">Runner</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">GitLab Runner</span><span class="tag">Docker executor</span><span class="tag">Tags</span></div><div class="info"><strong>Objectif :</strong> avoir un runner qui exécute tes jobs. Sans runner, un pipeline reste « pending » éternellement.</div><div class="info"><strong>Deux idées à retenir :</strong> le <strong>runner</strong> est un programme séparé de GitLab ; l'<strong>executor</strong> est la façon dont il lance les jobs. <code>shell</code> les lance sur la machine même (simple mais peu isolé). <code>docker</code> les lance dans un conteneur propre à chaque job (recommandé).</div><div class="warn"><strong>Bonne pratique :</strong> installe le runner sur une <strong>autre VM</strong> que GitLab, pour ne pas faire dépendre la stabilité du serveur de ce que les jobs exécutent.</div><h3>Étape 1 : préparer la VM du runner</h3><div class="code-block"><code>sudo apt update &amp;&amp; sudo apt install -y docker.io curl
+sudo systemctl enable --now docker</code></div><h3>Étape 2 : installer GitLab Runner</h3><div class="code-block"><code>curl -fsSL "https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh" -o runner-repo.sh
+less runner-repo.sh &amp;&amp; sudo bash runner-repo.sh
+sudo apt install -y gitlab-runner</code></div><h3>Étape 3 : créer le runner dans GitLab</h3><ol><li>Dans le projet : <strong>Settings, CI/CD, Runners, New project runner</strong>.</li><li>Ajoute une étiquette (tag), par exemple <code>lab</code>, et coche « Run untagged jobs » pour le labo.</li><li>GitLab affiche un <strong>jeton d'authentification</strong> (il commence par <code>glrt-</code>) : copie-le.</li></ol><h3>Étape 4 : enregistrer</h3><div class="code-block"><code>sudo gitlab-runner register --non-interactive \
+  --url http://gitlab.lab.local \
+  --token glrt-XXXXXXXX \
+  --executor docker \
+  --docker-image alpine:3.20 \
+  --description runner-lab
+
+sudo gitlab-runner status
+sudo gitlab-runner list</code></div>Dans GitLab, le runner doit apparaître <strong>en vert</strong>. Sa configuration est dans <code>/etc/gitlab-runner/config.toml</code> (par exemple <code>concurrent</code>, le nombre de jobs en parallèle).<div class="warn"><strong>Prudence :</strong> le mode « privileged » (nécessaire pour construire des images avec Docker dans Docker) donne beaucoup de droits au conteneur. Réserve-le à un runner dédié et jetable.</div><div class="warn"><strong>À valider :</strong> l'enregistrement par jeton <code>glrt-</code> est la méthode actuelle ; l'ancienne méthode par « registration token » est dépréciée. Vérifie la documentation de ta version.</div><div class="tip"><strong>Tu sais maintenant :</strong> la différence entre runner et executor, installer le runner sur une VM dédiée et le relier à ton projet.</div>
+    </div>
+  </div>
+
+  <!-- S7 -->
+  <div class="section" id="s7">
+    <div class="section-header"><span class="section-num">7</span><span class="section-title-text">Ton premier pipeline</span><span class="section-nb">Pipelines</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">.gitlab-ci.yml</span><span class="tag">stages</span><span class="tag">artefacts</span></div><div class="info"><strong>Objectif :</strong> écrire un pipeline de trois étapes, le lire dans l'interface et comprendre chaque mot-clé.</div><div class="info"><strong>Le principe :</strong> un fichier <code>.gitlab-ci.yml</code> à la racine du projet décrit des <strong>stages</strong> (étapes, exécutées dans l'ordre) contenant des <strong>jobs</strong> (tâches, exécutées en parallèle au sein d'une étape). Si un job échoue, les étapes suivantes ne démarrent pas.</div><div class="code-block"><code>stages: [verifier, tester, empaqueter]
+
+default:
+  image: alpine:3.20
+
+verifier-fichiers:
+  stage: verifier
+  script:
+    - echo "Projet $CI_PROJECT_NAME, commit $CI_COMMIT_SHORT_SHA"
+    - test -f NOTES.md
+
+tests:
+  stage: tester
+  script:
+    - echo "Ici viendraient les tests"
+
+archive:
+  stage: empaqueter
+  script:
+    - mkdir -p sortie &amp;&amp; cp NOTES.md sortie/
+  artifacts:
+    paths: [sortie/]
+    expire_in: 1 week</code></div><ol><li>Crée le fichier sur une branche, pousse, ouvre la merge request.</li><li>Menu <strong>Build, Pipelines</strong> : clique sur le pipeline puis sur chaque job pour voir ses journaux.</li><li>Provoque un échec exprès (<code>test -f fichier-absent</code>) et observe : les étapes suivantes sont ignorées.</li></ol><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Mot-clé</th><th>Rôle</th></tr></thead><tbody><tr><td><code>stages</code></td><td>Ordre des étapes</td></tr><tr><td><code>image</code></td><td>Conteneur dans lequel le job s'exécute</td></tr><tr><td><code>script</code></td><td>Commandes du job (obligatoire)</td></tr><tr><td><code>before_script</code> / <code>after_script</code></td><td>Avant / après le script</td></tr><tr><td><code>artifacts</code></td><td>Fichiers conservés et transmis aux jobs suivants</td></tr><tr><td><code>cache</code></td><td>Accélère (dépendances) ; peut être périmé, pas pour les résultats</td></tr><tr><td><code>needs</code></td><td>Lancer un job dès qu'un autre a fini, sans attendre l'étape</td></tr><tr><td><code>rules</code></td><td>Conditions d'exécution (voir la section suivante)</td></tr></tbody></table></div><div class="tip"><strong>Vérifier avant de pousser :</strong> l'éditeur de pipeline (Build, Pipeline editor) valide la syntaxe. Une erreur d'indentation est la cause numéro un des échecs : le YAML n'accepte que des espaces.</div><div class="tip"><strong>Tu sais maintenant :</strong> structurer un pipeline en étapes et jobs, lire les journaux, et utiliser artefacts et cache.</div>
+    </div>
+  </div>
+
+  <!-- S8 -->
+  <div class="section" id="s8">
+    <div class="section-header"><span class="section-num">8</span><span class="section-title-text">Variables, règles et environnements</span><span class="section-nb">Pipelines</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Variables</span><span class="tag">rules</span><span class="tag">Environnements</span></div><div class="info"><strong>Objectif :</strong> rendre le pipeline conditionnel et lui confier des secrets proprement.</div><h3>Variables prédéfinies (fournies par GitLab)</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Variable</th><th>Contenu</th></tr></thead><tbody><tr><td><code>CI_COMMIT_SHORT_SHA</code></td><td>Début du hash du commit</td></tr><tr><td><code>CI_COMMIT_BRANCH</code></td><td>Nom de la branche</td></tr><tr><td><code>CI_DEFAULT_BRANCH</code></td><td>Branche par défaut (<code>main</code>)</td></tr><tr><td><code>CI_PIPELINE_SOURCE</code></td><td>Ce qui a déclenché le pipeline (push, merge_request_event…)</td></tr><tr><td><code>CI_REGISTRY_IMAGE</code></td><td>Chemin du registre du projet</td></tr></tbody></table></div><h3>Tes propres variables</h3><ul><li><strong>Settings, CI/CD, Variables</strong> : <code>Add variable</code>.</li><li>Coche <strong>Mask</strong> pour qu'elle n'apparaisse pas dans les journaux (valeur d'au moins 8 caractères, sans espace).</li><li>Coche <strong>Protect</strong> pour ne la donner qu'aux branches protégées.</li><li>Type <strong>File</strong> pour un certificat ou un kubeconfig : GitLab écrit un fichier et te donne son chemin.</li></ul><h3>Les règles</h3><div class="code-block"><code>deployer-test:
+  stage: deployer
+  script: ["echo deploiement test"]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: on_success
+
+deployer-prod:
+  stage: deployer
+  script: ["echo deploiement production"]
+  environment:
+    name: production
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual<span class="comment">                     # un humain clique pour valider</span></code></div><div class="info"><strong>Environnement :</strong> le mot-clé <code>environment</code> relie un job à une cible (Operate, Environments). GitLab garde l'historique des déploiements, ce qui aide à savoir « qu'est-ce qui tourne en production ? ».</div><div class="warn"><strong>Jamais de secret dans le dépôt :</strong> pas de mot de passe dans <code>.gitlab-ci.yml</code>. Utilise une variable masquée et protégée.</div><div class="tip"><strong>Tu sais maintenant :</strong> les variables prédéfinies et personnalisées, les règles de déclenchement et le déploiement manuel.</div>
+    </div>
+  </div>
+
+  <!-- S9 -->
+  <div class="section" id="s9">
+    <div class="section-header"><span class="section-num">9</span><span class="section-title-text">Registre de conteneurs et construction d'image</span><span class="section-nb">Images</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Registry</span><span class="tag">Docker build</span><span class="tag">Tags d'image</span></div><div class="info"><strong>Objectif :</strong> construire une image dans le pipeline et la ranger dans le registre intégré, prête à être déployée.</div><div class="info"><strong>Rappel :</strong> une image de conteneur est un paquet figé de ton application. Le registre est le « magasin » où on les range, avec une étiquette (tag) qui identifie la version.</div><h3>Activer le registre (serveur auto-hébergé)</h3><div class="code-block"><code><span class="comment"># /etc/gitlab/gitlab.rb</span>
+registry_external_url 'http://registry.lab.local:5050'
+
+sudo gitlab-ctl reconfigure</code></div><div class="warn"><strong>Labo uniquement :</strong> un registre en HTTP simple oblige à déclarer le registre comme « non sécurisé » sur chaque machine qui l'utilise. En vrai, utilise du HTTPS.</div><h3>Construire et pousser</h3><div class="code-block"><code>construire-image:
+  stage: construire
+  image: docker:27
+  services: [docker:27-dind]
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" .
+    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"</code></div><ul><li><code>CI_REGISTRY_USER</code> et <code>CI_REGISTRY_PASSWORD</code> sont fournis automatiquement dans le job.</li><li><strong>Étiquette = commit</strong> (<code>$CI_COMMIT_SHORT_SHA</code>) : on sait toujours quel code tourne. Évite <code>latest</code> en production.</li><li>Docker dans Docker demande un runner « privileged » : voir la section runner pour les précautions.</li><li>Des alternatives sans privilèges existent (Buildah, Podman, forks de Kaniko) : évalue-les quand tu seras à l'aise.</li></ul><h3>Utiliser l'image depuis Kubernetes</h3><div class="code-block"><code><span class="comment"># Crée un deploy token (droit read_registry) puis :</span>
+kubectl create secret docker-registry gitlab-registre \
+  --docker-server=registry.lab.local:5050 \
+  --docker-username=&lt;nom-du-token&gt; --docker-password=&lt;valeur&gt; -n hello</code></div><div class="warn"><strong>À valider :</strong> les noms exacts des images <code>docker</code> et <code>docker:dind</code> sont des exemples : choisis et fige une version testée.</div><div class="tip"><strong>Tu sais maintenant :</strong> construire une image dans un pipeline, la ranger dans le registre avec une étiquette précise, et préparer son utilisation par Kubernetes.</div>
+    </div>
+  </div>
+
+  <!-- S10 -->
+  <div class="section" id="s10">
+    <div class="section-header"><span class="section-num">10</span><span class="section-title-text">La sécurité dans le pipeline</span><span class="section-nb">Sécurité</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">SAST</span><span class="tag">Secrets</span><span class="tag">Trivy</span></div><div class="info"><strong>Objectif :</strong> ajouter des contrôles automatiques qui bloquent les erreurs avant la production.</div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Contrôle</th><th>Ce qu'il cherche</th></tr></thead><tbody><tr><td>Détection de secrets</td><td>Mots de passe, clés et jetons oubliés dans le code</td></tr><tr><td>Analyse statique (SAST)</td><td>Motifs de code dangereux</td></tr><tr><td>Analyse de dépendances</td><td>Bibliothèques avec failles connues</td></tr><tr><td>Scan d'image</td><td>Failles dans l'image de conteneur construite</td></tr></tbody></table></div><div class="code-block"><code>include:
+  - template: Security/Secret-Detection.gitlab-ci.yml
+  - template: Security/SAST.gitlab-ci.yml</code></div><div class="info"><strong>Selon l'édition :</strong> les modèles fonctionnent en édition gratuite, mais certaines vues (tableau de bord des vulnérabilités) sont réservées aux éditions payantes. Les rapports restent consultables dans les journaux et les artefacts.</div><h3>Un scan d'image avec Trivy</h3><div class="code-block"><code>scan-image:
+  stage: securiser
+  image:
+    name: aquasec/trivy:&lt;version-validee&gt;
+    entrypoint: [""]
+  script:
+    - trivy image --exit-code 1 --severity HIGH,CRITICAL "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"</code></div><div class="tip"><strong>Pour débuter :</strong> mets d'abord le contrôle en mode « information » (sans <code>--exit-code 1</code>) pour voir le bruit, puis rends-le bloquant sur les failles critiques seulement.</div><div class="tip"><strong>Tu sais maintenant :</strong> les quatre familles de contrôles et comment les brancher dans un pipeline sans bloquer l'équipe.</div>
+    </div>
+  </div>
+
+  <!-- S11 -->
+  <div class="section" id="s11">
+    <div class="section-header"><span class="section-num">11</span><span class="section-title-text">Sauvegarde, mise à jour et exploitation</span><span class="section-nb">Exploitation</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Sauvegarde</span><span class="tag">Mise à jour</span><span class="tag">PBS</span></div><div class="info"><strong>Objectif :</strong> pouvoir restaurer ton GitLab après un incident et le mettre à jour sans le casser.</div><div class="warn"><strong>Deux sauvegardes, pas une :</strong> la sauvegarde de GitLab contient les dépôts et la base ; elle <strong>ne contient pas</strong> <code>/etc/gitlab/gitlab.rb</code> ni <code>/etc/gitlab/gitlab-secrets.json</code>. Sans <code>gitlab-secrets.json</code>, une restauration perd les variables chiffrées et l'authentification à deux facteurs.</div><div class="code-block"><code>sudo gitlab-backup create
+sudo cp /etc/gitlab/gitlab.rb /etc/gitlab/gitlab-secrets.json /sauvegarde/
+ls /var/opt/gitlab/backups/</code></div><h3>Restaurer (même version de GitLab obligatoire)</h3><div class="code-block"><code>sudo gitlab-ctl stop puma
+sudo gitlab-ctl stop sidekiq
+sudo gitlab-backup restore BACKUP=&lt;horodatage&gt;_gitlab_backup.tar<span class="comment">   # saisir seulement la partie avant _gitlab_backup.tar</span>
+sudo gitlab-ctl reconfigure &amp;&amp; sudo gitlab-ctl restart
+sudo gitlab-rake gitlab:check SANITIZE=true</code></div><h3>Mettre à jour</h3><ol><li>Lis le <strong>chemin de mise à jour</strong> officiel : on ne saute pas n'importe quelle version majeure.</li><li>Fais un <strong>snapshot de la VM</strong> sous Proxmox et vérifie qu'une sauvegarde PBS récente existe.</li><li><code>sudo gitlab-backup create</code> puis mise à jour par <code>apt</code> vers la version cible.</li><li>Vérifie avec <code>gitlab-rake gitlab:check</code> et un pipeline de test.</li></ol><ul><li>Surveille l'espace disque : registre et artefacts grossissent vite. Règle une politique de nettoyage (Settings, Packages and registries).</li><li>Les sauvegardes quotidiennes se planifient avec <code>cron</code> ; règle <code>backup_keep_time</code> dans <code>gitlab.rb</code>.</li><li>Teste une restauration sur une VM à part : une sauvegarde jamais restaurée n'est pas une sauvegarde.</li></ul><div class="tip"><strong>Tu sais maintenant :</strong> sauvegarder correctement GitLab, restaurer, mettre à jour avec filet de sécurité, et surveiller le disque.</div>
+    </div>
+  </div>
+
+  <!-- S12 -->
+  <div class="section" id="s12">
+    <div class="section-header"><span class="section-num">12</span><span class="section-title-text">Dépannage</span><span class="section-nb">Dépannage</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Erreurs</span><span class="tag">Diagnostic</span></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Symptôme</th><th>Cause probable</th><th>Piste</th></tr></thead><tbody><tr><td>Erreur 502 juste après démarrage</td><td>GitLab démarre encore</td><td>Attendre quelques minutes ; <code>gitlab-ctl status</code></td></tr><tr><td>Pipeline « pending » sans fin</td><td>Aucun runner disponible ou étiquette différente</td><td>Runner en vert ? tags et « run untagged jobs »</td></tr><tr><td><code>yaml invalid</code></td><td>Indentation ou mot-clé erroné</td><td>Pipeline editor, bouton de validation</td></tr><tr><td>Job : <code>Cannot connect to the Docker daemon</code></td><td>dind absent ou runner non privilégié</td><td><code>services</code>, <code>privileged = true</code> dans <code>config.toml</code></td></tr><tr><td><code>x509: certificate</code> au runner</td><td>Certificat interne non reconnu</td><td>Ajouter l'autorité de certification au runner</td></tr><tr><td><code>Permission denied (publickey)</code> au clone</td><td>Clé non ajoutée ou mauvais compte</td><td><code>ssh -vT git@gitlab.lab.local</code></td></tr><tr><td>Job : <code>pull access denied</code> sur l'image</td><td>Registre privé sans identifiants</td><td>Variables du registre, <code>imagePullSecret</code></td></tr><tr><td>Disque plein</td><td>Artefacts, registre, journaux</td><td>Politiques de nettoyage, <code>du -sh /var/opt/gitlab/*</code></td></tr></tbody></table></div><div class="code-block"><code>sudo gitlab-ctl tail<span class="comment">                       # journaux en direct</span>
+sudo gitlab-rake gitlab:check<span class="comment">              # contrôles de santé</span>
+sudo journalctl -u gitlab-runner -f<span class="comment">        # journaux du runner</span></code></div><div class="tip"><strong>Méthode :</strong> lis d'abord le journal du job : il dit presque toujours ce qui manque. Puis reproduis la commande à la main sur la VM du runner.</div>
+    </div>
+  </div>
+
+  <!-- S13 -->
+  <div class="section" id="s13">
+    <div class="section-header"><span class="section-num">13</span><span class="section-title-text">Plan de labo et Q/R</span><span class="section-nb">Pratique</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Pratique</span><span class="tag">24 questions</span></div><h3>Plan en 8 séances</h3><ol><li><strong>Séance 1 :</strong> créer la VM sous Proxmox, installer GitLab, sécuriser le compte administrateur</li><li><strong>Séance 2 :</strong> groupe, projet, clé SSH, premier push, protection de <code>main</code></li><li><strong>Séance 3 :</strong> branche et merge request avec revue</li><li><strong>Séance 4 :</strong> VM runner, enregistrement, premier pipeline vert</li><li><strong>Séance 5 :</strong> variables, règles, déploiement manuel</li><li><strong>Séance 6 :</strong> activer le registre, construire et pousser une image</li><li><strong>Séance 7 :</strong> contrôles de sécurité dans le pipeline</li><li><strong>Séance 8 :</strong> sauvegarde, restauration sur une VM de test, mise à jour</li></ol><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Livrable</th><th>Critère de réussite</th></tr></thead><tbody><tr><td>GitLab opérationnel</td><td>Accessible, inscriptions fermées, sauvegarde datée</td></tr><tr><td>Pipeline du projet</td><td>Vert sur une merge request, jobs lisibles</td></tr><tr><td>Image dans le registre</td><td>Étiquetée par commit, tirée depuis une autre machine</td></tr><tr><td>Restauration testée</td><td>Projet retrouvé sur la VM de test</td></tr></tbody></table></div><div class="info"><strong>Pour la suite :</strong> le module <a href="../pipeline-labo/fiche.html">Pipeline de bout en bout</a> réutilise ce GitLab et ce runner pour déployer sur RKE2. La fiche <a href="../git-cicd/fiche.html">Git et CI/CD</a> reste la référence pour les notions générales.</div><h3>Auto-évaluation : clique pour voir la réponse</h3><div class="qr-list"><details><summary>Quelle est la différence entre un stage et un job ?</summary><p>Un stage est une étape ; il contient des jobs qui s'exécutent en parallèle. Les stages s'enchaînent dans l'ordre.</p></details><details><summary>À quoi sert le runner ?</summary><p>À exécuter les jobs du pipeline, sur une machine séparée de GitLab.</p></details><details><summary>Que signifie un pipeline « pending » éternel ?</summary><p>Aucun runner disponible : runner hors ligne, étiquettes qui ne correspondent pas, ou runner non partagé avec le projet.</p></details><details><summary>Executor shell ou docker ?</summary><p>Docker isole chaque job dans un conteneur propre ; shell exécute sur la machine du runner, plus simple mais moins sûr.</p></details><details><summary>Pourquoi installer le runner sur une autre VM que GitLab ?</summary><p>Pour éviter qu'un job gourmand ou dangereux ne fasse tomber le serveur.</p></details><details><summary>Comment protéger la branche principale ?</summary><p>Branche protégée : plus de push direct, tout passe par une merge request avec pipeline vert.</p></details><details><summary>Qu'est-ce que <code>CI_COMMIT_SHORT_SHA</code> ?</summary><p>Le début du hash du commit, utile pour étiqueter une image ou un artefact.</p></details><details><summary>Comment rendre un secret invisible dans les journaux ?</summary><p>Variable CI/CD avec l'option Mask ; Protect pour la limiter aux branches protégées.</p></details><details><summary>À quoi sert <code>when: manual</code> ?</summary><p>À exiger un clic humain avant un job, par exemple un déploiement en production.</p></details><details><summary>Quelle différence entre artefact et cache ?</summary><p>L'artefact est un résultat transmis aux jobs suivants ; le cache accélère en réutilisant des dépendances et peut être périmé.</p></details><details><summary>Que contient une sauvegarde <code>gitlab-backup</code> ?</summary><p>Dépôts, base de données, uploads, registre selon la configuration ; pas <code>gitlab.rb</code> ni <code>gitlab-secrets.json</code>.</p></details><details><summary>Pourquoi sauvegarder <code>gitlab-secrets.json</code> ?</summary><p>Sans lui, une restauration perd les variables chiffrées et la double authentification.</p></details><details><summary>Peut-on restaurer sur une autre version de GitLab ?</summary><p>Non : la version doit être identique.</p></details><details><summary>Quel jeton pour que Kubernetes lise le registre ?</summary><p>Un deploy token avec le seul droit <code>read_registry</code>.</p></details><details><summary>Pourquoi éviter le tag <code>latest</code> en production ?</summary><p>Il ne dit pas quelle version tourne ; un tag lié au commit permet de savoir et de revenir en arrière.</p></details><details><summary>Que fait <code>needs</code> ?</summary><p>Lance un job dès que ses dépendances sont finies, sans attendre la fin de l'étape.</p></details><details><summary>Que contrôle le SAST ?</summary><p>L'analyse statique du code à la recherche de motifs dangereux.</p></details><details><summary>Où s'écrit la configuration de GitLab Omnibus ?</summary><p>Dans <code>/etc/gitlab/gitlab.rb</code>, appliquée par <code>gitlab-ctl reconfigure</code>.</p></details><details><summary>Pourquoi un snapshot Proxmox avant une mise à jour ?</summary><p>Pour revenir à l'état précédent en minutes si la mise à jour échoue.</p></details><details><summary>Quel est le risque du mode privileged du runner ?</summary><p>Le conteneur obtient de larges droits sur l'hôte : à réserver à un runner dédié et jetable.</p></details><details><summary>Comment vérifier un <code>.gitlab-ci.yml</code> avant de pousser ?</summary><p>Avec le Pipeline editor et sa validation de syntaxe.</p></details><details><summary>À quoi sert un environnement GitLab ?</summary><p>Suivre ce qui est déployé où, avec un historique des déploiements.</p></details><details><summary>Pourquoi tester la restauration ?</summary><p>Une sauvegarde jamais restaurée n'est pas prouvée : seul un test le confirme.</p></details><details><summary>Quelle règle donne le droit de pousser sur une branche protégée ?</summary><p>Le rôle Maintainer par défaut (réglable) ; les Developers passent par une merge request.</p></details></div>
+    </div>
+  </div>
+
+  <footer style="border-top:1px solid var(--line);padding-top:20px;font-size:.8rem;color:var(--muted)">
+    <a href="https://docs.gitlab.com/" target="_blank" style="color:var(--accent);text-decoration:none">Documentation GitLab</a> · <a href="https://docs.gitlab.com/runner/" target="_blank" style="color:var(--accent);text-decoration:none">GitLab Runner</a>
+  </footer>
+
+</div>
+<script>
+(function(){
+  const btn = document.getElementById("themeToggle");
+  const root = document.documentElement;
+  let theme = "auto";
+  try { theme = localStorage.getItem("gitlab-theme") || "auto"; } catch(e){}
+  function apply(t){
+    if(t==="dark"){ root.setAttribute("data-theme","dark"); btn.textContent="☀️"; }
+    else if(t==="light"){ root.setAttribute("data-theme","light"); btn.textContent="🌙"; }
+    else { root.removeAttribute("data-theme"); btn.textContent="🌙"; }
+  }
+  apply(theme);
+  btn.addEventListener("click", function(){
+    theme = theme==="auto"||theme==="light" ? "dark" : "light";
+    try { localStorage.setItem("gitlab-theme", theme); } catch(e){}
+    apply(theme);
+  });
+})();
+</script>
+</body>
+</html>
