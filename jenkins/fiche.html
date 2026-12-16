@@ -250,15 +250,17 @@ details p{margin:4px 0 2px;font-size:.88rem;color:var(--ink)}
   <div class="section" id="s2">
     <div class="section-header"><span class="section-num">2</span><span class="section-title-text">Installer Jenkins</span><span class="section-nb">Installation</span></div>
     <div class="section-body">
-<div class="tags"><span class="tag">Java</span><span class="tag">apt</span><span class="tag">Premier démarrage</span></div><div class="info"><strong>Objectif :</strong> avoir Jenkins accessible sur le port 8080 avec un compte administrateur.</div><div class="warn"><strong>Prérequis :</strong> VM créée sous <a href="../proxmox-ve/fiche.html">Proxmox</a> avec <strong>2 vCPU, 4 Go de RAM, 20 Go de disque</strong>. Jenkins est écrit en Java : il faut un Java compatible (Java 17 ou 21 selon la version de Jenkins).</div><h3>Étape 1 : Java</h3><div class="code-block"><code>sudo apt update
-sudo apt install -y fontconfig openjdk-17-jre
-java -version</code></div><h3>Étape 2 : dépôt et paquet Jenkins</h3><div class="warn"><strong>Important :</strong> la clé de signature du dépôt Jenkins a changé plusieurs fois. <strong>Copie les commandes exactes depuis la page officielle</strong> « Installing Jenkins, Debian/Ubuntu » plutôt que de te fier à un exemple ancien. Le schéma est toujours : ajouter la clé, ajouter le dépôt, <code>apt install jenkins</code>.</div><div class="code-block"><code><span class="comment"># Schéma (valeurs exactes sur jenkins.io)</span>
+<div class="tags"><span class="tag">Java</span><span class="tag">apt</span><span class="tag">Premier démarrage</span></div><div class="info"><strong>Objectif :</strong> avoir Jenkins accessible sur le port 8080 avec un compte administrateur.</div><div class="warn"><strong>Prérequis :</strong> VM créée sous <a href="../proxmox-ve/fiche.html">Proxmox</a> avec <strong>2 vCPU, 4 Go de RAM, 20 Go de disque</strong>. Jenkins est écrit en Java : il faut un Java compatible (Java 17 ou 21 selon la version de Jenkins).</div><h3>Étape 1 : Java</h3><div class="code-block"><code>sudo apt update  <span class="comment"># met à jour la liste des paquets disponibles</span>
+sudo apt install -y fontconfig openjdk-17-jre  <span class="comment"># installe Java (obligatoire) et fontconfig ; -y répond « oui » aux questions</span>
+java -version  <span class="comment"># vérifie la version de Java installée</span></code></div><div class="info"><strong>Sortie attendue : java -version</strong><div class="code-block"><code>openjdk version "17.0.x" ...
+OpenJDK Runtime Environment ...</code></div></div><h3>Étape 2 : dépôt et paquet Jenkins</h3><div class="warn"><strong>Important :</strong> la clé de signature du dépôt Jenkins a changé plusieurs fois. <strong>Copie les commandes exactes depuis la page officielle</strong> « Installing Jenkins, Debian/Ubuntu » plutôt que de te fier à un exemple ancien. Le schéma est toujours : ajouter la clé, ajouter le dépôt, <code>apt install jenkins</code>.</div><div class="code-block"><code><span class="comment"># Schéma (valeurs exactes sur jenkins.io)</span>
 <span class="comment">#  1. télécharger la clé de signature dans /etc/apt/keyrings/</span>
 <span class="comment">#  2. créer /etc/apt/sources.list.d/jenkins.list</span>
-sudo apt update
-sudo apt install -y jenkins
-sudo systemctl enable --now jenkins
-systemctl status jenkins</code></div><h3>Étape 3 : premier accès</h3><div class="code-block"><code>sudo cat /var/lib/jenkins/secrets/initialAdminPassword</code></div><ol><li>Ouvre <code>http://adresse-de-la-vm:8080</code>.</li><li>Colle le mot de passe initial.</li><li>Choisis « Install suggested plugins ».</li><li>Crée ton compte administrateur.</li><li>Confirme l'URL de Jenkins : elle sert dans les liens et les webhooks.</li></ol><div class="tip"><strong>Alternative en conteneur :</strong> pour tester vite, <code>docker run -p 8080:8080 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts-jdk17</code>. Le volume garde ta configuration. Pour le labo, préfère la VM : elle ressemble à ce que tu verras en entreprise.</div><div class="warn"><strong>Sécurité :</strong> n'expose jamais Jenkins sur Internet sans HTTPS et sans compte fort. Il peut exécuter des commandes : c'est une cible de choix.</div><div class="tip"><strong>Tu sais maintenant :</strong> installer Jenkins, retrouver le mot de passe initial et créer ton compte.</div>
+sudo apt update  <span class="comment"># met à jour la liste des paquets disponibles</span>
+sudo apt install -y jenkins  <span class="comment"># installe Jenkins depuis le dépôt ajouté</span>
+sudo systemctl enable --now jenkins  <span class="comment"># démarre Jenkins maintenant et à chaque démarrage de la VM</span>
+systemctl status jenkins  <span class="comment"># doit afficher « active (running) »</span></code></div><div class="info"><strong>Sortie attendue : systemctl status jenkins</strong><div class="code-block"><code>● jenkins.service - Jenkins Continuous Integration Server
+   Active: active (running) since ...</code></div></div><h3>Étape 3 : premier accès</h3><div class="code-block"><code>sudo cat /var/lib/jenkins/secrets/initialAdminPassword  <span class="comment"># affiche le mot de passe du premier démarrage</span></code></div><ol><li>Ouvre <code>http://adresse-de-la-vm:8080</code>.</li><li>Colle le mot de passe initial.</li><li>Choisis « Install suggested plugins ».</li><li>Crée ton compte administrateur.</li><li>Confirme l'URL de Jenkins : elle sert dans les liens et les webhooks.</li></ol><div class="tip"><strong>Alternative en conteneur :</strong> pour tester vite, <code>docker run -p 8080:8080 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts-jdk17</code>. Le volume garde ta configuration. Pour le labo, préfère la VM : elle ressemble à ce que tu verras en entreprise.</div><div class="warn"><strong>Sécurité :</strong> n'expose jamais Jenkins sur Internet sans HTTPS et sans compte fort. Il peut exécuter des commandes : c'est une cible de choix.</div><div class="tip"><strong>Tu sais maintenant :</strong> installer Jenkins, retrouver le mot de passe initial et créer ton compte.</div>
     </div>
   </div>
 
@@ -275,19 +277,24 @@ systemctl status jenkins</code></div><h3>Étape 3 : premier accès</h3><div clas
     <div class="section-header"><span class="section-num">4</span><span class="section-title-text">Ton premier job puis ton premier pipeline</span><span class="section-nb">Premiers pas</span></div>
     <div class="section-body">
 <div class="tags"><span class="tag">Freestyle</span><span class="tag">Pipeline</span><span class="tag">Console</span></div><div class="info"><strong>Objectif :</strong> lancer un build, lire sa sortie, puis écrire un pipeline minimal.</div><h3>A. Un job simple (pour comprendre)</h3><ol><li><strong>New Item</strong>, nom <code>premier-job</code>, type <strong>Freestyle project</strong>.</li><li>Section Build : ajoute « Execute shell » avec <code>echo "Bonjour depuis Jenkins"; date</code>.</li><li>Enregistre, clique sur <strong>Build Now</strong>, puis ouvre le build et <strong>Console Output</strong>.</li></ol><h3>B. Un pipeline (la bonne méthode)</h3><ol><li><strong>New Item</strong>, nom <code>premier-pipeline</code>, type <strong>Pipeline</strong>.</li><li>Colle le script ci-dessous dans « Pipeline script », enregistre et lance.</li></ol><div class="code-block"><code>pipeline {
-  agent any
-  stages {
-    stage('Bonjour') {
-      steps {
-        echo 'Premier pipeline'
-        sh 'uname -a'
+  agent any  <span class="comment">// n'importe quel agent disponible peut exécuter le pipeline</span>
+  stages {  <span class="comment">// liste des étapes, exécutées dans l'ordre</span>
+    stage('Bonjour') {  <span class="comment">// une étape nommée Bonjour (visible dans la vue des étapes)</span>
+      steps {  <span class="comment">// les commandes de l'étape</span>
+        echo 'Premier pipeline'  <span class="comment">// écrit un message dans la console</span>
+        sh 'uname -a'  <span class="comment">// exécute une commande shell sur l'agent</span>
       }
     }
     stage('Fin') {
       steps { echo 'Terminé' }
     }
   }
-}</code></div>Jenkins affiche vue des étapes (« Stage View ») : une colonne par étape, verte si elle réussit.<div class="info"><strong>Freestyle ou Pipeline ?</strong> les jobs freestyle se configurent à la souris et se relisent mal. Un pipeline est du code versionné dans Git : on peut le relire, le comparer, revenir en arrière. En pratique, on n'utilise plus que des pipelines.</div><div class="tip"><strong>Tu sais maintenant :</strong> lancer un build, lire la console, et lire un pipeline déclaratif minimal.</div>
+}</code></div><div class="info"><strong>Sortie attendue : console du build</strong><div class="code-block"><code>[Pipeline] echo
+Premier pipeline
+[Pipeline] sh
++ uname -a
+Linux ... 
+Finished: SUCCESS</code></div></div>Jenkins affiche vue des étapes (« Stage View ») : une colonne par étape, verte si elle réussit.<div class="info"><strong>Freestyle ou Pipeline ?</strong> les jobs freestyle se configurent à la souris et se relisent mal. Un pipeline est du code versionné dans Git : on peut le relire, le comparer, revenir en arrière. En pratique, on n'utilise plus que des pipelines.</div><div class="tip"><strong>Tu sais maintenant :</strong> lancer un build, lire la console, et lire un pipeline déclaratif minimal.</div>
     </div>
   </div>
 
@@ -304,30 +311,30 @@ systemctl status jenkins</code></div><h3>Étape 3 : premier accès</h3><div clas
     <div class="section-header"><span class="section-num">6</span><span class="section-title-text">Le Jenkinsfile déclaratif en détail</span><span class="section-nb">Jenkinsfile</span></div>
     <div class="section-body">
 <div class="tags"><span class="tag">Déclaratif</span><span class="tag">when</span><span class="tag">post</span><span class="tag">parallel</span></div><div class="info"><strong>Objectif :</strong> connaître les blocs qui reviennent dans presque tous les Jenkinsfile.</div><div class="code-block"><code>pipeline {
-  agent { docker { image 'node:20-alpine' } }
-  options { timeout(time: 15, unit: 'MINUTES'); disableConcurrentBuilds() }
-  parameters { choice(name: 'CIBLE', choices: ['test', 'prod'], description: 'Où déployer') }
-  environment { APP = 'hello-app' }
+  agent { docker { image 'node:20-alpine' } }  <span class="comment">// exécute tout le pipeline dans un conteneur Docker de cette image</span>
+  options { timeout(time: 15, unit: 'MINUTES'); disableConcurrentBuilds() }  <span class="comment">// arrête le build après 15 minutes ; interdit deux builds en même temps</span>
+  parameters { choice(name: 'CIBLE', choices: ['test', 'prod'], description: 'Où déployer') }  <span class="comment">// demande une valeur au lancement (liste test ou prod)</span>
+  environment { APP = 'hello-app' }  <span class="comment">// définit une variable disponible dans les étapes</span>
 
-  stages {
-    stage('Installer') { steps { sh 'npm ci' } }
+  stages {  <span class="comment">// liste des étapes, exécutées dans l'ordre</span>
+    stage('Installer') { steps { sh 'npm ci' } }  <span class="comment">// installe les dépendances exactement comme verrouillées</span>
     stage('Contrôles') {
-      parallel {
+      parallel {  <span class="comment">// les deux étapes qui suivent tournent en même temps</span>
         stage('Tests')  { steps { sh 'npm test' } }
         stage('Style')  { steps { sh 'npm run lint' } }
       }
     }
     stage('Déployer') {
-      when { branch 'main' }
-      steps {
-        input message: "Déployer en ${params.CIBLE} ?"
+      when { branch 'main' }  <span class="comment">// étape exécutée seulement sur la branche main</span>
+      steps {  <span class="comment">// les commandes de l'étape</span>
+        input message: "Déployer en ${params.CIBLE} ?"  <span class="comment">// met le pipeline en pause : un humain doit valider</span>
         echo "Déploiement de ${env.APP}"
       }
     }
   }
-  post {
-    always  { archiveArtifacts artifacts: 'rapport/**', allowEmptyArchive: true }
-    failure { echo 'Échec : regarde la console' }
+  post {  <span class="comment">// actions de fin, selon le résultat</span>
+    always  { archiveArtifacts artifacts: 'rapport/**', allowEmptyArchive: true }  <span class="comment">// dans tous les cas : garde les fichiers du dossier rapport</span>
+    failure { echo 'Échec : regarde la console' }  <span class="comment">// seulement en cas d'échec</span>
   }
 }</code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Bloc</th><th>Rôle</th></tr></thead><tbody><tr><td><code>agent</code></td><td>Où s'exécute le pipeline ou l'étape (nœud, conteneur)</td></tr><tr><td><code>options</code></td><td>Délai maximal, pas de builds simultanés, nombre de builds gardés…</td></tr><tr><td><code>parameters</code></td><td>Valeurs choisies au lancement</td></tr><tr><td><code>environment</code></td><td>Variables disponibles dans les étapes</td></tr><tr><td><code>when</code></td><td>Condition pour exécuter une étape (branche, paramètre…)</td></tr><tr><td><code>parallel</code></td><td>Étapes lancées en même temps</td></tr><tr><td><code>input</code></td><td>Pause : un humain valide</td></tr><tr><td><code>post</code></td><td>Actions selon le résultat : always, success, failure…</td></tr></tbody></table></div><div class="warn"><strong>Guillemets :</strong> dans <code>sh</code>, les guillemets simples n'interprètent pas les variables Groovy ; les doubles le font. Pour un secret, utilise toujours les guillemets simples (voir la section sur les identifiants).</div><div class="tip"><strong>Valider avant de lancer :</strong> Jenkins propose « Pipeline Syntax » (générateur de code) et un linter déclaratif. Une accolade oubliée est l'erreur numéro un.</div><div class="tip"><strong>Tu sais maintenant :</strong> structurer un Jenkinsfile : agent, options, paramètres, conditions, parallélisme, validation humaine et post-actions.</div>
     </div>
@@ -349,10 +356,10 @@ systemctl status jenkins</code></div><h3>Étape 3 : premier accès</h3><div clas
     <div class="section-header"><span class="section-num">8</span><span class="section-title-text">Identifiants et secrets</span><span class="section-nb">Secrets</span></div>
     <div class="section-body">
 <div class="tags"><span class="tag">Credentials</span><span class="tag">withCredentials</span><span class="tag">Masquage</span></div><div class="info"><strong>Objectif :</strong> utiliser un mot de passe, un jeton ou une clé sans jamais l'écrire dans le code.</div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Type</th><th>Usage</th></tr></thead><tbody><tr><td>Username with password</td><td>Accès à un registre, à une API</td></tr><tr><td>Secret text</td><td>Jeton unique</td></tr><tr><td>SSH Username with private key</td><td>Cloner, se connecter à une machine</td></tr><tr><td>Secret file</td><td>kubeconfig, certificat</td></tr></tbody></table></div><ol><li><strong>Manage Jenkins, Credentials, Global, Add Credentials</strong>.</li><li>Donne un <strong>ID</strong> clair (par exemple <code>registre-gitlab</code>).</li><li>Utilise-le dans le Jenkinsfile avec <code>withCredentials</code>.</li></ol><div class="code-block"><code>stage('Publier') {
-  steps {
-    withCredentials([usernamePassword(credentialsId: 'registre-gitlab',
-                     usernameVariable: 'REG_USER', passwordVariable: 'REG_PASS')]) {
-      sh 'echo "$REG_PASS" | docker login -u "$REG_USER" --password-stdin registry.lab.local:5050'
+  steps {  <span class="comment">// les commandes de l'étape</span>
+    withCredentials([usernamePassword(credentialsId: 'registre-gitlab',  <span class="comment">// met le secret à disposition, uniquement dans ce bloc</span>
+                     usernameVariable: 'REG_USER', passwordVariable: 'REG_PASS')]) {  <span class="comment">// noms des variables qui contiennent l'identifiant et le mot de passe</span>
+      sh 'echo "$REG_PASS" | docker login -u "$REG_USER" --password-stdin registry.lab.local:5050'  <span class="comment">// le mot de passe passe par l'entrée standard (il n'apparaît pas dans la commande)</span>
     }
   }
 }</code></div><div class="warn"><strong>Guillemets simples pour les secrets :</strong> avec <code>sh '…$REG_PASS…'</code> c'est le shell qui lit la variable : Jenkins peut la masquer dans les journaux. Avec des guillemets doubles, Groovy insère la valeur dans la commande : fuite possible.</div><div class="info"><strong>Masqué, pas magique :</strong> Jenkins remplace la valeur par des étoiles dans la console, mais un script malveillant peut quand même la lire. Donne les secrets aux jobs de confiance seulement.</div><div class="tip"><strong>Tu sais maintenant :</strong> stocker un secret dans Jenkins et l'utiliser proprement dans un pipeline.</div>
@@ -372,34 +379,34 @@ systemctl status jenkins</code></div><h3>Étape 3 : premier accès</h3><div clas
     <div class="section-header"><span class="section-num">10</span><span class="section-title-text">Un pipeline d'application complet</span><span class="section-nb">Application</span></div>
     <div class="section-body">
 <div class="tags"><span class="tag">Tests</span><span class="tag">Image</span><span class="tag">Registre</span><span class="tag">Déploiement</span></div><div class="info"><strong>Objectif :</strong> assembler les blocs précédents en un pipeline réaliste : tester, construire une image, la publier, la déployer.</div><div class="code-block"><code>pipeline {
-  agent { label 'docker' }
+  agent { label 'docker' }  <span class="comment">// agent portant l'étiquette docker (Docker installé dessus)</span>
   environment {
-    IMAGE = "registry.lab.local:5050/lab/hello-app"
-    TAG   = "${env.GIT_COMMIT.take(8)}"
+    IMAGE = "registry.lab.local:5050/lab/hello-app"  <span class="comment">// chemin de l'image dans le registre</span>
+    TAG   = "${env.GIT_COMMIT.take(8)}"  <span class="comment">// les 8 premiers caractères du hash du commit</span>
   }
-  stages {
+  stages {  <span class="comment">// liste des étapes, exécutées dans l'ordre</span>
     stage('Tests') { steps { sh 'make test' } }
-    stage('Image') { steps { sh 'docker build -t $IMAGE:$TAG .' } }
+    stage('Image') { steps { sh 'docker build -t $IMAGE:$TAG .' } }  <span class="comment">// construit l'image et lui donne son nom:étiquette</span>
     stage('Publier') {
-      steps {
-        withCredentials([usernamePassword(credentialsId: 'registre-gitlab',
-                         usernameVariable: 'U', passwordVariable: 'P')]) {
-          sh 'echo "$P" | docker login -u "$U" --password-stdin registry.lab.local:5050'
-          sh 'docker push $IMAGE:$TAG'
+      steps {  <span class="comment">// les commandes de l'étape</span>
+        withCredentials([usernamePassword(credentialsId: 'registre-gitlab',  <span class="comment">// met le secret à disposition, uniquement dans ce bloc</span>
+                         usernameVariable: 'U', passwordVariable: 'P')]) {  <span class="comment">// noms des variables qui contiennent l'identifiant et le mot de passe</span>
+          sh 'echo "$P" | docker login -u "$U" --password-stdin registry.lab.local:5050'  <span class="comment">// le mot de passe passe par l'entrée standard (il n'apparaît pas dans la commande)</span>
+          sh 'docker push $IMAGE:$TAG'  <span class="comment">// envoie l'image au registre</span>
         }
       }
     }
     stage('Déployer') {
-      when { branch 'main' }
-      steps {
-        withCredentials([file(credentialsId: 'kubeconfig-lab', variable: 'KUBECONFIG')]) {
-          sh 'kubectl -n hello set image deployment/hello app=$IMAGE:$TAG'
-          sh 'kubectl -n hello rollout status deployment/hello --timeout=120s'
+      when { branch 'main' }  <span class="comment">// étape exécutée seulement sur la branche main</span>
+      steps {  <span class="comment">// les commandes de l'étape</span>
+        withCredentials([file(credentialsId: 'kubeconfig-lab', variable: 'KUBECONFIG')]) {  <span class="comment">// fichier secret : Jenkins donne son chemin dans $KUBECONFIG</span>
+          sh 'kubectl -n hello set image deployment/hello app=$IMAGE:$TAG'  <span class="comment">// remplace l'image du déploiement : Kubernetes lance la mise à jour</span>
+          sh 'kubectl -n hello rollout status deployment/hello --timeout=120s'  <span class="comment">// attend la fin de la mise à jour ; échoue au bout de 120 s</span>
         }
       }
     }
   }
-  post { always { sh 'docker logout registry.lab.local:5050 || true' } }
+  post { always { sh 'docker logout registry.lab.local:5050 || true' } }  <span class="comment">// efface la connexion au registre ; || true : n'échoue pas si déjà fait</span>
 }</code></div><ul><li><strong>Un tag par commit</strong> : on sait ce qui tourne et on peut revenir en arrière.</li><li><code>rollout status</code> fait échouer le pipeline si le déploiement ne devient pas sain.</li><li>Quand plusieurs projets se ressemblent, une <strong>bibliothèque partagée</strong> (shared library) évite de copier le même Jenkinsfile partout : à découvrir une fois à l'aise.</li></ul><div class="info"><strong>La suite :</strong> le module <a href="../pipeline-labo/fiche.html">Pipeline de bout en bout</a> reprend cette idée et la déroule complètement, avec GitLab, Jenkins et RKE2.</div><div class="tip"><strong>Tu sais maintenant :</strong> lire un pipeline complet et savoir à quoi sert chaque étape.</div>
     </div>
   </div>
@@ -408,12 +415,12 @@ systemctl status jenkins</code></div><h3>Étape 3 : premier accès</h3><div clas
   <div class="section" id="s11">
     <div class="section-header"><span class="section-num">11</span><span class="section-title-text">Exploitation : sauvegarde, configuration en code, mises à jour</span><span class="section-nb">Exploitation</span></div>
     <div class="section-body">
-<div class="tags"><span class="tag">JENKINS_HOME</span><span class="tag">JCasC</span><span class="tag">PBS</span></div><div class="info"><strong>Objectif :</strong> retrouver ton Jenkins après un incident et l'entretenir sans casse.</div><ul><li><strong>Sauvegarde</strong> : tout est dans <code>/var/lib/jenkins</code> (JENKINS_HOME). Sauvegarde-le, ou mieux, sauvegarde la VM avec Proxmox Backup Server.</li><li><strong>Configuration as Code (JCasC)</strong> : un fichier YAML décrit la configuration de Jenkins (sécurité, nœuds, credentials). On peut reconstruire un Jenkins identique à partir de Git.</li><li><strong>Mises à jour</strong> : snapshot de la VM, mise à jour de Jenkins puis des plugins, test d'un pipeline.</li><li><strong>Disque</strong> : limite le nombre de builds conservés (<code>buildDiscarder</code>) et nettoie les espaces de travail.</li></ul><div class="code-block"><code>options { buildDiscarder(logRotator(numToKeepStr: '20')) }
+<div class="tags"><span class="tag">JENKINS_HOME</span><span class="tag">JCasC</span><span class="tag">PBS</span></div><div class="info"><strong>Objectif :</strong> retrouver ton Jenkins après un incident et l'entretenir sans casse.</div><ul><li><strong>Sauvegarde</strong> : tout est dans <code>/var/lib/jenkins</code> (JENKINS_HOME). Sauvegarde-le, ou mieux, sauvegarde la VM avec Proxmox Backup Server.</li><li><strong>Configuration as Code (JCasC)</strong> : un fichier YAML décrit la configuration de Jenkins (sécurité, nœuds, credentials). On peut reconstruire un Jenkins identique à partir de Git.</li><li><strong>Mises à jour</strong> : snapshot de la VM, mise à jour de Jenkins puis des plugins, test d'un pipeline.</li><li><strong>Disque</strong> : limite le nombre de builds conservés (<code>buildDiscarder</code>) et nettoie les espaces de travail.</li></ul><div class="code-block"><code>options { buildDiscarder(logRotator(numToKeepStr: '20')) }  <span class="comment"># ne garde que les 20 derniers builds (économise le disque)</span>
 
 <span class="comment"># Sauvegarde simple du dossier de travail</span>
-sudo systemctl stop jenkins
-sudo tar czf /sauvegarde/jenkins-$(date +%F).tgz /var/lib/jenkins
-sudo systemctl start jenkins</code></div><div class="tip"><strong>Restaurer :</strong> arrête Jenkins, remets le dossier, redémarre. Teste-le au moins une fois sur une VM de test.</div><div class="tip"><strong>Tu sais maintenant :</strong> où se trouve l'état de Jenkins, comment le sauvegarder et pourquoi la configuration en code aide.</div>
+sudo systemctl stop jenkins  <span class="comment"># arrête Jenkins pour sauvegarder un état cohérent</span>
+sudo tar czf /sauvegarde/jenkins-$(date +%F).tgz /var/lib/jenkins  <span class="comment"># crée une archive compressée de JENKINS_HOME, datée du jour</span>
+sudo systemctl start jenkins  <span class="comment"># redémarre Jenkins</span></code></div><div class="tip"><strong>Restaurer :</strong> arrête Jenkins, remets le dossier, redémarre. Teste-le au moins une fois sur une VM de test.</div><div class="tip"><strong>Tu sais maintenant :</strong> où se trouve l'état de Jenkins, comment le sauvegarder et pourquoi la configuration en code aide.</div>
     </div>
   </div>
 
