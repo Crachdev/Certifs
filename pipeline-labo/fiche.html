@@ -264,35 +264,35 @@ details p{margin:4px 0 2px;font-size:.88rem;color:var(--ink)}
     <div class="section-header"><span class="section-num">3</span><span class="section-title-text">L'application d'exemple</span><span class="section-nb">Application</span></div>
     <div class="section-body">
 <div class="tags"><span class="tag">Python</span><span class="tag">Dockerfile</span><span class="tag">Tests</span></div><div class="info"><strong>Objectif :</strong> avoir une petite application à déployer, avec un test, sans te perdre dans le code.</div><p>L'application est volontairement minuscule : une page qui renvoie un message et un point de contrôle <code>/health</code>. Ce qui compte, c'est le chemin, pas le code.</p><h3>Dans un nouveau projet GitLab <code>lab/hello-app</code></h3><div class="code-block"><code><span class="comment"># app.py</span>
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, HTTPServer  <span class="comment"># serveur web minimal fourni par Python</span>
 import os
 
-VERSION = os.environ.get("APP_VERSION", "dev")
+VERSION = os.environ.get("APP_VERSION", "dev")  <span class="comment"># version lue dans la variable d'environnement (dev par défaut)</span>
 
-class H(BaseHTTPRequestHandler):
+class H(BaseHTTPRequestHandler):  <span class="comment"># traite chaque requête reçue</span>
     def do_GET(self):
-        if self.path == "/health":
+        if self.path == "/health":  <span class="comment"># point de contrôle utilisé par les sondes Kubernetes</span>
             self.send_response(200); self.end_headers(); self.wfile.write(b"ok")
         else:
             self.send_response(200); self.end_headers()
             self.wfile.write(("Bonjour depuis le labo, version %s\n" % VERSION).encode())
 
 if __name__ == "__main__":
-    HTTPServer(("0.0.0.0", 8080), H).serve_forever()</code></div><div class="code-block"><code><span class="comment"># test_app.py</span>
+    HTTPServer(("0.0.0.0", 8080), H).serve_forever()  <span class="comment"># écoute sur le port 8080, sur toutes les interfaces</span></code></div><div class="code-block"><code><span class="comment"># test_app.py</span>
 import app
 def test_version_par_defaut():
-    assert app.VERSION == "dev"</code></div><div class="code-block"><code><span class="comment"># Dockerfile</span>
-FROM python:3.12-slim
-WORKDIR /srv
-COPY app.py .
-ARG APP_VERSION=dev
-ENV APP_VERSION=$APP_VERSION
-USER 10001
-EXPOSE 8080
-CMD ["python", "app.py"]</code></div><h3>Test en local</h3><div class="code-block"><code>python3 -m pytest -q<span class="comment">                      # si pytest est installé, sinon : python3 -c "import app"</span>
-docker build -t hello-app:local .
-docker run --rm -p 8080:8080 hello-app:local
-curl http://localhost:8080/health<span class="comment">       # doit répondre : ok</span></code></div><div class="info"><strong>Pourquoi <code>USER 10001</code> ?</strong> par défaut un conteneur tourne en administrateur. Un utilisateur sans droits limite les dégâts si l'application est compromise ; beaucoup de clusters l'exigent.</div><div class="warn"><strong>À valider :</strong> le nom de l'image de base (<code>python:3.12-slim</code>) est un exemple : choisis une version maintenue et fige-la.</div><div class="tip"><strong>Tu sais maintenant :</strong> l'application, son test, son Dockerfile et comment vérifier qu'elle répond avant tout déploiement.</div>
+    assert app.VERSION == "dev"  <span class="comment"># test minimal : la version par défaut est dev</span></code></div><div class="code-block"><code><span class="comment"># Dockerfile</span>
+FROM python:3.12-slim  <span class="comment"># image de base légère</span>
+WORKDIR /srv  <span class="comment"># dossier de travail dans l'image</span>
+COPY app.py .  <span class="comment"># copie l'application dans l'image</span>
+ARG APP_VERSION=dev  <span class="comment"># valeur fournie à la construction (--build-arg)</span>
+ENV APP_VERSION=$APP_VERSION  <span class="comment"># la rend visible à l'application</span>
+USER 10001  <span class="comment"># exécute sans droits administrateur</span>
+EXPOSE 8080  <span class="comment"># documente le port utilisé</span>
+CMD ["python", "app.py"]  <span class="comment"># commande lancée au démarrage du conteneur</span></code></div><h3>Test en local</h3><div class="code-block"><code>python3 -m pytest -q<span class="comment">                      # si pytest est installé, sinon : python3 -c "import app"</span>
+docker build -t hello-app:local .  <span class="comment"># construit l'image en local</span>
+docker run --rm -p 8080:8080 hello-app:local  <span class="comment"># lance le conteneur ; -p publie le port ; --rm le supprime à l'arrêt</span>
+curl http://localhost:8080/health<span class="comment">       # doit répondre : ok</span></code></div><div class="info"><strong>Sortie attendue : curl /health</strong><div class="code-block"><code>ok</code></div></div><div class="info"><strong>Pourquoi <code>USER 10001</code> ?</strong> par défaut un conteneur tourne en administrateur. Un utilisateur sans droits limite les dégâts si l'application est compromise ; beaucoup de clusters l'exigent.</div><div class="warn"><strong>À valider :</strong> le nom de l'image de base (<code>python:3.12-slim</code>) est un exemple : choisis une version maintenue et fige-la.</div><div class="tip"><strong>Tu sais maintenant :</strong> l'application, son test, son Dockerfile et comment vérifier qu'elle répond avant tout déploiement.</div>
     </div>
   </div>
 
@@ -306,36 +306,36 @@ apiVersion: apps/v1
 kind: Deployment
 metadata: { name: hello, namespace: hello }
 spec:
-  replicas: 2
-  selector: { matchLabels: { app: hello } }
-  strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  replicas: 2  <span class="comment"># deux copies de l'application</span>
+  selector: { matchLabels: { app: hello } }  <span class="comment"># le Deployment gère les pods portant l'étiquette app: hello</span>
+  strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }  <span class="comment"># mise à jour progressive : jamais moins de pods qu'avant</span>
   template:
     metadata: { labels: { app: hello } }
     spec:
-      imagePullSecrets: [ { name: gitlab-registre } ]
+      imagePullSecrets: [ { name: gitlab-registre } ]  <span class="comment"># secret pour lire l'image dans le registre privé</span>
       containers:
         - name: app
-          image: registry.lab.local:5050/lab/hello-app:PLACEHOLDER
+          image: registry.lab.local:5050/lab/hello-app:PLACEHOLDER  <span class="comment"># le tag est remplacé par celui du commit</span>
           ports: [ { containerPort: 8080 } ]
-          readinessProbe: { httpGet: { path: /health, port: 8080 }, periodSeconds: 5 }
-          livenessProbe:  { httpGet: { path: /health, port: 8080 }, initialDelaySeconds: 10 }
+          readinessProbe: { httpGet: { path: /health, port: 8080 }, periodSeconds: 5 }  <span class="comment"># le trafic n'arrive qu'à un pod qui répond sur /health</span>
+          livenessProbe:  { httpGet: { path: /health, port: 8080 }, initialDelaySeconds: 10 }  <span class="comment"># un pod qui ne répond plus est redémarré</span>
           resources:
-            requests: { cpu: 50m, memory: 64Mi }
-            limits:   { cpu: 200m, memory: 128Mi }
+            requests: { cpu: 50m, memory: 64Mi }  <span class="comment"># ressources garanties au pod</span>
+            limits:   { cpu: 200m, memory: 128Mi }  <span class="comment"># plafond de ressources du pod</span>
 ---
 apiVersion: v1
-kind: Service
+kind: Service  <span class="comment"># adresse interne stable devant les pods</span>
 metadata: { name: hello, namespace: hello }
 spec:
   selector: { app: hello }
-  ports: [ { port: 80, targetPort: 8080 } ]
+  ports: [ { port: 80, targetPort: 8080 } ]  <span class="comment"># le service écoute en 80 et envoie vers 8080</span>
 ---
 apiVersion: networking.k8s.io/v1
-kind: Ingress
+kind: Ingress  <span class="comment"># règle d'accès depuis l'extérieur</span>
 metadata: { name: hello, namespace: hello }
 spec:
   rules:
-    - host: app.lab.local
+    - host: app.lab.local  <span class="comment"># nom DNS par lequel on atteint l'application</span>
       http:
         paths:
           - { path: /, pathType: Prefix, backend: { service: { name: hello, port: { number: 80 } } } }</code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Élément</th><th>Pourquoi il est là</th></tr></thead><tbody><tr><td><code>replicas: 2</code></td><td>Deux copies : on peut en perdre une</td></tr><tr><td><code>maxUnavailable: 0</code></td><td>Pendant une mise à jour, jamais moins de pods qu'avant</td></tr><tr><td><code>readinessProbe</code></td><td>Le trafic n'arrive qu'à un pod prêt</td></tr><tr><td><code>livenessProbe</code></td><td>Un pod bloqué est redémarré</td></tr><tr><td><code>resources</code></td><td>Évite qu'une application monopolise un nœud</td></tr><tr><td><code>imagePullSecrets</code></td><td>Autorise la lecture du registre privé</td></tr></tbody></table></div><div class="tip"><strong>Pourquoi PLACEHOLDER ?</strong> le tag sera remplacé par le tag du commit à chaque pipeline. Ne laisse jamais <code>latest</code>.</div><div class="tip"><strong>Tu sais maintenant :</strong> lire un manifeste complet et expliquer le rôle des sondes, des ressources et de la stratégie de mise à jour.</div>
@@ -347,23 +347,28 @@ spec:
     <div class="section-header"><span class="section-num">5</span><span class="section-title-text">Premier déploiement à la main</span><span class="section-nb">À la main</span></div>
     <div class="section-body">
 <div class="tags"><span class="tag">docker push</span><span class="tag">kubectl apply</span><span class="tag">Vérification</span></div><div class="info"><strong>Objectif :</strong> réussir une fois sans automatisation. Si ça marche ici, le pipeline n'aura plus qu'à reproduire les mêmes gestes.</div><ol><li>Construis et envoie l'image au registre.</li><li>Crée le secret qui permet au cluster de lire le registre.</li><li>Applique les manifestes avec le bon tag.</li><li>Vérifie, puis teste depuis ton poste.</li></ol><div class="code-block"><code><span class="comment"># 1. Image</span>
-docker login registry.lab.local:5050
-docker build -t registry.lab.local:5050/lab/hello-app:v1 .
-docker push registry.lab.local:5050/lab/hello-app:v1
+docker login registry.lab.local:5050  <span class="comment"># connexion au registre</span>
+docker build -t registry.lab.local:5050/lab/hello-app:v1 .  <span class="comment"># construit l'image avec son nom complet et l'étiquette v1</span>
+docker push registry.lab.local:5050/lab/hello-app:v1  <span class="comment"># envoie l'image au registre</span>
 
 <span class="comment"># 2. Secret de lecture du registre (deploy token avec read_registry)</span>
-kubectl create namespace hello
+kubectl create namespace hello  <span class="comment"># crée l'espace de noms</span>
 kubectl -n hello create secret docker-registry gitlab-registre \
   --docker-server=registry.lab.local:5050 \
-  --docker-username=&lt;nom-du-token&gt; --docker-password=&lt;valeur&gt;
+  --docker-username=&lt;nom-du-token&gt; --docker-password=&lt;valeur&gt;  <span class="comment"># nom du deploy token</span>
 
 <span class="comment"># 3. Déploiement</span>
-sed 's#:PLACEHOLDER#:v1#' k8s/app.yml | kubectl apply -f -
+sed 's#:PLACEHOLDER#:v1#' k8s/app.yml | kubectl apply -f -  <span class="comment"># remplace le marqueur par le tag v1, puis envoie le résultat à kubectl apply</span>
 
 <span class="comment"># 4. Vérification</span>
-kubectl -n hello rollout status deployment/hello
-kubectl -n hello get pods,svc,ingress
-curl http://app.lab.local/health</code></div><div class="warn"><strong>Registre en HTTP :</strong> si ton registre n'est pas en HTTPS, les nœuds RKE2 doivent le déclarer comme non sécurisé (fichier <code>/etc/rancher/rke2/registries.yaml</code>, puis redémarrage de l'agent). Sinon les pods restent en <code>ImagePullBackOff</code>. En production, utilise du HTTPS.</div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Symptôme</th><th>Cause probable</th></tr></thead><tbody><tr><td><code>ImagePullBackOff</code></td><td>Secret absent ou faux, registre en HTTP non déclaré, nom d'image erroné</td></tr><tr><td><code>CrashLoopBackOff</code></td><td>L'application s'arrête : <code>kubectl logs</code></td></tr><tr><td>Pods <code>Running</code> mais non prêts</td><td>La sonde <code>/health</code> échoue</td></tr><tr><td><code>curl</code> sans réponse</td><td>Nom DNS ou Ingress : <code>kubectl describe ingress</code></td></tr></tbody></table></div><div class="tip"><strong>Tu sais maintenant :</strong> le chemin complet fait à la main et les trois erreurs de départ les plus courantes.</div>
+kubectl -n hello rollout status deployment/hello  <span class="comment"># attend que le déploiement soit terminé et sain</span>
+kubectl -n hello get pods,svc,ingress  <span class="comment"># liste pods, service et ingress ; les pods doivent être Running</span>
+curl http://app.lab.local/health  <span class="comment"># doit répondre : ok</span></code></div><h4>Options du secret</h4><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Option</th><th>Rôle</th></tr></thead><tbody><tr><td><code>-n hello</code></td><td>espace de noms où créer le secret</td></tr><tr><td><code>--docker-server</code></td><td>adresse du registre</td></tr><tr><td><code>--docker-username</code></td><td>nom du deploy token</td></tr><tr><td><code>--docker-password</code></td><td>valeur du token (ne la garde pas dans l'historique du shell)</td></tr></tbody></table></div><div class="info"><strong>Sortie attendue : après le déploiement à la main</strong><div class="code-block"><code>deployment "hello" successfully rolled out
+NAME                     READY   STATUS    RESTARTS   AGE
+pod/hello-7d9f8c-abcde   1/1     Running   0          40s
+pod/hello-7d9f8c-fghij   1/1     Running   0          40s
+
+(curl) ok</code></div></div><div class="warn"><strong>Registre en HTTP :</strong> si ton registre n'est pas en HTTPS, les nœuds RKE2 doivent le déclarer comme non sécurisé (fichier <code>/etc/rancher/rke2/registries.yaml</code>, puis redémarrage de l'agent). Sinon les pods restent en <code>ImagePullBackOff</code>. En production, utilise du HTTPS.</div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Symptôme</th><th>Cause probable</th></tr></thead><tbody><tr><td><code>ImagePullBackOff</code></td><td>Secret absent ou faux, registre en HTTP non déclaré, nom d'image erroné</td></tr><tr><td><code>CrashLoopBackOff</code></td><td>L'application s'arrête : <code>kubectl logs</code></td></tr><tr><td>Pods <code>Running</code> mais non prêts</td><td>La sonde <code>/health</code> échoue</td></tr><tr><td><code>curl</code> sans réponse</td><td>Nom DNS ou Ingress : <code>kubectl describe ingress</code></td></tr></tbody></table></div><div class="tip"><strong>Tu sais maintenant :</strong> le chemin complet fait à la main et les trois erreurs de départ les plus courantes.</div>
     </div>
   </div>
 
@@ -373,19 +378,19 @@ curl http://app.lab.local/health</code></div><div class="warn"><strong>Registre 
     <div class="section-body">
 <div class="tags"><span class="tag">ServiceAccount</span><span class="tag">RBAC</span><span class="tag">kubeconfig</span></div><div class="info"><strong>Objectif :</strong> donner au pipeline le droit de déployer dans <em>un</em> espace, et rien d'autre.</div><div class="warn"><strong>Ne mets jamais le kubeconfig administrateur dans GitLab.</strong> Si le pipeline est détourné, c'est tout le cluster qui l'est. On crée un compte qui n'a des droits que sur l'espace <code>hello</code>.</div><div class="code-block"><code><span class="comment"># deploy-rbac.yml</span>
 apiVersion: v1
-kind: ServiceAccount
+kind: ServiceAccount  <span class="comment"># adresse interne stable devant les pods</span>
 metadata: { name: deployer, namespace: hello }
 ---
 apiVersion: rbac.authorization.k8s.io/v1
-kind: Role
+kind: Role  <span class="comment"># liste des droits, valable dans cet espace seulement</span>
 metadata: { name: deployer, namespace: hello }
 rules:
   - apiGroups: ["", "apps", "networking.k8s.io"]
-    resources: ["deployments", "services", "ingresses", "pods", "replicasets"]
-    verbs: ["get", "list", "watch", "create", "update", "patch"]
+    resources: ["deployments", "services", "ingresses", "pods", "replicasets"]  <span class="comment"># objets que le compte peut manipuler</span>
+    verbs: ["get", "list", "watch", "create", "update", "patch"]  <span class="comment"># actions autorisées (pas delete)</span>
 ---
 apiVersion: rbac.authorization.k8s.io/v1
-kind: RoleBinding
+kind: RoleBinding  <span class="comment"># donne ces droits au compte</span>
 metadata: { name: deployer, namespace: hello }
 subjects: [ { kind: ServiceAccount, name: deployer, namespace: hello } ]
 roleRef: { kind: Role, name: deployer, apiGroup: rbac.authorization.k8s.io }
@@ -396,12 +401,12 @@ metadata:
   name: deployer-token
   namespace: hello
   annotations: { kubernetes.io/service-account.name: deployer }
-type: kubernetes.io/service-account-token</code></div><div class="code-block"><code>kubectl apply -f deploy-rbac.yml
-TOKEN=$(kubectl -n hello get secret deployer-token -o jsonpath='{.data.token}' | base64 -d)
-CA=$(kubectl -n hello get secret deployer-token -o jsonpath='{.data.ca\.crt}')
-SERVER=https://&lt;adresse-api-rke2&gt;:6443
+type: kubernetes.io/service-account-token  <span class="comment"># jeton durable lié au compte (pratique en labo)</span></code></div><div class="code-block"><code>kubectl apply -f deploy-rbac.yml  <span class="comment"># crée compte, droits et jeton</span>
+TOKEN=$(kubectl -n hello get secret deployer-token -o jsonpath='{.data.token}' | base64 -d)  <span class="comment"># lit le jeton dans le secret et le décode (base64)</span>
+CA=$(kubectl -n hello get secret deployer-token -o jsonpath='{.data.ca\.crt}')  <span class="comment"># lit le certificat de l'autorité du cluster</span>
+SERVER=https://&lt;adresse-api-rke2&gt;:6443  <span class="comment"># adresse de l'API Kubernetes de RKE2</span>
 
-cat &gt; kubeconfig-deployer &lt;&lt;EOF
+cat &gt; kubeconfig-deployer &lt;&lt;EOF  <span class="comment"># écrit le fichier kubeconfig limité</span>
 apiVersion: v1
 kind: Config
 clusters: [ { name: lab, cluster: { server: $SERVER, certificate-authority-data: $CA } } ]
@@ -411,7 +416,8 @@ current-context: lab
 EOF
 
 KUBECONFIG=./kubeconfig-deployer kubectl get pods<span class="comment">              # autorisé</span>
-KUBECONFIG=./kubeconfig-deployer kubectl get nodes<span class="comment">             # refusé : parfait</span></code></div><div class="info"><strong>Où le ranger ?</strong> dans GitLab : Settings, CI/CD, Variables, type <strong>File</strong>, nom <code>KUBECONFIG_LAB</code>, cases <strong>Protect</strong> cochée. Efface ensuite le fichier de ton poste. Pense à le renouveler régulièrement.</div><div class="warn"><strong>À valider :</strong> le secret de type <code>service-account-token</code> est un jeton durable, pratique en labo. En production, préfère des jetons de courte durée ou une identité fédérée.</div><div class="tip"><strong>Tu sais maintenant :</strong> créer un compte limité à un espace, fabriquer son kubeconfig et le stocker comme variable protégée.</div>
+KUBECONFIG=./kubeconfig-deployer kubectl get nodes<span class="comment">             # refusé : parfait</span></code></div><div class="info"><strong>Sortie attendue : compte limité</strong><div class="code-block"><code># get pods  : liste affichée
+# get nodes : Error from server (Forbidden): nodes is forbidden ...</code></div></div><div class="info"><strong>Où le ranger ?</strong> dans GitLab : Settings, CI/CD, Variables, type <strong>File</strong>, nom <code>KUBECONFIG_LAB</code>, cases <strong>Protect</strong> cochée. Efface ensuite le fichier de ton poste. Pense à le renouveler régulièrement.</div><div class="warn"><strong>À valider :</strong> le secret de type <code>service-account-token</code> est un jeton durable, pratique en labo. En production, préfère des jetons de courte durée ou une identité fédérée.</div><div class="tip"><strong>Tu sais maintenant :</strong> créer un compte limité à un espace, fabriquer son kubeconfig et le stocker comme variable protégée.</div>
     </div>
   </div>
 
@@ -423,14 +429,14 @@ KUBECONFIG=./kubeconfig-deployer kubectl get nodes<span class="comment">        
 stages: [tester, construire, securiser, deployer]
 
 variables:
-  IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+  IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA  <span class="comment"># nom complet de l'image, avec le commit en étiquette</span>
 
 tests:
   stage: tester
   image: python:3.12-slim
   script:
-    - pip install pytest
-    - python -m pytest -q
+    - pip install pytest  <span class="comment"># installe l'outil de test dans le conteneur du job</span>
+    - python -m pytest -q  <span class="comment"># exécute les tests ; une erreur arrête le pipeline</span>
 
 construire:
   stage: construire
@@ -439,7 +445,7 @@ construire:
   variables: { DOCKER_TLS_CERTDIR: "/certs" }
   script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
-    - docker build --build-arg APP_VERSION=$CI_COMMIT_SHORT_SHA -t "$IMAGE" .
+    - docker build --build-arg APP_VERSION=$CI_COMMIT_SHORT_SHA -t "$IMAGE" .  <span class="comment"># passe la version à l'image</span>
     - docker push "$IMAGE"
 
 scan-image:
@@ -447,19 +453,19 @@ scan-image:
   image: { name: aquasec/trivy:&lt;version-validee&gt;, entrypoint: [""] }
   script:
     - trivy image --severity HIGH,CRITICAL --exit-code 0 "$IMAGE"<span class="comment">     # passe à 1 quand tu es prêt à bloquer</span>
-  allow_failure: true
+  allow_failure: true  <span class="comment"># le job peut échouer sans bloquer le pipeline</span>
 
 deployer-test:
   stage: deployer
   image: { name: bitnami/kubectl:&lt;version-validee&gt;, entrypoint: [""] }
   environment: { name: test, url: http://app.lab.local }
   script:
-    - export KUBECONFIG=$KUBECONFIG_LAB
-    - sed "s#:PLACEHOLDER#:$CI_COMMIT_SHORT_SHA#" k8s/app.yml | kubectl apply -f -
-    - kubectl -n hello rollout status deployment/hello --timeout=120s
-    - wget -qO- http://app.lab.local/health | grep -q ok
+    - export KUBECONFIG=$KUBECONFIG_LAB  <span class="comment"># fichier fourni par la variable GitLab de type File</span>
+    - sed "s#:PLACEHOLDER#:$CI_COMMIT_SHORT_SHA#" k8s/app.yml | kubectl apply -f -  <span class="comment"># remplace le marqueur par le commit puis applique les manifestes</span>
+    - kubectl -n hello rollout status deployment/hello --timeout=120s  <span class="comment"># attend la fin du déploiement (échec si non sain en 2 min)</span>
+    - wget -qO- http://app.lab.local/health | grep -q ok  <span class="comment"># test de fumée : appelle /health ; grep -q ok échoue si la réponse diffère</span>
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</code></div><ol><li>Pousse sur une branche : seuls <code>tests</code>, <code>construire</code> et <code>scan-image</code> tournent.</li><li>Fusionne dans <code>main</code> : le déploiement s'exécute.</li><li>Ouvre <strong>Operate, Environments</strong> : le déploiement et son lien y sont listés.</li><li>Modifie le message dans <code>app.py</code>, pousse : la page change sans que tu touches au cluster.</li></ol><div class="tip"><strong>Test final intégré :</strong> le dernier <code>wget</code> vérifie que l'application répond. Si ce n'est pas le cas, le pipeline est rouge et tu le vois tout de suite.</div><div class="warn"><strong>Namespace et secret :</strong> le namespace <code>hello</code> et le secret du registre doivent exister avant ; le compte limité ne sait pas les créer. C'est volontaire : le manifeste ne contient donc pas d'objet Namespace.</div><div class="tip"><strong>Tu sais maintenant :</strong> un pipeline complet et comment lire chaque étape.</div>
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH  <span class="comment"># seulement sur la branche par défaut (main)</span></code></div><ol><li>Pousse sur une branche : seuls <code>tests</code>, <code>construire</code> et <code>scan-image</code> tournent.</li><li>Fusionne dans <code>main</code> : le déploiement s'exécute.</li><li>Ouvre <strong>Operate, Environments</strong> : le déploiement et son lien y sont listés.</li><li>Modifie le message dans <code>app.py</code>, pousse : la page change sans que tu touches au cluster.</li></ol><div class="tip"><strong>Test final intégré :</strong> le dernier <code>wget</code> vérifie que l'application répond. Si ce n'est pas le cas, le pipeline est rouge et tu le vois tout de suite.</div><div class="warn"><strong>Namespace et secret :</strong> le namespace <code>hello</code> et le secret du registre doivent exister avant ; le compte limité ne sait pas les créer. C'est volontaire : le manifeste ne contient donc pas d'objet Namespace.</div><div class="tip"><strong>Tu sais maintenant :</strong> un pipeline complet et comment lire chaque étape.</div>
     </div>
   </div>
 
@@ -468,9 +474,9 @@ deployer-test:
     <div class="section-header"><span class="section-num">8</span><span class="section-title-text">Variante : le même pipeline avec Jenkins</span><span class="section-nb">Jenkins</span></div>
     <div class="section-body">
 <div class="tags"><span class="tag">Jenkinsfile</span><span class="tag">Agent</span><span class="tag">Credentials</span></div><div class="info"><strong>Objectif :</strong> constater que les étapes sont identiques et que seul l'outil change.</div><div class="code-block"><code>pipeline {
-  agent { label 'docker' }
+  agent { label 'docker' }  <span class="comment">// agent avec Docker installé</span>
   environment {
-    IMAGE = "registry.lab.local:5050/lab/hello-app:${env.GIT_COMMIT.take(8)}"
+    IMAGE = "registry.lab.local:5050/lab/hello-app:${env.GIT_COMMIT.take(8)}"  <span class="comment">// chemin de l'image</span>
   }
   stages {
     stage('Tests') {
@@ -512,8 +518,10 @@ deployer-test:
 
 helm upgrade --install hello ./hello -n hello \
   --set image.tag=$CI_COMMIT_SHORT_SHA \
-  --atomic --timeout 2m
-helm -n hello history hello</code></div><ul><li><code>--atomic</code> : si le déploiement échoue, Helm revient automatiquement à la version précédente.</li><li><code>helm -n hello rollback hello 1</code> : retour à une révision précise.</li><li>Le compte limité doit aussi avoir le droit de gérer les secrets Helm de son espace (Helm y stocke l'historique).</li></ul><div class="tip"><strong>Débutant ?</strong> termine d'abord le labo avec <code>kubectl apply</code>. Passe à Helm dans un second temps, une fois que tu comprends ce qu'il remplace.</div><div class="warn"><strong>À valider :</strong> <code>helm create</code> produit un modèle plus complet que nécessaire ; adapte-le et vérifie avec <code>helm template</code> avant de déployer.</div><div class="tip"><strong>Tu sais maintenant :</strong> ce que Helm apporte : paramétrage, historique et retour arrière automatique.</div>
+  --atomic --timeout 2m  <span class="comment"># retour arrière automatique si le déploiement échoue en 2 min</span>
+helm -n hello history hello  <span class="comment"># historique des révisions de la release</span></code></div><h4>Options de Helm</h4><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Option</th><th>Rôle</th></tr></thead><tbody><tr><td><code>upgrade --install</code></td><td>met à jour la release, ou l'installe si elle n'existe pas</td></tr><tr><td><code>hello ./hello</code></td><td>nom de la release puis dossier du chart</td></tr><tr><td><code>-n hello</code></td><td>espace de noms</td></tr><tr><td><code>--set image.tag=…</code></td><td>remplace une valeur du chart</td></tr><tr><td><code>--atomic</code></td><td>retour arrière automatique en cas d'échec</td></tr><tr><td><code>--timeout 2m</code></td><td>durée maximale d'attente</td></tr></tbody></table></div><div class="info"><strong>Sortie attendue : helm history</strong><div class="code-block"><code>REVISION  STATUS      CHART        DESCRIPTION
+1         superseded  hello-0.1.0  Install complete
+2         deployed    hello-0.1.0  Upgrade complete</code></div></div><ul><li><code>--atomic</code> : si le déploiement échoue, Helm revient automatiquement à la version précédente.</li><li><code>helm -n hello rollback hello 1</code> : retour à une révision précise.</li><li>Le compte limité doit aussi avoir le droit de gérer les secrets Helm de son espace (Helm y stocke l'historique).</li></ul><div class="tip"><strong>Débutant ?</strong> termine d'abord le labo avec <code>kubectl apply</code>. Passe à Helm dans un second temps, une fois que tu comprends ce qu'il remplace.</div><div class="warn"><strong>À valider :</strong> <code>helm create</code> produit un modèle plus complet que nécessaire ; adapte-le et vérifie avec <code>helm template</code> avant de déployer.</div><div class="tip"><strong>Tu sais maintenant :</strong> ce que Helm apporte : paramétrage, historique et retour arrière automatique.</div>
     </div>
   </div>
 
@@ -530,17 +538,17 @@ helm -n hello history hello</code></div><ul><li><code>--atomic</code> : si le d�
     <div class="section-header"><span class="section-num">11</span><span class="section-title-text">Ansible, AWX et sauvegardes autour de la chaîne</span><span class="section-nb">Industrialisation</span></div>
     <div class="section-body">
 <div class="tags"><span class="tag">AWX</span><span class="tag">API</span><span class="tag">PBS</span></div><div class="info"><strong>Objectif :</strong> relier le pipeline aux autres briques du labo.</div><h3>Déclencher un job AWX depuis le pipeline</h3><div class="code-block"><code><span class="comment"># Dans le pipeline, après le déploiement (jeton AWX en variable masquée AWX_TOKEN)</span>
-lancer-awx:
+lancer-awx:  <span class="comment"># appelle l'API d'AWX pour lancer un job template</span>
   stage: deployer
   image: { name: curlimages/curl:&lt;version-validee&gt;, entrypoint: [""] }
   script:
     - &gt;
-      curl -fsS -X POST -H "Authorization: Bearer $AWX_TOKEN" -H "Content-Type: application/json"
+      curl -fsS -X POST -H "Authorization: Bearer $AWX_TOKEN" -H "Content-Type: application/json"  <span class="comment"># requête POST authentifiée par jeton</span>
       -d '{"extra_vars": {"version": "'"$CI_COMMIT_SHORT_SHA"'"}}'
       https://awx.lab.local/api/v2/job_templates/&lt;id&gt;/launch/
   needs: [deployer-test]
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</code></div><ul><li>Utile pour la configuration hors Kubernetes (VM, équipements) qui accompagne l'application.</li><li>Le job AWX doit pouvoir être relancé sans effet (idempotence) : voir le module <a href="../ansible/fiche.html#s15">Ansible, section AWX</a>.</li><li>Utilise un jeton AWX limité à l'exécution de ce template, et pour que <code>extra_vars</code> soit accepté, active « Prompt on launch » sur le template.</li></ul><h3>Sauvegarder la chaîne elle-même</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>À protéger</th><th>Comment</th></tr></thead><tbody><tr><td>VM GitLab, runner, Jenkins, nœuds RKE2</td><td>Tâche de sauvegarde Proxmox vers PBS (séance 7 bis de la <a href="../proxmox-ve/fiche.html#s26b">fiche Proxmox</a>)</td></tr><tr><td>Configuration GitLab</td><td><code>gitlab-backup</code> + <code>gitlab.rb</code> + <code>gitlab-secrets.json</code></td></tr><tr><td>État du cluster</td><td>Sauvegarde etcd de RKE2 (instantanés)</td></tr><tr><td>Manifestes et pipelines</td><td>Déjà dans Git : c'est l'avantage du « tout en code »</td></tr></tbody></table></div><div class="warn"><strong>Tester :</strong> éteins la VM du runner, restaure-la depuis PBS, relance un pipeline. C'est le vrai test de ton plan de reprise.</div><div class="tip"><strong>Tu sais maintenant :</strong> déclencher AWX depuis un pipeline et sauvegarder les briques de la chaîne.</div>
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH  <span class="comment"># seulement sur la branche par défaut (main)</span></code></div><ul><li>Utile pour la configuration hors Kubernetes (VM, équipements) qui accompagne l'application.</li><li>Le job AWX doit pouvoir être relancé sans effet (idempotence) : voir le module <a href="../ansible/fiche.html#s15">Ansible, section AWX</a>.</li><li>Utilise un jeton AWX limité à l'exécution de ce template, et pour que <code>extra_vars</code> soit accepté, active « Prompt on launch » sur le template.</li></ul><h3>Sauvegarder la chaîne elle-même</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>À protéger</th><th>Comment</th></tr></thead><tbody><tr><td>VM GitLab, runner, Jenkins, nœuds RKE2</td><td>Tâche de sauvegarde Proxmox vers PBS (séance 7 bis de la <a href="../proxmox-ve/fiche.html#s26b">fiche Proxmox</a>)</td></tr><tr><td>Configuration GitLab</td><td><code>gitlab-backup</code> + <code>gitlab.rb</code> + <code>gitlab-secrets.json</code></td></tr><tr><td>État du cluster</td><td>Sauvegarde etcd de RKE2 (instantanés)</td></tr><tr><td>Manifestes et pipelines</td><td>Déjà dans Git : c'est l'avantage du « tout en code »</td></tr></tbody></table></div><div class="warn"><strong>Tester :</strong> éteins la VM du runner, restaure-la depuis PBS, relance un pipeline. C'est le vrai test de ton plan de reprise.</div><div class="tip"><strong>Tu sais maintenant :</strong> déclencher AWX depuis un pipeline et sauvegarder les briques de la chaîne.</div>
     </div>
   </div>
 
@@ -548,9 +556,9 @@ lancer-awx:
   <div class="section" id="s12">
     <div class="section-header"><span class="section-num">12</span><span class="section-title-text">Vérifier et surveiller</span><span class="section-nb">Supervision</span></div>
     <div class="section-body">
-<div class="tags"><span class="tag">Smoke test</span><span class="tag">Alerte</span><span class="tag">Prometheus</span></div><div class="info"><strong>Objectif :</strong> savoir que ça marche après le déploiement, et être prévenu si ça cesse de marcher.</div><ul><li><strong>Test de fumée</strong> (smoke test) dans le pipeline : une requête sur <code>/health</code> après le déploiement.</li><li><strong>Sondes Kubernetes</strong> : readiness et liveness déjà en place.</li><li><strong>Supervision externe</strong> : une vérification régulière de <code>http://app.lab.local/health</code> depuis ton outil de supervision, avec une alerte si elle échoue deux fois de suite (voir le <a href="../supervision/index.html">module Supervision</a>).</li><li><strong>Métriques</strong> : si Prometheus est installé, surveille le nombre de redémarrages de pods et le taux d'erreurs.</li></ul><div class="code-block"><code>kubectl -n hello get pods -o wide
+<div class="tags"><span class="tag">Smoke test</span><span class="tag">Alerte</span><span class="tag">Prometheus</span></div><div class="info"><strong>Objectif :</strong> savoir que ça marche après le déploiement, et être prévenu si ça cesse de marcher.</div><ul><li><strong>Test de fumée</strong> (smoke test) dans le pipeline : une requête sur <code>/health</code> après le déploiement.</li><li><strong>Sondes Kubernetes</strong> : readiness et liveness déjà en place.</li><li><strong>Supervision externe</strong> : une vérification régulière de <code>http://app.lab.local/health</code> depuis ton outil de supervision, avec une alerte si elle échoue deux fois de suite (voir le <a href="../supervision/index.html">module Supervision</a>).</li><li><strong>Métriques</strong> : si Prometheus est installé, surveille le nombre de redémarrages de pods et le taux d'erreurs.</li></ul><div class="code-block"><code>kubectl -n hello get pods -o wide  <span class="comment"># pods avec le nœud qui les héberge</span>
 kubectl -n hello top pods<span class="comment">                 # nécessite metrics-server</span>
-kubectl -n hello get events --sort-by=.lastTimestamp | tail</code></div><div class="tip"><strong>Boucle complète :</strong> casse volontairement l'application (sonde en erreur), constate que le pipeline est rouge, que l'alerte arrive, puis répare par retour arrière. Tu as alors prouvé toute la chaîne.</div><div class="tip"><strong>Tu sais maintenant :</strong> vérifier à trois niveaux : pipeline, cluster et supervision externe.</div>
+kubectl -n hello get events --sort-by=.lastTimestamp | tail  <span class="comment"># derniers événements du cluster dans l'espace</span></code></div><div class="tip"><strong>Boucle complète :</strong> casse volontairement l'application (sonde en erreur), constate que le pipeline est rouge, que l'alerte arrive, puis répare par retour arrière. Tu as alors prouvé toute la chaîne.</div><div class="tip"><strong>Tu sais maintenant :</strong> vérifier à trois niveaux : pipeline, cluster et supervision externe.</div>
     </div>
   </div>
 
@@ -560,7 +568,7 @@ kubectl -n hello get events --sort-by=.lastTimestamp | tail</code></div><div cla
     <div class="section-body">
 <div class="tags"><span class="tag">Erreurs</span><span class="tag">Méthode</span></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Où ça casse</th><th>Symptôme</th><th>Piste</th></tr></thead><tbody><tr><td>Pipeline</td><td>Pending</td><td>Runner absent ou tags (module GitLab)</td></tr><tr><td>Tests</td><td><code>No module named pytest</code></td><td>Installer pytest dans le job</td></tr><tr><td>Build</td><td><code>Cannot connect to the Docker daemon</code></td><td>dind absent, runner non privilégié</td></tr><tr><td>Push</td><td><code>denied: access forbidden</code></td><td>Identifiants du registre, droits du projet</td></tr><tr><td>Déploiement</td><td><code>forbidden</code> sur une ressource</td><td>Role trop étroit : ajouter le verbe ou la ressource utile</td></tr><tr><td>Déploiement</td><td><code>Unable to connect to the server</code></td><td>Pare-feu, adresse de l'API, certificat</td></tr><tr><td>Pods</td><td><code>ImagePullBackOff</code></td><td>Secret, registre non sécurisé, tag inexistant</td></tr><tr><td>Pods</td><td><code>CrashLoopBackOff</code></td><td><code>kubectl logs</code>, variable manquante</td></tr><tr><td>Accès</td><td>404 ou aucune réponse</td><td>Ingress, nom DNS, contrôleur Ingress</td></tr><tr><td>Retour arrière</td><td><code>rollout undo</code> sans effet</td><td>Aucune révision précédente : redéployer un ancien tag</td></tr></tbody></table></div><div class="code-block"><code>kubectl -n hello describe pod &lt;pod&gt;<span class="comment">        # événements en bas</span>
 kubectl -n hello logs &lt;pod&gt; --previous<span class="comment">      # journaux avant le redémarrage</span>
-kubectl auth can-i create deployments -n hello --as=system:serviceaccount:hello:deployer</code></div><div class="tip"><strong>Méthode :</strong> remonte la chaîne dans l'ordre : pipeline, image, accès au cluster, pods, réseau. Ne cherche pas en bas avant d'avoir validé en haut.</div>
+kubectl auth can-i create deployments -n hello --as=system:serviceaccount:hello:deployer  <span class="comment"># teste si le compte a le droit demandé</span></code></div><div class="tip"><strong>Méthode :</strong> remonte la chaîne dans l'ordre : pipeline, image, accès au cluster, pods, réseau. Ne cherche pas en bas avant d'avoir validé en haut.</div>
     </div>
   </div>
 
