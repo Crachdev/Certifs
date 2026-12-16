@@ -333,8 +333,8 @@ volumes:
   grafana-data: {}</code></div>
       <ol><li><code>docker compose up -d</code> ; ouvrir <code>:9090</code> (Prometheus, onglet <em>Targets</em>) et <code>:3000</code> (Grafana)</li><li>Dans Grafana : <strong>Connections → Data sources → Prometheus</strong> (<code>http://prometheus:9090</code>)</li><li>Importer un tableau de bord communautaire pour <em>Node Exporter</em> (Dashboards → Import, identifier du catalogue grafana.com : à rechercher)</li><li>Installer <code>node_exporter</code> sur chaque VM Linux (paquet de la distribution ou binaire + service systemd) et l'ajouter aux cibles</li></ol>
       <div class="code-block"><code><span class="comment"># Sur une VM Debian / Ubuntu</span>
-sudo apt install prometheus-node-exporter
-systemctl status prometheus-node-exporter ; curl -s localhost:9100/metrics | head</code></div>
+sudo apt install prometheus-node-exporter  <span class="comment"># installe l'exporter qui publie les métriques de la machine</span>
+systemctl status prometheus-node-exporter ; curl -s localhost:9100/metrics | head  <span class="comment"># service actif ? puis les métriques sur le port 9100</span></code></div>
       <div class="info">En production : versions <strong>épinglées</strong>, stockage persistant et sauvegardé, authentification et TLS devant Grafana, accès restreint à Prometheus.</div>
     </div>
   </div>
@@ -418,11 +418,11 @@ pveum user token add monitoring@pve prom --privsep 0</code></div>
     <div class="section-body">
       <div class="tags"><span class="tag">kube-prometheus-stack</span><span class="tag">kube-state-metrics</span><span class="tag">metrics-server</span><span class="tag">Rancher Monitoring</span></div>
       <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Composant</th><th>Rôle</th></tr></thead><tbody><tr><td><strong>metrics-server</strong></td><td>Métriques CPU / mémoire pour <code>kubectl top</code> et l'HPA (pas un système de supervision)</td></tr><tr><td><strong>kube-state-metrics</strong></td><td>État des objets (Pods, Deployments, nœuds) en métriques</td></tr><tr><td><strong>node_exporter</strong></td><td>Métriques des nœuds</td></tr><tr><td><strong>kube-prometheus-stack</strong></td><td>Chart Helm : Prometheus Operator, Grafana, Alertmanager, règles et tableaux de bord prêts à l'emploi</td></tr><tr><td><strong>Rancher Monitoring</strong></td><td>Chart du catalogue Rancher, basé sur cette pile, installable par cluster depuis l'interface</td></tr></tbody></table></div>
-      <div class="code-block"><code>helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
-helm repo update
+      <div class="code-block"><code>helm repo add prometheus-community https://prometheus-community.github.io/helm-charts  <span class="comment"># dépôt du chart de supervision</span>
+helm repo update  <span class="comment"># rafraîchit la liste des charts</span>
 helm install monitoring prometheus-community/kube-prometheus-stack -n monitoring --create-namespace \
   --version X.Y.Z -f values.yaml          <span class="comment"># fixer la version du chart, régler stockage et rétention</span>
-kubectl -n monitoring get pods</code></div>
+kubectl -n monitoring get pods  <span class="comment"># tous les pods doivent être Running</span></code></div>
 
       <h3>Alertes Kubernetes à prévoir</h3>
       <ul><li>Nœud <em>NotReady</em> ; Pod en <code>CrashLoopBackOff</code> ou redémarrages répétés ; Pods <code>Pending</code> longtemps</li><li>Volume persistant presque plein ; certificats du control plane proches de l'expiration ; etcd lent ou sans leader</li><li>Dépassement de requests / limits, <code>OOMKilled</code></li><li>Pour RKE2 : état des <strong>snapshots etcd</strong> (fraîcheur de la dernière sauvegarde)</li></ul>
@@ -446,10 +446,10 @@ kubectl -n monitoring get pods</code></div>
     <div class="section-body">
       <div class="tags"><span class="tag">Targets</span><span class="tag">Scrape</span><span class="tag">Cardinalité</span><span class="tag">Rétention</span></div>
       <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Symptôme</th><th>Causes fréquentes</th><th>Vérifier</th></tr></thead><tbody><tr><td>Cible « DOWN » dans Prometheus</td><td>Pare-feu (9100…), exporter arrêté, mauvaise adresse</td><td><code>curl http://cible:9100/metrics</code> depuis le serveur Prometheus</td></tr><tr><td>Pas de données dans Grafana</td><td>Mauvaise source de données, requête vide, intervalle trop court</td><td>Tester la requête dans Prometheus (<em>Graph</em>) puis dans Grafana</td></tr><tr><td>Alerte qui ne part pas</td><td>Règle non chargée, <code>for:</code> trop long, Alertmanager non joint, routage</td><td>Prometheus → Alerts ; Alertmanager → statut ; logs du service</td></tr><tr><td>Prometheus lent / gourmand</td><td>Cardinalité excessive, rétention trop longue, disque lent</td><td><code>prometheus_tsdb_head_series</code>, requêtes coûteuses</td></tr><tr><td>Trous dans les courbes</td><td>Cible instable, scrape_timeout, restart</td><td>Courbe de <code>up</code>, journaux de l'exporter</td></tr><tr><td>Alertes en rafale la nuit</td><td>Seuils mal réglés, pas de <code>for:</code>, pas de regroupement</td><td>Revoir règles et <code>group_by</code></td></tr></tbody></table></div>
-      <div class="code-block"><code>promtool check config prometheus.yml ; promtool check rules rules/*.yml
+      <div class="code-block"><code>promtool check config prometheus.yml ; promtool check rules rules/*.yml  <span class="comment"># vérifie la syntaxe de la config et des règles avant rechargement</span>
 amtool check-config alertmanager.yml
-curl -s localhost:9090/api/v1/targets | head ; curl -s localhost:9090/-/ready
-docker compose logs -f prometheus</code></div>
+curl -s localhost:9090/api/v1/targets | head ; curl -s localhost:9090/-/ready  <span class="comment"># cibles surveillées ; /-/ready : Prometheus prêt</span>
+docker compose logs -f prometheus  <span class="comment"># suit les journaux en direct (Ctrl+C pour quitter)</span></code></div><div class="info"><strong>Sortie attendue : configuration valide</strong><div class="code-block"><code>SUCCESS: prometheus.yml is valid prometheus config file syntax</code></div></div><div class="info"><strong>Sortie attendue : Prometheus prêt</strong><div class="code-block"><code>Prometheus Server is Ready.</code></div></div>
     </div>
   </div>
 
