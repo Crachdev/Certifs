@@ -353,10 +353,10 @@ details p{margin:4px 0 2px;font-size:.88rem;color:var(--ink)}
       </table></div>
       <p>Depuis Debian 13, les dépôts sont décrits au format <code>.sources</code> dans <code>/etc/apt/sources.list.d/</code> (suite <code>trixie</code>).</p>
       <div class="code-block"><code><span class="comment"># Mises à jour</span>
-apt update
-apt full-upgrade
+apt update  <span class="comment"># met à jour la liste des paquets</span>
+apt full-upgrade  <span class="comment"># met à jour le système, y compris les changements de dépendances</span>
 <span class="comment"># ou l'alias fourni par Proxmox</span>
-pveupgrade</code></div>
+pveupgrade  <span class="comment"># script Proxmox de mise à jour</span></code></div>
       <div class="warn"><strong>Piège :</strong> sans abonnement, le dépôt Enterprise renvoie une erreur 401 à <code>apt update</code> : désactive-le et active <code>pve-no-subscription</code>. Pas de <code>apt upgrade</code> seul : on utilise <code>full-upgrade</code> (ou <code>dist-upgrade</code>) car le noyau et les dépendances changent.</div>
       <h3>Autres tâches de l'hôte</h3>
       <div class="concept-grid">
@@ -499,7 +499,7 @@ iface vmbr0 inet static
       </div>
       <div class="code-block"><code>pvesm status                          <span class="comment"># état des stockages</span>
 pvesm list local                      <span class="comment"># contenu d'un stockage</span>
-pvesm add nfs nas --server 10.0.0.5 --export /data --content backup,iso
+pvesm add nfs nas --server 10.0.0.5 --export /data --content backup,iso  <span class="comment"># ajoute un partage NFS comme stockage (sauvegardes, ISO)</span>
 pvesm set nas --disable 1             <span class="comment"># désactiver sans supprimer</span>
 pvesm path local:iso/debian.iso       <span class="comment"># chemin réel d'un volume</span></code></div>
       <div class="tip"><strong>LVM vs LVM-thin :</strong> les snapshots LVM classiques dégradent fortement les écritures du groupe de volumes ; depuis PVE 9 existent des « snapshots en chaîne de volumes » pour les VM. Le LVM-thin gère les snapshots efficacement mais n'est <strong>pas partagé</strong> : c'est pourquoi on y met les disques locaux (<code>local-lvm</code>).</div><div class="info"><strong>Fichiers qcow2 :</strong> sur les stockages à fichiers (répertoire, NFS, CIFS), les snapshots passent par le format qcow2. Créer ou supprimer un snapshot interne peut bloquer une VM en marche, très lentement sur NFS pour de gros disques : préfère le faire VM éteinte.</div>
@@ -551,11 +551,11 @@ pvesm path local:iso/debian.iso       <span class="comment"># chemin réel d'un 
         </tbody>
       </table></div>
       <div class="code-block"><code><span class="comment"># Créer un pool thin sur le VG « pve »</span>
-lvcreate -L 100G -n data pve
-lvconvert --type thin-pool pve/data
-pvesm add lvmthin local-lvm2 --vgname pve --thinpool data --content images,rootdir
+lvcreate -L 100G -n data pve  <span class="comment"># crée un volume logique de 100 Go nommé data</span>
+lvconvert --type thin-pool pve/data  <span class="comment"># le transforme en « thin pool » (allocation à la demande)</span>
+pvesm add lvmthin local-lvm2 --vgname pve --thinpool data --content images,rootdir  <span class="comment"># déclare ce thin pool comme stockage de disques de VM</span>
 <span class="comment"># LVM épais partagé sur une LUN SAN</span>
-pvesm add lvm san-lvm --vgname vg_san --shared 1 --content images
+pvesm add lvm san-lvm --vgname vg_san --shared 1 --content images  <span class="comment"># stockage LVM partagé entre les nœuds (--shared 1)</span>
 <span class="comment"># Surveiller</span>
 vgs ; lvs ; lvs -a                       <span class="comment"># Data% et Meta% du pool thin</span></code></div>
       <div class="info"><strong><code>saferemove</code> :</strong> à la suppression d'un volume LVM, remet les blocs à zéro (<code>blkdiscard</code> si le stockage sait « write zeroes »). Utile pour ne pas exposer d'anciennes données à un autre invité, au prix de la vitesse.</div>
@@ -657,14 +657,14 @@ vgs ; lvs ; lvs -a                       <span class="comment"># Data% et Meta% 
           <li>La VM ne peut plus être migrée à chaud</li>
         </ul></div>
       </div>
-      <div class="code-block"><code>qm create 100 --name web --memory 4096 --cores 2 --net0 virtio,bridge=vmbr0
+      <div class="code-block"><code>qm create 100 --name web --memory 4096 --cores 2 --net0 virtio,bridge=vmbr0  <span class="comment"># crée la VM 100 : mémoire en Mo, 2 cœurs, carte réseau VirtIO sur vmbr0</span>
 qm start 100 ; qm shutdown 100 ; qm stop 100   <span class="comment"># shutdown = propre, stop = coupure brutale</span>
-qm clone 9000 101 --name web2 --full
-qm snapshot 100 avant-maj ; qm rollback 100 avant-maj
+qm clone 9000 101 --name web2 --full  <span class="comment"># clone complet du modèle 9000 vers la VM 101</span>
+qm snapshot 100 avant-maj ; qm rollback 100 avant-maj  <span class="comment"># crée puis restaure un instantané</span>
 qm resize 100 scsi0 +10G                       <span class="comment"># agrandir un disque (jamais réduire)</span>
 qm move-disk 100 scsi0 local-lvm               <span class="comment"># migrer un disque vers un autre stockage</span>
 qm config 100                                  <span class="comment"># afficher la configuration</span>
-qm migrate 100 pve2 --online</code></div>
+qm migrate 100 pve2 --online  <span class="comment"># migre la VM vers pve2 sans l'arrêter</span></code></div>
       <div class="tip"><strong>Ordre de démarrage :</strong> <code>onboot: 1</code> démarre la VM avec le nœud ; <code>startup: order=1,up=30,down=60</code> règle l'ordre et les délais.</div>
       <div class="warn"><strong>Snapshots :</strong> ils sont pratiques avant une mise à jour mais ne remplacent <strong>pas</strong> une sauvegarde (même stockage que le disque). Un snapshot « avec RAM » capture aussi l'état en mémoire.</div>
 
@@ -686,11 +686,12 @@ qm migrate 100 pve2 --online</code></div>
           <li>VM avec périphérique PCI en passthrough : pas de snapshot avec RAM</li>
         </ul></div>
       </div>
-      <div class="code-block"><code>qm snapshot 100 avant-maj --vmstate 1 --description "avant mise à jour"
-qm listsnapshot 100
-qm rollback 100 avant-maj
-qm delsnapshot 100 avant-maj
-pct snapshot 200 avant-maj ; pct rollback 200 avant-maj   <span class="comment"># conteneurs : stockage compatible requis</span></code></div>
+      <div class="code-block"><code>qm snapshot 100 avant-maj --vmstate 1 --description "avant mise à jour"  <span class="comment"># instantané avec la mémoire de la VM</span>
+qm listsnapshot 100  <span class="comment"># liste les instantanés</span>
+qm rollback 100 avant-maj  <span class="comment"># revient à l'instantané</span>
+qm delsnapshot 100 avant-maj  <span class="comment"># supprime l'instantané</span>
+pct snapshot 200 avant-maj ; pct rollback 200 avant-maj   <span class="comment"># conteneurs : stockage compatible requis</span></code></div><div class="info"><strong>Sortie attendue : qm list</strong><div class="code-block"><code>VMID NAME   STATUS   MEM(MB)  BOOTDISK(GB)  PID
+ 100 web    running  4096     32.00         1234</code></div></div>
     </div>
   </div>
 
@@ -724,13 +725,13 @@ pct snapshot 200 avant-maj ; pct rollback 200 avant-maj   <span class="comment">
         </ul></div>
       </div>
       <div class="code-block"><code>pveam update                                   <span class="comment"># rafraîchir la liste des modèles</span>
-pveam available --section system
+pveam available --section system  <span class="comment"># liste les modèles de conteneurs disponibles</span>
 pveam download local &lt;modèle&gt;.tar.zst           <span class="comment"># nom exact affiché par pveam available</span>
 pct create 200 local:vztmpl/&lt;modèle&gt;.tar.zst \
     --hostname ct1 --memory 512 --cores 1 --unprivileged 1 \
     --net0 name=eth0,bridge=vmbr0,ip=dhcp --rootfs local-lvm:8
-pct start 200 ; pct enter 200 ; pct console 200
-pct shutdown 200 ; pct stop 200
+pct start 200 ; pct enter 200 ; pct console 200  <span class="comment"># démarre, ouvre un shell dans, puis ouvre la console</span>
+pct shutdown 200 ; pct stop 200  <span class="comment"># arrêt propre ; arrêt forcé</span>
 pct migrate 200 pve2 --restart                 <span class="comment"># conteneur : migration avec redémarrage</span></code></div>
       <div class="cmdlet-table-wrap"><table class="cmdlet-table">
         <thead><tr><th>Limite</th><th>Option</th><th>Effet</th></tr></thead>
@@ -764,7 +765,9 @@ pvecm add 10.10.10.1                           <span class="comment"># sur chaqu
 pvecm status ; pvecm nodes                     <span class="comment"># état du quorum, liste des nœuds</span>
 pvecm delnode ancien-noeud                     <span class="comment"># retirer un nœud (éteint, hors cluster)</span>
 pvecm qdevice setup 10.0.0.9                   <span class="comment"># ajouter un arbitre externe</span>
-pvecm expected 1                               <span class="comment"># DANGER : forcer le quorum à 1 vote</span></code></div>
+pvecm expected 1                               <span class="comment"># DANGER : forcer le quorum à 1 vote</span></code></div><div class="info"><strong>Sortie attendue : pvecm status (extrait)</strong><div class="code-block"><code>Quorum information
+  Nodes: 3
+  Quorate: Yes</code></div></div>
       <h3>Le quorum</h3>
       <div class="concept-grid">
         <div class="concept-card"><h4>Définition</h4><ul>
@@ -877,7 +880,7 @@ logging {
       </ul>
 
       <h3>Lire l'état : pvecm status et outils corosync</h3>
-      <div class="code-block"><code>pvecm status
+      <div class="code-block"><code>pvecm status  <span class="comment"># état du cluster : « Quorate: Yes » attendu</span>
 <span class="comment"># Votequorum information</span>
 <span class="comment">#   Expected votes:   3     (votes attendus)</span>
 <span class="comment">#   Highest expected: 3</span>
@@ -889,7 +892,7 @@ corosync-cfgtool -s            <span class="comment"># état de chaque lien (con
 corosync-quorumtool -s         <span class="comment"># vue détaillée du quorum</span>
 corosync-quorumtool -l         <span class="comment"># liste des membres</span>
 journalctl -u corosync -e      <span class="comment"># événements : link up/down, membership changes</span>
-systemctl status corosync pve-cluster</code></div>
+systemctl status corosync pve-cluster  <span class="comment"># services du cluster</span></code></div>
 
       <h3>Diagnostic : quorum perdu, que faire ?</h3>
       <div class="cmdlet-table-wrap"><table class="cmdlet-table">
@@ -991,12 +994,12 @@ systemctl status corosync pve-cluster</code></div>
           <li><code>error</code> : intervention manuelle (désactiver puis réactiver)</li>
         </ul></div>
       </div>
-      <div class="code-block"><code>ha-manager add vm:100 --state started
-ha-manager status
+      <div class="code-block"><code>ha-manager add vm:100 --state started  <span class="comment"># met la VM 100 sous haute disponibilité</span>
+ha-manager status  <span class="comment"># état de la haute disponibilité</span>
 ha-manager migrate vm:100 pve2        <span class="comment"># migration normale</span>
 ha-manager relocate vm:100 pve2       <span class="comment"># arrêt puis redémarrage ailleurs</span>
-ha-manager set vm:100 --state stopped
-ha-manager remove vm:100
+ha-manager set vm:100 --state stopped  <span class="comment"># change l'état voulu</span>
+ha-manager remove vm:100  <span class="comment"># retire la VM de la haute disponibilité</span>
 ha-manager crm-command node-maintenance enable pve1   <span class="comment"># vider un nœud pour maintenance</span></code></div>
       <h3>Placement : groupes (avant 9.0) → règles (9.x)</h3>
       <ul>
@@ -1044,7 +1047,7 @@ ha-manager crm-command node-maintenance enable pve1   <span class="comment"># vi
         </ul></div>
       </div>
       <div class="code-block"><code>pvesr create-local-job 100-0 pve2 --schedule "*/15"   <span class="comment"># toutes les 15 minutes</span>
-pvesr status ; pvesr list</code></div>
+pvesr status ; pvesr list  <span class="comment"># état et liste des réplications</span></code></div>
 
       <h3>Migration : options et conditions</h3>
       <div class="cmdlet-table-wrap"><table class="cmdlet-table">
@@ -1059,10 +1062,10 @@ pvesr status ; pvesr list</code></div>
           <tr><td>Passthrough PCI</td><td><strong>Bloque la migration à chaud</strong></td><td>Utiliser les « resource mappings » en cluster</td></tr>
         </tbody>
       </table></div>
-      <div class="code-block"><code>qm migrate 100 pve2 --online
-qm migrate 100 pve2 --online --with-local-disks --targetstorage local-lvm
-qm migrate 100 pve2 --online --migration_network 10.1.2.0/24 --migration_type secure
-pct migrate 200 pve2 --restart</code></div>
+      <div class="code-block"><code>qm migrate 100 pve2 --online  <span class="comment"># migre la VM vers pve2 sans l'arrêter</span>
+qm migrate 100 pve2 --online --with-local-disks --targetstorage local-lvm  <span class="comment"># copie aussi les disques locaux</span>
+qm migrate 100 pve2 --online --migration_network 10.1.2.0/24 --migration_type secure  <span class="comment"># réseau dédié à la migration</span>
+pct migrate 200 pve2 --restart  <span class="comment"># migre le conteneur (avec redémarrage)</span></code></div>
       <div class="warn"><strong>Migration de stockage ≠ migration de nœud :</strong> <code>qm disk move</code> change le stockage d'un disque (VM sur le même nœud), <code>qm migrate</code> change le nœud. Les deux peuvent se faire VM allumée.</div>
     </div>
   </div>
@@ -1198,14 +1201,14 @@ pct restore 301 /mnt/pve/nas/dump/vzdump-lxc-200-….tar.zst  <span class="comme
           <li>Déblocage : <code>pveum user tfa unlock joe@pve</code></li>
         </ul></div>
       </div>
-      <div class="code-block"><code>pveum user add joe@pve --comment "Joe, exploitation"
-pveum passwd joe@pve
-pveum group add admins
-pveum acl modify / --group admins --role Administrator
-pveum acl modify /vms --user joe@pve --role PVEVMAdmin
-pveum role add Sauvegardeur --privs "VM.Backup Datastore.AllocateSpace"
-pveum user token add joe@pve monitoring --privsep 1
-pveum acl modify /vms --token 'joe@pve!monitoring' --role PVEAuditor
+      <div class="code-block"><code>pveum user add joe@pve --comment "Joe, exploitation"  <span class="comment"># crée un utilisateur dans le domaine pve</span>
+pveum passwd joe@pve  <span class="comment"># change son mot de passe</span>
+pveum group add admins  <span class="comment"># crée un groupe</span>
+pveum acl modify / --group admins --role Administrator  <span class="comment"># donne le rôle Administrator à ce groupe sur tout</span>
+pveum acl modify /vms --user joe@pve --role PVEVMAdmin  <span class="comment"># donne un rôle limité aux VM</span>
+pveum role add Sauvegardeur --privs "VM.Backup Datastore.AllocateSpace"  <span class="comment"># crée un rôle sur mesure avec ces privilèges</span>
+pveum user token add joe@pve monitoring --privsep 1  <span class="comment"># crée un jeton d'API (--privsep 1 : droits limités)</span>
+pveum acl modify /vms --token 'joe@pve!monitoring' --role PVEAuditor  <span class="comment"># droits en lecture pour le jeton</span>
 pveum user permissions joe@pve                  <span class="comment"># voir les droits effectifs</span></code></div>
       <div class="warn"><strong>Bonne pratique :</strong> n'utilise <code>root@pam</code> que pour l'administration de l'hôte ; crée des comptes nominatifs avec double authentification pour le quotidien.</div>
     </div>
@@ -1239,10 +1242,10 @@ pveum user permissions joe@pve                  <span class="comment"># voir les
           <li>États de santé : <code>HEALTH_OK</code>, <code>HEALTH_WARN</code>, <code>HEALTH_ERR</code></li>
         </ul></div>
       </div>
-      <div class="code-block"><code>pveceph install
-pveceph init --network 10.10.10.0/24
-pveceph mon create
-pveceph osd create /dev/sdb
+      <div class="code-block"><code>pveceph install  <span class="comment"># installe Ceph</span>
+pveceph init --network 10.10.10.0/24  <span class="comment"># initialise Ceph avec son réseau</span>
+pveceph mon create  <span class="comment"># crée un moniteur Ceph</span>
+pveceph osd create /dev/sdb  <span class="comment"># transforme un disque en OSD (efface le disque)</span>
 pveceph pool create vm-pool --add_storages    <span class="comment"># crée aussi le stockage RBD</span>
 ceph -s                                        <span class="comment"># état global</span></code></div>
     </div>
@@ -1338,9 +1341,9 @@ apt install unzip
 ./ovftool vi://USER:MDP@VCENTER/DATACENTER/vm/NOM-VM /chemin/export
 
 <span class="comment"># Importer (VMID libre, stockage avec contenu « Disk Image »)</span>
-qm importovf 100 Server.ovf local-zfs
+qm importovf 100 Server.ovf local-zfs  <span class="comment"># importe une VM au format OVF</span>
 qm importovf 100 Server.ovf nas --format qcow2   <span class="comment"># format raw | vmdk | qcow2 sur stockage fichier</span>
-qm set 100 --cpu x86-64-v2-AES --scsihw virtio-scsi-single</code></div>
+qm set 100 --cpu x86-64-v2-AES --scsihw virtio-scsi-single  <span class="comment"># type de processeur compatible entre nœuds</span></code></div>
       <p>Après l'import, il faut <strong>ajouter une carte réseau</strong> et aligner la VM sur les bonnes pratiques. Pour une VM <strong>Windows</strong>, repasser d'abord le disque en <strong>IDE ou SATA</strong> (détacher le disque « Unused », le rattacher sur ce bus).</p>
 
       <h3>Méthode 3 — Import de disque (<code>qm disk import</code>)</h3>
@@ -1352,9 +1355,9 @@ qm set 100 --cpu x86-64-v2-AES --scsihw virtio-scsi-single</code></div>
       </ol>
       <div class="code-block"><code>cd /mnt/pve/NOM-STOCKAGE/NOM-VM
 qm disk import 104 Server.vmdk local-zfs                <span class="comment"># ancien nom : qm importdisk</span>
-qm disk import 104 Server.vmdk nas --format qcow2
-qm set 104 --scsi0 local-zfs:vm-104-disk-0,discard=on,iothread=1
-qm set 104 --boot order=scsi0</code></div>
+qm disk import 104 Server.vmdk nas --format qcow2  <span class="comment"># importe un disque dans une VM existante</span>
+qm set 104 --scsi0 local-zfs:vm-104-disk-0,discard=on,iothread=1  <span class="comment"># attache le disque importé</span>
+qm set 104 --boot order=scsi0  <span class="comment"># démarre sur ce disque</span></code></div>
 
       <h3>Méthode 4 — Attach &amp; Move Disk (arrêt minimal)</h3>
       <p>Idée : démarrer la VM Proxmox <strong>directement sur le VMDK</strong> posé sur un partage commun, puis déplacer le disque vers le stockage définitif <strong>VM allumée</strong>.</p>
@@ -1386,17 +1389,17 @@ nano images/103/vm-103-disk-0.vmdk
         </tbody>
       </table></div>
       <div class="code-block"><code><span class="comment"># Inspecter et vérifier</span>
-qemu-img info Server.vmdk
-qemu-img check disque.qcow2
+qemu-img info Server.vmdk  <span class="comment"># décrit un disque (format, taille)</span>
+qemu-img check disque.qcow2  <span class="comment"># vérifie l'intégrité du disque</span>
 <span class="comment"># VMDK -> qcow2 (progression, -p)</span>
-qemu-img convert -p -f vmdk -O qcow2 Server.vmdk Server.qcow2
+qemu-img convert -p -f vmdk -O qcow2 Server.vmdk Server.qcow2  <span class="comment"># convertit VMDK en QCOW2 ; -p montre l'avancement</span>
 <span class="comment"># VMDK / VHDX -> raw (pour LVM, ZFS, Ceph) ; -S 0 évite les fichiers creux</span>
-qemu-img convert -p -f vhdx -O raw Server.vhdx Server.raw
+qemu-img convert -p -f vhdx -O raw Server.vhdx Server.raw  <span class="comment"># convertit VHDX en brut</span>
 <span class="comment"># Options utiles : compression, préallocation</span>
-qemu-img convert -p -c -O qcow2 src.raw dst.qcow2
-qemu-img convert -p -O qcow2 -o preallocation=metadata src.raw dst.qcow2
+qemu-img convert -p -c -O qcow2 src.raw dst.qcow2  <span class="comment"># compresse</span>
+qemu-img convert -p -O qcow2 -o preallocation=metadata src.raw dst.qcow2  <span class="comment"># préallocation des métadonnées</span>
 <span class="comment"># Puis importer le résultat</span>
-qm disk import 104 Server.qcow2 local-lvm
+qm disk import 104 Server.qcow2 local-lvm  <span class="comment"># importe un disque dans une VM existante</span>
 <span class="comment"># Export inverse : Proxmox -> VMware / Hyper-V</span>
 qemu-img convert -p -f qcow2 -O vmdk -o subformat=streamOptimized disque.qcow2 out.vmdk
 qemu-img convert -p -f qcow2 -O vhdx disque.qcow2 out.vhdx</code></div>
@@ -1788,11 +1791,11 @@ qemu-img convert -p -f qcow2 -O vhdx disque.qcow2 out.vhdx</code></div>
       </ol>
       <div class="code-block"><code>pveversion                       <span class="comment"># au moins 8.4.1 avant de commencer</span>
 pve8to9 --full                   <span class="comment"># rapport : avertissements et erreurs à traiter</span>
-sed -i 's/bookworm/trixie/g' /etc/apt/sources.list
+sed -i 's/bookworm/trixie/g' /etc/apt/sources.list  <span class="comment"># remplace le nom de version Debian dans les sources apt</span>
 <span class="comment"># + dépôts Proxmox / Ceph au format .sources (suite trixie), voir wiki « Package Repositories »</span>
-apt update ; apt policy
+apt update ; apt policy  <span class="comment"># vérifie que les sources sont celles de la nouvelle version</span>
 apt dist-upgrade                 <span class="comment"># dans tmux, depuis la console</span>
-reboot
+reboot  <span class="comment"># redémarre</span>
 pve8to9                          <span class="comment"># contrôle après reboot</span></code></div>
       <div class="warn"><strong>Alternative :</strong> <strong>nouvelle installation</strong> en 9.x sur du matériel neuf, puis restauration des VM depuis les sauvegardes (ou reconstruction du cluster). C'est souvent la voie la plus propre quand on migre de toute façon depuis VMware.</div>
 
@@ -1830,7 +1833,7 @@ qm create 201 --name srv-win01 --ostype win11 --machine q35 --bios ovmf \
   --ide2 local:iso/windows-server.iso,media=cdrom \
   --ide0 local:iso/virtio-win.iso,media=cdrom
 <span class="comment"># Vérifier la configuration obtenue</span>
-qm config 201</code></div>
+qm config 201  <span class="comment"># affiche la configuration de la VM</span></code></div>
 
       <h3>Installer pas à pas</h3>
       <ol><li>Monter l'ISO Windows et l'ISO <code>virtio-win</code> comme deuxième lecteur, puis démarrer la VM.</li><li>À l'écran <strong>« Où installer Windows ? »</strong>, la liste est vide : cliquer sur <strong>Charger un pilote</strong>, parcourir l'ISO <code>virtio-win</code> et choisir le dossier <code>vioscsi</code> correspondant à la version (<code>2k22</code>, <code>w11</code>…), sous-dossier <code>amd64</code>.</li><li>Le disque apparaît : poursuivre l'installation normalement.</li><li>Une fois Windows démarré, lancer <code>virtio-win-guest-tools.exe</code> depuis l'ISO : il installe les pilotes manquants (réseau <code>NetKVM</code>, mémoire <code>Balloon</code>…) et l'agent QEMU.</li><li>Vérifier côté hôte : <code>qm agent 201 ping</code> (aucune sortie = succès), puis démonter les ISO.</li></ol>
@@ -1868,18 +1871,20 @@ qm config 201</code></div>
       <h3>Mise en place en 6 étapes</h3>
       <ol><li>Installer PBS sur une <strong>machine séparée</strong> (ISO dédiée ou paquet sur Debian) ; l'interface répond sur le port <code>8007</code>.</li><li>Créer un datastore sur un disque ou un pool ZFS dédié.</li><li>Créer un utilisateur et lui donner le rôle de sauvegarde sur ce datastore.</li><li>Dans Proxmox VE : <strong>Datacenter → Storage → Add → Proxmox Backup Server</strong>, avec l'empreinte (fingerprint) du certificat du PBS.</li><li>Créer un job de sauvegarde (<strong>Datacenter → Backup</strong>) qui cible ce stockage.</li><li>Planifier côté PBS : prune, garbage collection, vérification, et si besoin une synchronisation hors site.</li></ol>
       <div class="code-block"><code><span class="comment"># Sur le PBS : datastore, utilisateur et droits</span>
-proxmox-backup-manager datastore create store1 /mnt/datastore/store1
-proxmox-backup-manager user create backup@pbs --password 'à-changer'
-proxmox-backup-manager acl update /datastore/store1 DatastoreBackup --auth-id backup@pbs
+proxmox-backup-manager datastore create store1 /mnt/datastore/store1  <span class="comment"># crée un datastore PBS</span>
+proxmox-backup-manager user create backup@pbs --password 'à-changer'  <span class="comment"># crée l'utilisateur de sauvegarde</span>
+proxmox-backup-manager acl update /datastore/store1 DatastoreBackup --auth-id backup@pbs  <span class="comment"># lui donne le droit de sauvegarder dans le datastore</span>
 <span class="comment"># Récupérer l'empreinte du certificat</span>
-proxmox-backup-manager cert info | grep -i fingerprint
+proxmox-backup-manager cert info | grep -i fingerprint  <span class="comment"># affiche l'empreinte du certificat</span>
 
 <span class="comment"># Sur Proxmox VE : déclarer le PBS comme stockage</span>
 pvesm add pbs pbs1 --server 10.0.0.50 --datastore store1 \
   --username backup@pbs --password 'à-changer' --fingerprint AA:BB:...
 
 <span class="comment"># Tester une sauvegarde de la VM 100</span>
-vzdump 100 --storage pbs1 --mode snapshot</code></div>
+vzdump 100 --storage pbs1 --mode snapshot  <span class="comment"># sauvegarde la VM 100 sur PBS, sans l'arrêter</span></code></div><div class="info"><strong>Sortie attendue : sauvegarde PBS</strong><div class="code-block"><code>INFO: backup is sparse: ...
+INFO: Finished Backup of VM 100 (00:00:42)
+INFO: Backup job finished successfully</code></div></div>
       <div class="tip">Vérifie la syntaxe exacte avec <code>--help</code> : les options du PBS évoluent avec les versions.</div>
 
       <h3>Restaurer</h3>
@@ -1903,25 +1908,27 @@ vzdump 100 --storage pbs1 --mode snapshot</code></div>
       <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Disposition</th><th>Capacité utile</th><th>Performances VM</th><th>Tolérance de panne</th></tr></thead><tbody><tr><td>Miroir (2 disques)</td><td>50 %</td><td>Très bonnes</td><td>1 disque</td></tr><tr><td>Miroirs agrégés (RAID10)</td><td>50 %</td><td>Excellentes, c'est le choix des VM</td><td>1 disque par miroir</td></tr><tr><td>RAIDZ1</td><td>n − 1 disque</td><td>Moyennes, écritures lentes</td><td>1 disque</td></tr><tr><td>RAIDZ2</td><td>n − 2 disques</td><td>Moyennes</td><td>2 disques</td></tr></tbody></table></div>
       <ul><li><strong>Pas de RAID matériel sous ZFS :</strong> donner les disques bruts (carte en mode HBA / IT).</li><li><strong>Rester sous 80 % de remplissage</strong> : au-delà, les performances s'effondrent.</li><li><strong>Compression</strong> (<code>lz4</code>) : activée par défaut, gratuite en pratique, à garder.</li><li><strong>Déduplication ZFS :</strong> à éviter (très gourmande en RAM).</li><li><strong>Mémoire ARC :</strong> ZFS utilise la RAM comme cache ; la limiter si les VM en ont besoin.</li><li><code>ashift=12</code> pour les disques à secteurs 4 Ko (la plupart).</li></ul>
       <div class="code-block"><code><span class="comment"># Créer un pool en miroir, par identifiants stables</span>
-zpool create -f -o ashift=12 tank mirror /dev/disk/by-id/ata-DISK1 /dev/disk/by-id/ata-DISK2
+zpool create -f -o ashift=12 tank mirror /dev/disk/by-id/ata-DISK1 /dev/disk/by-id/ata-DISK2  <span class="comment"># crée un pool ZFS en miroir ; ashift=12 pour disques 4K</span>
 <span class="comment"># Le déclarer comme stockage Proxmox</span>
-pvesm add zfspool tank --pool tank --content images,rootdir
+pvesm add zfspool tank --pool tank --content images,rootdir  <span class="comment"># déclare le pool comme stockage</span>
 
 <span class="comment"># Santé et contrôle d'intégrité</span>
-zpool status
-zpool scrub tank
+zpool status  <span class="comment"># état de santé du pool</span>
+zpool scrub tank  <span class="comment"># vérifie l'intégrité des données</span>
 
 <span class="comment"># Limiter l'ARC à 8 Gio</span>
-echo "options zfs zfs_arc_max=8589934592" &gt; /etc/modprobe.d/zfs.conf
-update-initramfs -u -k all
+echo "options zfs zfs_arc_max=8589934592" &gt; /etc/modprobe.d/zfs.conf  <span class="comment"># limite le cache ZFS à 8 Go</span>
+update-initramfs -u -k all  <span class="comment"># applique au prochain démarrage</span>
 
 <span class="comment"># Instantanés</span>
-zfs list -t snapshot
-zfs snapshot tank/vm-100-disk-0@avant-maj</code></div>
+zfs list -t snapshot  <span class="comment"># liste les instantanés ZFS</span>
+zfs snapshot tank/vm-100-disk-0@avant-maj  <span class="comment"># crée un instantané ZFS</span></code></div><div class="info"><strong>Sortie attendue : zpool status</strong><div class="code-block"><code>pool: tank
+ state: ONLINE
+errors: No known data errors</code></div></div>
 
       <h3>Réplication ZFS entre nœuds</h3>
       <p>Un job de réplication copie périodiquement les disques d'une VM vers un autre nœud (intervalle minimal : 1 minute). En cas de panne, la HA relance la VM sur le nœud de destination avec les données de la dernière copie. Ça évite un stockage partagé, au prix d'une <strong>perte possible des dernières minutes</strong>.</p>
-      <div class="code-block"><code>pvesr create-local-job 100-0 pve2 --schedule '*/15'
+      <div class="code-block"><code>pvesr create-local-job 100-0 pve2 --schedule '*/15'  <span class="comment"># réplication de la VM vers pve2 toutes les 15 minutes</span>
 pvesr status</code></div>
 
       <h3>SDN : réseaux virtuels pour tout le cluster</h3>
@@ -1929,10 +1936,10 @@ pvesr status</code></div>
       <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Zone</th><th>Usage</th><th>Remarque</th></tr></thead><tbody><tr><td><strong>Simple</strong></td><td>Réseau isolé sur un seul nœud</td><td>Idéal pour un labo ou un réseau interne local</td></tr><tr><td><strong>VLAN</strong></td><td>Utiliser des VLAN existants sur le réseau physique</td><td>Le cas le plus courant en entreprise</td></tr><tr><td><strong>QinQ</strong></td><td>VLAN empilés (double étiquette)</td><td>Pour les hébergeurs et la segmentation fine</td></tr><tr><td><strong>VXLAN</strong></td><td>Réseau de niveau 2 tunnelé sur le réseau IP existant</td><td>Relie des nœuds sans VLAN commun ; baisser la MTU de 50 octets</td></tr><tr><td><strong>EVPN</strong></td><td>VXLAN avec routage (BGP via FRR)</td><td>Multi-réseaux routés, nœuds de sortie ; plus complexe</td></tr></tbody></table></div>
       <p>Éléments à créer, dans l'ordre : une <strong>zone</strong>, un <strong>vnet</strong> (le réseau virtuel que l'on rattache à une VM), un <strong>sous-réseau</strong> (optionnel, avec passerelle, DHCP et IPAM), puis <strong>Apply</strong> pour déployer.</p>
       <div class="code-block"><code><span class="comment"># Une zone VXLAN sur trois nœuds, puis un vnet</span>
-pvesh create /cluster/sdn/zones --zone lab --type vxlan --peers 10.0.0.1,10.0.0.2,10.0.0.3
-pvesh create /cluster/sdn/vnets --vnet app --zone lab --tag 100000
+pvesh create /cluster/sdn/zones --zone lab --type vxlan --peers 10.0.0.1,10.0.0.2,10.0.0.3  <span class="comment"># crée une zone SDN VXLAN</span>
+pvesh create /cluster/sdn/vnets --vnet app --zone lab --tag 100000  <span class="comment"># crée un réseau virtuel dans la zone</span>
 <span class="comment"># Appliquer la configuration SDN</span>
-pvesh set /cluster/sdn
+pvesh set /cluster/sdn  <span class="comment"># applique la configuration SDN</span>
 <span class="comment"># La configuration vit dans le système de fichiers du cluster</span>
 cat /etc/pve/sdn/zones.cfg</code></div>
       <div class="tip">Les noms de zone et de vnet sont courts (8 caractères maximum). Une VM se rattache ensuite au vnet comme à un pont classique. Les versions récentes ajoutent aussi des « fabrics » pour automatiser le réseau d'interconnexion : vérifie leur disponibilité dans ta version.</div>
@@ -1948,11 +1955,11 @@ cat /etc/pve/sdn/zones.cfg</code></div>
 
       <h3>Certificats Let's Encrypt (ACME)</h3>
       <div class="code-block"><code><span class="comment"># Créer le compte ACME (une fois par cluster)</span>
-pvenode acme account register default admin@exemple.fr
+pvenode acme account register default admin@exemple.fr  <span class="comment"># enregistre un compte ACME (Let's Encrypt)</span>
 <span class="comment"># Associer le nom de domaine du nœud</span>
 pvenode config set --acme domains=pve1.exemple.fr
 <span class="comment"># Commander le certificat</span>
-pvenode acme cert order</code></div>
+pvenode acme cert order  <span class="comment"># demande le certificat</span></code></div>
       <ul><li><strong>HTTP-01 :</strong> le nœud doit être joignable sur le port 80 depuis Internet.</li><li><strong>DNS-01 :</strong> pour un nœud interne, via un plugin DNS (Datacenter → ACME) ; aucun port à ouvrir.</li><li>Le renouvellement est automatique ; sinon, une autorité de certification interne et un certificat importé conviennent.</li></ul>
 
       <h3>Authentification forte (2FA)</h3>
@@ -1979,11 +1986,11 @@ pvenode acme cert order</code></div>
       <h3>Passthrough PCI en 6 étapes</h3>
       <ol><li><strong>Activer IOMMU</strong> dans le BIOS (VT-d chez Intel, AMD-Vi chez AMD) et, selon le processeur, <code>intel_iommu=on</code> sur la ligne de commande du noyau.</li><li>Appliquer la modification : <code>/etc/default/grub</code> puis <code>update-grub</code>, ou <code>/etc/kernel/cmdline</code> puis <code>proxmox-boot-tool refresh</code> (installation ZFS avec systemd-boot).</li><li>Charger les modules <code>vfio</code>, <code>vfio_iommu_type1</code>, <code>vfio_pci</code> au démarrage, puis redémarrer.</li><li>Contrôler : <code>dmesg | grep -e DMAR -e IOMMU</code>, repérer le périphérique avec <code>lspci -nn</code> et son <strong>groupe IOMMU</strong>.</li><li>Créer la VM en <code>q35</code> + <code>OVMF</code> et ajouter le périphérique.</li><li>Installer le pilote du constructeur dans l'invité.</li></ol>
       <div class="code-block"><code><span class="comment"># Ajouter le GPU 01:00 (PCIe) à la VM 300</span>
-qm set 300 --hostpci0 01:00,pcie=1
+qm set 300 --hostpci0 01:00,pcie=1  <span class="comment"># donne un périphérique PCI à la VM</span>
 <span class="comment"># Version portable avec un « Resource Mapping » du datacenter</span>
-qm set 300 --hostpci0 mapping=gpu1,pcie=1
+qm set 300 --hostpci0 mapping=gpu1,pcie=1  <span class="comment"># donne un périphérique PCI à la VM</span>
 <span class="comment"># USB : donner une clé ou un onduleur à une VM</span>
-qm set 300 --usb0 host=1234:abcd</code></div>
+qm set 300 --usb0 host=1234:abcd  <span class="comment"># donne un périphérique USB à la VM</span></code></div>
 
       <h3>Ce qu'on perd avec un périphérique PCI passé à une VM</h3>
       <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Contrainte</th><th>Conséquence</th></tr></thead><tbody><tr><td>Migration à chaud</td><td>Impossible : la VM est liée au nœud qui porte la carte</td></tr><tr><td>Snapshot avec la RAM</td><td>Non supporté</td></tr><tr><td>Haute disponibilité</td><td>Possible seulement si les autres nœuds ont une carte équivalente et un mapping commun</td></tr><tr><td>Groupes IOMMU</td><td>Tous les périphériques d'un même groupe partent ensemble</td></tr></tbody></table></div>
@@ -2000,28 +2007,28 @@ qm set 300 --usb0 host=1234:abcd</code></div>
       <div class="tags"><span class="tag">12 séances</span><span class="tag">Débutant</span><span class="tag">Virtualisation imbriquée</span><span class="tag">Cluster et HA</span></div>
       <div class="info"><strong>Comment utiliser ce parcours.</strong> Chaque séance dure 45 minutes à 2 heures et se déroule en ouvrant la ligne ci-dessous. Elle donne un objectif, les étapes dans l'ordre, les commandes, un critère de réussite et les erreurs les plus fréquentes. Fais <strong>une séance à la fois</strong>, note chaque erreur (symptôme, cause, correction) dans ton dépôt Git, et prends un instantané de tes VM Proxmox avant de modifier le réseau ou le cluster. Les noms de paquets et de modèles évoluent : en cas d'écart, la documentation de ta version fait foi.</div>
 <details><summary><strong>Séance 0 : Préparer le laboratoire</strong> · ≈ 1 h</summary><p><strong>Objectif.</strong> avoir 2 à 3 machines Proxmox VE prêtes à installer, sans acheter de matériel.</p><p><strong>Avant de commencer.</strong> un PC avec 16 Go de RAM minimum (32 Go conseillé), 200 Go de SSD libre et un processeur avec VT-x / AMD-V activé dans le BIOS.</p><h4>Pas à pas</h4><ol><li><strong>Choisis ton hyperviseur d'accueil</strong> : VMware Workstation, Hyper-V ou VirtualBox. Proxmox va tourner dans une VM : c'est la <strong>virtualisation imbriquée</strong>.</li><li><strong>Active la virtualisation imbriquée</strong> : dans VMware Workstation, coche « Virtualize Intel VT-x/EPT or AMD-V/RVI » dans les réglages du processeur de la VM ; dans Hyper-V, utilise les commandes ci-dessous ; dans VirtualBox, active « Nested VT-x/AMD-V » (moins fiable).</li><li><strong>Crée les VM vides</strong> selon le tableau de dimensionnement, avec l'ISO de Proxmox VE (téléchargée sur proxmox.com, vérifie la somme SHA256) attachée au lecteur.</li><li><strong>Réseau</strong> : un seul réseau pour tout le labo (par exemple 192.168.100.0/24). Dans VMware, autorise le mode promiscuous ; dans Hyper-V, autorise l'usurpation d'adresse MAC, sinon les VM créées *dans* Proxmox n'auront pas de réseau.</li><li><strong>Note ton plan d'adressage</strong> (tableau ci-dessous) dans ton dépôt Git <code>notes-admin</code> : tu en auras besoin à chaque séance.</li></ol><div class="code-block"><code><span class="comment"># Hyper-V : à lancer sur l'hôte Windows, VM éteinte (adapte le nom)</span>
-Set-VMProcessor -VMName pve1 -ExposeVirtualizationExtensions $true
-Set-VMNetworkAdapter -VMName pve1 -MacAddressSpoofing On
-Set-VM -VMName pve1 -StaticMemory -MemoryStartupBytes 6GB</code></div><div class="tip"><strong>Tu as réussi si :</strong> les VM existent, l'ISO est attachée et, après l'installation de la séance 1, la commande <code>egrep -c '(vmx|svm)' /proc/cpuinfo</code> renvoie un nombre supérieur à 0.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Le message « KVM virtualisation configured, but not available » signifie que la virtualisation imbriquée n'est pas activée sur la VM.</li><li>Moins de 4 Go de RAM sur un nœud : l'interface s'installe mais les VM invitées deviennent très lentes.</li><li>Mémoire dynamique laissée active sur Hyper-V : désactive-la pour les nœuds Proxmox.</li></ul></div><p><strong>Pour aller plus loin.</strong> avec 16 Go de RAM, limite-toi à 2 nœuds de 4 Go ; le troisième vote du cluster pourra être un QDevice sur une petite VM (séance 8).</p></details>
+Set-VMProcessor -VMName pve1 -ExposeVirtualizationExtensions $true  <span class="comment"># Hyper-V : expose la virtualisation à la VM (virtualisation imbriquée)</span>
+Set-VMNetworkAdapter -VMName pve1 -MacAddressSpoofing On  <span class="comment"># autorise les adresses MAC des VM imbriquées</span>
+Set-VM -VMName pve1 -StaticMemory -MemoryStartupBytes 6GB  <span class="comment"># mémoire fixe : la mémoire dynamique gêne Proxmox</span></code></div><div class="tip"><strong>Tu as réussi si :</strong> les VM existent, l'ISO est attachée et, après l'installation de la séance 1, la commande <code>egrep -c '(vmx|svm)' /proc/cpuinfo</code> renvoie un nombre supérieur à 0.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Le message « KVM virtualisation configured, but not available » signifie que la virtualisation imbriquée n'est pas activée sur la VM.</li><li>Moins de 4 Go de RAM sur un nœud : l'interface s'installe mais les VM invitées deviennent très lentes.</li><li>Mémoire dynamique laissée active sur Hyper-V : désactive-la pour les nœuds Proxmox.</li></ul></div><p><strong>Pour aller plus loin.</strong> avec 16 Go de RAM, limite-toi à 2 nœuds de 4 Go ; le troisième vote du cluster pourra être un QDevice sur une petite VM (séance 8).</p></details>
 <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Nœud</th><th>vCPU</th><th>RAM</th><th>Disques</th><th>Adresse IP (exemple)</th></tr></thead><tbody>
 <tr><td><code>pve1</code></td><td>4</td><td>6 Go</td><td>60 Go (système) + 40 Go (données)</td><td>192.168.100.11</td></tr>
 <tr><td><code>pve2</code></td><td>2 à 4</td><td>4 Go</td><td>40 Go + 40 Go</td><td>192.168.100.12</td></tr>
 <tr><td><code>pve3</code> (optionnel)</td><td>2</td><td>4 Go</td><td>40 Go</td><td>192.168.100.13</td></tr>
 <tr><td>Passerelle / DNS</td><td colspan="3">ta box ou ton routeur</td><td>192.168.100.1</td></tr></tbody></table></div>
 <details><summary><strong>Séance 1 : Installer Proxmox VE</strong> · ≈ 45 min</summary><p><strong>Objectif.</strong> installer le premier nœud, ouvrir l'interface web et le mettre à jour.</p><p><strong>Avant de commencer.</strong> séance 0 terminée. Choisis le nom et l'adresse IP du nœud avant l'installation : les changer après la création d'un cluster est pénible.</p><h4>Pas à pas</h4><ol><li>Démarre la VM sur l'ISO et choisis <strong>Install Proxmox VE (Graphical)</strong>, puis accepte la licence.</li><li><strong>Disque cible</strong> : garde ext4 (le plus simple pour débuter). Tu obtiens deux stockages : <code>local</code> (fichiers) et <code>local-lvm</code> (disques de VM).</li><li>Pays, fuseau horaire et clavier (<code>fr</code>), puis un <strong>mot de passe root</strong> solide et une adresse e-mail.</li><li><strong>Réseau de gestion</strong> : nom complet <code>pve1.lab.local</code>, IP <code>192.168.100.11/24</code>, passerelle et DNS de ton réseau.</li><li>Lance l'installation, retire l'ISO au redémarrage, puis ouvre <code>https://192.168.100.11:8006</code> dans ton navigateur. Accepte l'avertissement de certificat (il est auto-signé). Utilisateur <code>root</code>, domaine <strong>Linux PAM</strong>.</li><li>Le message « No valid subscription » est normal : sans abonnement, on utilise le dépôt gratuit. Va dans <strong>nœud &gt; Updates &gt; Repositories</strong>, désactive les dépôts *enterprise* (pve-enterprise, ceph-enterprise), ajoute le dépôt <strong>No-Subscription</strong>, puis <strong>Updates &gt; Refresh</strong> et <strong>Upgrade</strong>.</li><li>Redémarre le nœud, puis <strong>prends un instantané de la VM dans l'hyperviseur d'accueil</strong> (nom : <code>pve1-propre</code>) : tu pourras revenir à ce point si une séance tourne mal.</li></ol><div class="code-block"><code><span class="comment"># Vérifications depuis la console du nœud</span>
-pveversion
-hostname -f
-ip -br a
+pveversion  <span class="comment"># version de Proxmox</span>
+hostname -f  <span class="comment"># nom complet de la machine</span>
+ip -br a  <span class="comment"># adresses IP, version courte</span>
 systemctl status pveproxy --no-pager | head -5
-egrep -c '(vmx|svm)' /proc/cpuinfo</code></div><div class="tip"><strong>Tu as réussi si :</strong> l'interface répond sur le port 8006, <code>pveversion</code> affiche une version à jour et le nœud se nomme bien <code>pve1.lab.local</code>.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Pas d'accès à l'interface : vérifie l'IP avec <code>ip -br a</code> et le pare-feu de ton PC (port 8006).</li><li>Erreur de dépôt à la mise à jour : le dépôt enterprise est encore actif sans abonnement.</li><li>Nom d'hôte sans domaine (<code>pve1</code> seul) : refais l'installation, c'est plus simple que de corriger ensuite.</li></ul></div><p><strong>Pour aller plus loin.</strong> lis la section 2 (Installation) de cette fiche pour les choix de disque (ZFS, RAID) et la section 20 pour les différences entre Proxmox VE 8 et 9 (le format des fichiers de dépôts change).</p></details>
+egrep -c '(vmx|svm)' /proc/cpuinfo  <span class="comment"># &gt;0 : la virtualisation matérielle est disponible</span></code></div><div class="info"><strong>Sortie attendue : pveversion</strong><div class="code-block"><code>pve-manager/8.x.x/... (running kernel: 6.x.x-pve)</code></div></div><div class="tip"><strong>Tu as réussi si :</strong> l'interface répond sur le port 8006, <code>pveversion</code> affiche une version à jour et le nœud se nomme bien <code>pve1.lab.local</code>.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Pas d'accès à l'interface : vérifie l'IP avec <code>ip -br a</code> et le pare-feu de ton PC (port 8006).</li><li>Erreur de dépôt à la mise à jour : le dépôt enterprise est encore actif sans abonnement.</li><li>Nom d'hôte sans domaine (<code>pve1</code> seul) : refais l'installation, c'est plus simple que de corriger ensuite.</li></ul></div><p><strong>Pour aller plus loin.</strong> lis la section 2 (Installation) de cette fiche pour les choix de disque (ZFS, RAID) et la section 20 pour les différences entre Proxmox VE 8 et 9 (le format des fichiers de dépôts change).</p></details>
 <details><summary><strong>Séance 2 : Découvrir l'interface et la ligne de commande</strong> · ≈ 1 h</summary><p><strong>Objectif.</strong> savoir où sont les choses et lire l'état du nœud en ligne de commande.</p><p><strong>Avant de commencer.</strong> séance 1 terminée.</p><h4>Pas à pas</h4><ol><li>Dans l'arbre de gauche, repère les trois niveaux : <strong>Datacenter</strong> (le cluster, même avec un seul nœud), le <strong>nœud</strong> <code>pve1</code>, puis les <strong>VM</strong> et <strong>conteneurs</strong> qui viendront.</li><li>Sur le nœud, ouvre les onglets <strong>Summary</strong> (charge, mémoire), <strong>Disks</strong>, <strong>Network</strong>, <strong>Updates</strong> et <strong>Shell</strong> (un terminal dans le navigateur).</li><li>Dans le Shell, lis l'état : version, VM, stockages, configuration partagée.</li><li>Observe <code>/etc/pve</code> : ce dossier est un système de fichiers spécial (<strong>pmxcfs</strong>) qui contient la configuration du cluster en simples fichiers texte.</li><li>Complète le tableau d'équivalences ci-dessous dans ton dépôt <code>notes-admin</code>, avec <strong>tes mots</strong> (Hyper-V, VMware) à côté de ceux de Proxmox.</li></ol><div class="code-block"><code>pveversion -v | head -5
-qm list
-pct list
-pvesm status
+qm list  <span class="comment"># liste des VM</span>
+pct list  <span class="comment"># liste des conteneurs</span>
+pvesm status  <span class="comment"># état des stockages</span>
 cat /etc/pve/storage.cfg
 ls /etc/pve /etc/pve/nodes
 pvesh get /nodes --output-format json-pretty
-df -h /
+df -h /  <span class="comment"># espace disque</span>
 journalctl -u pveproxy -n 20 --no-pager</code></div><div class="tip"><strong>Tu as réussi si :</strong> tu sais dire où se trouve la configuration d'une VM (<code>/etc/pve/qemu-server/&lt;ID&gt;.conf</code>) et qu'une action faite dans l'interface passe par la même API que <code>pvesh</code>.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Chercher une base de données de configuration : il n'y en a pas, ce sont des fichiers dans <code>/etc/pve</code>.</li><li>Modifier <code>/etc/pve</code> à la main sans comprendre : fais d'abord une copie du fichier.</li><li>Confondre le nom du nœud (<code>pve1</code>) et celui d'une VM (un numéro, VMID).</li></ul></div><p><strong>Pour aller plus loin.</strong> essaie <code>pvesh get /cluster/resources --type vm</code> : elle liste toutes les VM du cluster, comme le ferait un script.</p></details>
 <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Dans Proxmox</th><th>Hyper-V</th><th>VMware vSphere</th></tr></thead><tbody>
 <tr><td>Nœud</td><td>Hôte Hyper-V</td><td>Hôte ESXi</td></tr>
@@ -2032,29 +2039,29 @@ journalctl -u pveproxy -n 20 --no-pager</code></div><div class="tip"><strong>Tu 
 <tr><td>Instantané</td><td>Point de contrôle</td><td>Snapshot</td></tr>
 <tr><td>Agent invité QEMU</td><td>Services d'intégration</td><td>VMware Tools</td></tr>
 <tr><td>Pilotes VirtIO</td><td>Pilotes synthétiques</td><td>VMXNET3 / PVSCSI</td></tr></tbody></table></div>
-<details><summary><strong>Séance 3 : Stockage : ISO, disques et types de stockage</strong> · ≈ 1 h 15</summary><p><strong>Objectif.</strong> comprendre où vivent les ISO, les disques de VM et les sauvegardes, et ajouter un second stockage.</p><p><strong>Avant de commencer.</strong> séance 2 terminée, un disque de 40 Go supplémentaire attaché à la VM <code>pve1</code> dans l'hyperviseur d'accueil.</p><h4>Pas à pas</h4><ol><li>Ouvre <strong>Datacenter &gt; Storage</strong> : <code>local</code> contient les ISO, modèles de conteneurs et sauvegardes ; <code>local-lvm</code> contient les disques de VM (LVM-thin).</li><li>Ajoute une ISO : <strong>local &gt; ISO Images &gt; Download from URL</strong> (colle l'adresse d'une ISO Debian ou Ubuntu Server et renseigne la somme SHA256) ou <strong>Upload</strong> depuis ton PC.</li><li>Prépare le disque de données : <strong>nœud &gt; Disks</strong>. Choisis <strong>ZFS &gt; Create: ZFS</strong> (disque unique, nom <code>tank</code>) ou <strong>Directory</strong> (ext4). Coche « Add Storage ».</li><li>Dans <strong>Datacenter &gt; Storage</strong>, ouvre le nouveau stockage et choisis les types de contenu : disques de VM, conteneurs, sauvegardes.</li><li>Ligne de commande : compare ce que voit Proxmox et ce que voit Linux.</li><li>Optionnel : crée un serveur NFS sur une petite VM Debian (<code>apt install nfs-kernel-server</code>, export dans <code>/etc/exports</code>) et ajoute-le par <strong>Storage &gt; Add &gt; NFS</strong>. Il servira à la migration et à la HA.</li></ol><div class="code-block"><code>pvesm status
-lsblk
-lvs ; vgs
-zpool status
+<details><summary><strong>Séance 3 : Stockage : ISO, disques et types de stockage</strong> · ≈ 1 h 15</summary><p><strong>Objectif.</strong> comprendre où vivent les ISO, les disques de VM et les sauvegardes, et ajouter un second stockage.</p><p><strong>Avant de commencer.</strong> séance 2 terminée, un disque de 40 Go supplémentaire attaché à la VM <code>pve1</code> dans l'hyperviseur d'accueil.</p><h4>Pas à pas</h4><ol><li>Ouvre <strong>Datacenter &gt; Storage</strong> : <code>local</code> contient les ISO, modèles de conteneurs et sauvegardes ; <code>local-lvm</code> contient les disques de VM (LVM-thin).</li><li>Ajoute une ISO : <strong>local &gt; ISO Images &gt; Download from URL</strong> (colle l'adresse d'une ISO Debian ou Ubuntu Server et renseigne la somme SHA256) ou <strong>Upload</strong> depuis ton PC.</li><li>Prépare le disque de données : <strong>nœud &gt; Disks</strong>. Choisis <strong>ZFS &gt; Create: ZFS</strong> (disque unique, nom <code>tank</code>) ou <strong>Directory</strong> (ext4). Coche « Add Storage ».</li><li>Dans <strong>Datacenter &gt; Storage</strong>, ouvre le nouveau stockage et choisis les types de contenu : disques de VM, conteneurs, sauvegardes.</li><li>Ligne de commande : compare ce que voit Proxmox et ce que voit Linux.</li><li>Optionnel : crée un serveur NFS sur une petite VM Debian (<code>apt install nfs-kernel-server</code>, export dans <code>/etc/exports</code>) et ajoute-le par <strong>Storage &gt; Add &gt; NFS</strong>. Il servira à la migration et à la HA.</li></ol><div class="code-block"><code>pvesm status  <span class="comment"># état des stockages</span>
+lsblk  <span class="comment"># disques et partitions</span>
+lvs ; vgs  <span class="comment"># volumes logiques et groupes de volumes</span>
+zpool status  <span class="comment"># état de santé du pool</span>
 cat /etc/pve/storage.cfg</code></div><div class="tip"><strong>Tu as réussi si :</strong> <code>pvesm status</code> affiche trois stockages actifs : <code>local</code>, <code>local-lvm</code> et le nouveau, et ton ISO apparaît dans <code>local</code>.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Pas de <code>local-lvm</code> : c'est normal si tu as choisi ZFS à l'installation (le stockage se nomme alors <code>local-zfs</code>).</li><li>Une ISO ne s'affiche pas dans la création de VM : le stockage n'a pas le type de contenu « ISO image ».</li><li>Sur-allouer un stockage fin (thin) : la somme des disques peut dépasser l'espace réel, surveille l'occupation.</li></ul></div><p><strong>Pour aller plus loin.</strong> lis la section 6 (Stockage) et la section 23 (ZFS) : choix du système de fichiers, snapshots, réplication.</p></details>
 <details><summary><strong>Séance 4 : Première VM Linux : agent, instantané, clone, modèle</strong> · ≈ 1 h 30</summary><p><strong>Objectif.</strong> créer une VM correcte (pilotes VirtIO, agent), puis utiliser instantané, clone et modèle.</p><p><strong>Avant de commencer.</strong> une ISO Debian ou Ubuntu Server dans <code>local</code>.</p><h4>Pas à pas</h4><ol><li><strong>Create VM</strong> : General (ID 100, nom <code>debian-test</code>), OS (ton ISO, type Linux), System (machine <code>q35</code>, contrôleur <strong>VirtIO SCSI single</strong>, coche <strong>Qemu Agent</strong>), Disks (20 Go, bus SCSI, <code>local-lvm</code>, coche Discard), CPU (2 cœurs, type <code>host</code>), Memory (2048 Mo), Network (pont <code>vmbr0</code>, modèle <strong>VirtIO</strong>).</li><li>Démarre la VM, ouvre la <strong>Console</strong> et installe Debian (installation minimale + serveur SSH).</li><li>Dans la VM, installe l'agent invité : après quelques secondes, l'adresse IP de la VM s'affiche dans l'onglet <strong>Summary</strong> de Proxmox.</li><li><strong>Instantané</strong> : crée <code>avant-test</code>, casse quelque chose dans la VM (supprime un dossier ou installe un paquet), puis <strong>Rollback</strong>.</li><li><strong>Clone</strong> : clone en « Full Clone » sous l'ID 101 ; démarre-le et change son nom d'hôte.</li><li><strong>Modèle</strong> : clique <strong>Convert to template</strong> sur la VM 100. Clone ensuite un modèle : c'est la base de l'industrialisation (cloud-init, séance 2 du labo Proxmox DevOps).</li></ol><div class="code-block"><code><span class="comment"># Dans la VM</span>
-sudo apt update &amp;&amp; sudo apt install -y qemu-guest-agent
-sudo systemctl enable --now qemu-guest-agent
+sudo apt update &amp;&amp; sudo apt install -y qemu-guest-agent  <span class="comment"># agent dans la VM : arrêt propre et adresse IP visibles</span>
+sudo systemctl enable --now qemu-guest-agent  <span class="comment"># démarre l'agent</span>
 
 <span class="comment"># Équivalents en ligne de commande, sur le nœud</span>
-qm snapshot 100 avant-test
-qm rollback 100 avant-test
-qm clone 100 101 --name debian-clone --full
-qm template 100</code></div><div class="tip"><strong>Tu as réussi si :</strong> l'IP de la VM est visible dans Proxmox, le retour arrière d'instantané fonctionne, et le clone démarre indépendamment.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>IP non affichée : l'option Qemu Agent n'est pas cochée dans <strong>Options</strong>, ou l'agent n'est pas démarré dans la VM.</li><li>Écran noir dans la console : change le type d'affichage ou attends la fin du démarrage.</li><li>Disque en bus IDE ou carte réseau en e1000 : plus lent que VirtIO, à éviter sauf pilotes absents (Windows : section 21).</li></ul></div><p><strong>Pour aller plus loin.</strong> coche <strong>Start at boot</strong> sur une VM et observe l'ordre de démarrage (<strong>Options &gt; Start/Shutdown order</strong>).</p></details>
+qm snapshot 100 avant-test  <span class="comment"># instantané avant un test</span>
+qm rollback 100 avant-test  <span class="comment"># retour à l'instantané</span>
+qm clone 100 101 --name debian-clone --full  <span class="comment"># clone complet</span>
+qm template 100  <span class="comment"># transforme la VM en modèle</span></code></div><div class="tip"><strong>Tu as réussi si :</strong> l'IP de la VM est visible dans Proxmox, le retour arrière d'instantané fonctionne, et le clone démarre indépendamment.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>IP non affichée : l'option Qemu Agent n'est pas cochée dans <strong>Options</strong>, ou l'agent n'est pas démarré dans la VM.</li><li>Écran noir dans la console : change le type d'affichage ou attends la fin du démarrage.</li><li>Disque en bus IDE ou carte réseau en e1000 : plus lent que VirtIO, à éviter sauf pilotes absents (Windows : section 21).</li></ul></div><p><strong>Pour aller plus loin.</strong> coche <strong>Start at boot</strong> sur une VM et observe l'ordre de démarrage (<strong>Options &gt; Start/Shutdown order</strong>).</p></details>
 <details><summary><strong>Séance 5 : Conteneur LXC : plus léger qu'une VM</strong> · ≈ 45 min</summary><p><strong>Objectif.</strong> créer un conteneur et comprendre quand l'utiliser plutôt qu'une VM.</p><p><strong>Avant de commencer.</strong> séance 3 terminée (stockage avec le type de contenu « Container template »).</p><h4>Pas à pas</h4><ol><li>Télécharge un modèle : <strong>local &gt; CT Templates &gt; Templates</strong>, choisis un Debian ou Ubuntu.</li><li><strong>Create CT</strong> : nom <code>ct-web</code>, mot de passe, modèle, disque 8 Go, 1 cœur, 512 Mo de RAM, réseau <code>vmbr0</code> en DHCP. Garde <strong>Unprivileged container</strong> coché.</li><li>Démarre-le, entre dedans et installe un serveur web, puis teste depuis ton PC.</li><li><strong>Compare</strong> : durée de démarrage, RAM utilisée et espace disque d'un conteneur et d'une VM équivalente.</li></ol><div class="code-block"><code><span class="comment"># Sur le nœud (le nom du modèle change avec le temps : adapte)</span>
-pveam update
-pveam available --section system | head
-pveam download local debian-12-standard_12.7-1_amd64.tar.zst
+pveam update  <span class="comment"># met à jour la liste des modèles</span>
+pveam available --section system | head  <span class="comment"># liste les modèles de conteneurs disponibles</span>
+pveam download local debian-12-standard_12.7-1_amd64.tar.zst  <span class="comment"># télécharge le modèle Debian</span>
 pct create 200 local:vztmpl/debian-12-standard_12.7-1_amd64.tar.zst --hostname ct-web --memory 512 --rootfs local-lvm:8 --net0 name=eth0,bridge=vmbr0,ip=dhcp --unprivileged 1
-pct start 200
-pct enter 200
+pct start 200  <span class="comment"># démarre le conteneur</span>
+pct enter 200  <span class="comment"># ouvre un shell dedans</span>
 apt update &amp;&amp; apt install -y nginx</code></div><div class="tip"><strong>Tu as réussi si :</strong> le conteneur démarre en quelques secondes et nginx répond depuis ton navigateur.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>« Unable to create CT » : le stockage choisi n'accepte pas les conteneurs (type de contenu à cocher).</li><li>Faire tourner Docker dans un LXC sans l'option <strong>Features &gt; nesting</strong> : préfère une VM pour Docker et Kubernetes.</li><li>Croire qu'un conteneur est aussi isolé qu'une VM : il partage le noyau de l'hôte.</li></ul></div><p><strong>Pour aller plus loin.</strong> un tableau « VM ou LXC ? » est à la section 8 de cette fiche.</p></details>
-<details><summary><strong>Séance 6 : Réseau : ponts, réseau isolé, NAT et VLAN</strong> · ≈ 1 h 30</summary><p><strong>Objectif.</strong> comprendre <code>vmbr0</code>, créer un réseau interne et le sortir sur Internet par NAT.</p><p><strong>Avant de commencer.</strong> deux VM Linux (clone de la séance 4). Une copie de <code>/etc/network/interfaces</code> : une erreur réseau sur le nœud peut te couper de l'interface, utilise alors la console de l'hyperviseur d'accueil.</p><h4>Pas à pas</h4><ol><li><strong>Nœud &gt; Network</strong> : repère <code>vmbr0</code>. C'est un commutateur virtuel relié à la carte réseau physique : les VM qui y sont branchées sont sur ton réseau.</li><li>Crée un second pont <strong><code>vmbr1</code></strong> sans port physique, adresse <code>10.10.10.1/24</code> : c'est un réseau interne au nœud. Clique <strong>Apply Configuration</strong>.</li><li>Branche les deux VM sur <code>vmbr1</code> (<strong>Hardware &gt; Network Device</strong>), donne-leur <code>10.10.10.11</code> et <code>10.10.10.12</code> et teste le <code>ping</code> entre elles. Elles n'ont pas Internet : normal.</li><li>Ajoute le <strong>NAT</strong> pour que ce réseau sorte par <code>vmbr0</code> (bloc ci-dessous dans <code>/etc/network/interfaces</code>), puis relance avec <code>ifreload -a</code>. Les VM utilisent <code>10.10.10.1</code> comme passerelle.</li><li><strong>VLAN</strong> : active <strong>VLAN aware</strong> sur <code>vmbr0</code> et mets une étiquette (VLAN Tag) sur la carte réseau d'une VM pour la placer dans un VLAN.</li></ol><div class="code-block"><code>cp /etc/network/interfaces /root/interfaces.bak
+<details><summary><strong>Séance 6 : Réseau : ponts, réseau isolé, NAT et VLAN</strong> · ≈ 1 h 30</summary><p><strong>Objectif.</strong> comprendre <code>vmbr0</code>, créer un réseau interne et le sortir sur Internet par NAT.</p><p><strong>Avant de commencer.</strong> deux VM Linux (clone de la séance 4). Une copie de <code>/etc/network/interfaces</code> : une erreur réseau sur le nœud peut te couper de l'interface, utilise alors la console de l'hyperviseur d'accueil.</p><h4>Pas à pas</h4><ol><li><strong>Nœud &gt; Network</strong> : repère <code>vmbr0</code>. C'est un commutateur virtuel relié à la carte réseau physique : les VM qui y sont branchées sont sur ton réseau.</li><li>Crée un second pont <strong><code>vmbr1</code></strong> sans port physique, adresse <code>10.10.10.1/24</code> : c'est un réseau interne au nœud. Clique <strong>Apply Configuration</strong>.</li><li>Branche les deux VM sur <code>vmbr1</code> (<strong>Hardware &gt; Network Device</strong>), donne-leur <code>10.10.10.11</code> et <code>10.10.10.12</code> et teste le <code>ping</code> entre elles. Elles n'ont pas Internet : normal.</li><li>Ajoute le <strong>NAT</strong> pour que ce réseau sorte par <code>vmbr0</code> (bloc ci-dessous dans <code>/etc/network/interfaces</code>), puis relance avec <code>ifreload -a</code>. Les VM utilisent <code>10.10.10.1</code> comme passerelle.</li><li><strong>VLAN</strong> : active <strong>VLAN aware</strong> sur <code>vmbr0</code> et mets une étiquette (VLAN Tag) sur la carte réseau d'une VM pour la placer dans un VLAN.</li></ol><div class="code-block"><code>cp /etc/network/interfaces /root/interfaces.bak  <span class="comment"># sauvegarde la configuration réseau avant de la modifier</span>
 
 <span class="comment"># À ajouter dans /etc/network/interfaces</span>
 auto vmbr1
@@ -2067,36 +2074,36 @@ iface vmbr1 inet static
         post-up   iptables -t nat -A POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j MASQUERADE
         post-down iptables -t nat -D POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j MASQUERADE
 
-ifreload -a
-bridge vlan show</code></div><div class="tip"><strong>Tu as réussi si :</strong> les deux VM se joignent sur <code>10.10.10.0/24</code>, elles accèdent à Internet par NAT, et tu sais lire la configuration du pont.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Interface inaccessible après un changement : reprends la console de l'hyperviseur d'accueil et restaure <code>/root/interfaces.bak</code>.</li><li>Pas de sortie Internet depuis <code>vmbr1</code> : la redirection IP ou la règle <code>MASQUERADE</code> n'est pas appliquée, vérifie avec <code>iptables -t nat -S</code>.</li><li>Dans un cluster, les ponts doivent porter le <strong>même nom</strong> sur tous les nœuds, sinon la migration échoue.</li></ul></div><p><strong>Pour aller plus loin.</strong> la section 5 (Réseau et SDN) et la section 23 (SDN avancé) décrivent les zones et les VNets.</p></details>
-<details><summary><strong>Séance 7 : Sauvegarde et restauration</strong> · ≈ 1 h</summary><p><strong>Objectif.</strong> planifier des sauvegardes et prouver qu'on sait restaurer.</p><p><strong>Avant de commencer.</strong> une VM avec un fichier de test, et un stockage de sauvegarde. Pour une vraie sauvegarde, il doit être <strong>hors du disque de la VM</strong> (NFS, autre disque).</p><h4>Pas à pas</h4><ol><li><strong>Datacenter &gt; Backup &gt; Add</strong> : stockage de sauvegarde, planification (tous les jours à 02:00), sélection de la VM, mode <strong>Snapshot</strong>, compression <strong>ZSTD</strong>, rétention <code>keep-last=3</code>.</li><li>Lance une sauvegarde manuelle : <strong>VM &gt; Backup &gt; Backup now</strong>.</li><li>Dans la VM, <strong>supprime le fichier de test</strong>, puis restaure la sauvegarde <strong>sous un nouvel ID</strong> (150) : l'original reste intact.</li><li>Démarre la VM 150 et vérifie que le fichier est revenu : c'est la preuve que la sauvegarde est utilisable.</li><li>Optionnel : installe <strong>Proxmox Backup Server</strong> dans une VM (section 22) pour la déduplication et les sauvegardes incrémentales rapides.</li></ol><div class="code-block"><code>vzdump 100 --storage local --mode snapshot --compress zstd
-ls -lh /var/lib/vz/dump/
-qmrestore /var/lib/vz/dump/vzdump-qemu-100-&lt;date&gt;.vma.zst 150 --storage local-lvm
-qm start 150</code></div><div class="tip"><strong>Tu as réussi si :</strong> la VM restaurée démarre et contient les données attendues, et la rétention supprime les sauvegardes anciennes.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Une sauvegarde qui n'a jamais été restaurée n'est pas une sauvegarde : teste toujours.</li><li>Sauvegarder sur le même disque que la VM ne protège pas d'une panne de ce disque.</li><li>Restaurer sur l'ID d'origine sans y penser : cela écrase la VM existante.</li></ul></div><p><strong>Pour aller plus loin.</strong> applique la règle 3-2-1 (3 copies, 2 supports, 1 hors site) et lis la section 12.</p></details>
+ifreload -a  <span class="comment"># applique la configuration réseau</span>
+bridge vlan show  <span class="comment"># VLAN configurés sur les ponts</span></code></div><div class="tip"><strong>Tu as réussi si :</strong> les deux VM se joignent sur <code>10.10.10.0/24</code>, elles accèdent à Internet par NAT, et tu sais lire la configuration du pont.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Interface inaccessible après un changement : reprends la console de l'hyperviseur d'accueil et restaure <code>/root/interfaces.bak</code>.</li><li>Pas de sortie Internet depuis <code>vmbr1</code> : la redirection IP ou la règle <code>MASQUERADE</code> n'est pas appliquée, vérifie avec <code>iptables -t nat -S</code>.</li><li>Dans un cluster, les ponts doivent porter le <strong>même nom</strong> sur tous les nœuds, sinon la migration échoue.</li></ul></div><p><strong>Pour aller plus loin.</strong> la section 5 (Réseau et SDN) et la section 23 (SDN avancé) décrivent les zones et les VNets.</p></details>
+<details><summary><strong>Séance 7 : Sauvegarde et restauration</strong> · ≈ 1 h</summary><p><strong>Objectif.</strong> planifier des sauvegardes et prouver qu'on sait restaurer.</p><p><strong>Avant de commencer.</strong> une VM avec un fichier de test, et un stockage de sauvegarde. Pour une vraie sauvegarde, il doit être <strong>hors du disque de la VM</strong> (NFS, autre disque).</p><h4>Pas à pas</h4><ol><li><strong>Datacenter &gt; Backup &gt; Add</strong> : stockage de sauvegarde, planification (tous les jours à 02:00), sélection de la VM, mode <strong>Snapshot</strong>, compression <strong>ZSTD</strong>, rétention <code>keep-last=3</code>.</li><li>Lance une sauvegarde manuelle : <strong>VM &gt; Backup &gt; Backup now</strong>.</li><li>Dans la VM, <strong>supprime le fichier de test</strong>, puis restaure la sauvegarde <strong>sous un nouvel ID</strong> (150) : l'original reste intact.</li><li>Démarre la VM 150 et vérifie que le fichier est revenu : c'est la preuve que la sauvegarde est utilisable.</li><li>Optionnel : installe <strong>Proxmox Backup Server</strong> dans une VM (section 22) pour la déduplication et les sauvegardes incrémentales rapides.</li></ol><div class="code-block"><code>vzdump 100 --storage local --mode snapshot --compress zstd  <span class="comment"># sauvegarde locale de la VM 100</span>
+ls -lh /var/lib/vz/dump/  <span class="comment"># fichiers de sauvegarde créés</span>
+qmrestore /var/lib/vz/dump/vzdump-qemu-100-&lt;date&gt;.vma.zst 150 --storage local-lvm  <span class="comment"># restaure la sauvegarde sous un nouvel identifiant 150</span>
+qm start 150  <span class="comment"># démarre la VM restaurée</span></code></div><div class="tip"><strong>Tu as réussi si :</strong> la VM restaurée démarre et contient les données attendues, et la rétention supprime les sauvegardes anciennes.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Une sauvegarde qui n'a jamais été restaurée n'est pas une sauvegarde : teste toujours.</li><li>Sauvegarder sur le même disque que la VM ne protège pas d'une panne de ce disque.</li><li>Restaurer sur l'ID d'origine sans y penser : cela écrase la VM existante.</li></ul></div><p><strong>Pour aller plus loin.</strong> applique la règle 3-2-1 (3 copies, 2 supports, 1 hors site) et lis la section 12.</p></details>
 <details><summary><strong>Séance 7 bis : Proxmox Backup Server pas à pas</strong> · ≈ 1 h 30</summary><p><strong>Objectif.</strong> installer un serveur de sauvegarde PBS, le relier à Proxmox VE, sauvegarder une VM, la restaurer et planifier l'entretien (prune, garbage collection, vérification).</p><p><strong>Avant de commencer.</strong> séance 7 terminée et une VM de test (par exemple la VM 100) qui contient un fichier reconnaissable. Pour le labo, le PBS tourne dans une VM ; <strong>en production, il vit sur une machine séparée</strong> du cluster qu'il protège. Il te faut environ 2 vCPU, 2 Go de RAM, un disque système de 10 Go et un second disque de 32 Go pour les sauvegardes.</p><h4>Pas à pas</h4><ol><li><strong>Crée la VM PBS</strong> dans Proxmox VE : ISO « Proxmox Backup Server », 2 vCPU, 2 Go de RAM, deux disques (10 Go et 32 Go), carte réseau VirtIO sur le pont du labo.</li><li><strong>Installe PBS</strong> (installation graphique, comme à la séance 1) : disque système de 10 Go, mot de passe administrateur, nom <code>pbs.lab.local</code> et une <strong>adresse IP fixe</strong> (par exemple 192.168.100.50).</li><li>Ouvre <code>https://192.168.100.50:8007</code> et connecte-toi avec <code>root</code> et le domaine <strong>Linux PAM</strong>. Sans abonnement, un message le rappelle : ce n'est pas bloquant pour le labo.</li><li><strong>Prépare le disque de données</strong> : <em>Administration &gt; Storage / Disks &gt; Directory &gt; Create: Directory</em>, choisis le disque de 32 Go, système de fichiers ext4, nom <code>store1</code>. PBS crée en même temps le <strong>datastore</strong> du même nom.</li><li><strong>Crée un compte dédié</strong> : <em>Configuration &gt; Access Control &gt; User &gt; Add</em>, identifiant <code>backup@pbs</code>. Puis <em>Permissions &gt; Add &gt; User Permission</em> : chemin <code>/datastore/store1</code>, utilisateur <code>backup@pbs</code>, rôle <strong>DatastoreBackup</strong> (il peut écrire des sauvegardes, pas tout effacer).</li><li><strong>Note l'empreinte</strong> du certificat : <em>Dashboard &gt; Show Fingerprint</em>. Proxmox VE s'en sert pour être sûr de parler au bon serveur.</li><li><strong>Relie PBS à Proxmox VE</strong> : <em>Datacenter &gt; Storage &gt; Add &gt; Proxmox Backup Server</em>, ID <code>pbs1</code>, adresse du serveur, datastore <code>store1</code>, utilisateur <code>backup@pbs</code>, mot de passe, empreinte. Le stockage doit apparaître sous chaque nœud.</li><li><strong>Première sauvegarde</strong> : VM 100 &gt; <em>Backup &gt; Backup now</em>, stockage <code>pbs1</code>, mode <strong>Snapshot</strong>. Lance-en une <strong>seconde</strong> juste après : elle est beaucoup plus rapide, car seuls les blocs modifiés sont envoyés.</li><li><strong>Observe la déduplication</strong> : dans PBS, <em>Datastore &gt; store1 &gt; Summary</em> montre le facteur de déduplication ; <em>Content</em> liste les sauvegardes.</li><li><strong>Planifie</strong> : <em>Datacenter &gt; Backup &gt; Add</em>, stockage <code>pbs1</code>, tous les jours à 02:00, la VM de test.</li><li><strong>Restaure</strong> : supprime le fichier de test dans la VM, puis dans <em>pbs1 &gt; Backups</em> choisis la sauvegarde, <em>Restore</em> sous un <strong>nouvel ID</strong> (151). Démarre-la : le fichier est revenu. Essaie aussi <em>File Restore</em> pour récupérer un seul fichier sans restaurer toute la VM.</li><li><strong>Entretien côté PBS</strong> : dans <em>store1 &gt; Prune &amp; GC</em>, crée un <strong>Prune Job</strong> (<code>keep-last 3</code>, <code>keep-daily 7</code>) et un <strong>Garbage Collection</strong> hebdomadaire ; dans <em>Verify Jobs</em>, une vérification hebdomadaire.</li><li><strong>Optionnel, le chiffrement</strong> : dans la définition du stockage <code>pbs1</code> de Proxmox VE, onglet Encryption, génère une clé. <strong>Sauvegarde cette clé hors du PBS et hors du cluster</strong> avant d'aller plus loin.</li></ol><div class="code-block"><code><span class="comment"># Les mêmes actions en ligne de commande (vérifie avec --help, les options évoluent)</span>
 <span class="comment"># Sur le PBS</span>
-proxmox-backup-manager datastore list
-proxmox-backup-manager user create backup@pbs --password 'à-changer'
-proxmox-backup-manager acl update /datastore/store1 DatastoreBackup --auth-id backup@pbs
-proxmox-backup-manager cert info | grep -i fingerprint
+proxmox-backup-manager datastore list  <span class="comment"># liste des datastores</span>
+proxmox-backup-manager user create backup@pbs --password 'à-changer'  <span class="comment"># crée l'utilisateur de sauvegarde</span>
+proxmox-backup-manager acl update /datastore/store1 DatastoreBackup --auth-id backup@pbs  <span class="comment"># lui donne le droit de sauvegarder dans le datastore</span>
+proxmox-backup-manager cert info | grep -i fingerprint  <span class="comment"># affiche l'empreinte du certificat</span>
 <span class="comment"># Sur Proxmox VE</span>
 pvesm add pbs pbs1 --server 192.168.100.50 --datastore store1 --username backup@pbs --fingerprint AA:BB:... --password 'à-changer'
-pvesm status
-vzdump 100 --storage pbs1 --mode snapshot
-qmrestore pbs1:backup/vm/100/&lt;horodatage&gt; 151 --storage local-lvm</code></div><div class="tip"><strong>Tu as réussi si :</strong> la seconde sauvegarde est nettement plus rapide que la première, la VM 151 restaurée contient ton fichier, et les tâches de prune, garbage collection et vérification apparaissent dans PBS.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Empreinte erronée ou copiée avec un espace : « fingerprint mismatch ». Recopie-la depuis le tableau de bord de PBS.</li><li>Sauvegarder sans les droits <code>DatastoreBackup</code> : erreur « permission check failed ».</li><li>Le prune seul ne libère pas d'espace : il faut aussi le <strong>garbage collection</strong>.</li><li>PBS installé sur le cluster qu'il protège : une panne du cluster emporte les sauvegardes. Le labo le tolère, la production non.</li><li>Clé de chiffrement perdue : les sauvegardes chiffrées sont perdues avec elle.</li></ul></div><p><strong>Pour aller plus loin.</strong> ajoute un second PBS et une tâche de <strong>synchronisation</strong> pour la règle 3-2-1 (section 22), puis sauvegarde la VM GitLab ou Jenkins du <a href="../gitlab/fiche.html">module GitLab</a> avec ce PBS.</p></details>
+pvesm status  <span class="comment"># état des stockages</span>
+vzdump 100 --storage pbs1 --mode snapshot  <span class="comment"># sauvegarde la VM 100 sur PBS, sans l'arrêter</span>
+qmrestore pbs1:backup/vm/100/&lt;horodatage&gt; 151 --storage local-lvm  <span class="comment"># restaure depuis PBS sous l'identifiant 151</span></code></div><div class="tip"><strong>Tu as réussi si :</strong> la seconde sauvegarde est nettement plus rapide que la première, la VM 151 restaurée contient ton fichier, et les tâches de prune, garbage collection et vérification apparaissent dans PBS.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Empreinte erronée ou copiée avec un espace : « fingerprint mismatch ». Recopie-la depuis le tableau de bord de PBS.</li><li>Sauvegarder sans les droits <code>DatastoreBackup</code> : erreur « permission check failed ».</li><li>Le prune seul ne libère pas d'espace : il faut aussi le <strong>garbage collection</strong>.</li><li>PBS installé sur le cluster qu'il protège : une panne du cluster emporte les sauvegardes. Le labo le tolère, la production non.</li><li>Clé de chiffrement perdue : les sauvegardes chiffrées sont perdues avec elle.</li></ul></div><p><strong>Pour aller plus loin.</strong> ajoute un second PBS et une tâche de <strong>synchronisation</strong> pour la règle 3-2-1 (section 22), puis sauvegarde la VM GitLab ou Jenkins du <a href="../gitlab/fiche.html">module GitLab</a> avec ce PBS.</p></details>
 <details><summary><strong>Séance 8 : Cluster, quorum et migration</strong> · ≈ 2 h</summary><p><strong>Objectif.</strong> relier deux nœuds, comprendre le quorum et migrer une VM.</p><p><strong>Avant de commencer.</strong> deux nœuds installés (séance 1 sur <code>pve2</code>), même version, noms résolus (ajoute-les dans <code>/etc/hosts</code> des deux nœuds), horloges synchronisées, <strong>aucune VM sur le nœud qui rejoint</strong>.</p><h4>Pas à pas</h4><ol><li>Sur <code>pve1</code> : <strong>Datacenter &gt; Cluster &gt; Create Cluster</strong>, nom <code>labo</code>.</li><li>Clique <strong>Join Information</strong> et copie le texte. Sur <code>pve2</code>, <strong>Cluster &gt; Join Cluster</strong>, colle-le et saisis le mot de passe root de <code>pve1</code>.</li><li>Vérifie le cluster, puis <strong>migre</strong> une VM de <code>pve1</code> vers <code>pve2</code> en ligne. Sans stockage partagé, ajoute l'option des disques locaux (la migration est alors plus longue).</li><li><strong>Expérience du quorum</strong> : éteins <code>pve2</code> depuis l'hyperviseur d'accueil et regarde <code>pvecm status</code> sur <code>pve1</code> : avec 2 nœuds sur 2, le cluster perd le quorum et la configuration passe en lecture seule.</li><li>Débloque *pour le labo uniquement* avec <code>pvecm expected 1</code>, puis rallume <code>pve2</code>.</li><li>Ajoute un <strong>QDevice</strong> (petite VM Debian avec <code>corosync-qnetd</code>, puis <code>pvecm qdevice setup &lt;IP&gt;</code>) ou un troisième nœud : avec 3 voix, la perte d'un nœud ne bloque plus rien.</li></ol><div class="code-block"><code>pvecm create labo            # sur pve1
 pvecm add 192.168.100.11     # sur pve2
-pvecm status
-pvecm nodes
-qm migrate 100 pve2 --online --with-local-disks
-pvecm expected 1             # labo uniquement</code></div><div class="tip"><strong>Tu as réussi si :</strong> <code>pvecm status</code> indique « Quorate: Yes » avec 2 voix, une VM migre en ligne, et tu sais expliquer pourquoi 2 nœuds seuls ne tiennent pas une panne.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Join refusé : version différente, nom non résolu, ou la VM invitée existe déjà sur le nœud qui rejoint.</li><li><code>pvecm expected 1</code> n'est pas une solution de production : il force un état et peut provoquer un <strong>split-brain</strong> si l'autre nœud tourne encore.</li><li>Réseau de cluster instable (pertes de paquets) : corosync perd le quorum, donne-lui un réseau dédié en production.</li></ul></div><p><strong>Pour aller plus loin.</strong> la section 9 (Cluster et pmxcfs) et la section 11 (Migration et réplication) détaillent corosync, la réplication ZFS et les chemins de migration.</p></details>
-<details><summary><strong>Séance 9 : Haute disponibilité : provoquer une panne</strong> · ≈ 1 h 30</summary><p><strong>Objectif.</strong> voir une VM redémarrer toute seule sur un autre nœud.</p><p><strong>Avant de commencer.</strong> un cluster à 3 voix (3 nœuds ou 2 + QDevice) et un stockage partagé ou une réplication entre les nœuds (NFS ou ZFS).</p><h4>Pas à pas</h4><ol><li>Place les disques de la VM de test sur le stockage partagé (ou configure la réplication).</li><li><strong>Datacenter &gt; HA &gt; Add</strong> : ajoute la VM, état <strong>started</strong>.</li><li>Repère le nœud qui exécute la VM, puis <strong>coupe son alimentation brutalement</strong> dans l'hyperviseur d'accueil (pas un arrêt propre).</li><li>Observe : le nœud est déclaré perdu, la VM est <strong>redémarrée</strong> sur un autre nœud au bout de quelques minutes. Chronomètre ce délai : c'est ton RTO mesuré.</li><li>Rallume le nœud et note ce qui se passe, puis vérifie les journaux.</li></ol><div class="code-block"><code>ha-manager add vm:100 --state started
-ha-manager status
-journalctl -u pve-ha-lrm -u pve-ha-crm -n 50 --no-pager</code></div><div class="tip"><strong>Tu as réussi si :</strong> la VM redémarre sur un autre nœud sans ton intervention, et tu connais ton délai de reprise.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Pas de basculement : pas de quorum, stockage non partagé, ou la VM n'est pas dans la HA.</li><li>La HA relance la VM : elle <strong>ne protège pas les données</strong> en cours d'écriture, ni d'une erreur dans la VM.</li><li>Les options des groupes et des règles de HA changent selon la version de Proxmox (8 ou 9) : suis la documentation de ta version.</li></ul></div><p><strong>Pour aller plus loin.</strong> la section 10 (Haute disponibilité) explique le watchdog, le fencing et les groupes ; ne teste jamais la HA en production sans plan.</p></details>
+pvecm status  <span class="comment"># état du cluster : « Quorate: Yes » attendu</span>
+pvecm nodes  <span class="comment"># liste des nœuds</span>
+qm migrate 100 pve2 --online --with-local-disks  <span class="comment"># copie aussi les disques locaux</span>
+pvecm expected 1             # labo uniquement  <span class="comment"># force le quorum à 1 vote : dépannage seulement</span></code></div><div class="tip"><strong>Tu as réussi si :</strong> <code>pvecm status</code> indique « Quorate: Yes » avec 2 voix, une VM migre en ligne, et tu sais expliquer pourquoi 2 nœuds seuls ne tiennent pas une panne.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Join refusé : version différente, nom non résolu, ou la VM invitée existe déjà sur le nœud qui rejoint.</li><li><code>pvecm expected 1</code> n'est pas une solution de production : il force un état et peut provoquer un <strong>split-brain</strong> si l'autre nœud tourne encore.</li><li>Réseau de cluster instable (pertes de paquets) : corosync perd le quorum, donne-lui un réseau dédié en production.</li></ul></div><p><strong>Pour aller plus loin.</strong> la section 9 (Cluster et pmxcfs) et la section 11 (Migration et réplication) détaillent corosync, la réplication ZFS et les chemins de migration.</p></details>
+<details><summary><strong>Séance 9 : Haute disponibilité : provoquer une panne</strong> · ≈ 1 h 30</summary><p><strong>Objectif.</strong> voir une VM redémarrer toute seule sur un autre nœud.</p><p><strong>Avant de commencer.</strong> un cluster à 3 voix (3 nœuds ou 2 + QDevice) et un stockage partagé ou une réplication entre les nœuds (NFS ou ZFS).</p><h4>Pas à pas</h4><ol><li>Place les disques de la VM de test sur le stockage partagé (ou configure la réplication).</li><li><strong>Datacenter &gt; HA &gt; Add</strong> : ajoute la VM, état <strong>started</strong>.</li><li>Repère le nœud qui exécute la VM, puis <strong>coupe son alimentation brutalement</strong> dans l'hyperviseur d'accueil (pas un arrêt propre).</li><li>Observe : le nœud est déclaré perdu, la VM est <strong>redémarrée</strong> sur un autre nœud au bout de quelques minutes. Chronomètre ce délai : c'est ton RTO mesuré.</li><li>Rallume le nœud et note ce qui se passe, puis vérifie les journaux.</li></ol><div class="code-block"><code>ha-manager add vm:100 --state started  <span class="comment"># met la VM 100 sous haute disponibilité</span>
+ha-manager status  <span class="comment"># état de la haute disponibilité</span>
+journalctl -u pve-ha-lrm -u pve-ha-crm -n 50 --no-pager  <span class="comment"># journaux de la haute disponibilité</span></code></div><div class="tip"><strong>Tu as réussi si :</strong> la VM redémarre sur un autre nœud sans ton intervention, et tu connais ton délai de reprise.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Pas de basculement : pas de quorum, stockage non partagé, ou la VM n'est pas dans la HA.</li><li>La HA relance la VM : elle <strong>ne protège pas les données</strong> en cours d'écriture, ni d'une erreur dans la VM.</li><li>Les options des groupes et des règles de HA changent selon la version de Proxmox (8 ou 9) : suis la documentation de ta version.</li></ul></div><p><strong>Pour aller plus loin.</strong> la section 10 (Haute disponibilité) explique le watchdog, le fencing et les groupes ; ne teste jamais la HA en production sans plan.</p></details>
 <details><summary><strong>Séance 10 : Droits, pare-feu et essai de migration depuis VMware</strong> · ≈ 2 h</summary><p><strong>Objectif.</strong> donner des droits limités, activer le pare-feu sans se bloquer, et importer une VM d'un autre hyperviseur.</p><p><strong>Avant de commencer.</strong> un cluster ou un nœud fonctionnel, et une petite VM Linux exportée d'un VMware Workstation (<strong>File &gt; Export to OVF</strong>).</p><h4>Pas à pas</h4><ol><li><strong>Droits</strong> : crée un utilisateur dans <strong>Datacenter &gt; Permissions &gt; Users</strong> (domaine <code>pve</code>), un groupe, puis donne le rôle <code>PVEVMUser</code> sur le chemin <code>/vms/100</code>. Connecte-toi avec cet utilisateur : il ne voit que cette VM.</li><li><strong>Jeton d'API</strong> en lecture seule (voir la séance 1 du labo Proxmox DevOps), à utiliser plus tard par Terraform ou la supervision.</li><li><strong>Pare-feu</strong> : ajoute d'abord les règles <strong>autorisant</strong> 22 et 8006 depuis ton PC (<strong>Datacenter &gt; Firewall</strong>), et seulement ensuite active le pare-feu (<strong>Options &gt; Firewall = Yes</strong>).</li><li><strong>Import OVF</strong> : copie le fichier <code>.ovf</code> et son disque sur le nœud, puis lance l'import ; ajuste ensuite le pont, la carte réseau (VirtIO) et l'agent.</li><li>Pour une VM Windows, installe les pilotes VirtIO <strong>avant</strong> de changer le bus du disque (section 21).</li></ol><div class="code-block"><code>pveum user add alice@pve
-pveum acl modify /vms/100 --users alice@pve --roles PVEVMUser
-mkdir -p /var/lib/vz/import &amp;&amp; cd /var/lib/vz/import
-qm importovf 300 ./ma-vm.ovf local-lvm
+pveum acl modify /vms/100 --users alice@pve --roles PVEVMUser  <span class="comment"># droits de cet utilisateur sur la VM 100 seulement</span>
+mkdir -p /var/lib/vz/import &amp;&amp; cd /var/lib/vz/import  <span class="comment"># dossier de dépôt de l'import</span>
+qm importovf 300 ./ma-vm.ovf local-lvm  <span class="comment"># importe la VM OVF</span>
 qm set 300 --net0 virtio,bridge=vmbr0 --agent enabled=1
 qm start 300</code></div><div class="tip"><strong>Tu as réussi si :</strong> l'utilisateur limité ne voit que sa VM, tu accèdes toujours à l'interface avec le pare-feu actif, et la VM importée démarre.</div><div class="warn"><strong>Erreurs fréquentes :</strong><ul><li>Pare-feu activé avant les règles d'accès : tu te coupes de l'interface. Désactive-le depuis la console du nœud (<code>pve-firewall stop</code>).</li><li>VM importée qui ne démarre pas : type de BIOS (SeaBIOS ou OVMF) à adapter à l'origine.</li><li>Windows importé en bleu au démarrage : le pilote du contrôleur de disque manquait.</li></ul></div><p><strong>Pour aller plus loin.</strong> la section 16 (Migration VMware → Proxmox) et la section 19 (cadrage du projet) décrivent le chemin complet : inventaire, lots, bascule, retour arrière.</p></details>
 <div class="info"><strong>Check-list de compétences à la fin du parcours.</strong> Je sais : installer Proxmox et le mettre à jour ; créer une VM avec VirtIO et agent ; utiliser instantané, clone et modèle ; créer un conteneur LXC ; configurer un pont, un NAT et un VLAN ; planifier une sauvegarde <strong>et</strong> la restaurer ; installer un Proxmox Backup Server, le relier à Proxmox VE et restaurer depuis lui ; former un cluster et expliquer le quorum ; migrer une VM ; provoquer une panne avec la HA ; limiter des droits ; importer une VM depuis VMware.</div>
@@ -2142,19 +2149,19 @@ qm start 300</code></div><div class="tip"><strong>Tu as réussi si :</strong> l'
 
       <h3>Manipulation 1 : créer le cluster avec deux liens</h3>
       <div class="code-block"><code><span class="comment"># sur pve1</span>
-pvecm create lab --link0 10.10.10.11 --link1 192.168.1.11
+pvecm create lab --link0 10.10.10.11 --link1 192.168.1.11  <span class="comment"># crée le cluster avec deux réseaux (liens) pour la redondance</span>
 <span class="comment"># sur pve2 puis pve3 (IP de pve1 + leurs adresses locales)</span>
-pvecm add 192.168.1.11 --link0 10.10.10.12 --link1 192.168.1.12
-pvecm add 192.168.1.11 --link0 10.10.10.13 --link1 192.168.1.13
+pvecm add 192.168.1.11 --link0 10.10.10.12 --link1 192.168.1.12  <span class="comment"># ajoute ce nœud au cluster</span>
+pvecm add 192.168.1.11 --link0 10.10.10.13 --link1 192.168.1.13  <span class="comment"># ajoute ce nœud au cluster</span>
 <span class="comment"># vérifier</span>
-pvecm status ; pvecm nodes ; corosync-cfgtool -s</code></div>
+pvecm status ; pvecm nodes ; corosync-cfgtool -s  <span class="comment"># état des liens du cluster</span></code></div>
       <p><strong>À observer :</strong> 3 votes, quorum à 2, drapeau <code>Quorate</code>, deux liens « connected » pour chaque nœud. Lire <code>/etc/pve/corosync.conf</code> et repérer <code>config_version</code>.</p>
 
       <h3>Manipulation 2 : perdre un lien</h3>
       <div class="code-block"><code><span class="comment"># sur pve2 : couper le réseau corosync (lien 0)</span>
-ip link set &lt;interface-corosync&gt; down
-corosync-cfgtool -s ; pvecm status
-journalctl -u corosync -e</code></div>
+ip link set &lt;interface-corosync&gt; down  <span class="comment"># coupe un lien pour tester la redondance</span>
+corosync-cfgtool -s ; pvecm status  <span class="comment"># état des liens du cluster</span>
+journalctl -u corosync -e  <span class="comment"># journaux du cluster</span></code></div>
       <p><strong>À observer :</strong> le lien 0 passe « disconnected », le cluster reste <strong>Quorate</strong> via le lien 1 (redondance kronosnet). Remonter l'interface et constater le retour du lien. <strong>Puis</strong> couper aussi le lien 1 : pve2 se retrouve isolé (voir manipulation 3).</p>
 
       <h3>Manipulation 3 : perdre un nœud, puis deux</h3>
@@ -2167,7 +2174,7 @@ journalctl -u corosync -e</code></div>
 
       <h3>Manipulation 4 : récupérer sans quorum puis revenir à la normale</h3>
       <div class="code-block"><code><span class="comment"># sur pve1 (pve2 et pve3 vraiment éteints)</span>
-pvecm expected 1
+pvecm expected 1  <span class="comment"># force le quorum à 1 vote : dépannage seulement</span>
 pvecm status ; touch /etc/pve/test ; rm /etc/pve/test
 <span class="comment"># rallumer pve2 et pve3, puis</span>
 pvecm status ; pvecm nodes</code></div>
@@ -2185,14 +2192,14 @@ pvecm status ; pvecm nodes</code></div>
 
       <h3>Manipulation 6 : ajouter un QDevice sur un cluster à 2 nœuds</h3>
       <div class="code-block"><code><span class="comment"># retirer pve3 proprement du cluster (migrer / supprimer ses VM, l'éteindre) puis, depuis pve1 :</span>
-pvecm delnode pve3
+pvecm delnode pve3  <span class="comment"># retire un nœud éteint du cluster</span>
 <span class="comment"># sur la VM Debian externe :</span>
-apt install corosync-qnetd
+apt install corosync-qnetd  <span class="comment"># installe le serveur de quorum externe</span>
 <span class="comment"># sur pve1 et pve2 :</span>
-apt install corosync-qdevice
+apt install corosync-qdevice  <span class="comment"># installe le client de quorum sur les nœuds</span>
 <span class="comment"># depuis pve1 :</span>
-pvecm qdevice setup &lt;IP-de-la-VM-Debian&gt;
-pvecm status</code></div>
+pvecm qdevice setup &lt;IP-de-la-VM-Debian&gt;  <span class="comment"># configure le vote supplémentaire</span>
+pvecm status  <span class="comment"># état du cluster : « Quorate: Yes » attendu</span></code></div>
       <p><strong>À observer :</strong> une ligne <em>Qdevice</em>, 3 votes au total. <strong>Test :</strong> éteindre pve2 : pve1 reste <strong>Quorate</strong> grâce à la voix du QDevice. Éteindre ensuite la VM QDevice <em>et</em> pve2 : plus de quorum.</p>
 
       <h3>Manipulation 7 : modifier corosync.conf sans casser</h3>
