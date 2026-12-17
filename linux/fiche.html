@@ -259,8 +259,8 @@ details p{margin:4px 0 2px;font-size:.88rem;color:var(--ink)}
       <ul><li><strong>LTS</strong> (support long) pour la production : Ubuntu LTS, Debian stable, Rocky / Alma</li><li>Installation serveur : <em>minimal</em>, SSH activé, partitionnement réfléchi (section 9), mises à jour immédiates</li><li>Premières actions : mettre à jour, créer un utilisateur admin, clé SSH, fuseau et NTP (<code>timedatectl</code>), nom d'hôte (<code>hostnamectl</code>)</li></ul>
       <div class="code-block"><code>cat /etc/os-release           <span class="comment"># distribution et version</span>
 uname -r                        <span class="comment"># version du noyau</span>
-hostnamectl ; timedatectl
-lscpu ; free -h ; lsblk ; ip -br a</code></div>
+hostnamectl ; timedatectl  <span class="comment"># nom de la machine et heure/fuseau</span>
+lscpu ; free -h ; lsblk ; ip -br a  <span class="comment"># processeur, mémoire (-h = lisible), disques, adresses IP en bref</span></code></div>
     </div>
   </div>
 
@@ -269,14 +269,14 @@ lscpu ; free -h ; lsblk ; ip -br a</code></div>
     <div class="section-header"><span class="section-num">3</span><span class="section-title-text">Le shell et les commandes de base</span><span class="section-nb">Linux</span></div>
     <div class="section-body">
       <div class="tags"><span class="tag">bash</span><span class="tag">Navigation</span><span class="tag">Aide</span><span class="tag">Alias</span></div>
-      <div class="code-block"><code>pwd ; ls -lah ; cd /var/log ; cd ~ ; cd -
-mkdir -p a/b/c ; touch f ; cp -r src dst ; mv a b ; rm -r dossier
-cat f ; less f ; head -n 20 f ; tail -f /var/log/syslog
-find / -name '*.conf' -mtime -1 2&gt;/dev/null
-which cmd ; type cmd ; whereis cmd
+      <div class="code-block"><code>pwd ; ls -lah ; cd /var/log ; cd ~ ; cd -  <span class="comment"># où je suis ; liste détaillée avec fichiers cachés ; cd - = retour au dossier précédent</span>
+mkdir -p a/b/c ; touch f ; cp -r src dst ; mv a b ; rm -r dossier  <span class="comment"># crée des dossiers imbriqués, un fichier, copie, déplace, supprime (-r = récursif)</span>
+cat f ; less f ; head -n 20 f ; tail -f /var/log/syslog  <span class="comment"># afficher un fichier : en entier, paginé, début, fin en direct (-f)</span>
+find / -name '*.conf' -mtime -1 2&gt;/dev/null  <span class="comment"># cherche les .conf modifiés depuis 1 jour ; 2&gt;/dev/null masque les erreurs</span>
+which cmd ; type cmd ; whereis cmd  <span class="comment"># où se trouve une commande</span>
 man ls ; ls --help ; apropos réseau      <span class="comment"># l'aide intégrée, à lire en premier</span>
 history ; !! ; Ctrl+R                      <span class="comment"># historique et recherche</span>
-alias ll='ls -lah'</code></div>
+alias ll='ls -lah'  <span class="comment"># raccourci : ll = liste détaillée</span></code></div>
       <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Raccourci</th><th>Effet</th></tr></thead><tbody><tr><td><code>Tab</code></td><td>Complétion (à utiliser sans modération)</td></tr><tr><td><code>Ctrl+C</code></td><td>Interrompre</td></tr><tr><td><code>Ctrl+D</code></td><td>Fin d'entrée / déconnexion</td></tr><tr><td><code>Ctrl+R</code></td><td>Recherche dans l'historique</td></tr><tr><td><code>Ctrl+A / E</code></td><td>Début / fin de ligne</td></tr></tbody></table></div>
       <ul><li><strong>Tout est fichier</strong> (disques, terminaux, processus via <code>/proc</code>)</li><li>Sensible à la casse ; pas de lettres de lecteur : une seule arborescence</li><li><code>rm -rf</code> n'a <strong>pas de corbeille</strong> : relire la commande avant Entrée, éviter <code>rm -rf /chemin/*</code> avec une variable vide</li></ul>
     </div>
@@ -293,12 +293,12 @@ alias ll='ls -lah'</code></div>
 
       <h3>Droits</h3>
       <div class="code-block"><code>ls -l fichier          <span class="comment"># -rwxr-x--- 1 user groupe ...</span>
-chmod 640 f ; chmod u+x script.sh ; chmod -R g+w dossier
-chown user:groupe f ; chown -R www-data: /var/www
+chmod 640 f ; chmod u+x script.sh ; chmod -R g+w dossier  <span class="comment"># droits : 640 = proprio lit/écrit, groupe lit ; u+x rend exécutable</span>
+chown user:groupe f ; chown -R www-data: /var/www  <span class="comment"># change le propriétaire et le groupe (-R = récursif)</span>
 umask 022                <span class="comment"># masque par défaut</span>
 setfacl -m u:alice:rw f ; getfacl f    <span class="comment"># ACL</span>
 ln -s cible lien        <span class="comment"># lien symbolique ; sans -s : lien dur</span>
-stat f ; file f</code></div>
+stat f ; file f  <span class="comment"># détails d'un fichier ; son type réel</span></code></div>
       <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Valeur</th><th>Droit</th><th>Sur un fichier</th><th>Sur un dossier</th></tr></thead><tbody><tr><td>4 (r)</td><td>lecture</td><td>lire</td><td>lister</td></tr><tr><td>2 (w)</td><td>écriture</td><td>modifier</td><td>créer / supprimer dedans</td></tr><tr><td>1 (x)</td><td>exécution</td><td>exécuter</td><td>traverser (cd)</td></tr></tbody></table></div>
       <ul><li>Trois cibles : propriétaire (u), groupe (g), autres (o) → <code>640</code> = rw- r-- ---</li><li>Bits spéciaux : <strong>setuid</strong> (4), <strong>setgid</strong> (2), <strong>sticky</strong> (1, ex. <code>/tmp</code>)</li><li>Éviter <code>chmod 777</code> : corriger plutôt le propriétaire ou le groupe</li></ul>
     </div>
@@ -310,13 +310,13 @@ stat f ; file f</code></div>
     <div class="section-body">
       <div class="tags"><span class="tag">grep</span><span class="tag">sed</span><span class="tag">awk</span><span class="tag">Pipes</span></div>
       <figure class="fig"><svg viewBox="0 0 560 230" role="img" aria-label="Entrées, sorties et pipes"><defs><marker id="ar13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="f-ar" d="M0 0 L10 5 L0 10 z"/></marker><marker id="ar13s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-ar" d="M10 0 L0 5 L10 10 z"/></marker></defs><rect class="f-ac" x="210" y="80" width="140" height="60" rx="7"/><text class="f-tw" x="280.0" y="106.5" text-anchor="middle">Commande</text><text class="f-tws" x="280.0" y="122.5" text-anchor="middle">grep · awk · sed</text><rect class="f-nb" x="10" y="20" width="120" height="40" rx="7"/><text class="f-t" x="70.0" y="36.5" text-anchor="middle">stdin (0)</text><text class="f-ts" x="70.0" y="52.5" text-anchor="middle">clavier · fichier</text><path class="f-a" d="M130 40 L210 95" marker-end="url(#ar13)"/><rect class="f-ok" x="430" y="20" width="120" height="40" rx="7"/><text class="f-t" x="490.0" y="36.5" text-anchor="middle">stdout (1)</text><text class="f-ts" x="490.0" y="52.5" text-anchor="middle">&gt; f   &gt;&gt; f   |</text><path class="f-a" d="M350 95 L430 40" marker-end="url(#ar13)"/><rect class="f-ko" x="430" y="160" width="120" height="40" rx="7"/><text class="f-t" x="490.0" y="176.5" text-anchor="middle">stderr (2)</text><text class="f-ts" x="490.0" y="192.5" text-anchor="middle">2&gt; err   2&gt;&amp;1</text><path class="f-a" d="M350 128 L430 178" marker-end="url(#ar13)"/><rect class="f-n" x="10" y="160" width="200" height="50" rx="7"/><text class="f-t" x="110.0" y="181.5" text-anchor="middle">cmd1 | cmd2 | cmd3</text><text class="f-ts" x="110.0" y="197.5" text-anchor="middle">le pipe relie stdout → stdin</text></svg><figcaption>Trois flux par commande ; les redirections les envoient vers des fichiers, le pipe vers la commande suivante.</figcaption></figure>
-      <div class="code-block"><code>cmd &gt; f ; cmd &gt;&gt; f ; cmd 2&gt; err ; cmd &gt; f 2&gt;&amp;1 ; cmd &amp;&gt; f
+      <div class="code-block"><code>cmd &gt; f ; cmd &gt;&gt; f ; cmd 2&gt; err ; cmd &gt; f 2&gt;&amp;1 ; cmd &amp;&gt; f  <span class="comment"># &gt; écrase, &gt;&gt; ajoute, 2&gt; erreurs seules, 2&gt;&amp;1 erreurs avec la sortie</span>
 cmd1 | cmd2                 <span class="comment"># la sortie de 1 devient l'entrée de 2</span>
-grep -rin 'erreur' /var/log ; grep -v '^#' f ; grep -E 'a|b' f
+grep -rin 'erreur' /var/log ; grep -v '^#' f ; grep -E 'a|b' f  <span class="comment"># cherche du texte : -r récursif, -i sans casse, -n numéros, -v exclut, -E regex</span>
 sed -i 's/ancien/nouveau/g' f   <span class="comment"># remplacer dans le fichier</span>
-awk '{print $1, $3}' f ; awk -F: '{print $1}' /etc/passwd
-cut -d: -f1 /etc/passwd ; sort | uniq -c | sort -nr
-wc -l f ; tr 'a-z' 'A-Z' ; tee f ; xargs
+awk '{print $1, $3}' f ; awk -F: '{print $1}' /etc/passwd  <span class="comment"># affiche les colonnes 1 et 3 ; -F: change le séparateur</span>
+cut -d: -f1 /etc/passwd ; sort | uniq -c | sort -nr  <span class="comment"># extrait la 1re colonne ; sort | uniq -c compte les doublons</span>
+wc -l f ; tr 'a-z' 'A-Z' ; tee f ; xargs  <span class="comment"># compte les lignes ; tr change des caractères ; tee écrit et affiche ; xargs construit des commandes</span>
 vim f ; nano f              <span class="comment"># éditeurs : apprendre au moins nano et les bases de vim</span></code></div>
       <div class="tip">Exemple utile : <code>journalctl -u ssh | grep Failed | awk '{print $(NF-3)}' | sort | uniq -c | sort -nr | head</code> (IP qui échouent le plus en SSH). Les pipes sont le « PowerShell » de Linux, mais sur du <strong>texte</strong> et non des objets.</div>
     </div>
@@ -328,13 +328,13 @@ vim f ; nano f              <span class="comment"># éditeurs : apprendre au moi
     <div class="section-body">
       <div class="tags"><span class="tag">useradd</span><span class="tag">sudo</span><span class="tag">passwd</span><span class="tag">PAM</span></div>
       <figure class="fig"><svg viewBox="0 0 560 230" role="img" aria-label="Utilisateurs, groupes et sudo"><defs><marker id="ar301" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="f-ar" d="M0 0 L10 5 L0 10 z"/></marker><marker id="ar301s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-ar" d="M10 0 L0 5 L10 10 z"/></marker></defs><rect class="f-nb" x="0" y="76" width="110" height="56" rx="7"/><text class="f-t" x="55.0" y="100.5" text-anchor="middle">Utilisateur</text><text class="f-ts" x="55.0" y="116.5" text-anchor="middle">alice</text><rect class="f-n" x="170" y="6" width="150" height="48" rx="7"/><text class="f-tm" x="245.0" y="26.5" text-anchor="middle">/etc/passwd</text><text class="f-ts" x="245.0" y="42.5" text-anchor="middle">UID · shell · home</text><rect class="f-n" x="170" y="70" width="150" height="48" rx="7"/><text class="f-tm" x="245.0" y="90.5" text-anchor="middle">/etc/group</text><text class="f-ts" x="245.0" y="106.5" text-anchor="middle">groupes (GID)</text><rect class="f-wn" x="170" y="134" width="150" height="48" rx="7"/><text class="f-tm" x="245.0" y="154.5" text-anchor="middle">/etc/shadow</text><text class="f-ts" x="245.0" y="170.5" text-anchor="middle">mots de passe hachés</text><rect class="f-ac" x="400" y="70" width="160" height="56" rx="7"/><text class="f-tw" x="480.0" y="94.5" text-anchor="middle">sudoers</text><text class="f-tws" x="480.0" y="110.5" text-anchor="middle">qui peut devenir root</text><path class="f-a" d="M110 98 L170 30" marker-end="url(#ar301)"/><path class="f-a" d="M110 104 L170 94" marker-end="url(#ar301)"/><path class="f-a" d="M110 110 L170 158" marker-end="url(#ar301)"/><path class="f-a" d="M320 94 L400 98" marker-end="url(#ar301)"/><text class="f-ts" x="360.0" y="88.0" text-anchor="middle">wheel / sudo</text><text class="f-tm" x="280" y="214" text-anchor="middle">sudo visudo   ·   usermod -aG sudo alice   ·   id alice</text></svg><figcaption>Trois fichiers décrivent les comptes ; sudoers dit qui peut agir en administrateur, groupe wheel ou sudo.</figcaption></figure>
-      <div class="code-block"><code>id ; whoami ; groups ; who ; last
+      <div class="code-block"><code>id ; whoami ; groups ; who ; last  <span class="comment"># qui je suis, mes groupes, qui est connecté, dernières connexions</span>
 sudo useradd -m -s /bin/bash -G sudo alice     <span class="comment"># Debian : groupe sudo ; RHEL : wheel</span>
 sudo passwd alice ; sudo chage -l alice         <span class="comment"># expiration</span>
-sudo usermod -aG docker alice ; sudo userdel -r alice
-sudo groupadd equipe ; sudo gpasswd -a alice equipe
+sudo usermod -aG docker alice ; sudo userdel -r alice  <span class="comment"># ajoute alice au groupe docker (-aG = sans retirer les autres) ; userdel -r supprime</span>
+sudo groupadd equipe ; sudo gpasswd -a alice equipe  <span class="comment"># crée un groupe, y ajoute alice</span>
 sudo visudo ; sudo -l                           <span class="comment"># éditer / lister les droits sudo</span>
-su - alice ; sudo -u alice cmd</code></div>
+su - alice ; sudo -u alice cmd  <span class="comment"># devient alice ; sudo -u lance une commande en tant qu'alice</span></code></div>
       <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Fichier</th><th>Rôle</th></tr></thead><tbody><tr><td><code>/etc/passwd</code></td><td>Comptes (pas de mots de passe)</td></tr><tr><td><code>/etc/shadow</code></td><td>Empreintes de mots de passe (lisible root)</td></tr><tr><td><code>/etc/group</code></td><td>Groupes</td></tr><tr><td><code>/etc/sudoers</code>, <code>/etc/sudoers.d/</code></td><td>Règles sudo (toujours via <code>visudo</code>)</td></tr></tbody></table></div>
       <ul><li><strong>Pas de connexion root directe</strong> : utilisateur nominatif + sudo</li><li>UID &lt; 1000 : comptes système ; comptes de service avec shell <code>/usr/sbin/nologin</code></li><li>Annuaire d'entreprise : <strong>SSSD</strong> / <code>realmd</code> pour joindre Active Directory ou LDAP</li></ul>
     </div>
@@ -347,29 +347,29 @@ su - alice ; sudo -u alice cmd</code></div>
       <div class="tags"><span class="tag">systemctl</span><span class="tag">journalctl</span><span class="tag">Timers</span><span class="tag">Signaux</span></div>
       <figure class="fig"><svg viewBox="0 0 560 230" role="img" aria-label="Services systemd : états et targets"><defs><marker id="ar302" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="f-ar" d="M0 0 L10 5 L0 10 z"/></marker><marker id="ar302s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-ar" d="M10 0 L0 5 L10 10 z"/></marker></defs><rect class="f-nb" x="0" y="10" width="120" height="56" rx="7"/><text class="f-t" x="60.0" y="34.5" text-anchor="middle">inactive</text><text class="f-ts" x="60.0" y="50.5" text-anchor="middle">arrêté</text><rect class="f-ok" x="160" y="10" width="120" height="56" rx="7"/><text class="f-t" x="220.0" y="34.5" text-anchor="middle">active</text><text class="f-ts" x="220.0" y="50.5" text-anchor="middle">en cours</text><rect class="f-ko" x="320" y="10" width="120" height="56" rx="7"/><text class="f-t" x="380.0" y="34.5" text-anchor="middle">failed</text><text class="f-ts" x="380.0" y="50.5" text-anchor="middle">a planté</text><path class="f-a" d="M120 38 L160 38" marker-end="url(#ar302)"/><text class="f-ts" x="140.0" y="32.0" text-anchor="middle">start</text><path class="f-a" d="M280 38 L320 38" marker-end="url(#ar302)"/><text class="f-ts" x="300.0" y="32.0" text-anchor="middle">crash</text><path class="f-ad" d="M380 66 L380 96 L220 96 L220 66" marker-end="url(#ar302)"/><text class="f-ts" x="300" y="114" text-anchor="middle">restart</text><rect class="f-nb" x="0" y="134" width="160" height="48" rx="7"/><text class="f-t" x="80.0" y="154.5" text-anchor="middle">basic.target</text><text class="f-ts" x="80.0" y="170.5" text-anchor="middle">système de base</text><rect class="f-n" x="200" y="134" width="160" height="48" rx="7"/><text class="f-t" x="280.0" y="154.5" text-anchor="middle">multi-user</text><text class="f-ts" x="280.0" y="170.5" text-anchor="middle">serveur (défaut)</text><rect class="f-nb" x="400" y="134" width="160" height="48" rx="7"/><text class="f-t" x="480.0" y="154.5" text-anchor="middle">graphical</text><text class="f-ts" x="480.0" y="170.5" text-anchor="middle">avec interface</text><path class="f-a" d="M160 158 L200 158" marker-end="url(#ar302)"/><path class="f-a" d="M360 158 L400 158" marker-end="url(#ar302)"/><text class="f-tm" x="280" y="208" text-anchor="middle">systemctl enable --now nginx   ·   systemctl status nginx   ·   journalctl -u nginx</text></svg><figcaption>Un service passe d'arrêté à actif ou en échec ; les targets décident quels services démarrent avec le système.</figcaption></figure>
       <figure class="fig"><svg viewBox="0 0 560 96" role="img" aria-label="Séquence de démarrage Linux"><defs><marker id="ar14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="f-ar" d="M0 0 L10 5 L0 10 z"/></marker><marker id="ar14s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-ar" d="M10 0 L0 5 L10 10 z"/></marker></defs><rect class="f-nb" x="0.0" y="26.0" width="96" height="44" rx="7"/><text class="f-t" x="48.0" y="44.5" text-anchor="middle">Firmware</text><text class="f-ts" x="48.0" y="60.5" text-anchor="middle">UEFI / BIOS</text><path class="f-a" d="M96.0 48.0 L116.0 48.0" marker-end="url(#ar14)"/><rect class="f-n" x="116.0" y="26.0" width="96" height="44" rx="7"/><text class="f-t" x="164.0" y="44.5" text-anchor="middle">GRUB</text><text class="f-ts" x="164.0" y="60.5" text-anchor="middle">chargeur</text><path class="f-a" d="M212.0 48.0 L232.0 48.0" marker-end="url(#ar14)"/><rect class="f-n" x="232.0" y="26.0" width="96" height="44" rx="7"/><text class="f-t" x="280.0" y="44.5" text-anchor="middle">Noyau</text><text class="f-ts" x="280.0" y="60.5" text-anchor="middle">+ initramfs</text><path class="f-a" d="M328.0 48.0 L348.0 48.0" marker-end="url(#ar14)"/><rect class="f-ac" x="348.0" y="26.0" width="96" height="44" rx="7"/><text class="f-tw" x="396.0" y="44.5" text-anchor="middle">systemd</text><text class="f-tws" x="396.0" y="60.5" text-anchor="middle">PID 1</text><path class="f-a" d="M444.0 48.0 L464.0 48.0" marker-end="url(#ar14)"/><rect class="f-ok" x="464.0" y="26.0" width="96" height="44" rx="7"/><text class="f-t" x="512.0" y="44.5" text-anchor="middle">Services</text><text class="f-ts" x="512.0" y="60.5" text-anchor="middle">target</text></svg><figcaption>Démarrage : du firmware aux services. Si ça casse : GRUB (ancien noyau), mode secours, live USB + chroot.</figcaption></figure>
-      <div class="code-block"><code>ps aux ; ps -ef --forest ; top ; htop ; pgrep nginx
-kill PID ; kill -9 PID ; pkill nom ; nice -n 10 cmd ; renice
-jobs ; bg ; fg ; cmd &amp; ; nohup cmd &amp; ; tmux
+      <div class="code-block"><code>ps aux ; ps -ef --forest ; top ; htop ; pgrep nginx  <span class="comment"># liste des processus (a/x ou -ef), vue arbre, temps réel, recherche par nom</span>
+kill PID ; kill -9 PID ; pkill nom ; nice -n 10 cmd ; renice  <span class="comment"># kill demande l'arrêt, -9 force ; nice règle la priorité</span>
+jobs ; bg ; fg ; cmd &amp; ; nohup cmd &amp; ; tmux  <span class="comment"># tâches de fond : liste, reprise en arrière-plan / premier plan, nohup survit à la déconnexion</span>
 
-systemctl status sshd ; systemctl start|stop|restart|reload nginx
-systemctl enable --now nginx ; systemctl disable nginx
-systemctl list-units --failed ; systemctl list-timers
-systemctl cat nginx ; systemctl daemon-reload
-journalctl -u nginx -f ; journalctl -p err -b ; journalctl --since '1 hour ago'</code></div>
+systemctl status sshd ; systemctl start|stop|restart|reload nginx  <span class="comment"># état d'un service ; start/stop/restart/reload le pilotent</span>
+systemctl enable --now nginx ; systemctl disable nginx  <span class="comment"># démarre maintenant ET au démarrage de la machine</span>
+systemctl list-units --failed ; systemctl list-timers  <span class="comment"># services en échec ; minuteurs planifiés</span>
+systemctl cat nginx ; systemctl daemon-reload  <span class="comment"># affiche le fichier de service ; daemon-reload relit les fichiers modifiés</span>
+journalctl -u nginx -f ; journalctl -p err -b ; journalctl --since '1 hour ago'  <span class="comment"># journal d'un service en direct ; -p err : erreurs ; -b : depuis le boot ; --since : période</span></code></div><div class="info"><strong>Sortie attendue : activation</strong><div class="code-block"><code>Created symlink /etc/systemd/system/multi-user.target.wants/nginx.service → …</code></div></div>
 
       <h3>Écrire un service</h3>
       <div class="code-block"><code><span class="comment"># /etc/systemd/system/monapp.service</span>
-[Unit]
+[Unit]  <span class="comment"># section : description et ordre de démarrage</span>
 Description=Mon application
-After=network-online.target
+After=network-online.target  <span class="comment"># démarre après le réseau</span>
 
-[Service]
-User=monapp
-ExecStart=/opt/monapp/run
-Restart=on-failure
+[Service]  <span class="comment"># section : comment lancer le programme</span>
+User=monapp  <span class="comment"># tourne sous un compte dédié, sans droits admin</span>
+ExecStart=/opt/monapp/run  <span class="comment"># commande lancée</span>
+Restart=on-failure  <span class="comment"># relance en cas de plantage</span>
 
-[Install]
-WantedBy=multi-user.target</code></div>
+[Install]  <span class="comment"># section : quand l'activer</span>
+WantedBy=multi-user.target  <span class="comment"># activé au démarrage normal du serveur</span></code></div>
       <ul><li>Après modification : <code>systemctl daemon-reload</code> puis <code>enable --now</code></li><li><strong>cron</strong> : <code>crontab -e</code> (minute heure jour mois jour-semaine) ; alternative moderne : <strong>timers systemd</strong> (journalisation, dépendances)</li><li>Signaux : <code>SIGTERM</code> (15, arrêt propre) avant <code>SIGKILL</code> (9, brutal)</li></ul>
     </div>
   </div>
@@ -390,20 +390,20 @@ WantedBy=multi-user.target</code></div>
     <div class="section-body">
       <div class="tags"><span class="tag">lsblk</span><span class="tag">LVM</span><span class="tag">ext4 / XFS</span><span class="tag">fstab</span></div>
       <figure class="fig"><svg viewBox="0 0 560 300" role="img" aria-label="LVM : des couches pour redimensionner à chaud"><defs><marker id="ar15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="f-ar" d="M0 0 L10 5 L0 10 z"/></marker><marker id="ar15s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-ar" d="M10 0 L0 5 L10 10 z"/></marker></defs><rect class="f-nb" x="110" y="8" width="340" height="44" rx="7"/><text class="f-t" x="280.0" y="26.5" text-anchor="middle">Disques physiques</text><text class="f-ts" x="280.0" y="42.5" text-anchor="middle">/dev/sdb  /dev/sdc</text><path class="f-a" d="M280 52 L280 66" marker-end="url(#ar15)"/><rect class="f-n" x="110" y="66" width="340" height="44" rx="7"/><text class="f-t" x="280.0" y="84.5" text-anchor="middle">PV (Physical Volume)</text><text class="f-ts" x="280.0" y="100.5" text-anchor="middle">pvcreate</text><path class="f-a" d="M280 110 L280 124" marker-end="url(#ar15)"/><rect class="f-ac" x="110" y="124" width="340" height="44" rx="7"/><text class="f-tw" x="280.0" y="142.5" text-anchor="middle">VG (Volume Group)</text><text class="f-tws" x="280.0" y="158.5" text-anchor="middle">vgcreate · pool d'espace</text><path class="f-a" d="M280 168 L280 182" marker-end="url(#ar15)"/><rect class="f-n" x="110" y="182" width="340" height="44" rx="7"/><text class="f-t" x="280.0" y="200.5" text-anchor="middle">LV (Logical Volume)</text><text class="f-ts" x="280.0" y="216.5" text-anchor="middle">lvcreate · découpe à la demande</text><path class="f-a" d="M280 226 L280 240" marker-end="url(#ar15)"/><rect class="f-ok" x="110" y="240" width="340" height="44" rx="7"/><text class="f-t" x="280.0" y="258.5" text-anchor="middle">Système de fichiers</text><text class="f-ts" x="280.0" y="274.5" text-anchor="middle">mkfs.xfs / ext4 → mount</text><text class="f-ts" x="500" y="150" text-anchor="middle">ajoute un disque</text><text class="f-tm" x="500" y="164" text-anchor="middle">→ vgextend</text><text class="f-ts" x="500" y="208" text-anchor="middle">agrandit à chaud</text><text class="f-tm" x="500" y="222" text-anchor="middle">→ lvextend -r</text></svg><figcaption>Disque → PV → VG → LV → système de fichiers. On agrandit sans démonter.</figcaption></figure>
-      <div class="code-block"><code>lsblk -f ; blkid ; df -hT ; du -sh /var/* | sort -h ; findmnt
+      <div class="code-block"><code>lsblk -f ; blkid ; df -hT ; du -sh /var/* | sort -h ; findmnt  <span class="comment"># disques, systèmes de fichiers, identifiants UUID, espace utilisé, points de montage</span>
 sudo fdisk /dev/sdb         <span class="comment"># ou parted / gdisk (GPT)</span>
 sudo mkfs.ext4 /dev/sdb1    <span class="comment"># ou mkfs.xfs</span>
-sudo mount /dev/sdb1 /mnt/data ; sudo umount /mnt/data
+sudo mount /dev/sdb1 /mnt/data ; sudo umount /mnt/data  <span class="comment"># monte le disque dans un dossier ; umount le détache</span>
 <span class="comment"># /etc/fstab : monter au démarrage (de préférence par UUID)</span>
-UUID=xxxx-xxxx  /mnt/data  ext4  defaults,nofail  0  2
+UUID=xxxx-xxxx  /mnt/data  ext4  defaults,nofail  0  2  <span class="comment"># ligne /etc/fstab : disque, dossier, type, options (nofail évite un blocage au boot), ordre de contrôle</span>
 sudo mount -a               <span class="comment"># tester fstab avant de redémarrer !</span></code></div>
 
       <h3>LVM : volumes extensibles</h3>
-      <div class="code-block"><code>pvcreate /dev/sdb ; vgcreate vg_data /dev/sdb ; lvcreate -L 20G -n lv_app vg_data
-mkfs.xfs /dev/vg_data/lv_app
+      <div class="code-block"><code>pvcreate /dev/sdb ; vgcreate vg_data /dev/sdb ; lvcreate -L 20G -n lv_app vg_data  <span class="comment"># LVM : disque physique, groupe de volumes, volume logique de 20 Go</span>
+mkfs.xfs /dev/vg_data/lv_app  <span class="comment"># formate le volume en XFS (efface son contenu)</span>
 <span class="comment"># Agrandir à chaud</span>
 lvextend -L +10G -r /dev/vg_data/lv_app      <span class="comment"># -r agrandit aussi le système de fichiers</span>
-pvs ; vgs ; lvs</code></div>
+pvs ; vgs ; lvs  <span class="comment"># vérifie les trois niveaux LVM</span></code></div>
       <ul><li><strong>ext4</strong> (polyvalent, réductible) ; <strong>XFS</strong> (gros volumes, agrandissable mais <em>non réductible</em>) ; Btrfs / ZFS (snapshots)</li><li>Une erreur dans <code>fstab</code> peut empêcher le démarrage : <code>nofail</code> pour les disques secondaires et test par <code>mount -a</code></li><li>Disque plein : <code>df -h</code> (espace) <em>et</em> <code>df -i</code> (inodes) ; <code>lsof +L1</code> pour les fichiers supprimés mais ouverts</li><li>RAID logiciel : <code>mdadm</code> ; chiffrement : LUKS (<code>cryptsetup</code>)</li></ul>
     </div>
   </div>
@@ -414,24 +414,24 @@ pvs ; vgs ; lvs</code></div>
     <div class="section-body">
       <div class="tags"><span class="tag">ip</span><span class="tag">DNS</span><span class="tag">ss</span><span class="tag">SSH</span></div>
       <figure class="fig"><svg viewBox="0 0 560 250" role="img" aria-label="SSH : clés, bastion et tunnel"><defs><marker id="ar16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="f-ar" d="M0 0 L10 5 L0 10 z"/></marker><marker id="ar16s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-ar" d="M10 0 L0 5 L10 10 z"/></marker></defs><rect class="f-n" x="10" y="90" width="110" height="54" rx="7"/><text class="f-t" x="65.0" y="113.5" text-anchor="middle">Ton poste</text><text class="f-ts" x="65.0" y="129.5" text-anchor="middle">clé privée</text><rect class="f-wn" x="215" y="90" width="130" height="54" rx="7"/><text class="f-t" x="280.0" y="113.5" text-anchor="middle">Bastion</text><text class="f-ts" x="280.0" y="129.5" text-anchor="middle">accès contrôlé</text><rect class="f-ok" x="440" y="90" width="110" height="54" rx="7"/><text class="f-t" x="495.0" y="113.5" text-anchor="middle">Serveur</text><text class="f-t" x="495.0" y="129.5" text-anchor="middle">interne</text><path class="f-a" d="M120 117 L215 117" marker-end="url(#ar16)"/><text class="f-ts" x="167.5" y="109.0" text-anchor="middle">ssh -J</text><path class="f-a" d="M345 117 L440 117" marker-end="url(#ar16)"/><rect class="f-g" x="190" y="60" width="180" height="110" rx="9"/><text class="f-tg" x="200" y="76">RÉSEAU EXPOSÉ</text><text class="f-tm" x="280" y="200" text-anchor="middle">ssh -J bastion alice@interne</text><text class="f-ts" x="280" y="222" text-anchor="middle">ssh -L 8080:localhost:80 : tunnel local vers un service interne</text></svg><figcaption>Un seul point d'entrée exposé (le bastion) ; les clés remplacent les mots de passe.</figcaption></figure>
-      <div class="code-block"><code>ip -br a ; ip r ; ip link ; resolvectl status
+      <div class="code-block"><code>ip -br a ; ip r ; ip link ; resolvectl status  <span class="comment"># adresses, routes, interfaces, état DNS</span>
 ss -tulpn                   <span class="comment"># ports en écoute et processus</span>
-ping -c3 host ; traceroute host ; mtr host
-dig +short a.exemple.fr ; nslookup host ; getent hosts host
-curl -I https://site ; curl -v telnet://host:443 ; nc -zv host 22
+ping -c3 host ; traceroute host ; mtr host  <span class="comment"># teste la joignabilité (3 essais) ; traceroute/mtr suivent le chemin</span>
+dig +short a.exemple.fr ; nslookup host ; getent hosts host  <span class="comment"># résolution DNS (réponse courte) ; getent utilise la config système</span>
+curl -I https://site ; curl -v telnet://host:443 ; nc -zv host 22  <span class="comment"># en-têtes HTTP seulement ; nc -zv teste si un port est ouvert</span>
 sudo ip addr add 10.0.0.5/24 dev eth0      <span class="comment"># temporaire (perdu au redémarrage)</span></code></div>
       <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Configuration persistante</th><th>Où</th></tr></thead><tbody><tr><td>Ubuntu serveur</td><td><strong>netplan</strong> : <code>/etc/netplan/*.yaml</code> puis <code>netplan apply</code></td></tr><tr><td>RHEL / Rocky</td><td><strong>NetworkManager</strong> : <code>nmcli</code>, <code>nmtui</code></td></tr><tr><td>DNS</td><td><code>/etc/resolv.conf</code> (souvent géré par systemd-resolved), <code>/etc/hosts</code></td></tr><tr><td>Nom d'hôte</td><td><code>hostnamectl set-hostname</code></td></tr></tbody></table></div>
 
       <h3>SSH</h3>
-      <div class="code-block"><code>ssh-keygen -t ed25519 -C "alice@poste"
-ssh-copy-id alice@serveur ; ssh alice@serveur
-scp f alice@serveur:/tmp ; rsync -avz dossier/ alice@serveur:/data/
+      <div class="code-block"><code>ssh-keygen -t ed25519 -C "alice@poste"  <span class="comment"># crée une paire de clés moderne ; -C ajoute un commentaire</span>
+ssh-copy-id alice@serveur ; ssh alice@serveur  <span class="comment"># installe ta clé publique sur le serveur, puis connexion</span>
+scp f alice@serveur:/tmp ; rsync -avz dossier/ alice@serveur:/data/  <span class="comment"># copie un fichier ; rsync synchronise (-a conserve, -v détaille, -z compresse)</span>
 ssh -L 8080:localhost:80 alice@serveur         <span class="comment"># tunnel local</span>
 ssh -J bastion alice@interne                    <span class="comment"># saut par un bastion</span>
 <span class="comment"># /etc/ssh/sshd_config : durcissement de base</span>
-PermitRootLogin no
-PasswordAuthentication no
-AllowUsers alice bob
+PermitRootLogin no  <span class="comment"># interdit la connexion directe en root</span>
+PasswordAuthentication no  <span class="comment"># uniquement par clé SSH (garde une session ouverte pour tester !)</span>
+AllowUsers alice bob  <span class="comment"># seuls ces comptes peuvent se connecter</span>
 sudo sshd -t &amp;&amp; sudo systemctl reload sshd     <span class="comment"># tester avant de recharger, garder une 2e session ouverte</span></code></div>
       <div class="warn">Ne coupe jamais l'authentification par mot de passe sans avoir <strong>vérifié que ta clé fonctionne</strong> dans une seconde session.</div>
     </div>
@@ -452,22 +452,22 @@ sudo sshd -t &amp;&amp; sudo systemctl reload sshd     <span class="comment"># t
     <div class="section-header"><span class="section-num">12</span><span class="section-title-text">Scripts bash et automatisation</span><span class="section-nb">Administration</span></div>
     <div class="section-body">
       <div class="tags"><span class="tag">bash</span><span class="tag">Variables</span><span class="tag">Boucles</span><span class="tag">cron</span></div>
-      <div class="code-block"><code>#!/usr/bin/env bash
+      <div class="code-block"><code>#!/usr/bin/env bash  <span class="comment"># interpréteur du script</span>
 set -euo pipefail                 <span class="comment"># arrêt sur erreur, variable non définie, erreur dans un pipe</span>
 
-SRC="${1:?usage: $0 dossier}"
-DEST="/backup/$(date +%F)"
-mkdir -p "$DEST"
+SRC="${1:?usage: $0 dossier}"  <span class="comment"># 1er argument obligatoire, sinon message d'usage</span>
+DEST="/backup/$(date +%F)"  <span class="comment"># dossier daté (AAAA-MM-JJ)</span>
+mkdir -p "$DEST"  <span class="comment"># crée le dossier de destination</span>
 
-for f in "$SRC"/*.log; do
-  [[ -e "$f" ]] || continue
-  gzip -c "$f" &gt; "$DEST/$(basename "$f").gz"
+for f in "$SRC"/*.log; do  <span class="comment"># boucle sur chaque fichier .log</span>
+  [[ -e "$f" ]] || continue  <span class="comment"># ignore si aucun fichier ne correspond</span>
+  gzip -c "$f" &gt; "$DEST/$(basename "$f").gz"  <span class="comment"># compresse vers la destination</span>
 done
 
-if ! df -h /backup | awk 'NR==2{exit ($5+0 &gt; 90)}'; then
-  echo "Disque presque plein" &gt;&amp;2 ; exit 1
+if ! df -h /backup | awk 'NR==2{exit ($5+0 &gt; 90)}'; then  <span class="comment"># refuse de continuer si le disque dépasse 90 %</span>
+  echo "Disque presque plein" &gt;&amp;2 ; exit 1  <span class="comment"># message sur la sortie d'erreur, code de sortie 1</span>
 fi
-echo "OK"</code></div>
+echo "OK"  <span class="comment"># tout s'est bien passé</span></code></div>
       <ul><li><strong>Toujours</strong> mettre les variables entre guillemets (<code>"$var"</code>) ; tester avec <code>shellcheck</code></li><li><code>$?</code> = code retour ; <code>$1 $@ $#</code> = arguments ; <code>[[ ]]</code> = tests ; <code>$(cmd)</code> = substitution</li><li>Rendre exécutable : <code>chmod +x</code> ; planifier avec cron ou un timer systemd</li><li>Au-delà de quelques dizaines de lignes ou pour plusieurs serveurs : <strong>Ansible</strong> (section 15)</li></ul>
     </div>
   </div>
@@ -478,10 +478,10 @@ echo "OK"</code></div>
     <div class="section-body">
       <div class="tags"><span class="tag">Logs</span><span class="tag">top</span><span class="tag">iostat</span><span class="tag">logrotate</span></div>
       <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Journal</th><th>Contenu</th></tr></thead><tbody><tr><td><code>journalctl</code></td><td>Journal systemd (tout)</td></tr><tr><td><code>/var/log/syslog</code> / <code>/var/log/messages</code></td><td>Système (Debian / RHEL)</td></tr><tr><td><code>/var/log/auth.log</code> / <code>/var/log/secure</code></td><td>Authentifications, sudo, SSH</td></tr><tr><td><code>/var/log/nginx/</code> etc.</td><td>Applications</td></tr><tr><td><code>dmesg -T</code></td><td>Noyau, matériel</td></tr></tbody></table></div>
-      <div class="code-block"><code>uptime ; free -h ; vmstat 1 5 ; iostat -xz 1 ; sar -u 1 3
-top ; htop ; ps aux --sort=-%mem | head ; ss -s
-df -h ; du -xh / --max-depth=1 | sort -h | tail
-lsof -i :80 ; lsof -p PID ; strace -p PID</code></div>
+      <div class="code-block"><code>uptime ; free -h ; vmstat 1 5 ; iostat -xz 1 ; sar -u 1 3  <span class="comment"># charge, mémoire, activité système et disque en continu</span>
+top ; htop ; ps aux --sort=-%mem | head ; ss -s  <span class="comment"># processus gourmands en CPU/mémoire ; ss -s résume les connexions</span>
+df -h ; du -xh / --max-depth=1 | sort -h | tail  <span class="comment"># espace par disque ; dossiers les plus gros</span>
+lsof -i :80 ; lsof -p PID ; strace -p PID  <span class="comment"># qui utilise le port 80 ; fichiers ouverts d'un processus ; appels système</span></code></div>
       <ul><li><strong>Load average</strong> : à comparer au nombre de CPU (<code>nproc</code>) ; <code>wa</code> élevé = attente disque</li><li>Mémoire : « available » compte, pas « free » ; swap qui sature = problème</li><li><code>logrotate</code> (<code>/etc/logrotate.d/</code>) évite de remplir le disque</li><li>Supervision continue : Prometheus + Grafana, Zabbix, Netdata ; journaux centralisés : Loki, ELK, rsyslog</li></ul>
     </div>
   </div>
@@ -491,10 +491,10 @@ lsof -i :80 ; lsof -p PID ; strace -p PID</code></div>
     <div class="section-header"><span class="section-num">14</span><span class="section-title-text">Sauvegarde, restauration et reprise après sinistre</span><span class="section-nb">Exploitation</span></div>
     <div class="section-body">
       <div class="tags"><span class="tag">rsync</span><span class="tag">tar</span><span class="tag">restic</span><span class="tag">PRA</span></div>
-      <div class="code-block"><code>tar czf /backup/etc-$(date +%F).tgz /etc
+      <div class="code-block"><code>tar czf /backup/etc-$(date +%F).tgz /etc  <span class="comment"># archive compressée de /etc, datée</span>
 rsync -aHAX --delete --dry-run /data/ /backup/data/        <span class="comment"># --dry-run d'abord !</span>
-rsync -aHAX --delete /data/ backup@srv:/backup/data/
-restic -r sftp:backup@srv:/restic init ; restic backup /data ; restic snapshots ; restic restore latest --target /restore</code></div>
+rsync -aHAX --delete /data/ backup@srv:/backup/data/  <span class="comment"># copie fidèle ; --delete supprime côté destination ce qui n'existe plus (prudence)</span>
+restic -r sftp:backup@srv:/restic init ; restic backup /data ; restic snapshots ; restic restore latest --target /restore  <span class="comment"># sauvegarde dédupliquée : init, sauvegarde, liste, restauration</span></code></div>
       <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Notion</th><th>Sens</th></tr></thead><tbody><tr><td><strong>3-2-1</strong></td><td>3 copies, 2 supports, 1 hors site</td></tr><tr><td><strong>RPO</strong></td><td>Perte de données acceptable (âge max de la sauvegarde)</td></tr><tr><td><strong>RTO</strong></td><td>Durée acceptable pour rétablir le service</td></tr><tr><td>Sauvegarde ≠ réplication</td><td>Une réplication copie aussi les erreurs et suppressions</td></tr><tr><td>Test de restauration</td><td>Seule preuve qu'une sauvegarde fonctionne</td></tr></tbody></table></div>
       <ul><li>Sauvegarder : <code>/etc</code>, données, bases (dumps cohérents), liste des paquets, scripts</li><li>Snapshots LVM / Btrfs / ZFS pour la cohérence ; chiffrer les sauvegardes</li><li>Documenter et <strong>répéter</strong> le plan de reprise (PRA) ; alerter si une sauvegarde échoue</li></ul>
     </div>
@@ -506,13 +506,14 @@ restic -r sftp:backup@srv:/restic init ; restic backup /data ; restic snapshots 
     <div class="section-body">
       <div class="tags"><span class="tag">Cloud</span><span class="tag">Docker</span><span class="tag">Git</span><span class="tag">Ansible</span></div>
       <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Notion</th><th>À savoir</th></tr></thead><tbody><tr><td>Modèles de service</td><td><strong>IaaS</strong> (VM), <strong>PaaS</strong> (plateforme), <strong>SaaS</strong> (logiciel) ; responsabilité partagée</td></tr><tr><td>Modèles de déploiement</td><td>Public, privé, hybride, multi-cloud</td></tr><tr><td>Caractéristiques</td><td>Libre-service, élasticité, mesure de l'usage, mutualisation ; notions de coût (FinOps)</td></tr><tr><td>Conteneurs</td><td>Processus isolés (namespaces, cgroups) ; images ; Docker / Podman ; orchestration Kubernetes</td></tr><tr><td>DevOps</td><td>Culture et pratiques : intégration / livraison continues (CI/CD), infrastructure as code, supervision</td></tr><tr><td>Git</td><td>Versionner le code <em>et</em> la configuration</td></tr></tbody></table></div>
-      <div class="code-block"><code>git init ; git clone URL ; git status ; git add -p ; git commit -m 'message' ; git push
-git switch -c feature ; git log --oneline --graph ; git diff ; git pull --rebase
+      <div class="code-block"><code>git init ; git clone URL ; git status ; git add -p ; git commit -m 'message' ; git push  <span class="comment"># dépôt, état, ajout choisi, commit, envoi</span>
+git switch -c feature ; git log --oneline --graph ; git diff ; git pull --rebase  <span class="comment"># nouvelle branche, historique, différences, mise à jour proprement</span>
 
-docker run -d --name web -p 8080:80 nginx ; docker ps ; docker logs web ; docker exec -it web sh
+docker run -d --name web -p 8080:80 nginx ; docker ps ; docker logs web ; docker exec -it web sh  <span class="comment"># lance nginx en fond ; -p 8080:80 publie le port ; puis liste, journaux, shell dans le conteneur</span>
 <span class="comment"># Ansible : configuration sans agent par SSH</span>
-ansible all -i hotes.ini -m ping
-ansible-playbook -i hotes.ini site.yml --check --diff</code></div>
+ansible all -i hotes.ini -m ping  <span class="comment"># teste la connexion Ansible à tous les hôtes</span>
+ansible-playbook -i hotes.ini site.yml --check --diff  <span class="comment"># simulation : --check ne change rien, --diff montre les écarts</span></code></div><div class="info"><strong>Sortie attendue : simulation</strong><div class="code-block"><code>PLAY RECAP
+srv1 : ok=5 changed=2 unreachable=0 failed=0</code></div></div>
       <div class="tip">Suite logique : <a href="../kubernetes/fiche.html">fiche Kubernetes</a>, <a href="../rke2-rancher/fiche.html">RKE2 et Rancher</a> et <a href="../proxmox-devops/fiche.html">Proxmox DevOps</a> (Terraform, Ansible).</div>
     </div>
   </div>
