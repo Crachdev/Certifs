@@ -238,6 +238,21 @@ details p{margin:4px 0 2px;font-size:.88rem;color:var(--ink)}
 
       <h3>Les 6 règles</h3>
       <ol><li><strong>70 % de pratique, 30 % de lecture.</strong> Une fiche lue sans labo ne compte pas comme terminée.</li><li><strong>Un seul sujet à la fois.</strong> Pas de phase suivante tant que le critère de réussite n'est pas atteint.</li><li><strong>Tout dans Git dès la phase 1</strong> : tes notes, scripts et fichiers de labo.</li><li><strong>Chaque erreur rencontrée est notée</strong> (symptôme, cause, correction) : c'est ta documentation personnelle.</li><li><strong>Détruire et reconstruire</strong> régulièrement : c'est le test d'une vraie compétence.</li><li><strong>Un point d'étape par semaine</strong> (modèle en section 8) : 10 minutes, honnêtement.</li></ol>
+      <h3 id="mission">Mission de départ : InfraLab, une PME fictive</h3>
+      <p>Pour que les modules forment une histoire et pas une pile d'exercices, imagine que tu es l'administrateur d'infrastructure de <strong>InfraLab</strong>, une PME de 40 personnes. Son parc tourne sur VMware, tout est fait à la main. La direction te demande de le moderniser par étapes. Chaque module répond à un besoin de cette histoire.</p>
+      <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Le besoin de l'entreprise</th><th>Ta réponse</th><th>Module</th></tr></thead><tbody>
+      <tr><td>« Les licences VMware coûtent trop cher. »</td><td>Un hyperviseur libre, sauvegardé</td><td><a href="../proxmox-ve/fiche.html">Proxmox VE</a></td></tr>
+      <tr><td>« Je veux créer une VM sans cliquer. »</td><td>API, jetons, modèles</td><td><a href="../proxmox-devops/fiche.html">Proxmox DevOps</a></td></tr>
+      <tr><td>« Qui a changé quoi ? »</td><td>Tout dans Git</td><td><a href="../git-cicd/fiche.html">Git et CI/CD</a></td></tr>
+      <tr><td>« Il faut cinq serveurs identiques pour lundi. »</td><td>L'infrastructure décrite en fichier</td><td><a href="../terraform-proxmox/fiche.html">Terraform sur Proxmox</a></td></tr>
+      <tr><td>« Ils doivent tous être configurés pareil. »</td><td>Configuration par le code</td><td><a href="../ansible/fiche.html">Ansible</a></td></tr>
+      <tr><td>« Montre-moi que tout se rejoue. »</td><td>Tout relier, détruire, reconstruire</td><td><a href="../labo-iac/fiche.html">Labo IaC</a></td></tr>
+      <tr><td>« Je veux être prévenu avant le client. »</td><td>Mesures et alertes</td><td><a href="../supervision/fiche.html">Supervision</a></td></tr>
+      <tr><td>« Les développeurs veulent des conteneurs. »</td><td>Kubernetes puis cluster de production</td><td><a href="../kubernetes/fiche.html">Kubernetes</a>, <a href="../rke2-rancher/fiche.html">RKE2 et Rancher</a></td></tr>
+      <tr><td>« Je veux déployer sans y toucher. »</td><td>Pipelines et registre</td><td><a href="../gitlab/fiche.html">GitLab</a>, <a href="../jenkins/fiche.html">Jenkins</a>, <a href="../pipeline-labo/fiche.html">Pipeline de bout en bout</a></td></tr>
+      </tbody></table></div>
+      <div class="info"><strong>Comment t'en servir :</strong> avant chaque module, relis la ligne du besoin correspondant. À la fin, demande-toi si tu pourrais répondre à la direction. L'entreprise est fictive : seul compte le fil logique.</div>
+
       <div class="warn"><strong>Piège numéro 1 :</strong> la dispersion (tout lire, rien installer). Si une semaine se termine sans manipulation, la semaine suivante est consacrée à rattraper la manipulation, pas à avancer.</div>
     </div>
   </div>
