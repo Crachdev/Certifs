@@ -367,6 +367,29 @@ details p{margin:4px 0 2px;font-size:.88rem;color:var(--ink)}
       <h3>Faire vivre ce parcours</h3>
       <ol><li>Copie ce parcours dans ton dépôt Git (<code>PARCOURS.md</code>) et coche les livrables au fur et à mesure</li><li>Ajuste les durées à ton rythme réel dès la fin de la phase 1</li><li>Reviens ici toutes les deux semaines : <em>la phase suivante est-elle vraiment à ta portée ?</em></li></ol>
 
+      <h3 id="format">Le format commun des modules</h3>
+      <p>Chaque module du labo suit la même trame. Quand tu lis une fiche, retrouve ces six repères :</p>
+      <div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Repère</th><th>Où le trouver</th></tr></thead><tbody>
+      <tr><td><strong>Contexte</strong> : pourquoi ce module existe</td><td>Section 1 (panorama) et <a href="#mission">la mission de départ</a></td></tr>
+      <tr><td><strong>Prérequis</strong> : ce qu'il faut avoir sous la main</td><td>Encadré « Fil conducteur » en haut de la fiche</td></tr>
+      <tr><td><strong>Étapes</strong> : une commande, une explication</td><td>Sections du milieu, avec <em>Sortie attendue</em></td></tr>
+      <tr><td><strong>Validation</strong> : comment savoir que ça marche</td><td>Tableau « Livrable / Critère de réussite » du plan de labo</td></tr>
+      <tr><td><strong>Retour arrière</strong> : comment défaire</td><td>Encadrés « Retour arrière » dans les étapes</td></tr>
+      <tr><td><strong>Débriefing</strong> : ce que tu retiens</td><td>Encadré « Avant de passer au module suivant » et ton journal</td></tr>
+      </tbody></table></div>
+
+      <h3 id="journal">Journal de bord : modèle à copier</h3>
+      <p>Après chaque séance, ajoute quelques lignes à un fichier <code>docs/journal.md</code> de ton dépôt. Dans six mois, c'est ton meilleur outil de révision, et une preuve concrète de ce que tu as fait.</p>
+      <div class="code-block"><code># Journal de bord
+
+## 2026-12-18 · Terraform sur Proxmox · séance 3
+- Fait : première VM créée par terraform apply, SSH OK, destroy testé
+- Appris : un plan avec -/+ recrée la VM, il faut le lire en entier
+- Bloqué : « permission denied » sur le stockage → droit Datastore.AllocateSpace ajouté au rôle
+- À approfondir : état partagé (backend) pour travailler à plusieurs
+- Durée réelle : 1 h 45 (prévu 1 h 30)</code></div>
+      <div class="info"><strong>Astuce :</strong> les « Durée réelle » te servent à corriger les estimations du parcours (voir la règle d'ajustement de la phase 1).</div>
+
       <h3>Auto-évaluation — clique pour voir la réponse</h3>
       <div class="qr-list">
         <details><summary>Quelle est la règle de dosage entre lecture et pratique ?</summary><p>Environ 70 % de pratique et 30 % de lecture : une fiche lue sans labo n'est pas terminée.</p></details>
