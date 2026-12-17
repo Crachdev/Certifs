@@ -243,12 +243,12 @@ terraform destroy<span class="comment">   # supprime tout ce que Terraform a cr�
   <div class="section" id="s2">
     <div class="section-header"><span class="section-num">2</span><span class="section-title-text">Préparer le poste et un accès limité à Proxmox</span><span class="section-nb">Préparation</span></div>
     <div class="section-body">
-<div class="tags"><span class="tag">Installation</span><span class="tag">API</span><span class="tag">Token</span></div><div class="info"><strong>Objectif :</strong> installer Terraform et donner à Terraform un accès Proxmox limité, sans utiliser le compte root.</div><h3>Étape 1 : installer Terraform</h3><div class="code-block"><code>sudo apt update &amp;&amp; sudo apt install -y gnupg curl
-curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp.gpg
-echo "deb [signed-by=/usr/share/keyrings/hashicorp.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
-sudo apt update &amp;&amp; sudo apt install -y terraform
-terraform version</code></div><h3>Étape 2 : créer un utilisateur et un jeton API dans Proxmox</h3><ol><li>Datacenter, Permissions, Users : crée l'utilisateur <code>terraform@pve</code>.</li><li>Permissions, Roles : crée un rôle <code>TerraformLab</code> avec les droits sur les VM, le stockage et les pools (<code>VM.*</code>, <code>Datastore.AllocateSpace</code>, <code>Datastore.Audit</code>, <code>SDN.Use</code>, <code>Sys.Audit</code>).</li><li>Permissions : donne ce rôle à <code>terraform@pve</code> sur <code>/</code> (ou sur un pool dédié au labo).</li><li>Permissions, API Tokens : crée le jeton <code>lab</code> pour cet utilisateur. <strong>Copie le secret affiché : il ne l'est qu'une fois.</strong></li></ol><div class="warn"><strong>Secret :</strong> ne l'écris jamais dans un fichier du dépôt. On le passe par une variable d'environnement :</div><div class="code-block"><code>export PROXMOX_VE_ENDPOINT="https://pve1.lab.local:8006/"
-export PROXMOX_VE_API_TOKEN="terraform@pve!lab=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+<div class="tags"><span class="tag">Installation</span><span class="tag">API</span><span class="tag">Token</span></div><div class="info"><strong>Objectif :</strong> installer Terraform et donner à Terraform un accès Proxmox limité, sans utiliser le compte root.</div><h3>Étape 1 : installer Terraform</h3><div class="code-block"><code>sudo apt update &amp;&amp; sudo apt install -y gnupg curl  <span class="comment"># outils pour vérifier la signature du dépôt</span>
+curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp.gpg  <span class="comment"># clé de signature du dépôt HashiCorp</span>
+echo "deb [signed-by=/usr/share/keyrings/hashicorp.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list  <span class="comment"># déclare le dépôt officiel HashiCorp</span>
+sudo apt update &amp;&amp; sudo apt install -y terraform  <span class="comment"># installe Terraform</span>
+terraform version  <span class="comment"># vérifie l'installation</span></code></div><h3>Étape 2 : créer un utilisateur et un jeton API dans Proxmox</h3><ol><li>Datacenter, Permissions, Users : crée l'utilisateur <code>terraform@pve</code>.</li><li>Permissions, Roles : crée un rôle <code>TerraformLab</code> avec les droits sur les VM, le stockage et les pools (<code>VM.*</code>, <code>Datastore.AllocateSpace</code>, <code>Datastore.Audit</code>, <code>SDN.Use</code>, <code>Sys.Audit</code>).</li><li>Permissions : donne ce rôle à <code>terraform@pve</code> sur <code>/</code> (ou sur un pool dédié au labo).</li><li>Permissions, API Tokens : crée le jeton <code>lab</code> pour cet utilisateur. <strong>Copie le secret affiché : il ne l'est qu'une fois.</strong></li></ol><div class="warn"><strong>Secret :</strong> ne l'écris jamais dans un fichier du dépôt. On le passe par une variable d'environnement :</div><div class="code-block"><code>export PROXMOX_VE_ENDPOINT="https://pve1.lab.local:8006/"  <span class="comment"># adresse de l'API Proxmox</span>
+export PROXMOX_VE_API_TOKEN="terraform@pve!lab=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"  <span class="comment"># jeton API : le secret ne va jamais dans Git</span>
 <span class="comment"># Certificat auto-signé du labo : n'active ceci qu'en laboratoire</span>
 export PROXMOX_VE_INSECURE="true"</code></div><div class="warn"><strong>À valider :</strong> la liste exacte des droits dépend de ce que tu crées (réseau, stockage). Si <code>apply</code> répond « permission denied », lis le droit manquant dans le message et ajoute-le au rôle.</div><div class="tip"><strong>Tu sais maintenant :</strong> installer Terraform et créer un accès API limité, sans secret dans Git.</div>
     </div>
@@ -259,14 +259,14 @@ export PROXMOX_VE_INSECURE="true"</code></div><div class="warn"><strong>À valid
     <div class="section-header"><span class="section-num">3</span><span class="section-title-text">Créer un modèle de VM avec cloud-init</span><span class="section-nb">Modèle</span></div>
     <div class="section-body">
 <div class="tags"><span class="tag">Template</span><span class="tag">cloud-init</span><span class="tag">Proxmox</span></div><div class="info"><strong>Objectif :</strong> avoir un modèle Ubuntu prêt à cloner, qui prend son adresse IP et sa clé SSH au démarrage.</div><p>Terraform ne fabrique pas un système d'exploitation : il <strong>clone</strong> un modèle. On prépare donc une fois un modèle Ubuntu avec <em>cloud-init</em>, qui permet de régler nom, IP et clé SSH au premier démarrage.</p><div class="code-block"><code><span class="comment"># Sur le nœud Proxmox</span>
-cd /var/lib/vz/template/iso
-wget https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img
-qm create 9000 --name ubuntu-noble-tpl --memory 2048 --cores 2 --net0 virtio,bridge=vmbr0
-qm importdisk 9000 noble-server-cloudimg-amd64.img local-lvm
-qm set 9000 --scsihw virtio-scsi-pci --scsi0 local-lvm:vm-9000-disk-0
-qm set 9000 --ide2 local-lvm:cloudinit --boot order=scsi0 --serial0 socket --vga serial0
-qm set 9000 --agent enabled=1
-qm template 9000</code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Commande</th><th>Ce qu'elle fait</th></tr></thead><tbody><tr><td><code>qm create 9000</code></td><td>Crée une VM vide numéro 9000</td></tr><tr><td><code>qm importdisk</code></td><td>Importe l'image Ubuntu comme disque</td></tr><tr><td><code>--ide2 …:cloudinit</code></td><td>Ajoute le lecteur qui porte la configuration cloud-init</td></tr><tr><td><code>--agent enabled=1</code></td><td>Active l'agent QEMU (l'IP remonte à Proxmox)</td></tr><tr><td><code>qm template 9000</code></td><td>Transforme la VM en modèle, non démarrable, clonable</td></tr></tbody></table></div><div class="info"><strong>Retour arrière :</strong> un modèle se supprime avec <code>qm destroy 9000</code>. Prends un instantané du stockage avant de le manipuler si tu y tiens.</div><div class="warn"><strong>À valider :</strong> le nom du stockage (<code>local-lvm</code>) et celui de l'image changent selon ton installation et la version d'Ubuntu. L'agent QEMU doit aussi être installé dans l'image : ajoute-le avec <code>virt-customize</code> ou via cloud-init (voir la section suivante).</div><div class="tip"><strong>Tu sais maintenant :</strong> préparer un modèle cloud-init clonable.</div>
+cd /var/lib/vz/template/iso  <span class="comment"># dossier des images du nœud Proxmox</span>
+wget https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img  <span class="comment"># télécharge l'image Ubuntu prévue pour le cloud</span>
+qm create 9000 --name ubuntu-noble-tpl --memory 2048 --cores 2 --net0 virtio,bridge=vmbr0  <span class="comment"># crée la VM vide numéro 9000</span>
+qm importdisk 9000 noble-server-cloudimg-amd64.img local-lvm  <span class="comment"># importe l'image comme disque de la VM</span>
+qm set 9000 --scsihw virtio-scsi-pci --scsi0 local-lvm:vm-9000-disk-0  <span class="comment"># attache le disque importé comme disque de démarrage</span>
+qm set 9000 --ide2 local-lvm:cloudinit --boot order=scsi0 --serial0 socket --vga serial0  <span class="comment"># ajoute le lecteur cloud-init (IP et clé SSH au démarrage)</span>
+qm set 9000 --agent enabled=1  <span class="comment"># active l'agent QEMU</span>
+qm template 9000  <span class="comment"># transforme la VM en modèle clonable</span></code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Commande</th><th>Ce qu'elle fait</th></tr></thead><tbody><tr><td><code>qm create 9000</code></td><td>Crée une VM vide numéro 9000</td></tr><tr><td><code>qm importdisk</code></td><td>Importe l'image Ubuntu comme disque</td></tr><tr><td><code>--ide2 …:cloudinit</code></td><td>Ajoute le lecteur qui porte la configuration cloud-init</td></tr><tr><td><code>--agent enabled=1</code></td><td>Active l'agent QEMU (l'IP remonte à Proxmox)</td></tr><tr><td><code>qm template 9000</code></td><td>Transforme la VM en modèle, non démarrable, clonable</td></tr></tbody></table></div><div class="info"><strong>Retour arrière :</strong> un modèle se supprime avec <code>qm destroy 9000</code>. Prends un instantané du stockage avant de le manipuler si tu y tiens.</div><div class="warn"><strong>À valider :</strong> le nom du stockage (<code>local-lvm</code>) et celui de l'image changent selon ton installation et la version d'Ubuntu. L'agent QEMU doit aussi être installé dans l'image : ajoute-le avec <code>virt-customize</code> ou via cloud-init (voir la section suivante).</div><div class="tip"><strong>Tu sais maintenant :</strong> préparer un modèle cloud-init clonable.</div>
     </div>
   </div>
 
@@ -274,33 +274,33 @@ qm template 9000</code></div><div class="cmdlet-table-wrap"><table class="cmdlet
   <div class="section" id="s4">
     <div class="section-header"><span class="section-num">4</span><span class="section-title-text">Première VM avec Terraform</span><span class="section-nb">Premier fichier</span></div>
     <div class="section-body">
-<div class="tags"><span class="tag">HCL</span><span class="tag">resource</span><span class="tag">plan</span></div><div class="info"><strong>Objectif :</strong> créer une VM par code, la vérifier, puis la détruire.</div><div class="code-block"><code>mkdir -p ~/infralab/terraform/proxmox-lab &amp;&amp; cd ~/infralab/terraform/proxmox-lab
-git init</code></div><h3>versions.tf</h3><div class="code-block"><code>terraform {
-  required_version = "&gt;= 1.6"
+<div class="tags"><span class="tag">HCL</span><span class="tag">resource</span><span class="tag">plan</span></div><div class="info"><strong>Objectif :</strong> créer une VM par code, la vérifier, puis la détruire.</div><div class="code-block"><code>mkdir -p ~/infralab/terraform/proxmox-lab &amp;&amp; cd ~/infralab/terraform/proxmox-lab  <span class="comment"># dossier de travail du code Terraform</span>
+git init  <span class="comment"># suit le dossier avec Git</span></code></div><h3>versions.tf</h3><div class="code-block"><code>terraform {
+  required_version = "&gt;= 1.6"  <span class="comment"># version minimale de Terraform</span>
   required_providers {
     proxmox = {
-      source  = "bpg/proxmox"
-      version = "~&gt; 0.66"
+      source  = "bpg/proxmox"  <span class="comment"># fournisseur communautaire pour Proxmox</span>
+      version = "~&gt; 0.66"  <span class="comment"># plage de versions acceptées : vérifie la dernière dans le registre</span>
     }
   }
 }
 
 provider "proxmox" {
   <span class="comment"># endpoint et jeton viennent des variables d'environnement PROXMOX_VE_*</span>
-}</code></div><h3>main.tf</h3><div class="code-block"><code>resource "proxmox_virtual_environment_vm" "web" {
-  name      = "web-01"
-  node_name = "pve1"
+}</code></div><h3>main.tf</h3><div class="code-block"><code>resource "proxmox_virtual_environment_vm" "web" {  <span class="comment"># déclare une VM Proxmox</span>
+  name      = "web-01"  <span class="comment"># nom de la VM</span>
+  node_name = "pve1"  <span class="comment"># nœud Proxmox qui l'héberge</span>
 
   clone {
     vm_id = 9000
   }
 
   cpu {
-    cores = 2
+    cores = 2  <span class="comment"># nombre de vCPU</span>
   }
 
   memory {
-    dedicated = 2048
+    dedicated = 2048  <span class="comment"># mémoire en Mo</span>
   }
 
   agent {
@@ -310,21 +310,21 @@ provider "proxmox" {
   initialization {
     ip_config {
       ipv4 {
-        address = "192.168.10.50/24"
-        gateway = "192.168.10.1"
+        address = "192.168.10.50/24"  <span class="comment"># adresse IP de la VM</span>
+        gateway = "192.168.10.1"  <span class="comment"># passerelle du réseau</span>
       }
     }
     user_account {
-      username = "ubuntu"
-      keys     = [file("~/.ssh/id_ed25519.pub")]
+      username = "ubuntu"  <span class="comment"># compte créé par cloud-init</span>
+      keys     = [file("~/.ssh/id_ed25519.pub")]  <span class="comment"># clé publique autorisée</span>
     }
   }
-}</code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Bloc</th><th>Sens simple</th></tr></thead><tbody><tr><td><code>required_providers</code></td><td>Quel fournisseur télécharger, et dans quelle version</td></tr><tr><td><code>resource "…" "web"</code></td><td>Un objet à gérer ; « web » est son nom dans le code</td></tr><tr><td><code>clone { vm_id = 9000 }</code></td><td>Part du modèle numéro 9000</td></tr><tr><td><code>initialization</code></td><td>Réglages cloud-init : IP et clé SSH</td></tr><tr><td><code>file(...)</code></td><td>Lit ta clé publique (jamais la clé privée)</td></tr></tbody></table></div><h3>Lancer</h3><div class="code-block"><code>terraform init
+}</code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Bloc</th><th>Sens simple</th></tr></thead><tbody><tr><td><code>required_providers</code></td><td>Quel fournisseur télécharger, et dans quelle version</td></tr><tr><td><code>resource "…" "web"</code></td><td>Un objet à gérer ; « web » est son nom dans le code</td></tr><tr><td><code>clone { vm_id = 9000 }</code></td><td>Part du modèle numéro 9000</td></tr><tr><td><code>initialization</code></td><td>Réglages cloud-init : IP et clé SSH</td></tr><tr><td><code>file(...)</code></td><td>Lit ta clé publique (jamais la clé privée)</td></tr></tbody></table></div><h3>Lancer</h3><div class="code-block"><code>terraform init  <span class="comment"># télécharge le fournisseur</span>
 terraform fmt<span class="comment">           # remet le code en forme</span>
 terraform validate<span class="comment">      # vérifie la syntaxe</span>
 terraform plan<span class="comment">          # lis-le : « 1 to add »</span>
 terraform apply<span class="comment">         # tape yes pour confirmer</span>
-ssh ubuntu@192.168.10.50</code></div><div class="info"><strong>Retour arrière :</strong> <code>terraform destroy</code> supprime la VM. Aucun clic dans Proxmox.</div><div class="warn"><strong>À valider :</strong> les noms d'arguments évoluent avec la version du fournisseur : consulte la page du fournisseur <code>bpg/proxmox</code> dans le registre Terraform avant de copier.</div><div class="tip"><strong>Tu sais maintenant :</strong> écrire une VM en HCL, la planifier, l'appliquer et la détruire.</div>
+ssh ubuntu@192.168.10.50  <span class="comment"># connexion avec la clé SSH injectée par cloud-init</span></code></div><div class="info"><strong>Sortie attendue : plan relu</strong><div class="code-block"><code>Plan: 1 to add, 0 to change, 0 to destroy.</code></div></div><div class="info"><strong>Sortie attendue : fin de l'apply</strong><div class="code-block"><code>Apply complete! Resources: 1 added, 0 changed, 0 destroyed.</code></div></div><div class="info"><strong>Retour arrière :</strong> <code>terraform destroy</code> supprime la VM. Aucun clic dans Proxmox.</div><div class="warn"><strong>À valider :</strong> les noms d'arguments évoluent avec la version du fournisseur : consulte la page du fournisseur <code>bpg/proxmox</code> dans le registre Terraform avant de copier.</div><div class="tip"><strong>Tu sais maintenant :</strong> écrire une VM en HCL, la planifier, l'appliquer et la détruire.</div>
     </div>
   </div>
 
@@ -341,7 +341,7 @@ ssh ubuntu@192.168.10.50</code></div><div class="info"><strong>Retour arrière :
     <div class="section-header"><span class="section-num">6</span><span class="section-title-text">Variables, sorties et plusieurs VM</span><span class="section-nb">Réutiliser</span></div>
     <div class="section-body">
 <div class="tags"><span class="tag">variable</span><span class="tag">output</span><span class="tag">for_each</span></div><div class="info"><strong>Objectif :</strong> passer de une VM à plusieurs sans copier-coller.</div><h3>variables.tf</h3><div class="code-block"><code>variable "vms" {
-  type = map(object({
+  type = map(object({  <span class="comment"># table : nom de VM vers ses réglages</span>
     ip     = string
     cores  = number
     memory = number
@@ -350,10 +350,10 @@ ssh ubuntu@192.168.10.50</code></div><div class="info"><strong>Retour arrière :
   web-01 = { ip = "192.168.10.50", cores = 2, memory = 2048 }
   web-02 = { ip = "192.168.10.51", cores = 2, memory = 2048 }
   db-01  = { ip = "192.168.10.60", cores = 4, memory = 4096 }
-}</code></div><h3>main.tf (version avec for_each)</h3><div class="code-block"><code>resource "proxmox_virtual_environment_vm" "vm" {
-  for_each  = var.vms
-  name      = each.key
-  node_name = "pve1"
+}</code></div><h3>main.tf (version avec for_each)</h3><div class="code-block"><code>resource "proxmox_virtual_environment_vm" "vm" {  <span class="comment"># déclare une VM Proxmox</span>
+  for_each  = var.vms  <span class="comment"># crée une VM par entrée de la table</span>
+  name      = each.key  <span class="comment"># nom de la VM</span>
+  node_name = "pve1"  <span class="comment"># nœud Proxmox qui l'héberge</span>
   clone { vm_id = 9000 }
   cpu { cores = each.value.cores }
   memory { dedicated = each.value.memory }
@@ -361,13 +361,13 @@ ssh ubuntu@192.168.10.50</code></div><div class="info"><strong>Retour arrière :
   initialization {
     ip_config {
       ipv4 {
-        address = "${each.value.ip}/24"
-        gateway = "192.168.10.1"
+        address = "${each.value.ip}/24"  <span class="comment"># adresse IP de la VM</span>
+        gateway = "192.168.10.1"  <span class="comment"># passerelle du réseau</span>
       }
     }
     user_account {
-      username = "ubuntu"
-      keys     = [file("~/.ssh/id_ed25519.pub")]
+      username = "ubuntu"  <span class="comment"># compte créé par cloud-init</span>
+      keys     = [file("~/.ssh/id_ed25519.pub")]  <span class="comment"># clé publique autorisée</span>
     }
   }
 }</code></div><h3>outputs.tf</h3><div class="code-block"><code>output "ips" {
@@ -406,7 +406,7 @@ ansible-playbook -i ../../ansible/hotes.ini site.yml --check --diff<span class="
   <div class="section" id="s9">
     <div class="section-header"><span class="section-num">9</span><span class="section-title-text">Dans un pipeline, dépannage et retour arrière</span><span class="section-nb">Industrialiser</span></div>
     <div class="section-body">
-<div class="tags"><span class="tag">GitLab CI</span><span class="tag">Dépannage</span><span class="tag">Rollback</span></div><div class="info"><strong>Objectif :</strong> faire vérifier le plan automatiquement et savoir réparer en cas de problème.</div><h3>Un pipeline simple</h3><div class="code-block"><code>stages: [validate, plan]
+<div class="tags"><span class="tag">GitLab CI</span><span class="tag">Dépannage</span><span class="tag">Rollback</span></div><div class="info"><strong>Objectif :</strong> faire vérifier le plan automatiquement et savoir réparer en cas de problème.</div><h3>Un pipeline simple</h3><div class="code-block"><code>stages: [validate, plan]  <span class="comment"># deux étapes : vérifier puis planifier</span>
 image:
   name: hashicorp/terraform:1.9
   entrypoint: [""]
@@ -415,8 +415,8 @@ validate:
   stage: validate
   script:
     - cd terraform/proxmox-lab
-    - terraform init -backend=false
-    - terraform fmt -check
+    - terraform init -backend=false  <span class="comment"># initialise sans état (suffisant pour valider)</span>
+    - terraform fmt -check  <span class="comment"># échoue si le code n'est pas formaté</span>
     - terraform validate
 
 plan:
@@ -424,9 +424,9 @@ plan:
   script:
     - cd terraform/proxmox-lab
     - terraform init
-    - terraform plan -out=plan.tfplan
+    - terraform plan -out=plan.tfplan  <span class="comment"># enregistre le plan pour le relire</span>
   rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"</code></div><div class="warn"><strong>Choix prudent :</strong> on automatise <code>validate</code> et <code>plan</code>. L'<code>apply</code> reste manuel au début : tu relis le plan, puis tu appliques. Les variables <code>PROXMOX_VE_*</code> sont des variables GitLab masquées. Le runner doit joindre l'API Proxmox.</div><h3>Dépannage</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Message</th><th>Cause probable</th><th>Action</th></tr></thead><tbody><tr><td><code>permission denied</code></td><td>Rôle API incomplet</td><td>Ajoute le droit nommé dans le message</td></tr><tr><td><code>x509: certificate</code></td><td>Certificat auto-signé</td><td>En labo, <code>PROXMOX_VE_INSECURE=true</code></td></tr><tr><td><code>clone … not found</code></td><td>Mauvais numéro de modèle</td><td>Vérifie 9000 dans <code>qm list</code></td></tr><tr><td><code>-/+ must be replaced</code></td><td>Argument non modifiable à chaud</td><td>Relis le plan avant d'appliquer</td></tr><tr><td>L'IP n'apparaît pas</td><td>Agent QEMU absent</td><td>Installe l'agent dans le modèle</td></tr></tbody></table></div><h3>Retour arrière</h3><ul><li>Mauvais changement non appliqué : <code>git revert</code> sur le commit et un nouveau plan.</li><li>Mauvais changement appliqué : <code>git revert</code>, puis <code>plan</code> et <code>apply</code> : Terraform remet l'ancien état.</li><li>Tout reprendre à zéro : <code>terraform destroy</code>. Tes VM sont reproductibles à l'identique.</li></ul><div class="tip"><strong>Tu sais maintenant :</strong> vérifier un plan en pipeline et revenir à un état connu.</div>
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"  <span class="comment"># seulement sur une merge request</span></code></div><div class="warn"><strong>Choix prudent :</strong> on automatise <code>validate</code> et <code>plan</code>. L'<code>apply</code> reste manuel au début : tu relis le plan, puis tu appliques. Les variables <code>PROXMOX_VE_*</code> sont des variables GitLab masquées. Le runner doit joindre l'API Proxmox.</div><h3>Dépannage</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Message</th><th>Cause probable</th><th>Action</th></tr></thead><tbody><tr><td><code>permission denied</code></td><td>Rôle API incomplet</td><td>Ajoute le droit nommé dans le message</td></tr><tr><td><code>x509: certificate</code></td><td>Certificat auto-signé</td><td>En labo, <code>PROXMOX_VE_INSECURE=true</code></td></tr><tr><td><code>clone … not found</code></td><td>Mauvais numéro de modèle</td><td>Vérifie 9000 dans <code>qm list</code></td></tr><tr><td><code>-/+ must be replaced</code></td><td>Argument non modifiable à chaud</td><td>Relis le plan avant d'appliquer</td></tr><tr><td>L'IP n'apparaît pas</td><td>Agent QEMU absent</td><td>Installe l'agent dans le modèle</td></tr></tbody></table></div><h3>Retour arrière</h3><ul><li>Mauvais changement non appliqué : <code>git revert</code> sur le commit et un nouveau plan.</li><li>Mauvais changement appliqué : <code>git revert</code>, puis <code>plan</code> et <code>apply</code> : Terraform remet l'ancien état.</li><li>Tout reprendre à zéro : <code>terraform destroy</code>. Tes VM sont reproductibles à l'identique.</li></ul><div class="tip"><strong>Tu sais maintenant :</strong> vérifier un plan en pipeline et revenir à un état connu.</div>
     </div>
   </div>
 
