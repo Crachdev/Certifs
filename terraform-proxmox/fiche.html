@@ -280,7 +280,7 @@ git init  <span class="comment"># suit le dossier avec Git</span></code></div><h
   required_providers {
     proxmox = {
       source  = "bpg/proxmox"  <span class="comment"># fournisseur communautaire pour Proxmox</span>
-      version = "~&gt; 0.66"  <span class="comment"># plage de versions acceptées : vérifie la dernière dans le registre</span>
+      version = "~&gt; 0.107"  <span class="comment"># plage de versions acceptées : vérifie la dernière dans le registre</span>
     }
   }
 }
@@ -319,7 +319,8 @@ provider "proxmox" {
       keys     = [file("~/.ssh/id_ed25519.pub")]  <span class="comment"># clé publique autorisée</span>
     }
   }
-}</code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Bloc</th><th>Sens simple</th></tr></thead><tbody><tr><td><code>required_providers</code></td><td>Quel fournisseur télécharger, et dans quelle version</td></tr><tr><td><code>resource "…" "web"</code></td><td>Un objet à gérer ; « web » est son nom dans le code</td></tr><tr><td><code>clone { vm_id = 9000 }</code></td><td>Part du modèle numéro 9000</td></tr><tr><td><code>initialization</code></td><td>Réglages cloud-init : IP et clé SSH</td></tr><tr><td><code>file(...)</code></td><td>Lit ta clé publique (jamais la clé privée)</td></tr></tbody></table></div><h3>Lancer</h3><div class="code-block"><code>terraform init  <span class="comment"># télécharge le fournisseur</span>
+}</code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Bloc</th><th>Sens simple</th></tr></thead><tbody><tr><td><code>required_providers</code></td><td>Quel fournisseur télécharger, et dans quelle version</td></tr><tr><td><code>resource "…" "web"</code></td><td>Un objet à gérer ; « web » est son nom dans le code</td></tr><tr><td><code>clone { vm_id = 9000 }</code></td><td>Part du modèle numéro 9000</td></tr><tr><td><code>initialization</code></td><td>Réglages cloud-init : IP et clé SSH</td></tr><tr><td><code>file(...)</code></td><td>Lit ta clé publique (jamais la clé privée)</td></tr></tbody></table></div><div class="warn"><strong>Version du fournisseur :</strong> le fournisseur évolue vite (il dépassait la version 0.107 en décembre 2026). Va sur sa page du registre Terraform, note la dernière version et mets-la dans <code>version</code>. Après <code>terraform init</code>, committe <code>.terraform.lock.hcl</code> pour la figer. Si un argument de ce module est refusé, c’est que la documentation de ta version diffère : elle fait foi. <strong>OpenTofu</strong>, le fork libre de Terraform, accepte les mêmes fichiers ; la commande s’appelle <code>tofu</code>.</div>
+      <h3>Lancer</h3><div class="code-block"><code>terraform init  <span class="comment"># télécharge le fournisseur</span>
 terraform fmt<span class="comment">           # remet le code en forme</span>
 terraform validate<span class="comment">      # vérifie la syntaxe</span>
 terraform plan<span class="comment">          # lis-le : « 1 to add »</span>
