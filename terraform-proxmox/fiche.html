@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5c4ee5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Certifs">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../engine/cursor.css">
+<title>Terraform sur Proxmox — fiche et labo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Ctext%20y=%2228%22%20font-size=%2228%22%3E🧱%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --paper:#f4f6f8;--sheet:#ffffff;--ink:#15202b;--muted:#5b6876;--line:#d9e0e7;
+  --accent:#5c4ee5;--accent-soft:#efecff;
+  --ps:#2b2f36;--ps-mid:#5c4ee5;--ps-light:#f6d9b8;
+  --ok:#1d7a4f;--ok-soft:#e3f3ea;--ko:#b4372f;--ko-soft:#f9e6e4;
+  --warn:#8a5a00;--warn-soft:#fff3cd;
+  --f-display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --f-body:"Public Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0a0e14;--sheet:#111820;--ink:#dce8f2;--muted:#8097ae;--line:#1e2d3e;
+  --accent:#a99cff;--accent-soft:#241f4a;
+  --ps:#3a3f48;--ps-mid:#a99cff;--ps-light:#241f4a;
+  --ok:#5ccf95;--ok-soft:#163327;--ko:#f08a80;--ko-soft:#3a1d1b;
+  --warn:#e0a030;--warn-soft:#2a1f00;
+  color-scheme:dark
+}}
+:root[data-theme="dark"]{
+  --paper:#0a0e14;--sheet:#111820;--ink:#dce8f2;--muted:#8097ae;--line:#1e2d3e;
+  --accent:#a99cff;--accent-soft:#241f4a;
+  --ps:#3a3f48;--ps-mid:#a99cff;--ps-light:#241f4a;
+  --ok:#5ccf95;--ok-soft:#163327;--ko:#f08a80;--ko-soft:#3a1d1b;
+  --warn:#e0a030;--warn-soft:#2a1f00;
+  color-scheme:dark
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.6 var(--f-body);margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 80px}
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:1.8rem;font-weight:700}
+h2{font-size:1.25rem;font-weight:700;margin-bottom:14px}
+h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+h4{font-size:.9rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;font-family:var(--f-mono)}
+p{margin:6px 0 10px}
+.eyebrow{font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+
+/* Header */
+.top-bar{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:20px;border-bottom:2px solid var(--ink);margin-bottom:28px}
+.home-link{display:inline-flex;align-items:center;gap:5px;font:500 .72rem var(--f-mono);color:var(--muted);text-decoration:none;letter-spacing:.04em;margin-bottom:8px;opacity:.75;transition:opacity .15s}
+.home-link:hover{opacity:1;color:var(--accent)}
+.top-actions{display:flex;gap:8px;align-items:center}
+details{border:1px solid var(--line);border-radius:7px;padding:9px 14px;margin:8px 0;background:var(--sheet)}
+summary{cursor:var(--cur-hand,pointer);font-weight:600;font-size:.92rem}
+details[open] summary{color:var(--accent);margin-bottom:6px}
+details p{margin:4px 0 2px;font-size:.88rem;color:var(--ink)}
+.theme-btn{background:none;border:1px solid var(--line);border-radius:6px;padding:6px 10px;color:var(--muted);cursor:var(--cur-hand,pointer);font:500 .82rem var(--f-body);transition:border-color .15s,color .15s}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* PS Banner */
+.ps-banner{background:var(--ps);border-radius:10px;padding:20px 24px;margin-bottom:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.ps-banner-left .label{font:600 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:4px}
+.ps-banner-left h1{color:#fff;font-size:1.5rem}
+.ps-banner-left p{color:rgba(255,255,255,.7);font-size:.88rem;margin:4px 0 0}
+.ps-stats{display:flex;gap:16px;flex-wrap:wrap}
+.ps-stat{background:rgba(255,255,255,.1);border-radius:8px;padding:10px 16px;text-align:center;min-width:80px}
+.ps-stat b{display:block;font:700 1.3rem var(--f-mono);color:#fff}
+.ps-stat span{font-size:.7rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.05em}
+
+/* Sommaire rapide */
+.toc{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:28px}
+.toc h4{margin-bottom:10px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:5px;text-decoration:none;color:var(--ink);font-size:.85rem;transition:background .15s}
+.toc-item:hover{background:var(--accent-soft);color:var(--accent)}
+.toc-num{font:600 .7rem var(--f-mono);background:var(--ps-light);color:var(--ps-mid);padding:1px 6px;border-radius:3px;min-width:28px;text-align:center}
+
+/* Sections */
+.section{background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.section-header{background:var(--ps);padding:14px 20px;display:flex;align-items:center;gap:12px}
+.section-num{font:700 .75rem var(--f-mono);background:rgba(255,255,255,.18);color:#fff;padding:3px 8px;border-radius:4px}
+.section-title-text{font:700 1rem var(--f-display);color:#fff;flex:1}
+.section-nb{font:500 .7rem var(--f-mono);color:rgba(255,255,255,.55)}
+.section-body{padding:20px}
+
+/* Blocs de contenu */
+.concept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:16px}
+.concept-card{border:1px solid var(--line);border-radius:7px;padding:12px 14px}
+.concept-card h4{color:var(--accent);margin-bottom:6px;font-size:.82rem}
+.concept-card ul,.concept-card p{margin:0;padding-left:1.1em;font-size:.88rem}
+.concept-card ul li{margin:2px 0}
+.concept-card.warn{border-left:3px solid var(--warn);border-color:var(--warn)}
+.concept-card.warn h4{color:var(--warn)}
+
+/* Cmdlets */
+.cmdlet-table{width:100%;border-collapse:collapse;font-size:.86rem;margin-bottom:16px}
+.cmdlet-table th{text-align:left;padding:7px 10px;background:var(--accent-soft);color:var(--accent);font:600 .72rem var(--f-mono);letter-spacing:.05em;border-bottom:2px solid var(--line)}
+.cmdlet-table td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmdlet-table tr:last-child td{border-bottom:0}
+.cmdlet-table td:first-child{font:500 .85rem var(--f-mono);color:var(--accent);white-space:nowrap}
+.cmdlet-table td:last-child{color:var(--muted)}
+.cmdlet-table td:nth-child(2){color:var(--ink)}
+.cmdlet-table-wrap{overflow-x:auto;border-radius:6px;border:1px solid var(--line)}
+
+/* Code blocks */
+.code-block{background:var(--ps);border-radius:7px;padding:14px 16px;margin:12px 0;overflow-x:auto}
+.code-block code{font:500 .85rem var(--f-mono);color:#f6d9b8;white-space:pre;display:block;line-height:1.6}
+.code-block .comment{color:rgba(255,255,255,.4)}
+.code-block .keyword{color:#9cdcfe}
+.code-block .string{color:#ce9178}
+.code-block .cmdlet{color:#dcdcaa}
+.code-block .param{color:#9cdcfe}
+
+/* Astuce / Attention */
+.tip{background:var(--ok-soft);border-left:3px solid var(--ok);border-radius:0 6px 6px 0;padding:10px 14px;margin:12px 0;font-size:.88rem}
+.tip strong{color:var(--ok)}
+.warn{background:var(--warn-soft);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;padding:10px 14px;margin:12px 0;font-size:.88rem}
+.warn strong{color:var(--warn)}
+.info{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:10px 14px;margin:12px 0;font-size:.88rem}
+.info strong{color:var(--accent)}
+
+/* Tags */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tag{font:500 .72rem var(--f-mono);padding:2px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.tag.admin{background:var(--ok-soft);color:var(--ok)}
+.tag.cloud{background:#efecff;color:#5c4ee5}
+.tag.script{background:#f3e8ff;color:#6b21a8}
+
+/* Comparatif */
+.compare-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:10px 0}
+.compare-table th{padding:7px 10px;text-align:left;border-bottom:2px solid var(--line);font:600 .72rem var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.compare-table td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.compare-table tr:last-child td{border-bottom:0}
+.compare-table td:first-child{font:600 .85rem var(--f-mono);white-space:nowrap}
+
+/* Responsive */
+@media(max-width:640px){
+  .wrap{padding:16px 12px 60px}
+  h1{font-size:1.3rem}
+  .ps-banner{padding:14px 16px}
+  .ps-banner-left h1{font-size:1.2rem}
+  .ps-stats{gap:8px}
+  .ps-stat{padding:8px 10px;min-width:64px}
+  .ps-stat b{font-size:1rem}
+  .concept-grid{grid-template-columns:1fr}
+  .toc-grid{grid-template-columns:1fr}
+  .section-body{padding:14px}
+  .cmdlet-table td,.cmdlet-table th{padding:5px 7px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* --- Schémas SVG --- */
+.fig{margin:16px 0;padding:12px 10px 10px;background:var(--sheet);border:1px solid var(--line);border-radius:8px}
+.fig svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.fig figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:8px;line-height:1.4}
+.fig .f-n{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.fig .f-nb{fill:var(--paper);stroke:var(--line);stroke-width:1.4}
+.fig .f-ok{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.4}
+.fig .f-ko{fill:var(--ko-soft);stroke:var(--ko);stroke-width:1.4}
+.fig .f-wn{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.4}
+.fig .f-ac{fill:var(--accent);stroke:var(--accent);stroke-width:1.4}
+.fig .f-g{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 4}
+.fig .f-t{fill:var(--ink);font:600 13px var(--f-body)}
+.fig .f-ts{fill:var(--muted);font:500 11px var(--f-body)}
+.fig .f-tw{fill:var(--sheet);font:700 13px var(--f-body)}
+.fig .f-tm{fill:var(--ink);font:500 12px var(--f-mono)}
+.fig .f-tg{fill:var(--muted);font:700 11px var(--f-body);letter-spacing:.04em}
+.fig .f-a{stroke:var(--muted);stroke-width:1.6;fill:none}
+.fig .f-ad{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.fig .f-ar{fill:var(--muted)}
+.fig .f-tws{fill:var(--sheet);opacity:.9;font:500 11px var(--f-body)}
+/* --- /Schémas SVG --- */
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top-bar">
+    <div>
+      <a href="../" class="home-link">← Accueil</a>
+      <div class="eyebrow">Lab Infra · Infrastructure as Code</div>
+      <h1>Terraform sur Proxmox — créer ses VM par le code</h1>
+    </div>
+    <div class="top-actions">
+      <a href="cartes.html" class="theme-btn" style="text-decoration:none">🧠 Cartes</a>
+      <button class="theme-btn" id="themeToggle" title="Basculer le thème">🌙</button>
+    </div>
+  </div>
+
+  <div class="ps-banner">
+    <div class="ps-banner-left">
+      <div class="label">Module guidé pour débutant</div>
+      <h1>Terraform</h1>
+      <p>Décrire ses VM Proxmox dans des fichiers, les créer, les modifier et les détruire sans cliquer. Chaque étape est expliquée, avec un point de contrôle et un retour arrière.</p>
+    </div>
+    <div class="ps-stats">
+      <div class="ps-stat"><b>10</b><span>Sections</span></div>
+      <div class="ps-stat"><b>7</b><span>Séances</span></div>
+      <div class="ps-stat"><b>18</b><span>Q/R</span></div>
+    </div>
+  </div>
+
+  <div class="info"><div class="info"><strong>Statut :</strong> les commandes sont des points de départ cohérents avec la documentation officielle, <strong>pas encore rejouées pas à pas sur ton labo</strong>. Les versions et les arguments du fournisseur évoluent : vérifie-les dans la documentation avant de lancer.</div></div>
+
+  <div class="info" id="fil-conducteur"><strong>🧭 Fil conducteur du labo — étape 4 sur 12.</strong> Ce module se lit aussi seul. <strong>Pour le suivre seul, il faut :</strong> un nœud Proxmox avec l'API (<a href="../proxmox-devops/fiche.html">Proxmox DevOps</a>), un poste Linux et un dépôt Git.<br><strong>Avant :</strong> <a href="../git-cicd/fiche.html">Git et CI/CD</a> (versionner et comprendre les pipelines) &nbsp;·&nbsp; <strong>Après :</strong> <a href="../ansible/fiche.html">Ansible</a> (configurer les machines par le code (dont awx)) &nbsp;·&nbsp; <a href="../parcours-devops/fiche.html">Voir tout le parcours</a></div>
+<div class="toc">
+    <h4>Sommaire</h4>
+    <div class="toc-grid">
+      <a href="#s1" class="toc-item"><span class="toc-num">1</span>Panorama</a>
+      <a href="#s2" class="toc-item"><span class="toc-num">2</span>Préparer</a>
+      <a href="#s3" class="toc-item"><span class="toc-num">3</span>Modèle de VM</a>
+      <a href="#s4" class="toc-item"><span class="toc-num">4</span>Première VM</a>
+      <a href="#s5" class="toc-item"><span class="toc-num">5</span>Lire un plan</a>
+      <a href="#s6" class="toc-item"><span class="toc-num">6</span>Plusieurs VM</a>
+      <a href="#s7" class="toc-item"><span class="toc-num">7</span>État et sécurité</a>
+      <a href="#s8" class="toc-item"><span class="toc-num">8</span>Vers Ansible</a>
+      <a href="#s9" class="toc-item"><span class="toc-num">9</span>Pipeline et dépannage</a>
+      <a href="#s10" class="toc-item"><span class="toc-num">10</span>Plan et Q/R</a>
+    </div>
+  </div>
+
+  <!-- S1 -->
+  <div class="section" id="s1">
+    <div class="section-header"><span class="section-num">1</span><span class="section-title-text">Panorama : Terraform et Proxmox</span><span class="section-nb">Principes</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Terraform</span><span class="tag">IaC</span><span class="tag">Vocabulaire</span></div><div class="info"><strong>Objectif :</strong> comprendre ce que fait Terraform, en quoi il diffère d'Ansible, et ce que tu vas construire.</div><p>Jusqu'ici tu créais tes VM en cliquant dans Proxmox. Terraform te laisse <strong>décrire</strong> les VM dans un fichier texte, puis crée, modifie ou supprime ce qu'il faut pour que la réalité corresponde au fichier. Le fichier va dans Git : tu gardes l'historique et tu peux revenir en arrière.</p><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Outil</th><th>Rôle</th><th>Exemple</th></tr></thead><tbody><tr><td>Terraform</td><td>Crée l'infrastructure (VM, réseaux, disques)</td><td>« Je veux 3 VM de 2 vCPU »</td></tr><tr><td>Ansible</td><td>Configure l'intérieur des machines</td><td>« Installe Docker et crée l'utilisateur »</td></tr><tr><td>Git</td><td>Garde l'historique de tout</td><td>« Qui a changé quoi, quand »</td></tr><tr><td>Pipeline</td><td>Enchaîne et rejoue sans cliquer</td><td>« À chaque merge, vérifier le plan »</td></tr></tbody></table></div><h3>Le cycle à retenir</h3><div class="code-block"><code>terraform init<span class="comment">      # télécharge le fournisseur (ici Proxmox)</span>
+terraform plan<span class="comment">      # montre ce qui va changer, ne change rien</span>
+terraform apply<span class="comment">     # applique après confirmation</span>
+terraform destroy<span class="comment">   # supprime tout ce que Terraform a créé</span></code></div><div class="info"><strong>Notre choix :</strong> Terraform fonctionne avec Proxmox grâce à un <strong>fournisseur</strong> (provider) communautaire, <code>bpg/proxmox</code>. Il parle à l'API de Proxmox, comme le ferait l'interface web. C'est cohérent avec ta mission : VMware vers Proxmox.</div><div class="tip"><strong>Tu sais maintenant :</strong> la différence entre créer (Terraform) et configurer (Ansible), et le cycle init, plan, apply.</div>
+    </div>
+  </div>
+
+  <!-- S2 -->
+  <div class="section" id="s2">
+    <div class="section-header"><span class="section-num">2</span><span class="section-title-text">Préparer le poste et un accès limité à Proxmox</span><span class="section-nb">Préparation</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Installation</span><span class="tag">API</span><span class="tag">Token</span></div><div class="info"><strong>Objectif :</strong> installer Terraform et donner à Terraform un accès Proxmox limité, sans utiliser le compte root.</div><h3>Étape 1 : installer Terraform</h3><div class="code-block"><code>sudo apt update &amp;&amp; sudo apt install -y gnupg curl
+curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp.gpg
+echo "deb [signed-by=/usr/share/keyrings/hashicorp.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+sudo apt update &amp;&amp; sudo apt install -y terraform
+terraform version</code></div><h3>Étape 2 : créer un utilisateur et un jeton API dans Proxmox</h3><ol><li>Datacenter, Permissions, Users : crée l'utilisateur <code>terraform@pve</code>.</li><li>Permissions, Roles : crée un rôle <code>TerraformLab</code> avec les droits sur les VM, le stockage et les pools (<code>VM.*</code>, <code>Datastore.AllocateSpace</code>, <code>Datastore.Audit</code>, <code>SDN.Use</code>, <code>Sys.Audit</code>).</li><li>Permissions : donne ce rôle à <code>terraform@pve</code> sur <code>/</code> (ou sur un pool dédié au labo).</li><li>Permissions, API Tokens : crée le jeton <code>lab</code> pour cet utilisateur. <strong>Copie le secret affiché : il ne l'est qu'une fois.</strong></li></ol><div class="warn"><strong>Secret :</strong> ne l'écris jamais dans un fichier du dépôt. On le passe par une variable d'environnement :</div><div class="code-block"><code>export PROXMOX_VE_ENDPOINT="https://pve1.lab.local:8006/"
+export PROXMOX_VE_API_TOKEN="terraform@pve!lab=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+<span class="comment"># Certificat auto-signé du labo : n'active ceci qu'en laboratoire</span>
+export PROXMOX_VE_INSECURE="true"</code></div><div class="warn"><strong>À valider :</strong> la liste exacte des droits dépend de ce que tu crées (réseau, stockage). Si <code>apply</code> répond « permission denied », lis le droit manquant dans le message et ajoute-le au rôle.</div><div class="tip"><strong>Tu sais maintenant :</strong> installer Terraform et créer un accès API limité, sans secret dans Git.</div>
+    </div>
+  </div>
+
+  <!-- S3 -->
+  <div class="section" id="s3">
+    <div class="section-header"><span class="section-num">3</span><span class="section-title-text">Créer un modèle de VM avec cloud-init</span><span class="section-nb">Modèle</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Template</span><span class="tag">cloud-init</span><span class="tag">Proxmox</span></div><div class="info"><strong>Objectif :</strong> avoir un modèle Ubuntu prêt à cloner, qui prend son adresse IP et sa clé SSH au démarrage.</div><p>Terraform ne fabrique pas un système d'exploitation : il <strong>clone</strong> un modèle. On prépare donc une fois un modèle Ubuntu avec <em>cloud-init</em>, qui permet de régler nom, IP et clé SSH au premier démarrage.</p><div class="code-block"><code><span class="comment"># Sur le nœud Proxmox</span>
+cd /var/lib/vz/template/iso
+wget https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img
+qm create 9000 --name ubuntu-noble-tpl --memory 2048 --cores 2 --net0 virtio,bridge=vmbr0
+qm importdisk 9000 noble-server-cloudimg-amd64.img local-lvm
+qm set 9000 --scsihw virtio-scsi-pci --scsi0 local-lvm:vm-9000-disk-0
+qm set 9000 --ide2 local-lvm:cloudinit --boot order=scsi0 --serial0 socket --vga serial0
+qm set 9000 --agent enabled=1
+qm template 9000</code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Commande</th><th>Ce qu'elle fait</th></tr></thead><tbody><tr><td><code>qm create 9000</code></td><td>Crée une VM vide numéro 9000</td></tr><tr><td><code>qm importdisk</code></td><td>Importe l'image Ubuntu comme disque</td></tr><tr><td><code>--ide2 …:cloudinit</code></td><td>Ajoute le lecteur qui porte la configuration cloud-init</td></tr><tr><td><code>--agent enabled=1</code></td><td>Active l'agent QEMU (l'IP remonte à Proxmox)</td></tr><tr><td><code>qm template 9000</code></td><td>Transforme la VM en modèle, non démarrable, clonable</td></tr></tbody></table></div><div class="info"><strong>Retour arrière :</strong> un modèle se supprime avec <code>qm destroy 9000</code>. Prends un instantané du stockage avant de le manipuler si tu y tiens.</div><div class="warn"><strong>À valider :</strong> le nom du stockage (<code>local-lvm</code>) et celui de l'image changent selon ton installation et la version d'Ubuntu. L'agent QEMU doit aussi être installé dans l'image : ajoute-le avec <code>virt-customize</code> ou via cloud-init (voir la section suivante).</div><div class="tip"><strong>Tu sais maintenant :</strong> préparer un modèle cloud-init clonable.</div>
+    </div>
+  </div>
+
+  <!-- S4 -->
+  <div class="section" id="s4">
+    <div class="section-header"><span class="section-num">4</span><span class="section-title-text">Première VM avec Terraform</span><span class="section-nb">Premier fichier</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">HCL</span><span class="tag">resource</span><span class="tag">plan</span></div><div class="info"><strong>Objectif :</strong> créer une VM par code, la vérifier, puis la détruire.</div><div class="code-block"><code>mkdir -p ~/infralab/terraform/proxmox-lab &amp;&amp; cd ~/infralab/terraform/proxmox-lab
+git init</code></div><h3>versions.tf</h3><div class="code-block"><code>terraform {
+  required_version = "&gt;= 1.6"
+  required_providers {
+    proxmox = {
+      source  = "bpg/proxmox"
+      version = "~&gt; 0.66"
+    }
+  }
+}
+
+provider "proxmox" {
+  <span class="comment"># endpoint et jeton viennent des variables d'environnement PROXMOX_VE_*</span>
+}</code></div><h3>main.tf</h3><div class="code-block"><code>resource "proxmox_virtual_environment_vm" "web" {
+  name      = "web-01"
+  node_name = "pve1"
+
+  clone {
+    vm_id = 9000
+  }
+
+  cpu {
+    cores = 2
+  }
+
+  memory {
+    dedicated = 2048
+  }
+
+  agent {
+    enabled = true
+  }
+
+  initialization {
+    ip_config {
+      ipv4 {
+        address = "192.168.10.50/24"
+        gateway = "192.168.10.1"
+      }
+    }
+    user_account {
+      username = "ubuntu"
+      keys     = [file("~/.ssh/id_ed25519.pub")]
+    }
+  }
+}</code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Bloc</th><th>Sens simple</th></tr></thead><tbody><tr><td><code>required_providers</code></td><td>Quel fournisseur télécharger, et dans quelle version</td></tr><tr><td><code>resource "…" "web"</code></td><td>Un objet à gérer ; « web » est son nom dans le code</td></tr><tr><td><code>clone { vm_id = 9000 }</code></td><td>Part du modèle numéro 9000</td></tr><tr><td><code>initialization</code></td><td>Réglages cloud-init : IP et clé SSH</td></tr><tr><td><code>file(...)</code></td><td>Lit ta clé publique (jamais la clé privée)</td></tr></tbody></table></div><h3>Lancer</h3><div class="code-block"><code>terraform init
+terraform fmt<span class="comment">           # remet le code en forme</span>
+terraform validate<span class="comment">      # vérifie la syntaxe</span>
+terraform plan<span class="comment">          # lis-le : « 1 to add »</span>
+terraform apply<span class="comment">         # tape yes pour confirmer</span>
+ssh ubuntu@192.168.10.50</code></div><div class="info"><strong>Retour arrière :</strong> <code>terraform destroy</code> supprime la VM. Aucun clic dans Proxmox.</div><div class="warn"><strong>À valider :</strong> les noms d'arguments évoluent avec la version du fournisseur : consulte la page du fournisseur <code>bpg/proxmox</code> dans le registre Terraform avant de copier.</div><div class="tip"><strong>Tu sais maintenant :</strong> écrire une VM en HCL, la planifier, l'appliquer et la détruire.</div>
+    </div>
+  </div>
+
+  <!-- S5 -->
+  <div class="section" id="s5">
+    <div class="section-header"><span class="section-num">5</span><span class="section-title-text">Lire un plan sans se tromper</span><span class="section-nb">Plan</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">plan</span><span class="tag">Sécurité</span><span class="tag">Revue</span></div><div class="info"><strong>Objectif :</strong> savoir lire la sortie de <code>plan</code> avant d'appliquer, pour éviter de détruire par erreur.</div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Symbole</th><th>Sens</th><th>Risque</th></tr></thead><tbody><tr><td><code>+</code></td><td>Création</td><td>Faible</td></tr><tr><td><code>~</code></td><td>Modification sur place</td><td>À lire</td></tr><tr><td><code>-/+</code></td><td>Détruire puis recréer</td><td><strong>Fort : la VM est refaite</strong></td></tr><tr><td><code>-</code></td><td>Suppression</td><td>Fort</td></tr></tbody></table></div><div class="code-block"><code>Plan: 1 to add, 0 to change, 0 to destroy.</code></div><div class="warn"><strong>Règle d'or :</strong> regarde toujours la dernière ligne. « 0 to destroy » est rassurant ; un chiffre inattendu doit te faire t'arrêter.</div><ul><li>Enregistre le plan : <code>terraform plan -out=plan.tfplan</code>, puis <code>terraform apply plan.tfplan</code>. Tu appliques exactement ce que tu as lu.</li><li>Un changement de nom ou d'identifiant peut déclencher un <code>-/+</code>.</li><li>Pour une exception, <code>terraform plan -target=…</code> existe mais reste à éviter hors dépannage.</li></ul><div class="tip"><strong>Tu sais maintenant :</strong> interpréter un plan et appliquer exactement ce qui a été relu.</div>
+    </div>
+  </div>
+
+  <!-- S6 -->
+  <div class="section" id="s6">
+    <div class="section-header"><span class="section-num">6</span><span class="section-title-text">Variables, sorties et plusieurs VM</span><span class="section-nb">Réutiliser</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">variable</span><span class="tag">output</span><span class="tag">for_each</span></div><div class="info"><strong>Objectif :</strong> passer de une VM à plusieurs sans copier-coller.</div><h3>variables.tf</h3><div class="code-block"><code>variable "vms" {
+  type = map(object({
+    ip     = string
+    cores  = number
+    memory = number
+  }))
+}</code></div><h3>terraform.tfvars</h3><div class="code-block"><code>vms = {
+  web-01 = { ip = "192.168.10.50", cores = 2, memory = 2048 }
+  web-02 = { ip = "192.168.10.51", cores = 2, memory = 2048 }
+  db-01  = { ip = "192.168.10.60", cores = 4, memory = 4096 }
+}</code></div><h3>main.tf (version avec for_each)</h3><div class="code-block"><code>resource "proxmox_virtual_environment_vm" "vm" {
+  for_each  = var.vms
+  name      = each.key
+  node_name = "pve1"
+  clone { vm_id = 9000 }
+  cpu { cores = each.value.cores }
+  memory { dedicated = each.value.memory }
+  agent { enabled = true }
+  initialization {
+    ip_config {
+      ipv4 {
+        address = "${each.value.ip}/24"
+        gateway = "192.168.10.1"
+      }
+    }
+    user_account {
+      username = "ubuntu"
+      keys     = [file("~/.ssh/id_ed25519.pub")]
+    }
+  }
+}</code></div><h3>outputs.tf</h3><div class="code-block"><code>output "ips" {
+  value = { for nom, vm in var.vms : nom =&gt; vm.ip }
+}</code></div><div class="info"><strong>À retenir :</strong> ajouter une ligne dans <code>vms</code> ajoute une VM ; en retirer une la supprime. Le fichier est la description de ton parc.</div><div class="tip"><strong>Tu sais maintenant :</strong> décrire plusieurs VM avec une seule ressource et afficher leurs adresses.</div>
+    </div>
+  </div>
+
+  <!-- S7 -->
+  <div class="section" id="s7">
+    <div class="section-header"><span class="section-num">7</span><span class="section-title-text">L'état (state) et les bonnes pratiques</span><span class="section-nb">État</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">state</span><span class="tag">Git</span><span class="tag">Secrets</span></div><div class="info"><strong>Objectif :</strong> comprendre le fichier d'état et ce qu'il ne faut jamais mettre dans Git.</div><p>Terraform note ce qu'il a créé dans <code>terraform.tfstate</code>. C'est sa mémoire : sans lui, il ne sait plus quelles VM lui appartiennent. Ce fichier peut contenir des secrets.</p><div class="code-block"><code><span class="comment"># .gitignore</span>
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars.secret
+plan.tfplan
+crash.log</code></div><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Dans Git</th><th>Jamais dans Git</th></tr></thead><tbody><tr><td><code>*.tf</code>, <code>terraform.tfvars</code> sans secret, <code>.terraform.lock.hcl</code></td><td><code>*.tfstate</code>, jetons API, mots de passe, clé privée SSH</td></tr></tbody></table></div><ul><li>Commit le fichier <code>.terraform.lock.hcl</code> : il fige les versions du fournisseur.</li><li>Seul : l'état local suffit pour apprendre. En équipe, il faut un état partagé et verrouillé (stockage S3 compatible, ou le backend HTTP de GitLab).</li><li>Ne modifie jamais un tfstate à la main ; utilise <code>terraform state list</code> pour le consulter.</li><li>Si une VM a été supprimée dans Proxmox à la main, <code>terraform plan</code> propose de la recréer : c'est la « dérive ».</li></ul><div class="warn"><strong>Si tu perds le tfstate :</strong> Terraform croit n'avoir rien créé. Il faut alors réimporter les VM (<code>terraform import</code>). Sauvegarde ton état.</div><div class="tip"><strong>Tu sais maintenant :</strong> ce que contient l'état, pourquoi il reste hors de Git, et ce qu'est la dérive.</div>
+    </div>
+  </div>
+
+  <!-- S8 -->
+  <div class="section" id="s8">
+    <div class="section-header"><span class="section-num">8</span><span class="section-title-text">Brancher Ansible sur Terraform</span><span class="section-nb">Enchaîner</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Ansible</span><span class="tag">Inventaire</span><span class="tag">Fil rouge</span></div><div class="info"><strong>Objectif :</strong> faire configurer automatiquement par Ansible les VM que Terraform vient de créer.</div><p>Terraform produit des machines vides, Ansible les configure. Le lien entre les deux est l'<strong>inventaire</strong> : la liste des machines.</p><div class="code-block"><code>output "inventaire" {
+  value = join("\n", concat(["[labo]"], [for nom, vm in var.vms : "${nom} ansible_host=${vm.ip} ansible_user=ubuntu"]))
+}</code></div><div class="code-block"><code>terraform output -raw inventaire &gt; ../../ansible/hotes.ini<span class="comment">    # écrit l'inventaire Ansible</span>
+ansible all -i ../../ansible/hotes.ini -m ping<span class="comment">                # vérifie la connexion</span>
+ansible-playbook -i ../../ansible/hotes.ini site.yml --check --diff<span class="comment">    # simulation</span></code></div><div class="info"><strong>Le fil rouge :</strong> Terraform crée, Ansible configure, Git garde l'historique, le pipeline enchaîne le tout. Le module <a href="../ansible/fiche.html">Ansible</a> détaille la partie configuration.</div><div class="tip"><strong>Tu sais maintenant :</strong> transmettre les machines de Terraform à Ansible.</div>
+    </div>
+  </div>
+
+  <!-- S9 -->
+  <div class="section" id="s9">
+    <div class="section-header"><span class="section-num">9</span><span class="section-title-text">Dans un pipeline, dépannage et retour arrière</span><span class="section-nb">Industrialiser</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">GitLab CI</span><span class="tag">Dépannage</span><span class="tag">Rollback</span></div><div class="info"><strong>Objectif :</strong> faire vérifier le plan automatiquement et savoir réparer en cas de problème.</div><h3>Un pipeline simple</h3><div class="code-block"><code>stages: [validate, plan]
+image:
+  name: hashicorp/terraform:1.9
+  entrypoint: [""]
+
+validate:
+  stage: validate
+  script:
+    - cd terraform/proxmox-lab
+    - terraform init -backend=false
+    - terraform fmt -check
+    - terraform validate
+
+plan:
+  stage: plan
+  script:
+    - cd terraform/proxmox-lab
+    - terraform init
+    - terraform plan -out=plan.tfplan
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"</code></div><div class="warn"><strong>Choix prudent :</strong> on automatise <code>validate</code> et <code>plan</code>. L'<code>apply</code> reste manuel au début : tu relis le plan, puis tu appliques. Les variables <code>PROXMOX_VE_*</code> sont des variables GitLab masquées. Le runner doit joindre l'API Proxmox.</div><h3>Dépannage</h3><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Message</th><th>Cause probable</th><th>Action</th></tr></thead><tbody><tr><td><code>permission denied</code></td><td>Rôle API incomplet</td><td>Ajoute le droit nommé dans le message</td></tr><tr><td><code>x509: certificate</code></td><td>Certificat auto-signé</td><td>En labo, <code>PROXMOX_VE_INSECURE=true</code></td></tr><tr><td><code>clone … not found</code></td><td>Mauvais numéro de modèle</td><td>Vérifie 9000 dans <code>qm list</code></td></tr><tr><td><code>-/+ must be replaced</code></td><td>Argument non modifiable à chaud</td><td>Relis le plan avant d'appliquer</td></tr><tr><td>L'IP n'apparaît pas</td><td>Agent QEMU absent</td><td>Installe l'agent dans le modèle</td></tr></tbody></table></div><h3>Retour arrière</h3><ul><li>Mauvais changement non appliqué : <code>git revert</code> sur le commit et un nouveau plan.</li><li>Mauvais changement appliqué : <code>git revert</code>, puis <code>plan</code> et <code>apply</code> : Terraform remet l'ancien état.</li><li>Tout reprendre à zéro : <code>terraform destroy</code>. Tes VM sont reproductibles à l'identique.</li></ul><div class="tip"><strong>Tu sais maintenant :</strong> vérifier un plan en pipeline et revenir à un état connu.</div>
+    </div>
+  </div>
+
+  <!-- S10 -->
+  <div class="section" id="s10">
+    <div class="section-header"><span class="section-num">10</span><span class="section-title-text">Plan de labo et Q/R</span><span class="section-nb">Pratique</span></div>
+    <div class="section-body">
+<div class="tags"><span class="tag">Pratique</span><span class="tag">18 questions</span></div><h3>Plan en 7 séances</h3><ol><li><strong>Séance 1 :</strong> installer Terraform, créer l'utilisateur et le jeton API</li><li><strong>Séance 2 :</strong> préparer le modèle cloud-init et tester un clone à la main</li><li><strong>Séance 3 :</strong> première VM en HCL, plan, apply, SSH, destroy</li><li><strong>Séance 4 :</strong> variables, for_each, trois VM, sorties</li><li><strong>Séance 5 :</strong> .gitignore, état, simulation d'une dérive</li><li><strong>Séance 6 :</strong> inventaire Ansible généré, ping, playbook en simulation</li><li><strong>Séance 7 :</strong> pipeline validate et plan, retour arrière par revert</li></ol><div class="cmdlet-table-wrap"><table class="cmdlet-table"><thead><tr><th>Livrable</th><th>Critère de réussite</th></tr></thead><tbody><tr><td>Jeton API limité</td><td>Fonctionne, secret hors Git</td></tr><tr><td>Modèle cloud-init</td><td>Cloné en moins d'une minute</td></tr><tr><td>Code Terraform</td><td>fmt et validate passent, plan lisible</td></tr><tr><td>Parc de 3 VM</td><td>Créé et détruit sans clic</td></tr><tr><td>Inventaire Ansible</td><td>ping répond sur toutes les VM</td></tr><tr><td>Retour arrière</td><td>Testé par revert, état identique</td></tr></tbody></table></div><h3>Auto-évaluation : clique pour voir la réponse</h3><div class="qr-list"><details><summary>Quelle différence entre Terraform et Ansible ?</summary><p>Terraform crée l'infrastructure (VM, réseaux) ; Ansible configure l'intérieur des machines.</p></details><details><summary>Que fait <code>terraform plan</code> ?</summary><p>Il montre ce qui va changer sans rien modifier.</p></details><details><summary>Que signifie <code>-/+</code> dans un plan ?</summary><p>La ressource sera détruite puis recréée : à relire avec soin.</p></details><details><summary>Pourquoi ne pas utiliser root pour Terraform ?</summary><p>Un utilisateur dédié, avec un rôle limité et un jeton, réduit les dégâts en cas de fuite ou d'erreur.</p></details><details><summary>Où mettre le jeton API ?</summary><p>Dans une variable d'environnement ou une variable masquée du pipeline, jamais dans le dépôt.</p></details><details><summary>Qu'est-ce que le fichier tfstate ?</summary><p>La mémoire de Terraform : ce qu'il a créé. Il peut contenir des secrets, donc hors de Git.</p></details><details><summary>Qu'est-ce que la dérive ?</summary><p>Un écart entre le code et la réalité, par exemple une VM modifiée à la main.</p></details><details><summary>Pourquoi un modèle cloud-init ?</summary><p>Pour cloner vite une VM qui reçoit son IP et sa clé SSH au premier démarrage.</p></details><details><summary>À quoi sert <code>for_each</code> ?</summary><p>Créer plusieurs ressources à partir d'une liste ou d'une table, avec un seul bloc de code.</p></details><details><summary>Comment faire un retour arrière ?</summary><p>Revert Git du commit, puis plan et apply ; ou destroy pour tout reconstruire.</p></details><details><summary>Pourquoi committer <code>.terraform.lock.hcl</code> ?</summary><p>Il fige les versions du fournisseur pour que tout le monde obtienne le même résultat.</p></details><details><summary>Pourquoi garder l'apply manuel au début ?</summary><p>Pour relire le plan avant tout changement réel de l'infrastructure.</p></details><details><summary>Comment passer les VM à Ansible ?</summary><p>Avec une sortie Terraform qui écrit l'inventaire, puis <code>ansible -m ping</code> pour tester.</p></details><details><summary>Que faire si <code>apply</code> répond permission denied ?</summary><p>Lire le droit manquant dans le message et l'ajouter au rôle du jeton.</p></details><details><summary>Que contient <code>versions.tf</code> ?</summary><p>La version minimale de Terraform et le fournisseur à utiliser, avec sa version.</p></details><details><summary>Peut-on supprimer une VM créée par Terraform dans l'interface ?</summary><p>Techniquement oui, mais cela crée une dérive : mieux vaut modifier le code et appliquer.</p></details><details><summary>Que vérifie <code>terraform validate</code> ?</summary><p>La syntaxe et la cohérence interne de la configuration, sans contacter Proxmox.</p></details><details><summary>Pourquoi un état partagé en équipe ?</summary><p>Pour que tous voient la même réalité et qu'un verrou évite deux apply en même temps.</p></details></div><div class="info"><strong>Pour la suite :</strong> le module <a href="../ansible/fiche.html">Ansible</a> configure ces VM ; <a href="../gitlab/fiche.html">GitLab</a> et le <a href="../pipeline-labo/fiche.html">Pipeline de bout en bout</a> automatisent le tout.</div>
+    </div>
+  </div>
+
+  <footer style="border-top:1px solid var(--line);padding-top:20px;font-size:.8rem;color:var(--muted)">
+    <a href="https://registry.terraform.io/providers/bpg/proxmox/latest/docs" target="_blank" style="color:var(--accent);text-decoration:none">Fournisseur bpg/proxmox</a> · <a href="https://developer.hashicorp.com/terraform/docs" target="_blank" style="color:var(--accent);text-decoration:none">Documentation Terraform</a>
+  </footer>
+
+</div>
+<script>
+(function(){
+  const btn = document.getElementById("themeToggle");
+  const root = document.documentElement;
+  let theme = "auto";
+  try { theme = localStorage.getItem("terraform-proxmox-theme") || "auto"; } catch(e){}
+  function apply(t){
+    if(t==="dark"){ root.setAttribute("data-theme","dark"); btn.textContent="☀️"; }
+    else if(t==="light"){ root.setAttribute("data-theme","light"); btn.textContent="🌙"; }
+    else { root.removeAttribute("data-theme"); btn.textContent="🌙"; }
+  }
+  apply(theme);
+  btn.addEventListener("click", function(){
+    theme = theme==="auto"||theme==="light" ? "dark" : "light";
+    try { localStorage.setItem("terraform-proxmox-theme", theme); } catch(e){}
+    apply(theme);
+  });
+})();
+</script>
+</body>
+</html>

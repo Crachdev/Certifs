@@ -4,7 +4,7 @@
  * Permet l'installation PWA + notifications push (Feature 12).
  */
 
-const CACHE_NAME = 'certifs-v173';
+const CACHE_NAME = 'certifs-v175';
 // Contenu synchronisé hors ligne : jamais purgé lors d'une mise à jour
 const CONTENT_CACHE = 'certifs-content';
 
@@ -44,6 +44,10 @@ const PRECACHE = [
   "/Certifs/pipeline-labo/index.html",
   "/Certifs/pipeline-labo/fiche.html",
   "/Certifs/pipeline-labo/cartes.html",
+  // terraform-proxmox
+  "/Certifs/terraform-proxmox/index.html",
+  "/Certifs/terraform-proxmox/fiche.html",
+  "/Certifs/terraform-proxmox/cartes.html",
   // ansible
   "/Certifs/ansible/index.html",
   "/Certifs/ansible/fiche.html",
