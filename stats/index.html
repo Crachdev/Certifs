@@ -46,6 +46,7 @@ h2{font-size:1.1rem;margin:0 0 14px}
 .weak a:hover{border-color:var(--accent)}
 .weak .pct{flex:none;min-width:52px;text-align:center;font:700 1.05rem var(--f-display);color:var(--ko)}
 .weak .tx{min-width:0;flex:1;font-size:.86rem}.weak .tx small{display:block;color:var(--muted);font-size:.74rem}
+.heat{display:grid;grid-template-rows:repeat(7,16px);grid-auto-flow:column;grid-auto-columns:16px;gap:4px;width:max-content}.heat i{display:block;width:16px;height:16px;border-radius:4px;background:var(--line)}.heat i.l1{background:var(--ok);opacity:.35}.heat i.l2{background:var(--ok);opacity:.6}.heat i.l3{background:var(--ok);opacity:.8}.heat i.l4{background:var(--ok)}.heat i.fut{background:transparent}.heatw{overflow-x:auto}
 .empty{color:var(--muted);font-size:.88rem}
 @media(max-width:640px){h1{font-size:1.7rem}.kpis{grid-template-columns:repeat(2,1fr);gap:10px}.row{grid-template-columns:1fr auto;gap:6px 12px}.row .bar{grid-column:1/-1;order:3}.card{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -63,6 +64,7 @@ h2{font-size:1.1rem;margin:0 0 14px}
     <p class="note" id="rmsg" style="margin:10px 0 0"></p></div>
   <div class="kpis" id="kpis"></div>
   <div class="card"><h2>Activité des 14 derniers jours</h2><div id="chart"></div><div class="legend"><span><i style="background:var(--ok)"></i>Bonnes réponses</span><span><i style="background:var(--ko)"></i>Erreurs</span></div><p class="note" id="chartNote"></p></div>
+  <div class="card"><h2>Activité des 12 dernières semaines</h2><div class="heatw"><div class="heat" id="heat" role="img" aria-label="Questions répondues par jour sur 12 semaines"></div></div><p class="note" id="heatNote"></p></div>
   <div class="card"><h2>À retravailler en priorité</h2><ul class="weak" id="weak"><li class="empty">Analyse en cours…</li></ul></div>
   <div class="card"><h2>Progression par certification</h2><div class="rows" id="rows"></div></div>
 </div>
@@ -157,6 +159,22 @@ document.getElementById("kpis").innerHTML=
   });
   document.getElementById("chart").innerHTML=s+"</svg>";
   document.getElementById("chartNote").textContent=days?"":"Le suivi quotidien commence aujourd'hui : ce graphique se remplira au fil de tes réponses (les réponses données avant ne sont pas datées).";
+})();
+// carte de chaleur 12 semaines (colonnes = semaines du lundi au dimanche)
+(function(){
+  const el=document.getElementById("heat");if(!el)return;
+  const t=new Date();t.setHours(0,0,0,0);
+  const dow=(t.getDay()+6)%7,start=new Date(t);start.setDate(t.getDate()-dow-77);
+  let h="",tot=0,act=0;
+  for(let i=0;i<84;i++){
+    const d=new Date(start);d.setDate(start.getDate()+i);
+    const n=d>t?-1:(A[dkey(d)]||{n:0}).n;
+    const lv=n<0?"fut":n===0?"":n<5?"l1":n<15?"l2":n<30?"l3":"l4";
+    if(n>0){tot+=n;act++;}
+    h+='<i class="'+lv+'"'+(n>=0?' title="'+d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+' : '+n+' question'+(n>1?'s':'')+'"':'')+'></i>';
+  }
+  el.innerHTML=h;
+  document.getElementById("heatNote").textContent=act?tot+" questions sur "+act+" jour"+(act>1?"s":"")+" actif"+(act>1?"s":"")+" (colonne = une semaine, lundi en haut)."  :"Les jours où tu réponds à des questions apparaîtront ici.";
 })();
 // progression par certif
 document.getElementById("rows").innerHTML=data.length?data.sort((a,b)=>b.done/b.c.t-a.done/a.c.t).map(x=>{
