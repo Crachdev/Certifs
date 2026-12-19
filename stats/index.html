@@ -47,6 +47,7 @@ h2{font-size:1.1rem;margin:0 0 14px}
 .weak .pct{flex:none;min-width:52px;text-align:center;font:700 1.05rem var(--f-display);color:var(--ko)}
 .weak .tx{min-width:0;flex:1;font-size:.86rem}.weak .tx small{display:block;color:var(--muted);font-size:.74rem}
 .heat{display:grid;grid-template-rows:repeat(7,16px);grid-auto-flow:column;grid-auto-columns:16px;gap:4px;width:max-content}.heat i{display:block;width:16px;height:16px;border-radius:4px;background:var(--line)}.heat i.l1{background:var(--ok);opacity:.35}.heat i.l2{background:var(--ok);opacity:.6}.heat i.l3{background:var(--ok);opacity:.8}.heat i.l4{background:var(--ok)}.heat i.fut{background:transparent}.heatw{overflow-x:auto}
+.lab ol{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.lab ol li button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:500 .82rem var(--f-body);cursor:var(--cur-hand,pointer)}.lab ol li button:hover{border-color:var(--accent)}.lab .n{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--line);font:700 .78rem var(--f-display);color:var(--muted)}.lab .s1 .n{border-color:var(--accent);color:var(--accent)}.lab .s2 .n{background:var(--ok);border-color:var(--ok);color:#fff}.lab .ft{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:.8rem;color:var(--muted);margin:0 0 12px}.lab .ft a{color:var(--accent)}.jf{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.jf select,.jf input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);min-width:0}.jf input[type=text]{flex:1 1 200px}.jf input[type=number]{width:90px}.jl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.jl li{border-left:3px solid var(--ok);padding-left:12px;font-size:.88rem}.jl small{display:block;color:var(--muted);font-size:.74rem}.jl button{width:auto;border:0;background:none;padding:0 4px;color:var(--muted);cursor:var(--cur-hand,pointer);float:right}
 .empty{color:var(--muted);font-size:.88rem}
 @media(max-width:640px){h1{font-size:1.7rem}.kpis{grid-template-columns:repeat(2,1fr);gap:10px}.row{grid-template-columns:1fr auto;gap:6px 12px}.row .bar{grid-column:1/-1;order:3}.card{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -67,6 +68,14 @@ h2{font-size:1.1rem;margin:0 0 14px}
   <div class="card"><h2>Activité des 12 dernières semaines</h2><div class="heatw"><div class="heat" id="heat" role="img" aria-label="Questions répondues par jour sur 12 semaines"></div></div><p class="note" id="heatNote"></p></div>
   <div class="card"><h2>À retravailler en priorité</h2><ul class="weak" id="weak"><li class="empty">Analyse en cours…</li></ul></div>
   <div class="card"><h2>Progression par certification</h2><div class="rows" id="rows"></div></div>
+  <div class="card lab" id="lab"><h2>🧪 Labo Proxmox et DevOps · fil conducteur</h2>
+    <ol id="labSteps"></ol>
+    <div class="bar" style="margin-bottom:8px"><i id="labBar" style="width:0;background:var(--ok)"></i></div>
+    <p class="ft" id="labFt"></p>
+    <h2 style="font-size:.95rem;margin:18px 0 0">Journal de bord</h2>
+    <form class="jf" id="jf"><select id="jm" aria-label="Module"></select><input type="text" id="jt" placeholder="Ce que j'ai fait ou compris" maxlength="200" aria-label="Note"><input type="number" id="jmin" min="0" max="600" placeholder="min" aria-label="Minutes passées"><button class="back" type="submit">Ajouter</button></form>
+    <ul class="jl" id="jl"></ul>
+    <p class="note">Ces données restent sur cet appareil (pas encore synchronisées entre appareils). Clique une étape pour la faire passer de « à faire » à « en cours » puis « validée ».</p></div>
 </div>
 <script src="../engine/theme.js"></script>
 <script>
@@ -180,6 +189,30 @@ document.getElementById("kpis").innerHTML=
 document.getElementById("rows").innerHTML=data.length?data.sort((a,b)=>b.done/b.c.t-a.done/a.c.t).map(x=>{
   const cov=Math.min(100,Math.round(x.done/x.c.t*100)),rate=Math.round(x.ok/x.done*100),col=rate>=80?"var(--ok)":rate>=50?"var(--accent)":"var(--ko)";
   return `<a class="row" href="../${x.c.dir}/index.html"><span class="nm">${x.c.n}</span><span class="bar"><i style="width:${cov}%;background:${col}"></i></span><span class="pc">${x.done}/${x.c.t} · ${rate} %</span></a>`;}).join(""):'<p class="empty">Aucune réponse enregistrée pour le moment.</p>';
+// ── Labo : fil conducteur, étapes et journal (localStorage "certifs.labo") ──
+(function(){
+  const MODS=[["proxmox-ve","Proxmox VE"],["proxmox-devops","Proxmox DevOps"],["git-cicd","Git et CI/CD"],["terraform-proxmox","Terraform"],["ansible","Ansible"],["labo-iac","Labo IaC"],["supervision","Supervision"],["kubernetes","Kubernetes"],["rke2-rancher","RKE2 Rancher"],["gitlab","GitLab"],["jenkins","Jenkins"],["pipeline-labo","Pipeline"]];
+  const KEY="certifs.labo",esc=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+  let L=ls(KEY,{});L.steps=L.steps||{};L.journal=Array.isArray(L.journal)?L.journal:[];
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}}
+  function draw(){
+    const done=MODS.filter(m=>L.steps[m[0]]===2).length,cur=MODS.filter(m=>L.steps[m[0]]===1)[0];
+    document.getElementById("labSteps").innerHTML=MODS.map((m,i)=>{const v=L.steps[m[0]]||0;
+      return '<li><button type="button" class="s'+v+'" data-m="'+m[0]+'" aria-label="'+m[1]+' : '+["à faire","en cours","validée"][v]+'"><span class="n">'+(v===2?"✓":i+1)+'</span>'+m[1]+'</button></li>';}).join("");
+    document.getElementById("labBar").style.width=Math.round(done/12*100)+"%";
+    const mins=L.journal.reduce((a,e)=>a+(+e.min||0),0);
+    document.getElementById("labFt").innerHTML='<span>'+done+' étape'+(done>1?'s':'')+' validée'+(done>1?'s':'')+' sur 12</span>'+(cur?'<span>En cours : <a href="../'+cur[0]+'/fiche.html">'+esc(cur[1])+'</a></span>':'')+(mins?'<span>Temps noté : '+Math.floor(mins/60)+' h '+String(mins%60).padStart(2,"0")+'</span>':'')+'<a href="../parcours-devops/fiche.html">Voir le parcours</a>';
+    document.getElementById("jl").innerHTML=L.journal.length?L.journal.slice().reverse().slice(0,8).map(e=>{const m=MODS.filter(x=>x[0]===e.m)[0];
+      return '<li><button type="button" data-del="'+e.t+'" aria-label="Supprimer cette entrée">✕</button><small>'+new Date(e.t).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+' · '+esc(m?m[1]:"")+(e.min?' · '+e.min+' min':'')+'</small>'+esc(e.n)+'</li>';}).join(""):'<li class="empty" style="border:0;padding:0">Aucune entrée pour le moment.</li>';
+  }
+  document.getElementById("jm").innerHTML=MODS.map(m=>'<option value="'+m[0]+'">'+m[1]+'</option>').join("");
+  document.getElementById("labSteps").onclick=function(ev){const b=ev.target.closest("button[data-m]");if(!b)return;const k=b.dataset.m;L.steps[k]=((L.steps[k]||0)+1)%3;save();draw();};
+  document.getElementById("jl").onclick=function(ev){const b=ev.target.closest("button[data-del]");if(!b)return;L.journal=L.journal.filter(e=>String(e.t)!==b.dataset.del);save();draw();};
+  document.getElementById("jf").onsubmit=function(ev){ev.preventDefault();const n=document.getElementById("jt").value.trim();if(!n)return;
+    L.journal.push({t:Date.now(),m:document.getElementById("jm").value,n:n.slice(0,200),min:Math.max(0,Math.min(600,parseInt(document.getElementById("jmin").value,10)||0))});
+    if(L.journal.length>200)L.journal=L.journal.slice(-200);save();document.getElementById("jt").value="";document.getElementById("jmin").value="";draw();};
+  draw();
+})();
 // points faibles : thèmes (jours du plan) par certif
 (async function(){
   const out=[];
