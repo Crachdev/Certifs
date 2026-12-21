@@ -164,7 +164,7 @@ window.QDATA = {
     "D. kubelet"
    ],
    "answer": 1,
-   "exp": "etcd est la base clé-valeur cohérente qui contient tout l'état du cluster."
+   "exp": "etcd ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​​​‌⁠est la base clé-valeur cohérente qui contient tout l'état du cluster."
   },
   {
    "id": "cka-j1-2",
@@ -176,7 +176,7 @@ window.QDATA = {
     "D. kube-apiserver"
    ],
    "answer": 2,
-   "exp": "Le scheduler affecte les pods aux nœuds selon les ressources, affinités, taints, etc."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​​‌​⁠scheduler affecte les pods aux nœuds selon les ressources, affinités, taints, etc."
   },
   {
    "id": "cka-j1-3",
@@ -188,7 +188,7 @@ window.QDATA = {
     "D. kube-apiserver"
    ],
    "answer": 3,
-   "exp": "Tous les clients et composants passent par l'API server."
+   "exp": "Tous ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​​‌‌⁠les clients et composants passent par l'API server."
   },
   {
    "id": "cka-j1-4",
@@ -200,7 +200,7 @@ window.QDATA = {
     "D. coredns"
    ],
    "answer": 0,
-   "exp": "Le kubelet applique les PodSpecs et rapporte l'état au plan de contrôle."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​‌​​⁠kubelet applique les PodSpecs et rapporte l'état au plan de contrôle."
   },
   {
    "id": "cka-j1-5",
@@ -212,7 +212,7 @@ window.QDATA = {
     "D. etcd"
    ],
    "answer": 1,
-   "exp": "kube-proxy programme iptables/IPVS pour router le trafic des Services."
+   "exp": "kube-proxy ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​‌​‌⁠programme iptables/IPVS pour router le trafic des Services."
   },
   {
    "id": "cka-j1-6",
@@ -224,7 +224,7 @@ window.QDATA = {
     "D. Exposer l'API aux utilisateurs"
    ],
    "answer": 2,
-   "exp": "Il regroupe les contrôleurs (nœuds, réplication, endpoints, etc.)."
+   "exp": "Il ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​‌‌​⁠regroupe les contrôleurs (nœuds, réplication, endpoints, etc.)."
   },
   {
    "id": "cka-j1-7",
@@ -236,7 +236,7 @@ window.QDATA = {
     "D. Pod"
    ],
    "answer": 3,
-   "exp": "Un Pod regroupe un ou plusieurs conteneurs partageant réseau et stockage."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​‌‌‌⁠Pod regroupe un ou plusieurs conteneurs partageant réseau et stockage."
   },
   {
    "id": "cka-j1-8",
@@ -248,7 +248,7 @@ window.QDATA = {
     "D. kubectl start nginx --image=nginx"
    ],
    "answer": 0,
-   "exp": "kubectl run crée un pod impératif."
+   "exp": "kubectl ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌​​​⁠run crée un pod impératif."
   },
   {
    "id": "cka-j1-9",
@@ -260,7 +260,7 @@ window.QDATA = {
     "D. --preview"
    ],
    "answer": 1,
-   "exp": "--dry-run=client -o yaml est très utilisé à l'examen CKA."
+   "exp": "--dry-run=client ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌​​‌⁠-o yaml est très utilisé à l'examen CKA."
   },
   {
    "id": "cka-j1-10",
@@ -272,7 +272,7 @@ window.QDATA = {
     "D. ConfigMap"
    ],
    "answer": 2,
-   "exp": "Le ReplicaSet maintient le nombre de pods désiré."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌​‌​⁠ReplicaSet maintient le nombre de pods désiré."
   },
   {
    "id": "cka-j1-11",
@@ -284,7 +284,7 @@ window.QDATA = {
     "D. Deployment"
    ],
    "answer": 3,
-   "exp": "Un Deployment gère des ReplicaSets et les stratégies de mise à jour."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌​‌‌⁠Deployment gère des ReplicaSets et les stratégies de mise à jour."
   },
   {
    "id": "cka-j1-12",
@@ -296,7 +296,7 @@ window.QDATA = {
     "D. kubectl patch image web nginx:1.27"
    ],
    "answer": 0,
-   "exp": "kubectl set image modifie l'image d'un conteneur existant."
+   "exp": "kubectl ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌‌​​⁠set image modifie l'image d'un conteneur existant."
   },
   {
    "id": "cka-j1-13",
@@ -308,7 +308,7 @@ window.QDATA = {
     "D. kubectl rollout revert web"
    ],
    "answer": 1,
-   "exp": "rollout undo revient à la révision précédente (ou --to-revision)."
+   "exp": "rollout ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌‌​‌⁠undo revient à la révision précédente (ou --to-revision)."
   },
   {
    "id": "cka-j1-14",
@@ -320,7 +320,7 @@ window.QDATA = {
     "D. kubectl describe rollout web"
    ],
    "answer": 2,
-   "exp": "rollout status attend la fin du déploiement."
+   "exp": "rollout ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌‌‌​⁠status attend la fin du déploiement."
   },
   {
    "id": "cka-j1-15",
@@ -332,7 +332,7 @@ window.QDATA = {
     "D. kubectl rollout history deployment/web"
    ],
    "answer": 3,
-   "exp": "rollout history liste les révisions."
+   "exp": "rollout ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌‌‌‌⁠history liste les révisions."
   },
   {
    "id": "cka-j1-16",
@@ -344,7 +344,7 @@ window.QDATA = {
     "D. kubectl resize deployment web 5"
    ],
    "answer": 0,
-   "exp": "scale modifie le nombre de réplicas."
+   "exp": "scale ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​​​​⁠modifie le nombre de réplicas."
   },
   {
    "id": "cka-j1-17",
@@ -356,7 +356,7 @@ window.QDATA = {
     "D. Canary"
    ],
    "answer": 1,
-   "exp": "RollingUpdate remplace progressivement les pods."
+   "exp": "RollingUpdate ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​​​‌⁠remplace progressivement les pods."
   },
   {
    "id": "cka-j1-18",
@@ -368,7 +368,7 @@ window.QDATA = {
     "D. progressDeadlineSeconds"
    ],
    "answer": 2,
-   "exp": "maxUnavailable contrôle les pods indisponibles ; maxSurge les pods supplémentaires."
+   "exp": "maxUnavailable ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​​‌​⁠contrôle les pods indisponibles ; maxSurge les pods supplémentaires."
   },
   {
    "id": "cka-j1-19",
@@ -380,7 +380,7 @@ window.QDATA = {
     "D. DaemonSet"
    ],
    "answer": 3,
-   "exp": "DaemonSet exécute un pod sur chaque nœud (agents de log, monitoring)."
+   "exp": "DaemonSet ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​​‌‌⁠exécute un pod sur chaque nœud (agents de log, monitoring)."
   },
   {
    "id": "cka-j1-20",
@@ -392,7 +392,7 @@ window.QDATA = {
     "D. Job"
    ],
    "answer": 0,
-   "exp": "Les pods d'un StatefulSet ont un nom ordinal stable."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​‌​​⁠pods d'un StatefulSet ont un nom ordinal stable."
   },
   {
    "id": "cka-j1-21",
@@ -404,7 +404,7 @@ window.QDATA = {
     "D. Service"
    ],
    "answer": 1,
-   "exp": "Un Job relance les pods jusqu'à ce que le nombre de complétions soit atteint."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​‌​‌⁠Job relance les pods jusqu'à ce que le nombre de complétions soit atteint."
   },
   {
    "id": "cka-j1-22",
@@ -416,7 +416,7 @@ window.QDATA = {
     "D. Schedule"
    ],
    "answer": 2,
-   "exp": "Un CronJob utilise la syntaxe cron pour créer des Jobs."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​‌‌​⁠CronJob utilise la syntaxe cron pour créer des Jobs."
   },
   {
    "id": "cka-j1-23",
@@ -428,7 +428,7 @@ window.QDATA = {
     "D. ConfigMap"
    ],
    "answer": 3,
-   "exp": "Un ConfigMap contient des paires clé-valeur ou des fichiers de configuration."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​‌‌‌⁠ConfigMap contient des paires clé-valeur ou des fichiers de configuration."
   },
   {
    "id": "cka-j1-24",
@@ -440,7 +440,7 @@ window.QDATA = {
     "D. Namespace"
    ],
    "answer": 0,
-   "exp": "Un Secret est encodé en base64 (pas chiffré par défaut)."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌​​​⁠Secret est encodé en base64 (pas chiffré par défaut)."
   },
   {
    "id": "cka-j1-25",
@@ -452,7 +452,7 @@ window.QDATA = {
     "D. Oui, mais uniquement les Secrets de type TLS"
    ],
    "answer": 1,
-   "exp": "Il faut activer EncryptionConfiguration pour chiffrer au repos."
+   "exp": "Il ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌​​‌⁠faut activer EncryptionConfiguration pour chiffrer au repos."
   },
   {
    "id": "cka-j1-26",
@@ -464,7 +464,7 @@ window.QDATA = {
     "D. initContainers avec configMap"
    ],
    "answer": 2,
-   "exp": "envFrom charge toutes les clés ; env/valueFrom ne cible qu'une clé."
+   "exp": "envFrom ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌​‌​⁠charge toutes les clés ; env/valueFrom ne cible qu'une clé."
   },
   {
    "id": "cka-j1-27",
@@ -476,7 +476,7 @@ window.QDATA = {
     "D. resources.requests"
    ],
    "answer": 3,
-   "exp": "requests est utilisé par le scheduler ; limits plafonne l'usage."
+   "exp": "requests ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌​‌‌⁠est utilisé par le scheduler ; limits plafonne l'usage."
   },
   {
    "id": "cka-j1-28",
@@ -488,7 +488,7 @@ window.QDATA = {
     "D. Il est déplacé sur un autre nœud"
    ],
    "answer": 0,
-   "exp": "La mémoire est incompressible : dépassement = OOMKilled."
+   "exp": "La ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌‌​​⁠mémoire est incompressible : dépassement = OOMKilled."
   },
   {
    "id": "cka-j1-29",
@@ -500,7 +500,7 @@ window.QDATA = {
     "D. Il change de nœud"
    ],
    "answer": 1,
-   "exp": "Le CPU est compressible."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌‌​‌⁠CPU est compressible."
   },
   {
    "id": "cka-j1-30",
@@ -512,7 +512,7 @@ window.QDATA = {
     "D. Critical"
    ],
    "answer": 2,
-   "exp": "Guaranteed est la plus protégée en cas de pression de ressources."
+   "exp": "Guaranteed ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌‌‌​⁠est la plus protégée en cas de pression de ressources."
   },
   {
    "id": "cka-j1-31",
@@ -524,7 +524,7 @@ window.QDATA = {
     "D. Taints et tolerations"
    ],
    "answer": 3,
-   "exp": "Une taint sur le nœud nécessite une toleration sur le pod."
+   "exp": "Une ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌‌‌‌⁠taint sur le nœud nécessite une toleration sur le pod."
   },
   {
    "id": "cka-j1-32",
@@ -536,7 +536,7 @@ window.QDATA = {
     "D. kubectl cordon node1 key=value"
    ],
    "answer": 0,
-   "exp": "La syntaxe est key=value:effet."
+   "exp": "La ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​​​​⁠syntaxe est key=value:effet."
   },
   {
    "id": "cka-j1-33",
@@ -548,7 +548,7 @@ window.QDATA = {
     "D. Evict"
    ],
    "answer": 1,
-   "exp": "NoExecute évince les pods existants."
+   "exp": "NoExecute ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​​​‌⁠évince les pods existants."
   },
   {
    "id": "cka-j1-34",
@@ -560,7 +560,7 @@ window.QDATA = {
     "D. topologyKey"
    ],
    "answer": 2,
-   "exp": "nodeSelector est le mécanisme le plus simple."
+   "exp": "nodeSelector ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​​‌​⁠est le mécanisme le plus simple."
   },
   {
    "id": "cka-j1-35",
@@ -572,7 +572,7 @@ window.QDATA = {
     "D. Des règles plus expressives (opérateurs, préférences souples)"
    ],
    "answer": 3,
-   "exp": "nodeAffinity offre required/preferred avec des expressions."
+   "exp": "nodeAffinity ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​​‌‌⁠offre required/preferred avec des expressions."
   },
   {
    "id": "cka-j1-36",
@@ -584,7 +584,7 @@ window.QDATA = {
     "D. podPriority"
    ],
    "answer": 0,
-   "exp": "topologySpreadConstraints équilibre la répartition."
+   "exp": "topologySpreadConstraints ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​‌​​⁠équilibre la répartition."
   },
   {
    "id": "cka-j1-37",
@@ -596,7 +596,7 @@ window.QDATA = {
     "D. kubectl delete node node1"
    ],
    "answer": 1,
-   "exp": "cordon rend le nœud non planifiable."
+   "exp": "cordon ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​‌​‌⁠rend le nœud non planifiable."
   },
   {
    "id": "cka-j1-38",
@@ -608,7 +608,7 @@ window.QDATA = {
     "D. kubectl stop node1"
    ],
    "answer": 2,
-   "exp": "drain cordonne puis évince ; --ignore-daemonsets est souvent requis."
+   "exp": "drain ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​‌‌​⁠cordonne puis évince ; --ignore-daemonsets est souvent requis."
   },
   {
    "id": "cka-j1-39",
@@ -620,7 +620,7 @@ window.QDATA = {
     "D. kubectl uncordon node1"
    ],
    "answer": 3,
-   "exp": "uncordon rend le nœud planifiable."
+   "exp": "uncordon ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​‌‌‌⁠rend le nœud planifiable."
   },
   {
    "id": "cka-j1-40",
@@ -632,7 +632,7 @@ window.QDATA = {
     "D. lifecycleProbe"
    ],
    "answer": 0,
-   "exp": "liveness échoue → le kubelet redémarre le conteneur."
+   "exp": "liveness ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌​​​⁠échoue → le kubelet redémarre le conteneur."
   },
   {
    "id": "cka-j1-41",
@@ -644,7 +644,7 @@ window.QDATA = {
     "D. healthProbe"
    ],
    "answer": 1,
-   "exp": "readiness contrôle l'éligibilité au trafic."
+   "exp": "readiness ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌​​‌⁠contrôle l'éligibilité au trafic."
   },
   {
    "id": "cka-j1-42",
@@ -656,7 +656,7 @@ window.QDATA = {
     "D. Initialiser les volumes du pod"
    ],
    "answer": 2,
-   "exp": "startupProbe protège les démarrages longs."
+   "exp": "startupProbe ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌​‌​⁠protège les démarrages longs."
   },
   {
    "id": "cka-j1-43",
@@ -668,7 +668,7 @@ window.QDATA = {
     "D. Exécuter des tâches d'initialisation avant le démarrage des conteneurs principaux"
    ],
    "answer": 3,
-   "exp": "Les init containers s'exécutent séquentiellement jusqu'à complétion."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌​‌‌⁠init containers s'exécutent séquentiellement jusqu'à complétion."
   },
   {
    "id": "cka-j1-44",
@@ -680,7 +680,7 @@ window.QDATA = {
     "D. Créer un volume partagé entre namespaces"
    ],
    "answer": 0,
-   "exp": "Les conteneurs d'un pod partagent réseau et volumes."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌‌​​⁠conteneurs d'un pod partagent réseau et volumes."
   },
   {
    "id": "cka-j1-45",
@@ -692,7 +692,7 @@ window.QDATA = {
     "D. kubectl describe logs pod"
    ],
    "answer": 1,
-   "exp": "--previous lit les logs de l'instance précédente."
+   "exp": "--previous ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌‌​‌⁠lit les logs de l'instance précédente."
   },
   {
    "id": "cka-j1-46",
@@ -704,7 +704,7 @@ window.QDATA = {
     "D. kubectl ssh pod"
    ],
    "answer": 2,
-   "exp": "exec permet d'exécuter une commande dans un conteneur."
+   "exp": "exec ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌‌‌​⁠permet d'exécuter une commande dans un conteneur."
   },
   {
    "id": "cka-j1-47",
@@ -716,7 +716,7 @@ window.QDATA = {
     "D. kubectl config set-context --current --namespace=dev"
    ],
    "answer": 3,
-   "exp": "On modifie le contexte courant."
+   "exp": "On ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌‌‌‌⁠modifie le contexte courant."
   },
   {
    "id": "cka-j1-48",
@@ -728,7 +728,7 @@ window.QDATA = {
     "D. Limite le débit réseau d'un service"
    ],
    "answer": 0,
-   "exp": "Un quota plafonne CPU, mémoire, nombre d'objets par namespace."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​​​​⁠quota plafonne CPU, mémoire, nombre d'objets par namespace."
   },
   {
    "id": "cka-j1-49",
@@ -740,7 +740,7 @@ window.QDATA = {
     "D. Définit les quotas d'API par utilisateur"
    ],
    "answer": 1,
-   "exp": "LimitRange applique min/max/défaut."
+   "exp": "LimitRange ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​​​‌⁠applique min/max/défaut."
   },
   {
    "id": "cka-j1-50",
@@ -752,7 +752,7 @@ window.QDATA = {
     "D. Valide uniquement la syntaxe YAML"
    ],
    "answer": 2,
-   "exp": "apply compare l'état désiré avec l'état courant."
+   "exp": "apply ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​​‌​⁠compare l'état désiré avec l'état courant."
   }
  ],
  "2": [
@@ -766,7 +766,7 @@ window.QDATA = {
     "D. ExternalName"
    ],
    "answer": 2,
-   "exp": "ClusterIP est le type par défaut avec une IP virtuelle interne."
+   "exp": "ClusterIP ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​​‌‌⁠est le type par défaut avec une IP virtuelle interne."
   },
   {
    "id": "cka-j2-2",
@@ -778,7 +778,7 @@ window.QDATA = {
     "D. NodePort"
    ],
    "answer": 3,
-   "exp": "NodePort ouvre un port (30000-32767 par défaut) sur tous les nœuds."
+   "exp": "NodePort ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​‌​​⁠ouvre un port (30000-32767 par défaut) sur tous les nœuds."
   },
   {
    "id": "cka-j2-3",
@@ -790,7 +790,7 @@ window.QDATA = {
     "D. 10250-10259"
    ],
    "answer": 0,
-   "exp": "La plage est configurable via --service-node-port-range."
+   "exp": "La ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​‌​‌⁠plage est configurable via --service-node-port-range."
   },
   {
    "id": "cka-j2-4",
@@ -802,7 +802,7 @@ window.QDATA = {
     "D. ExternalName"
    ],
    "answer": 1,
-   "exp": "LoadBalancer s'appuie sur le cloud-controller-manager."
+   "exp": "LoadBalancer ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​‌‌​⁠s'appuie sur le cloud-controller-manager."
   },
   {
    "id": "cka-j2-5",
@@ -814,7 +814,7 @@ window.QDATA = {
     "D. LoadBalancer"
    ],
    "answer": 2,
-   "exp": "ExternalName mappe le service à un DNS externe sans proxy."
+   "exp": "ExternalName ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​‌‌‌⁠mappe le service à un DNS externe sans proxy."
   },
   {
    "id": "cka-j2-6",
@@ -826,7 +826,7 @@ window.QDATA = {
     "D. clusterIP: None"
    ],
    "answer": 3,
-   "exp": "Sans IP virtuelle, le DNS retourne directement les IP des pods."
+   "exp": "Sans ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌​​​⁠IP virtuelle, le DNS retourne directement les IP des pods."
   },
   {
    "id": "cka-j2-7",
@@ -838,7 +838,7 @@ window.QDATA = {
     "D. kubectl open deployment web"
    ],
    "answer": 0,
-   "exp": "expose crée un Service pour la ressource."
+   "exp": "expose ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌​​‌⁠crée un Service pour la ressource."
   },
   {
    "id": "cka-j2-8",
@@ -850,7 +850,7 @@ window.QDATA = {
     "D. Par l'annotation du déploiement"
    ],
    "answer": 1,
-   "exp": "Le selector associe le Service à des pods par labels."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌​‌​⁠selector associe le Service à des pods par labels."
   },
   {
    "id": "cka-j2-9",
@@ -862,7 +862,7 @@ window.QDATA = {
     "D. ConfigMap"
    ],
    "answer": 2,
-   "exp": "Les EndpointSlices référencent les pods prêts."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌​‌‌⁠EndpointSlices référencent les pods prêts."
   },
   {
    "id": "cka-j2-10",
@@ -874,7 +874,7 @@ window.QDATA = {
     "D. service.namespace.svc.cluster.local"
    ],
    "answer": 3,
-   "exp": "Format : <service>.<namespace>.svc.<cluster-domain>."
+   "exp": "Format ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌‌​​⁠: <service>.<namespace>.svc.<cluster-domain>."
   },
   {
    "id": "cka-j2-11",
@@ -886,7 +886,7 @@ window.QDATA = {
     "D. Calico"
    ],
    "answer": 0,
-   "exp": "CoreDNS tourne en Deployment dans kube-system."
+   "exp": "CoreDNS ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌‌​‌⁠tourne en Deployment dans kube-system."
   },
   {
    "id": "cka-j2-12",
@@ -898,7 +898,7 @@ window.QDATA = {
     "D. /var/run/dns"
    ],
    "answer": 1,
-   "exp": "Le kubelet configure resolv.conf avec l'IP du service kube-dns."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌‌‌​⁠kubelet configure resolv.conf avec l'IP du service kube-dns."
   },
   {
    "id": "cka-j2-13",
@@ -910,7 +910,7 @@ window.QDATA = {
     "D. StorageClass"
    ],
    "answer": 2,
-   "exp": "Ingress définit des règles ; un Ingress Controller les applique."
+   "exp": "Ingress ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌‌‌‌⁠définit des règles ; un Ingress Controller les applique."
   },
   {
    "id": "cka-j2-14",
@@ -922,7 +922,7 @@ window.QDATA = {
     "D. Non, un Ingress Controller doit être installé"
    ],
    "answer": 3,
-   "exp": "L'Ingress est une spécification ; le controller (nginx, traefik...) l'exécute."
+   "exp": "L'Ingress ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​​​​⁠est une spécification ; le controller (nginx, traefik...) l'exécute."
   },
   {
    "id": "cka-j2-15",
@@ -934,7 +934,7 @@ window.QDATA = {
     "D. provider"
    ],
    "answer": 0,
-   "exp": "ingressClassName référence un objet IngressClass."
+   "exp": "ingressClassName ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​​​‌⁠référence un objet IngressClass."
   },
   {
    "id": "cka-j2-16",
@@ -946,7 +946,7 @@ window.QDATA = {
     "D. NetworkRoute API"
    ],
    "answer": 1,
-   "exp": "Gateway API sépare les rôles (GatewayClass, Gateway, HTTPRoute)."
+   "exp": "Gateway ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​​‌​⁠API sépare les rôles (GatewayClass, Gateway, HTTPRoute)."
   },
   {
    "id": "cka-j2-17",
@@ -958,7 +958,7 @@ window.QDATA = {
     "D. Regex"
    ],
    "answer": 2,
-   "exp": "Les valeurs sont Exact, Prefix et ImplementationSpecific."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​​‌‌⁠valeurs sont Exact, Prefix et ImplementationSpecific."
   },
   {
    "id": "cka-j2-18",
@@ -970,7 +970,7 @@ window.QDATA = {
     "D. Contrôle le trafic entrant/sortant des pods au niveau IP/port"
    ],
    "answer": 3,
-   "exp": "Une NetworkPolicy filtre le trafic de couche 3/4."
+   "exp": "Une ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​‌​​⁠NetworkPolicy filtre le trafic de couche 3/4."
   },
   {
    "id": "cka-j2-19",
@@ -982,7 +982,7 @@ window.QDATA = {
     "D. Seul le trafic du namespace est autorisé"
    ],
    "answer": 0,
-   "exp": "Par défaut, les pods sont non isolés."
+   "exp": "Par ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​‌​‌⁠défaut, les pods sont non isolés."
   },
   {
    "id": "cka-j2-20",
@@ -994,7 +994,7 @@ window.QDATA = {
     "D. Un Ingress Controller"
    ],
    "answer": 1,
-   "exp": "Le plugin réseau doit implémenter les NetworkPolicy."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​‌‌​⁠plugin réseau doit implémenter les NetworkPolicy."
   },
   {
    "id": "cka-j2-21",
@@ -1006,7 +1006,7 @@ window.QDATA = {
     "D. Ajouter un label deny=true aux pods"
    ],
    "answer": 2,
-   "exp": "Un podSelector vide sélectionne tous les pods ; l'absence de règles interdit tout."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​‌‌‌⁠podSelector vide sélectionne tous les pods ; l'absence de règles interdit tout."
   },
   {
    "id": "cka-j2-22",
@@ -1018,7 +1018,7 @@ window.QDATA = {
     "D. namespaceSelector"
    ],
    "answer": 3,
-   "exp": "namespaceSelector choisit les namespaces sources."
+   "exp": "namespaceSelector ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌​​​⁠choisit les namespaces sources."
   },
   {
    "id": "cka-j2-23",
@@ -1030,7 +1030,7 @@ window.QDATA = {
     "D. Central Network Infrastructure"
    ],
    "answer": 0,
-   "exp": "Le CNI configure le réseau des pods."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌​​‌⁠CNI configure le réseau des pods."
   },
   {
    "id": "cka-j2-24",
@@ -1042,7 +1042,7 @@ window.QDATA = {
     "D. /var/lib/cni/bin"
    ],
    "answer": 1,
-   "exp": "La configuration se trouve dans /etc/cni/net.d."
+   "exp": "La ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌​‌​⁠configuration se trouve dans /etc/cni/net.d."
   },
   {
    "id": "cka-j2-25",
@@ -1054,7 +1054,7 @@ window.QDATA = {
     "D. Les pods d'un même namespace partagent une IP"
    ],
    "answer": 2,
-   "exp": "Modèle réseau plat sans NAT entre pods."
+   "exp": "Modèle ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌​‌‌⁠réseau plat sans NAT entre pods."
   },
   {
    "id": "cka-j2-26",
@@ -1066,7 +1066,7 @@ window.QDATA = {
     "D. --service-cluster-ip-range"
    ],
    "answer": 3,
-   "exp": "--pod-network-cidr est utilisé avec kubeadm pour les pods."
+   "exp": "--pod-network-cidr ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌‌​​⁠est utilisé avec kubeadm pour les pods."
   },
   {
    "id": "cka-j2-27",
@@ -1078,7 +1078,7 @@ window.QDATA = {
     "D. Via un Ingress interne"
    ],
    "answer": 0,
-   "exp": "Un pod partage une pile réseau unique."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌‌​‌⁠pod partage une pile réseau unique."
   },
   {
    "id": "cka-j2-28",
@@ -1090,7 +1090,7 @@ window.QDATA = {
     "D. ebpf-native"
    ],
    "answer": 1,
-   "exp": "Le mode ipvs utilise IPVS ; iptables est le défaut."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌‌‌​⁠mode ipvs utilise IPVS ; iptables est le défaut."
   },
   {
    "id": "cka-j2-29",
@@ -1102,7 +1102,7 @@ window.QDATA = {
     "D. kubectl get endpoints --all-services"
    ],
    "answer": 2,
-   "exp": "-A pour tous les namespaces."
+   "exp": "-A ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌‌‌‌⁠pour tous les namespaces."
   },
   {
    "id": "cka-j2-30",
@@ -1114,7 +1114,7 @@ window.QDATA = {
     "D. kubectl run test --rm -it --image=busybox -- nslookup web"
    ],
    "answer": 3,
-   "exp": "Pod éphémère avec busybox."
+   "exp": "Pod ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​​​​⁠éphémère avec busybox."
   },
   {
    "id": "cka-j2-31",
@@ -1126,7 +1126,7 @@ window.QDATA = {
     "D. 10250"
    ],
    "answer": 0,
-   "exp": "CoreDNS écoute sur le port 53."
+   "exp": "CoreDNS ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​​​‌⁠écoute sur le port 53."
   },
   {
    "id": "cka-j2-32",
@@ -1138,7 +1138,7 @@ window.QDATA = {
     "D. hostPort"
    ],
    "answer": 1,
-   "exp": "port = port du Service ; targetPort = port du pod."
+   "exp": "port ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​​‌​⁠= port du Service ; targetPort = port du pod."
   },
   {
    "id": "cka-j2-33",
@@ -1150,7 +1150,7 @@ window.QDATA = {
     "D. Configure l'Ingress"
    ],
    "answer": 2,
-   "exp": "hostPort limite la planification (conflits de ports)."
+   "exp": "hostPort ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​​‌‌⁠limite la planification (conflits de ports)."
   },
   {
    "id": "cka-j2-34",
@@ -1162,7 +1162,7 @@ window.QDATA = {
     "D. hostNetwork: true"
    ],
    "answer": 3,
-   "exp": "Le pod partage l'espace réseau du nœud."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​‌​​⁠pod partage l'espace réseau du nœud."
   },
   {
    "id": "cka-j2-35",
@@ -1174,7 +1174,7 @@ window.QDATA = {
     "D. service.k8s.io/cloud"
    ],
    "answer": 0,
-   "exp": "Les options avancées passent par des annotations propres au cloud."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​‌​‌⁠options avancées passent par des annotations propres au cloud."
   },
   {
    "id": "cka-j2-36",
@@ -1186,7 +1186,7 @@ window.QDATA = {
     "D. kubectl describe gateway"
    ],
    "answer": 1,
-   "exp": "get ingress ou get ing."
+   "exp": "get ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​‌‌​⁠ingress ou get ing."
   },
   {
    "id": "cka-j2-37",
@@ -1198,7 +1198,7 @@ window.QDATA = {
     "D. Activer IPVS"
    ],
    "answer": 2,
-   "exp": "Local évite un saut supplémentaire et préserve l'IP source."
+   "exp": "Local ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​‌‌‌⁠évite un saut supplémentaire et préserve l'IP source."
   },
   {
    "id": "cka-j2-38",
@@ -1210,7 +1210,7 @@ window.QDATA = {
     "D. Un composant comme MetalLB"
    ],
    "answer": 3,
-   "exp": "MetalLB fournit des LoadBalancers sur bare metal."
+   "exp": "MetalLB ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌​​​⁠fournit des LoadBalancers sur bare metal."
   },
   {
    "id": "cka-j2-39",
@@ -1222,7 +1222,7 @@ window.QDATA = {
     "D. service:namespace"
    ],
    "answer": 0,
-   "exp": "service.namespace (ou le FQDN) résout depuis un autre namespace."
+   "exp": "service.namespace ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌​​‌⁠(ou le FQDN) résout depuis un autre namespace."
   },
   {
    "id": "cka-j2-40",
@@ -1234,7 +1234,7 @@ window.QDATA = {
     "D. CRD DNSConfig"
    ],
    "answer": 1,
-   "exp": "Le Corefile est stocké dans un ConfigMap."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌​‌​⁠Corefile est stocké dans un ConfigMap."
   },
   {
    "id": "cka-j2-41",
@@ -1246,7 +1246,7 @@ window.QDATA = {
     "D. None"
    ],
    "answer": 2,
-   "exp": "Nécessaire pour résoudre les services depuis un pod hostNetwork."
+   "exp": "Nécessaire ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌​‌‌⁠pour résoudre les services depuis un pod hostNetwork."
   },
   {
    "id": "cka-j2-42",
@@ -1258,7 +1258,7 @@ window.QDATA = {
     "D. dnsConfig"
    ],
    "answer": 3,
-   "exp": "dnsConfig ajoute nameservers, searches et options."
+   "exp": "dnsConfig ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌‌​​⁠ajoute nameservers, searches et options."
   },
   {
    "id": "cka-j2-43",
@@ -1270,7 +1270,7 @@ window.QDATA = {
     "D. hostEntries"
    ],
    "answer": 0,
-   "exp": "hostAliases ajoute des mappages IP/nom."
+   "exp": "hostAliases ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌‌​‌⁠ajoute des mappages IP/nom."
   },
   {
    "id": "cka-j2-44",
@@ -1282,7 +1282,7 @@ window.QDATA = {
     "D. kubectl expose pod web --local"
    ],
    "answer": 1,
-   "exp": "port-forward est utile pour du débogage."
+   "exp": "port-forward ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌‌‌​⁠est utile pour du débogage."
   },
   {
    "id": "cka-j2-45",
@@ -1294,7 +1294,7 @@ window.QDATA = {
     "D. SSH tunnel"
    ],
    "answer": 2,
-   "exp": "Le champ tls référence un Secret avec certificat et clé."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌‌‌‌⁠champ tls référence un Secret avec certificat et clé."
   },
   {
    "id": "cka-j2-46",
@@ -1306,7 +1306,7 @@ window.QDATA = {
     "D. kubernetes.io/tls"
    ],
    "answer": 3,
-   "exp": "Le Secret contient tls.crt et tls.key."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​​​​⁠Secret contient tls.crt et tls.key."
   },
   {
    "id": "cka-j2-47",
@@ -1318,7 +1318,7 @@ window.QDATA = {
     "D. kubectl dial svc"
    ],
    "answer": 0,
-   "exp": "curl ou wget depuis un pod valide la connectivité."
+   "exp": "curl ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​​​‌⁠ou wget depuis un pod valide la connectivité."
   },
   {
    "id": "cka-j2-48",
@@ -1330,7 +1330,7 @@ window.QDATA = {
     "D. Le Service est de type ExternalName"
    ],
    "answer": 1,
-   "exp": "Vérifier les labels et la readiness."
+   "exp": "Vérifier ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​​‌​⁠les labels et la readiness."
   },
   {
    "id": "cka-j2-49",
@@ -1342,7 +1342,7 @@ window.QDATA = {
     "D. scheduler"
    ],
    "answer": 2,
-   "exp": "Le kubelet écoute sur 10250 ; l'API server sur 6443 ; etcd sur 2379."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​​‌‌⁠kubelet écoute sur 10250 ; l'API server sur 6443 ; etcd sur 2379."
   },
   {
    "id": "cka-j2-50",
@@ -1354,7 +1354,7 @@ window.QDATA = {
     "D. 6443"
    ],
    "answer": 3,
-   "exp": "6443/TCP en HTTPS ; etcd 2379-2380."
+   "exp": "6443/TCP ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​‌​​⁠en HTTPS ; etcd 2379-2380."
   }
  ],
  "3": [
@@ -1368,7 +1368,7 @@ window.QDATA = {
     "D. PersistentVolume"
    ],
    "answer": 3,
-   "exp": "Un PV est une ressource de stockage du cluster, indépendante du cycle de vie des pods."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​‌​‌⁠PV est une ressource de stockage du cluster, indépendante du cycle de vie des pods."
   },
   {
    "id": "cka-j3-2",
@@ -1380,7 +1380,7 @@ window.QDATA = {
     "D. ConfigMap"
    ],
    "answer": 0,
-   "exp": "Un PVC est lié à un PV correspondant."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​‌‌​⁠PVC est lié à un PV correspondant."
   },
   {
    "id": "cka-j3-3",
@@ -1392,7 +1392,7 @@ window.QDATA = {
     "D. CSIDriver"
    ],
    "answer": 1,
-   "exp": "Une StorageClass définit le provisioner et ses paramètres."
+   "exp": "Une ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​‌‌‌⁠StorageClass définit le provisioner et ses paramètres."
   },
   {
    "id": "cka-j3-4",
@@ -1404,7 +1404,7 @@ window.QDATA = {
     "D. ReadWriteOncePod"
    ],
    "answer": 2,
-   "exp": "RWO : monté en lecture/écriture par un seul nœud (plusieurs pods possibles sur ce nœud)."
+   "exp": "RWO ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌​​​⁠: monté en lecture/écriture par un seul nœud (plusieurs pods possibles sur ce nœud)."
   },
   {
    "id": "cka-j3-5",
@@ -1416,7 +1416,7 @@ window.QDATA = {
     "D. ReadWriteOncePod"
    ],
    "answer": 3,
-   "exp": "RWOP garantit un seul pod en lecture/écriture."
+   "exp": "RWOP ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌​​‌⁠garantit un seul pod en lecture/écriture."
   },
   {
    "id": "cka-j3-6",
@@ -1428,7 +1428,7 @@ window.QDATA = {
     "D. ExclusiveRead"
    ],
    "answer": 0,
-   "exp": "ROX : lecture seule sur plusieurs nœuds."
+   "exp": "ROX ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌​‌​⁠: lecture seule sur plusieurs nœuds."
   },
   {
    "id": "cka-j3-7",
@@ -1440,7 +1440,7 @@ window.QDATA = {
     "D. Archive"
    ],
    "answer": 1,
-   "exp": "Le reclaimPolicy par défaut d'une StorageClass est Delete."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌​‌‌⁠reclaimPolicy par défaut d'une StorageClass est Delete."
   },
   {
    "id": "cka-j3-8",
@@ -1452,7 +1452,7 @@ window.QDATA = {
     "D. Le PV est copié vers une autre StorageClass"
    ],
    "answer": 2,
-   "exp": "Retain nécessite un nettoyage manuel avant réutilisation."
+   "exp": "Retain ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌‌​​⁠nécessite un nettoyage manuel avant réutilisation."
   },
   {
    "id": "cka-j3-9",
@@ -1464,7 +1464,7 @@ window.QDATA = {
     "D. Bound"
    ],
    "answer": 3,
-   "exp": "Un PVC non lié reste en Pending."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌‌​‌⁠PVC non lié reste en Pending."
   },
   {
    "id": "cka-j3-10",
@@ -1476,7 +1476,7 @@ window.QDATA = {
     "D. Le namespace est supprimé"
    ],
    "answer": 0,
-   "exp": "Vérifier capacité, accessModes, storageClassName."
+   "exp": "Vérifier ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌‌‌​⁠capacité, accessModes, storageClassName."
   },
   {
    "id": "cka-j3-11",
@@ -1488,7 +1488,7 @@ window.QDATA = {
     "D. volumeClass"
    ],
    "answer": 1,
-   "exp": "Une valeur \"\" désactive le provisionnement dynamique."
+   "exp": "Une ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌‌‌‌⁠valeur \"\" désactive le provisionnement dynamique."
   },
   {
    "id": "cka-j3-12",
@@ -1500,7 +1500,7 @@ window.QDATA = {
     "D. initContainers.pvc"
    ],
    "answer": 2,
-   "exp": "Le volume référence le claim ; le conteneur le monte avec volumeMounts."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​​​​⁠volume référence le claim ; le conteneur le monte avec volumeMounts."
   },
   {
    "id": "cka-j3-13",
@@ -1512,7 +1512,7 @@ window.QDATA = {
     "D. emptyDir"
    ],
    "answer": 3,
-   "exp": "emptyDir est créé au démarrage du pod et supprimé avec lui."
+   "exp": "emptyDir ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​​​‌⁠est créé au démarrage du pod et supprimé avec lui."
   },
   {
    "id": "cka-j3-14",
@@ -1524,7 +1524,7 @@ window.QDATA = {
     "D. projected"
    ],
    "answer": 0,
-   "exp": "hostPath est risqué : à éviter en production."
+   "exp": "hostPath ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​​‌​⁠est risqué : à éviter en production."
   },
   {
    "id": "cka-j3-15",
@@ -1536,7 +1536,7 @@ window.QDATA = {
     "D. secret"
    ],
    "answer": 1,
-   "exp": "Chaque clé devient un fichier."
+   "exp": "Chaque ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​​‌‌⁠clé devient un fichier."
   },
   {
    "id": "cka-j3-16",
@@ -1548,7 +1548,7 @@ window.QDATA = {
     "D. nfs"
    ],
    "answer": 2,
-   "exp": "projected combine secrets, configMaps, serviceAccountToken, downwardAPI."
+   "exp": "projected ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​‌​​⁠combine secrets, configMaps, serviceAccountToken, downwardAPI."
   },
   {
    "id": "cka-j3-17",
@@ -1560,7 +1560,7 @@ window.QDATA = {
     "D. Container Storage Interface : standard pour intégrer des pilotes de stockage"
    ],
    "answer": 3,
-   "exp": "Le CSI permet à des fournisseurs d'exposer du stockage sans modifier Kubernetes."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​‌​‌⁠CSI permet à des fournisseurs d'exposer du stockage sans modifier Kubernetes."
   },
   {
    "id": "cka-j3-18",
@@ -1572,7 +1572,7 @@ window.QDATA = {
     "D. scheduleBinding: true"
    ],
    "answer": 0,
-   "exp": "Évite de créer un volume dans une zone incompatible."
+   "exp": "Évite ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​‌‌​⁠de créer un volume dans une zone incompatible."
   },
   {
    "id": "cka-j3-19",
@@ -1584,7 +1584,7 @@ window.QDATA = {
     "D. volumeResize: enabled"
    ],
    "answer": 1,
-   "exp": "Il faut ensuite modifier la taille demandée du PVC."
+   "exp": "Il ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​‌‌‌⁠faut ensuite modifier la taille demandée du PVC."
   },
   {
    "id": "cka-j3-20",
@@ -1596,7 +1596,7 @@ window.QDATA = {
     "D. Oui, avec reclaimPolicy Retain"
    ],
    "answer": 2,
-   "exp": "Kubernetes ne supporte pas la réduction de PVC."
+   "exp": "Kubernetes ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌​​​⁠ne supporte pas la réduction de PVC."
   },
   {
    "id": "cka-j3-21",
@@ -1608,7 +1608,7 @@ window.QDATA = {
     "D. Celle avec l'annotation storageclass.kubernetes.io/is-default-class: \"true\""
    ],
    "answer": 3,
-   "exp": "Une seule classe devrait être par défaut."
+   "exp": "Une ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌​​‌⁠seule classe devrait être par défaut."
   },
   {
    "id": "cka-j3-22",
@@ -1620,7 +1620,7 @@ window.QDATA = {
     "D. Un backup d'etcd"
    ],
    "answer": 0,
-   "exp": "Les snapshots nécessitent le CSI snapshotter."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌​‌​⁠snapshots nécessitent le CSI snapshotter."
   },
   {
    "id": "cka-j3-23",
@@ -1632,7 +1632,7 @@ window.QDATA = {
     "D. kubectl snapshot etcd"
    ],
    "answer": 1,
-   "exp": "L'examen CKA demande souvent etcdctl snapshot save avec certificats."
+   "exp": "L'examen ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌​‌‌⁠CKA demande souvent etcdctl snapshot save avec certificats."
   },
   {
    "id": "cka-j3-24",
@@ -1644,7 +1644,7 @@ window.QDATA = {
     "D. --user et --password"
    ],
    "answer": 2,
-   "exp": "Les fichiers se trouvent dans /etc/kubernetes/pki/etcd."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌‌​​⁠fichiers se trouvent dans /etc/kubernetes/pki/etcd."
   },
   {
    "id": "cka-j3-25",
@@ -1656,7 +1656,7 @@ window.QDATA = {
     "D. etcdctl snapshot restore (ou etcdutl)"
    ],
    "answer": 3,
-   "exp": "On restaure dans un nouveau répertoire de données et on met à jour le manifeste statique."
+   "exp": "On ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌‌​‌⁠restaure dans un nouveau répertoire de données et on met à jour le manifeste statique."
   },
   {
    "id": "cka-j3-26",
@@ -1668,7 +1668,7 @@ window.QDATA = {
     "D. /opt/k8s"
    ],
    "answer": 0,
-   "exp": "Le kubelet surveille ce répertoire."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌‌‌​⁠kubelet surveille ce répertoire."
   },
   {
    "id": "cka-j3-27",
@@ -1680,7 +1680,7 @@ window.QDATA = {
     "D. staticManifests"
    ],
    "answer": 1,
-   "exp": "Défini dans la configuration du kubelet."
+   "exp": "Défini ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌‌‌‌⁠dans la configuration du kubelet."
   },
   {
    "id": "cka-j3-28",
@@ -1692,7 +1692,7 @@ window.QDATA = {
     "D. kubectl upgrade"
    ],
    "answer": 2,
-   "exp": "upgrade plan indique les versions disponibles."
+   "exp": "upgrade ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​​​​⁠plan indique les versions disponibles."
   },
   {
    "id": "cka-j3-29",
@@ -1704,7 +1704,7 @@ window.QDATA = {
     "D. drain, mise à niveau de kubeadm/kubelet, uncordon"
    ],
    "answer": 3,
-   "exp": "On évince les pods, met à jour les paquets puis rend le nœud planifiable."
+   "exp": "On ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​​​‌⁠évince les pods, met à jour les paquets puis rend le nœud planifiable."
   },
   {
    "id": "cka-j3-30",
@@ -1716,7 +1716,7 @@ window.QDATA = {
     "D. Aucun écart toléré"
    ],
    "answer": 0,
-   "exp": "Politique de skew : kubelet <= apiserver et en retard d'au plus 3 versions mineures."
+   "exp": "Politique ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​​‌​⁠de skew : kubelet <= apiserver et en retard d'au plus 3 versions mineures."
   },
   {
    "id": "cka-j3-31",
@@ -1728,7 +1728,7 @@ window.QDATA = {
     "D. kubectl get token"
    ],
    "answer": 1,
-   "exp": "La commande affiche la ligne kubeadm join complète."
+   "exp": "La ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​​‌‌⁠commande affiche la ligne kubeadm join complète."
   },
   {
    "id": "cka-j3-32",
@@ -1740,7 +1740,7 @@ window.QDATA = {
     "D. kube-proxy"
    ],
    "answer": 2,
-   "exp": "Il crée PV selon la demande."
+   "exp": "Il ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​‌​​⁠crée PV selon la demande."
   },
   {
    "id": "cka-j3-33",
@@ -1752,7 +1752,7 @@ window.QDATA = {
     "D. Désactive le provisionnement dynamique et cherche un PV statique sans classe"
    ],
    "answer": 3,
-   "exp": "Utile pour lier un PV créé manuellement."
+   "exp": "Utile ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​‌​‌⁠pour lier un PV créé manuellement."
   },
   {
    "id": "cka-j3-34",
@@ -1764,7 +1764,7 @@ window.QDATA = {
     "D. kubectl describe disks"
    ],
    "answer": 0,
-   "exp": "Les PV sont non namespacés."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​‌‌​⁠PV sont non namespacés."
   },
   {
    "id": "cka-j3-35",
@@ -1776,7 +1776,7 @@ window.QDATA = {
     "D. Seulement les PV de type NFS"
    ],
    "answer": 1,
-   "exp": "Les PVC sont namespacés ; les PV non."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​‌‌‌⁠PVC sont namespacés ; les PV non."
   },
   {
    "id": "cka-j3-36",
@@ -1788,7 +1788,7 @@ window.QDATA = {
     "D. kubectl describe spec pv"
    ],
    "answer": 2,
-   "exp": "explain donne la documentation de l'API."
+   "exp": "explain ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌​​​⁠donne la documentation de l'API."
   },
   {
    "id": "cka-j3-37",
@@ -1800,7 +1800,7 @@ window.QDATA = {
     "D. local PV"
    ],
    "answer": 3,
-   "exp": "Les PV local portent nodeAffinity."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌​​‌⁠PV local portent nodeAffinity."
   },
   {
    "id": "cka-j3-38",
@@ -1812,7 +1812,7 @@ window.QDATA = {
     "D. memory: true"
    ],
    "answer": 0,
-   "exp": "medium: Memory utilise tmpfs."
+   "exp": "medium: ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌​‌​⁠Memory utilise tmpfs."
   },
   {
    "id": "cka-j3-39",
@@ -1824,7 +1824,7 @@ window.QDATA = {
     "D. Créer un lien symbolique entre nœuds"
    ],
    "answer": 1,
-   "exp": "Utile pour partager un volume entre plusieurs conteneurs avec chemins distincts."
+   "exp": "Utile ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌​‌‌⁠pour partager un volume entre plusieurs conteneurs avec chemins distincts."
   },
   {
    "id": "cka-j3-40",
@@ -1836,7 +1836,7 @@ window.QDATA = {
     "D. Change le mode d'accès du PVC"
    ],
    "answer": 2,
-   "exp": "Option locale au montage."
+   "exp": "Option ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌‌​​⁠locale au montage."
   },
   {
    "id": "cka-j3-41",
@@ -1848,7 +1848,7 @@ window.QDATA = {
     "D. Les mises à jour sont propagées sauf avec subPath"
    ],
    "answer": 3,
-   "exp": "Les montages subPath ne reçoivent pas les mises à jour."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌‌​‌⁠montages subPath ne reçoivent pas les mises à jour."
   },
   {
    "id": "cka-j3-42",
@@ -1860,7 +1860,7 @@ window.QDATA = {
     "D. Des hachages SHA-256"
    ],
    "answer": 0,
-   "exp": "stringData permet de saisir en clair (encodé à l'enregistrement)."
+   "exp": "stringData ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌‌‌​⁠permet de saisir en clair (encodé à l'enregistrement)."
   },
   {
    "id": "cka-j3-43",
@@ -1872,7 +1872,7 @@ window.QDATA = {
     "D. kubectl set secret nom clé=valeur"
    ],
    "answer": 1,
-   "exp": "Existe aussi --from-file."
+   "exp": "Existe ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌‌‌‌⁠aussi --from-file."
   },
   {
    "id": "cka-j3-44",
@@ -1884,7 +1884,7 @@ window.QDATA = {
     "D. kubectl get secret nom --plain"
    ],
    "answer": 2,
-   "exp": "base64 -d permet de lire la valeur."
+   "exp": "base64 ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​​​​⁠-d permet de lire la valeur."
   },
   {
    "id": "cka-j3-45",
@@ -1896,7 +1896,7 @@ window.QDATA = {
     "D. Le PVC lié a été supprimé mais le PV n'est pas encore réutilisable"
    ],
    "answer": 3,
-   "exp": "Avec Retain, il faut nettoyer manuellement le claimRef."
+   "exp": "Avec ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​​​‌⁠Retain, il faut nettoyer manuellement le claimRef."
   },
   {
    "id": "cka-j3-46",
@@ -1908,7 +1908,7 @@ window.QDATA = {
     "D. Définir l'AZ"
    ],
    "answer": 0,
-   "exp": "Permet de pré-lier un PV."
+   "exp": "Permet ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​​‌​⁠de pré-lier un PV."
   },
   {
    "id": "cka-j3-47",
@@ -1920,7 +1920,7 @@ window.QDATA = {
     "D. kubectl stats nodes"
    ],
    "answer": 1,
-   "exp": "Nécessite metrics-server."
+   "exp": "Nécessite ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​​‌‌⁠metrics-server."
   },
   {
    "id": "cka-j3-48",
@@ -1932,7 +1932,7 @@ window.QDATA = {
     "D. kube-state-metrics seulement"
    ],
    "answer": 2,
-   "exp": "metrics-server agrège les métriques du kubelet."
+   "exp": "metrics-server ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​‌​​⁠agrège les métriques du kubelet."
   },
   {
    "id": "cka-j3-49",
@@ -1944,7 +1944,7 @@ window.QDATA = {
     "D. Chaque réplica obtient son propre PVC stable"
    ],
    "answer": 3,
-   "exp": "Chaque pod conserve son volume lors des redémarrages."
+   "exp": "Chaque ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​‌​‌⁠pod conserve son volume lors des redémarrages."
   },
   {
    "id": "cka-j3-50",
@@ -1956,7 +1956,7 @@ window.QDATA = {
     "D. Il est converti en emptyDir"
    ],
    "answer": 0,
-   "exp": "La politique de rétention est configurable depuis les versions récentes."
+   "exp": "La ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​‌‌​⁠politique de rétention est configurable depuis les versions récentes."
   }
  ],
  "4": [
@@ -1970,7 +1970,7 @@ window.QDATA = {
     "D. ResourceQuota"
    ],
    "answer": 0,
-   "exp": "RBAC (Role-Based Access Control) autorise les actions selon des rôles."
+   "exp": "RBAC ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​‌‌‌⁠(Role-Based Access Control) autorise les actions selon des rôles."
   },
   {
    "id": "cka-j4-2",
@@ -1982,7 +1982,7 @@ window.QDATA = {
     "D. ServiceAccount"
    ],
    "answer": 1,
-   "exp": "Role est namespacé ; ClusterRole est global."
+   "exp": "Role ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌​​​⁠est namespacé ; ClusterRole est global."
   },
   {
    "id": "cka-j4-3",
@@ -1994,7 +1994,7 @@ window.QDATA = {
     "D. SubjectAccessReview"
    ],
    "answer": 2,
-   "exp": "RoleBinding lie rôle et sujets (users, groups, serviceaccounts)."
+   "exp": "RoleBinding ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌​​‌⁠lie rôle et sujets (users, groups, serviceaccounts)."
   },
   {
    "id": "cka-j4-4",
@@ -2006,7 +2006,7 @@ window.QDATA = {
     "D. Oui, les permissions sont alors limitées au namespace du binding"
    ],
    "answer": 3,
-   "exp": "Pratique pour réutiliser un ClusterRole dans plusieurs namespaces."
+   "exp": "Pratique ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌​‌​⁠pour réutiliser un ClusterRole dans plusieurs namespaces."
   },
   {
    "id": "cka-j4-5",
@@ -2018,7 +2018,7 @@ window.QDATA = {
     "D. kubectl grant role pod-reader get pods"
    ],
    "answer": 0,
-   "exp": "create role/rolebinding sont rapides pour l'examen."
+   "exp": "create ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌​‌‌⁠role/rolebinding sont rapides pour l'examen."
   },
   {
    "id": "cka-j4-6",
@@ -2030,7 +2030,7 @@ window.QDATA = {
     "D. kubectl rbac test jane pods"
    ],
    "answer": 1,
-   "exp": "auth can-i teste l'autorisation avec --as pour usurper."
+   "exp": "auth ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌‌​​⁠can-i teste l'autorisation avec --as pour usurper."
   },
   {
    "id": "cka-j4-7",
@@ -2042,7 +2042,7 @@ window.QDATA = {
     "D. Node"
    ],
    "answer": 2,
-   "exp": "Les pods utilisent un ServiceAccount pour s'authentifier à l'API."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌‌​‌⁠pods utilisent un ServiceAccount pour s'authentifier à l'API."
   },
   {
    "id": "cka-j4-8",
@@ -2054,7 +2054,7 @@ window.QDATA = {
     "D. spec.serviceAccountName"
    ],
    "answer": 3,
-   "exp": "Par défaut, le ServiceAccount default du namespace est utilisé."
+   "exp": "Par ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌‌‌​⁠défaut, le ServiceAccount default du namespace est utilisé."
   },
   {
    "id": "cka-j4-9",
@@ -2066,7 +2066,7 @@ window.QDATA = {
     "D. noToken: true"
    ],
    "answer": 0,
-   "exp": "Réduit la surface d'attaque."
+   "exp": "Réduit ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌‌‌‌⁠la surface d'attaque."
   },
   {
    "id": "cka-j4-10",
@@ -2078,7 +2078,7 @@ window.QDATA = {
     "D. OAuth uniquement"
    ],
    "answer": 1,
-   "exp": "Le CN du certificat est le nom d'utilisateur, O le groupe."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​​​​⁠CN du certificat est le nom d'utilisateur, O le groupe."
   },
   {
    "id": "cka-j4-11",
@@ -2090,7 +2090,7 @@ window.QDATA = {
     "D. SigningPolicy"
    ],
    "answer": 2,
-   "exp": "On approuve avec kubectl certificate approve."
+   "exp": "On ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​​​‌⁠approuve avec kubectl certificate approve."
   },
   {
    "id": "cka-j4-12",
@@ -2102,7 +2102,7 @@ window.QDATA = {
     "D. kubectl certificate approve nom"
    ],
    "answer": 3,
-   "exp": "La commande émet ensuite le certificat signé."
+   "exp": "La ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​​‌​⁠commande émet ensuite le certificat signé."
   },
   {
    "id": "cka-j4-13",
@@ -2114,7 +2114,7 @@ window.QDATA = {
     "D. /usr/share/kubernetes/pki"
    ],
    "answer": 0,
-   "exp": "On y trouve ca.crt, apiserver.crt, etcd/..."
+   "exp": "On ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​​‌‌⁠y trouve ca.crt, apiserver.crt, etcd/..."
   },
   {
    "id": "cka-j4-14",
@@ -2126,7 +2126,7 @@ window.QDATA = {
     "D. kubeadm check tls"
    ],
    "answer": 1,
-   "exp": "On peut renouveler avec kubeadm certs renew."
+   "exp": "On ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​‌​​⁠peut renouveler avec kubeadm certs renew."
   },
   {
    "id": "cka-j4-15",
@@ -2138,7 +2138,7 @@ window.QDATA = {
     "D. /var/kube/config"
    ],
    "answer": 2,
-   "exp": "KUBECONFIG peut pointer vers d'autres fichiers."
+   "exp": "KUBECONFIG ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​‌​‌⁠peut pointer vers d'autres fichiers."
   },
   {
    "id": "cka-j4-16",
@@ -2150,7 +2150,7 @@ window.QDATA = {
     "D. context"
    ],
    "answer": 3,
-   "exp": "Un context associe cluster, user et namespace."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​‌‌​⁠context associe cluster, user et namespace."
   },
   {
    "id": "cka-j4-17",
@@ -2162,7 +2162,7 @@ window.QDATA = {
     "D. kubectl set-context nom"
    ],
    "answer": 0,
-   "exp": "Les contexts s'affichent avec config get-contexts."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​‌‌‌⁠contexts s'affichent avec config get-contexts."
   },
   {
    "id": "cka-j4-18",
@@ -2174,7 +2174,7 @@ window.QDATA = {
     "D. rootless: true"
    ],
    "answer": 1,
-   "exp": "runAsNonRoot refuse de démarrer un conteneur en UID 0."
+   "exp": "runAsNonRoot ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌​​​⁠refuse de démarrer un conteneur en UID 0."
   },
   {
    "id": "cka-j4-19",
@@ -2186,7 +2186,7 @@ window.QDATA = {
     "D. containerUser"
    ],
    "answer": 2,
-   "exp": "Existe aussi runAsGroup et fsGroup."
+   "exp": "Existe ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌​​‌⁠aussi runAsGroup et fsGroup."
   },
   {
    "id": "cka-j4-20",
@@ -2198,7 +2198,7 @@ window.QDATA = {
     "D. Monte le système de fichiers racine du conteneur en lecture seule"
    ],
    "answer": 3,
-   "exp": "Limite l'impact d'une compromission."
+   "exp": "Limite ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌​‌​⁠l'impact d'une compromission."
   },
   {
    "id": "cka-j4-21",
@@ -2210,7 +2210,7 @@ window.QDATA = {
     "D. Désactive les capabilities du noyau"
    ],
    "answer": 0,
-   "exp": "Empêche setuid et similaires."
+   "exp": "Empêche ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌​‌‌⁠setuid et similaires."
   },
   {
    "id": "cka-j4-22",
@@ -2222,7 +2222,7 @@ window.QDATA = {
     "D. privileged: false"
    ],
    "answer": 1,
-   "exp": "On ajoute ensuite seulement celles nécessaires avec add."
+   "exp": "On ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌‌​​⁠ajoute ensuite seulement celles nécessaires avec add."
   },
   {
    "id": "cka-j4-23",
@@ -2234,7 +2234,7 @@ window.QDATA = {
     "D. Le conteneur ne peut pas accéder au réseau"
    ],
    "answer": 2,
-   "exp": "À éviter sauf cas particuliers."
+   "exp": "À ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌‌​‌⁠éviter sauf cas particuliers."
   },
   {
    "id": "cka-j4-24",
@@ -2246,7 +2246,7 @@ window.QDATA = {
     "D. Pod Security Admission"
    ],
    "answer": 3,
-   "exp": "PSP est supprimé en 1.25."
+   "exp": "PSP ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌‌‌​⁠est supprimé en 1.25."
   },
   {
    "id": "cka-j4-25",
@@ -2258,7 +2258,7 @@ window.QDATA = {
     "D. dev, test, prod"
    ],
    "answer": 0,
-   "exp": "restricted est le plus strict."
+   "exp": "restricted ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌‌‌‌⁠est le plus strict."
   },
   {
    "id": "cka-j4-26",
@@ -2270,7 +2270,7 @@ window.QDATA = {
     "D. Un paramètre du kubelet"
    ],
    "answer": 1,
-   "exp": "Modes : enforce, audit, warn."
+   "exp": "Modes ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​​​​⁠: enforce, audit, warn."
   },
   {
    "id": "cka-j4-27",
@@ -2282,7 +2282,7 @@ window.QDATA = {
     "D. ServiceAccount"
    ],
    "answer": 2,
-   "exp": "Les contrôleurs d'admission sont activés via --enable-admission-plugins."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​​​‌⁠contrôleurs d'admission sont activés via --enable-admission-plugins."
   },
   {
    "id": "cka-j4-28",
@@ -2294,7 +2294,7 @@ window.QDATA = {
     "D. Valider ou rejeter des requêtes API via un service externe"
    ],
    "answer": 3,
-   "exp": "Ils interviennent après l'authentification et l'autorisation."
+   "exp": "Ils ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​​‌​⁠interviennent après l'authentification et l'autorisation."
   },
   {
    "id": "cka-j4-29",
@@ -2306,7 +2306,7 @@ window.QDATA = {
     "D. --secure-secrets"
    ],
    "answer": 0,
-   "exp": "Le fichier définit les providers (aescbc, secretbox, kms)."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​​‌‌⁠fichier définit les providers (aescbc, secretbox, kms)."
   },
   {
    "id": "cka-j4-30",
@@ -2318,7 +2318,7 @@ window.QDATA = {
     "D. Webhook uniquement"
    ],
    "answer": 1,
-   "exp": "Les modes courants : Node,RBAC."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​‌​​⁠modes courants : Node,RBAC."
   },
   {
    "id": "cka-j4-31",
@@ -2330,7 +2330,7 @@ window.QDATA = {
     "D. kubectl new sa nom"
    ],
    "answer": 2,
-   "exp": "Abréviation : sa."
+   "exp": "Abréviation ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​‌​‌⁠: sa."
   },
   {
    "id": "cka-j4-32",
@@ -2342,7 +2342,7 @@ window.QDATA = {
     "D. kubectl create token nom"
    ],
    "answer": 3,
-   "exp": "Depuis 1.24, les tokens longue durée ne sont plus créés automatiquement."
+   "exp": "Depuis ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​‌‌​⁠1.24, les tokens longue durée ne sont plus créés automatiquement."
   },
   {
    "id": "cka-j4-33",
@@ -2354,7 +2354,7 @@ window.QDATA = {
     "D. Limiter la taille de l'image"
    ],
    "answer": 0,
-   "exp": "Se référence via imagePullSecrets dans le pod ou le ServiceAccount."
+   "exp": "Se ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​‌‌‌⁠référence via imagePullSecrets dans le pod ou le ServiceAccount."
   },
   {
    "id": "cka-j4-34",
@@ -2366,7 +2366,7 @@ window.QDATA = {
     "D. kubectl set registry nom"
    ],
    "answer": 1,
-   "exp": "Type kubernetes.io/dockerconfigjson."
+   "exp": "Type ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌​​​⁠kubernetes.io/dockerconfigjson."
   },
   {
    "id": "cka-j4-35",
@@ -2378,7 +2378,7 @@ window.QDATA = {
     "D. Des moteurs de runtime"
    ],
    "answer": 2,
-   "exp": "seccompProfile: RuntimeDefault est recommandé."
+   "exp": "seccompProfile: ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌​​‌⁠RuntimeDefault est recommandé."
   },
   {
    "id": "cka-j4-36",
@@ -2390,7 +2390,7 @@ window.QDATA = {
     "D. seccompProfile.type: RuntimeDefault"
    ],
    "answer": 3,
-   "exp": "Réduit les appels système disponibles."
+   "exp": "Réduit ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌​‌​⁠les appels système disponibles."
   },
   {
    "id": "cka-j4-37",
@@ -2402,7 +2402,7 @@ window.QDATA = {
     "D. 10255"
    ],
    "answer": 0,
-   "exp": "Le port non sécurisé 8080 n'existe plus."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌​‌‌⁠port non sécurisé 8080 n'existe plus."
   },
   {
    "id": "cka-j4-38",
@@ -2414,7 +2414,7 @@ window.QDATA = {
     "D. kubelet-check"
    ],
    "answer": 1,
-   "exp": "kube-bench applique le CIS Kubernetes Benchmark."
+   "exp": "kube-bench ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌‌​​⁠applique le CIS Kubernetes Benchmark."
   },
   {
    "id": "cka-j4-39",
@@ -2426,7 +2426,7 @@ window.QDATA = {
     "D. kubectl list roles"
    ],
    "answer": 2,
-   "exp": "Les rôles intégrés incluent cluster-admin, admin, edit, view."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌‌​‌⁠rôles intégrés incluent cluster-admin, admin, edit, view."
   },
   {
    "id": "cka-j4-40",
@@ -2438,7 +2438,7 @@ window.QDATA = {
     "D. view"
    ],
    "answer": 3,
-   "exp": "view n'inclut pas les secrets."
+   "exp": "view ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌‌‌​⁠n'inclut pas les secrets."
   },
   {
    "id": "cka-j4-41",
@@ -2450,7 +2450,7 @@ window.QDATA = {
     "D. Seulement pour les namespaces"
    ],
    "answer": 0,
-   "exp": "À éviter par principe de moindre privilège."
+   "exp": "À ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌‌‌‌⁠éviter par principe de moindre privilège."
   },
   {
    "id": "cka-j4-42",
@@ -2462,7 +2462,7 @@ window.QDATA = {
     "D. Utiliser un compte partagé"
    ],
    "answer": 1,
-   "exp": "Concept clé de sécurité."
+   "exp": "Concept ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​​​​⁠clé de sécurité."
   },
   {
    "id": "cka-j4-43",
@@ -2474,7 +2474,7 @@ window.QDATA = {
     "D. --deny-anonymous"
    ],
    "answer": 2,
-   "exp": "Combiné avec le webhook d'autorisation."
+   "exp": "Combiné ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​​​‌⁠avec le webhook d'autorisation."
   },
   {
    "id": "cka-j4-44",
@@ -2486,7 +2486,7 @@ window.QDATA = {
     "D. Enregistrement des requêtes API selon une politique"
    ],
    "answer": 3,
-   "exp": "Configuré via --audit-policy-file et --audit-log-path."
+   "exp": "Configuré ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​​‌​⁠via --audit-policy-file et --audit-log-path."
   },
   {
    "id": "cka-j4-45",
@@ -2498,7 +2498,7 @@ window.QDATA = {
     "D. LimitRange"
    ],
    "answer": 0,
-   "exp": "Le niveau restricted limite les types de volumes."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​​‌‌⁠niveau restricted limite les types de volumes."
   },
   {
    "id": "cka-j4-46",
@@ -2510,7 +2510,7 @@ window.QDATA = {
     "D. etcdctl"
    ],
    "answer": 1,
-   "exp": "Trivy est un scanner open source courant."
+   "exp": "Trivy ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​‌​​⁠est un scanner open source courant."
   },
   {
    "id": "cka-j4-47",
@@ -2522,7 +2522,7 @@ window.QDATA = {
     "D. Utiliser des tags aléatoires"
    ],
    "answer": 2,
-   "exp": "Un digest garantit l'immuabilité."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​‌​‌⁠digest garantit l'immuabilité."
   },
   {
    "id": "cka-j4-48",
@@ -2534,7 +2534,7 @@ window.QDATA = {
     "D. Affiche l'identité authentifiée de l'utilisateur courant"
    ],
    "answer": 3,
-   "exp": "Disponible dans les versions récentes."
+   "exp": "Disponible ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​‌‌​⁠dans les versions récentes."
   },
   {
    "id": "cka-j4-49",
@@ -2546,7 +2546,7 @@ window.QDATA = {
     "D. N'a aucun effet"
    ],
    "answer": 0,
-   "exp": "Il faut l'utiliser avec précaution."
+   "exp": "Il ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​‌‌‌⁠faut l'utiliser avec précaution."
   },
   {
    "id": "cka-j4-50",
@@ -2558,7 +2558,7 @@ window.QDATA = {
     "D. --auth=rbac"
    ],
    "answer": 1,
-   "exp": "Configuration standard de kubeadm."
+   "exp": "Configuration ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌​​​⁠standard de kubeadm."
   }
  ],
  "5": [
@@ -2572,7 +2572,7 @@ window.QDATA = {
     "D. kubectl cordon node"
    ],
    "answer": 1,
-   "exp": "Les logs de l'instance précédente montrent la cause du crash."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌​​‌⁠logs de l'instance précédente montrent la cause du crash."
   },
   {
    "id": "cka-j5-2",
@@ -2584,7 +2584,7 @@ window.QDATA = {
     "D. Le certificat du kubelet"
    ],
    "answer": 2,
-   "exp": "describe pod indique l'erreur de pull."
+   "exp": "describe ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌​‌​⁠pod indique l'erreur de pull."
   },
   {
    "id": "cka-j5-3",
@@ -2596,7 +2596,7 @@ window.QDATA = {
     "D. Ressources insuffisantes, taints ou affinités non satisfaites"
    ],
    "answer": 3,
-   "exp": "kubectl describe pod affiche les raisons FailedScheduling."
+   "exp": "kubectl ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌​‌‌⁠describe pod affiche les raisons FailedScheduling."
   },
   {
    "id": "cka-j5-4",
@@ -2608,7 +2608,7 @@ window.QDATA = {
     "D. kubectl get ingress"
    ],
    "answer": 0,
-   "exp": "Le kubelet signale l'état du nœud."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌‌​​⁠kubelet signale l'état du nœud."
   },
   {
    "id": "cka-j5-5",
@@ -2620,7 +2620,7 @@ window.QDATA = {
     "D. docker logs kubelet"
    ],
    "answer": 1,
-   "exp": "Le kubelet est un service systemd."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌‌​‌⁠kubelet est un service systemd."
   },
   {
    "id": "cka-j5-6",
@@ -2632,7 +2632,7 @@ window.QDATA = {
     "D. Image introuvable"
    ],
    "answer": 2,
-   "exp": "137 = 128 + 9 (SIGKILL)."
+   "exp": "137 ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌‌‌​⁠= 128 + 9 (SIGKILL)."
   },
   {
    "id": "cka-j5-7",
@@ -2644,7 +2644,7 @@ window.QDATA = {
     "D. kubectl describe pod → Last State"
    ],
    "answer": 3,
-   "exp": "Last State affiche Reason et Exit Code."
+   "exp": "Last ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌‌‌‌⁠State affiche Reason et Exit Code."
   },
   {
    "id": "cka-j5-8",
@@ -2656,7 +2656,7 @@ window.QDATA = {
     "D. kubectl describe events"
    ],
    "answer": 0,
-   "exp": "Utile pour un diagnostic global."
+   "exp": "Utile ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​​​​⁠pour un diagnostic global."
   },
   {
    "id": "cka-j5-9",
@@ -2668,7 +2668,7 @@ window.QDATA = {
     "D. Changer la StorageClass"
    ],
    "answer": 1,
-   "exp": "Endpoints vides = selector erroné ou pods non prêts."
+   "exp": "Endpoints ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​​​‌⁠vides = selector erroné ou pods non prêts."
   },
   {
    "id": "cka-j5-10",
@@ -2680,7 +2680,7 @@ window.QDATA = {
     "D. Le scheduler"
    ],
    "answer": 2,
-   "exp": "Tester avec nslookup depuis un pod."
+   "exp": "Tester ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​​‌​⁠avec nslookup depuis un pod."
   },
   {
    "id": "cka-j5-11",
@@ -2692,7 +2692,7 @@ window.QDATA = {
     "D. Les logs du conteneur via crictl et le manifeste statique"
    ],
    "answer": 3,
-   "exp": "Comme kubectl ne répond pas, utiliser crictl ps/logs."
+   "exp": "Comme ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​​‌‌⁠kubectl ne répond pas, utiliser crictl ps/logs."
   },
   {
    "id": "cka-j5-12",
@@ -2704,7 +2704,7 @@ window.QDATA = {
     "D. podman uniquement"
    ],
    "answer": 0,
-   "exp": "crictl parle au runtime CRI."
+   "exp": "crictl ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​‌​​⁠parle au runtime CRI."
   },
   {
    "id": "cka-j5-13",
@@ -2716,7 +2716,7 @@ window.QDATA = {
     "D. /etc/kubernetes/pki/apiserver.crt"
    ],
    "answer": 1,
-   "exp": "Le kubelet recrée automatiquement le pod statique."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​‌​‌⁠kubelet recrée automatiquement le pod statique."
   },
   {
    "id": "cka-j5-14",
@@ -2728,7 +2728,7 @@ window.QDATA = {
     "D. Manifeste de scheduler"
    ],
    "answer": 2,
-   "exp": "Le kubelet y lit sa KubeletConfiguration."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​‌‌​⁠kubelet y lit sa KubeletConfiguration."
   },
   {
    "id": "cka-j5-15",
@@ -2740,7 +2740,7 @@ window.QDATA = {
     "D. Ils restent Pending car non planifiés"
    ],
    "answer": 3,
-   "exp": "Les pods existants continuent de fonctionner."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​‌‌‌⁠pods existants continuent de fonctionner."
   },
   {
    "id": "cka-j5-16",
@@ -2752,7 +2752,7 @@ window.QDATA = {
     "D. Le DNS est cassé"
    ],
    "answer": 0,
-   "exp": "Les pods déjà en cours restent actifs."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌​​​⁠pods déjà en cours restent actifs."
   },
   {
    "id": "cka-j5-17",
@@ -2764,7 +2764,7 @@ window.QDATA = {
     "D. --full"
    ],
    "answer": 1,
-   "exp": "-o wide ajoute IP et NODE."
+   "exp": "-o ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌​​‌⁠wide ajoute IP et NODE."
   },
   {
    "id": "cka-j5-18",
@@ -2776,7 +2776,7 @@ window.QDATA = {
     "D. kubectl list pods"
    ],
    "answer": 2,
-   "exp": "-A = all namespaces."
+   "exp": "-A ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌​‌​⁠= all namespaces."
   },
   {
    "id": "cka-j5-19",
@@ -2788,7 +2788,7 @@ window.QDATA = {
     "D. -l app=web"
    ],
    "answer": 3,
-   "exp": "-l ou --selector."
+   "exp": "-l ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌​‌‌⁠ou --selector."
   },
   {
    "id": "cka-j5-20",
@@ -2800,7 +2800,7 @@ window.QDATA = {
     "D. kubectl top pods --sort"
    ],
    "answer": 0,
-   "exp": "--sort-by accepte du JSONPath."
+   "exp": "--sort-by ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌‌​​⁠accepte du JSONPath."
   },
   {
    "id": "cka-j5-21",
@@ -2812,7 +2812,7 @@ window.QDATA = {
     "D. -o raw"
    ],
    "answer": 1,
-   "exp": "jsonpath et custom-columns sont fréquents dans l'examen."
+   "exp": "jsonpath ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌‌​‌⁠et custom-columns sont fréquents dans l'examen."
   },
   {
    "id": "cka-j5-22",
@@ -2824,7 +2824,7 @@ window.QDATA = {
     "D. kubectl get nodes -o names"
    ],
    "answer": 2,
-   "exp": "jsonpath sur les items."
+   "exp": "jsonpath ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌‌‌​⁠sur les items."
   },
   {
    "id": "cka-j5-23",
@@ -2836,7 +2836,7 @@ window.QDATA = {
     "D. kubectl create deployment web --image=nginx --dry-run=client -o yaml"
    ],
    "answer": 3,
-   "exp": "Technique centrale pour gagner du temps."
+   "exp": "Technique ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌‌‌‌⁠centrale pour gagner du temps."
   },
   {
    "id": "cka-j5-24",
@@ -2848,7 +2848,7 @@ window.QDATA = {
     "D. kubectl stop pod nom"
    ],
    "answer": 0,
-   "exp": "À utiliser prudemment."
+   "exp": "À ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​​​​⁠utiliser prudemment."
   },
   {
    "id": "cka-j5-25",
@@ -2860,7 +2860,7 @@ window.QDATA = {
     "D. 10 minutes"
    ],
    "answer": 1,
-   "exp": "terminationGracePeriodSeconds vaut 30 par défaut."
+   "exp": "terminationGracePeriodSeconds ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​​​‌⁠vaut 30 par défaut."
   },
   {
    "id": "cka-j5-26",
@@ -2872,7 +2872,7 @@ window.QDATA = {
     "D. kubectl reset -f fichier.yaml"
    ],
    "answer": 2,
-   "exp": "Utile lorsque des champs immuables doivent changer."
+   "exp": "Utile ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​​‌​⁠lorsque des champs immuables doivent changer."
   },
   {
    "id": "cka-j5-27",
@@ -2884,7 +2884,7 @@ window.QDATA = {
     "D. L'API refuse la modification"
    ],
    "answer": 3,
-   "exp": "Il faut recréer la ressource."
+   "exp": "Il ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​​‌‌⁠faut recréer la ressource."
   },
   {
    "id": "cka-j5-28",
@@ -2896,7 +2896,7 @@ window.QDATA = {
     "D. kubectl get version"
    ],
    "answer": 0,
-   "exp": "Affiche client et serveur."
+   "exp": "Affiche ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​‌​​⁠client et serveur."
   },
   {
    "id": "cka-j5-29",
@@ -2908,7 +2908,7 @@ window.QDATA = {
     "D. kubectl info"
    ],
    "answer": 1,
-   "exp": "Affiche l'URL du control plane et CoreDNS."
+   "exp": "Affiche ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​‌​‌⁠l'URL du control plane et CoreDNS."
   },
   {
    "id": "cka-j5-30",
@@ -2920,7 +2920,7 @@ window.QDATA = {
     "D. kube-scheduler"
    ],
    "answer": 2,
-   "exp": "Le kubelet pilote le runtime via CRI."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​‌‌​⁠kubelet pilote le runtime via CRI."
   },
   {
    "id": "cka-j5-31",
@@ -2932,7 +2932,7 @@ window.QDATA = {
     "D. unix:///run/containerd/containerd.sock"
    ],
    "answer": 3,
-   "exp": "Utilisé par crictl."
+   "exp": "Utilisé ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​‌‌‌⁠par crictl."
   },
   {
    "id": "cka-j5-32",
@@ -2944,7 +2944,7 @@ window.QDATA = {
     "D. Le namespace est supprimé"
    ],
    "answer": 0,
-   "exp": "describe pod montre les événements FailedMount, etc."
+   "exp": "describe ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌​​​⁠pod montre les événements FailedMount, etc."
   },
   {
    "id": "cka-j5-33",
@@ -2956,7 +2956,7 @@ window.QDATA = {
     "D. Le pod est en pause"
    ],
    "answer": 1,
-   "exp": "Souvent dû à la mémoire ou au disque."
+   "exp": "Souvent ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌​​‌⁠dû à la mémoire ou au disque."
   },
   {
    "id": "cka-j5-34",
@@ -2968,7 +2968,7 @@ window.QDATA = {
     "D. kubernetes.io/down"
    ],
    "answer": 2,
-   "exp": "Les pods sont évincés après tolerationSeconds."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌​‌​⁠pods sont évincés après tolerationSeconds."
   },
   {
    "id": "cka-j5-35",
@@ -2980,7 +2980,7 @@ window.QDATA = {
     "D. 300 secondes"
    ],
    "answer": 3,
-   "exp": "Ajouté automatiquement par l'admission controller."
+   "exp": "Ajouté ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌​‌‌⁠automatiquement par l'admission controller."
   },
   {
    "id": "cka-j5-36",
@@ -2992,7 +2992,7 @@ window.QDATA = {
     "D. kubectl create --check"
    ],
    "answer": 0,
-   "exp": "Le serveur valide réellement le manifeste."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌‌​​⁠serveur valide réellement le manifeste."
   },
   {
    "id": "cka-j5-37",
@@ -3004,7 +3004,7 @@ window.QDATA = {
     "D. kubectl get diff"
    ],
    "answer": 1,
-   "exp": "Affiche les différences."
+   "exp": "Affiche ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌‌​‌⁠les différences."
   },
   {
    "id": "cka-j5-38",
@@ -3016,7 +3016,7 @@ window.QDATA = {
     "D. kubectl push"
    ],
    "answer": 2,
-   "exp": "kubectl cp ns/pod:/chemin ./local."
+   "exp": "kubectl ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌‌‌​⁠cp ns/pod:/chemin ./local."
   },
   {
    "id": "cka-j5-39",
@@ -3028,7 +3028,7 @@ window.QDATA = {
     "D. kubectl exec pod -c conteneur -- cmd"
    ],
    "answer": 3,
-   "exp": "-c sélectionne le conteneur."
+   "exp": "-c ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌‌‌‌⁠sélectionne le conteneur."
   },
   {
    "id": "cka-j5-40",
@@ -3040,7 +3040,7 @@ window.QDATA = {
     "D. kubectl describe usage"
    ],
    "answer": 0,
-   "exp": "Nécessite metrics-server."
+   "exp": "Nécessite ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​​​​⁠metrics-server."
   },
   {
    "id": "cka-j5-41",
@@ -3052,7 +3052,7 @@ window.QDATA = {
     "D. CronJob"
    ],
    "answer": 1,
-   "exp": "Agents de journalisation, CNI, etc."
+   "exp": "Agents ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​​​‌⁠de journalisation, CNI, etc."
   },
   {
    "id": "cka-j5-42",
@@ -3076,7 +3076,7 @@ window.QDATA = {
     "D. HorizontalPodAutoscaler"
    ],
    "answer": 3,
-   "exp": "HPA nécessite metrics-server et des requests CPU."
+   "exp": "HPA ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​​‌​⁠nécessite metrics-server et des requests CPU."
   },
   {
    "id": "cka-j5-44",
@@ -3088,7 +3088,7 @@ window.QDATA = {
     "D. kubectl set hpa web 2-5"
    ],
    "answer": 0,
-   "exp": "Crée une ressource HorizontalPodAutoscaler."
+   "exp": "Crée ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​​‌‌⁠une ressource HorizontalPodAutoscaler."
   },
   {
    "id": "cka-j5-45",
@@ -3100,7 +3100,7 @@ window.QDATA = {
     "D. NodeAutoscaler"
    ],
    "answer": 1,
-   "exp": "VPA recommande/ajuste requests et limits."
+   "exp": "VPA ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​‌​​⁠recommande/ajuste requests et limits."
   },
   {
    "id": "cka-j5-46",
@@ -3112,7 +3112,7 @@ window.QDATA = {
     "D. PDB"
    ],
    "answer": 2,
-   "exp": "Dépend du cloud provider."
+   "exp": "Dépend ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​‌​‌⁠du cloud provider."
   },
   {
    "id": "cka-j5-47",
@@ -3124,7 +3124,7 @@ window.QDATA = {
     "D. kubectl describe node nom"
    ],
    "answer": 3,
-   "exp": "Section Allocated resources."
+   "exp": "Section ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​‌‌​⁠Allocated resources."
   },
   {
    "id": "cka-j5-48",
@@ -3136,7 +3136,7 @@ window.QDATA = {
     "D. pds"
    ],
    "answer": 0,
-   "exp": "Alias courants : po, svc, deploy, ns, no, pv, pvc, cm, sa."
+   "exp": "Alias ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​‌‌‌⁠courants : po, svc, deploy, ns, no, pv, pvc, cm, sa."
   },
   {
    "id": "cka-j5-49",
@@ -3148,7 +3148,7 @@ window.QDATA = {
     "D. Uniquement l'aide kubectl"
    ],
    "answer": 1,
-   "exp": "La navigation est limitée aux sites autorisés."
+   "exp": "La ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌‌​​​⁠navigation est limitée aux sites autorisés."
   },
   {
    "id": "cka-j5-50",
@@ -3160,7 +3160,7 @@ window.QDATA = {
     "D. 90 %"
    ],
    "answer": 2,
-   "exp": "Examen pratique de 2 heures, score de passage de 66 %."
+   "exp": "Examen ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌‌​​‌⁠pratique de 2 heures, score de passage de 66 %."
   }
  ]
 };

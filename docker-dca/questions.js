@@ -160,7 +160,7 @@ window.QDATA = {
     "D. USING"
    ],
    "answer": 1,
-   "exp": "FROM initialise une nouvelle étape de build à partir d'une image de base."
+   "exp": "FROM ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​​​‌⁠initialise une nouvelle étape de build à partir d'une image de base."
   },
   {
    "id": "dca-j1-2",
@@ -172,7 +172,7 @@ window.QDATA = {
     "D. START"
    ],
    "answer": 2,
-   "exp": "RUN crée une nouvelle couche avec le résultat de la commande."
+   "exp": "RUN ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​​‌​⁠crée une nouvelle couche avec le résultat de la commande."
   },
   {
    "id": "dca-j1-3",
@@ -184,7 +184,7 @@ window.QDATA = {
     "D. ENTRYPOINT définit l'exécutable fixe ; CMD fournit des arguments par défaut remplaçables"
    ],
    "answer": 3,
-   "exp": "CMD est facilement remplacé par les arguments de docker run ; ENTRYPOINT nécessite --entrypoint."
+   "exp": "CMD ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​​‌‌⁠est facilement remplacé par les arguments de docker run ; ENTRYPOINT nécessite --entrypoint."
   },
   {
    "id": "dca-j1-4",
@@ -196,7 +196,7 @@ window.QDATA = {
     "D. La forme backticks"
    ],
    "answer": 0,
-   "exp": "La forme exec évite un shell intermédiaire et gère mieux les signaux."
+   "exp": "La ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​‌​​⁠forme exec évite un shell intermédiaire et gère mieux les signaux."
   },
   {
    "id": "dca-j1-5",
@@ -208,7 +208,7 @@ window.QDATA = {
     "D. ADD est réservé aux images multi-étapes"
    ],
    "answer": 1,
-   "exp": "La recommandation est d'utiliser COPY sauf besoin spécifique d'ADD."
+   "exp": "La ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​‌​‌⁠recommandation est d'utiliser COPY sauf besoin spécifique d'ADD."
   },
   {
    "id": "dca-j1-6",
@@ -220,7 +220,7 @@ window.QDATA = {
     "D. LISTEN"
    ],
    "answer": 2,
-   "exp": "EXPOSE est informatif ; la publication se fait avec -p ou -P."
+   "exp": "EXPOSE ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​‌‌​⁠est informatif ; la publication se fait avec -p ou -P."
   },
   {
    "id": "dca-j1-7",
@@ -232,7 +232,7 @@ window.QDATA = {
     "D. ARG"
    ],
    "answer": 3,
-   "exp": "ENV persiste dans l'image et le conteneur ; ARG n'existe que pendant le build."
+   "exp": "ENV ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​‌‌‌⁠persiste dans l'image et le conteneur ; ARG n'existe que pendant le build."
   },
   {
    "id": "dca-j1-8",
@@ -244,7 +244,7 @@ window.QDATA = {
     "D. EXPORT"
    ],
    "answer": 0,
-   "exp": "ENV est disponible au runtime."
+   "exp": "ENV ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌​​​⁠est disponible au runtime."
   },
   {
    "id": "dca-j1-9",
@@ -256,7 +256,7 @@ window.QDATA = {
     "D. PATH"
    ],
    "answer": 1,
-   "exp": "WORKDIR crée le répertoire s'il n'existe pas."
+   "exp": "WORKDIR ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌​​‌⁠crée le répertoire s'il n'existe pas."
   },
   {
    "id": "dca-j1-10",
@@ -268,7 +268,7 @@ window.QDATA = {
     "D. LOGIN"
    ],
    "answer": 2,
-   "exp": "Éviter root améliore la sécurité."
+   "exp": "Éviter ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌​‌​⁠root améliore la sécurité."
   },
   {
    "id": "dca-j1-11",
@@ -280,7 +280,7 @@ window.QDATA = {
     "D. VOLUME"
    ],
    "answer": 3,
-   "exp": "VOLUME crée un volume anonyme à l'exécution si aucun n'est fourni."
+   "exp": "VOLUME ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌​‌‌⁠crée un volume anonyme à l'exécution si aucun n'est fourni."
   },
   {
    "id": "dca-j1-12",
@@ -292,7 +292,7 @@ window.QDATA = {
     "D. INFO"
    ],
    "answer": 0,
-   "exp": "LABEL aide à l'organisation et à l'automatisation."
+   "exp": "LABEL ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌‌​​⁠aide à l'organisation et à l'automatisation."
   },
   {
    "id": "dca-j1-13",
@@ -304,7 +304,7 @@ window.QDATA = {
     "D. STATUS"
    ],
    "answer": 1,
-   "exp": "Elle permet à Docker d'indiquer healthy/unhealthy."
+   "exp": "Elle ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌‌​‌⁠permet à Docker d'indiquer healthy/unhealthy."
   },
   {
    "id": "dca-j1-14",
@@ -316,7 +316,7 @@ window.QDATA = {
     "D. Utiliser plusieurs Dockerfile dans un même contexte"
    ],
    "answer": 2,
-   "exp": "Réduit la taille de l'image finale."
+   "exp": "Réduit ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌‌‌​⁠la taille de l'image finale."
   },
   {
    "id": "dca-j1-15",
@@ -328,7 +328,7 @@ window.QDATA = {
     "D. COPY --from=builder /app/bin /app"
    ],
    "answer": 3,
-   "exp": "--from référence le nom ou l'index de l'étape."
+   "exp": "--from ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌‌‌‌⁠référence le nom ou l'index de l'étape."
   },
   {
    "id": "dca-j1-16",
@@ -340,7 +340,7 @@ window.QDATA = {
     "D. docker compile -t nom ."
    ],
    "answer": 0,
-   "exp": "Le point désigne le contexte de build."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​​​​⁠point désigne le contexte de build."
   },
   {
    "id": "dca-j1-17",
@@ -352,7 +352,7 @@ window.QDATA = {
     "D. Définir des variables d'environnement"
    ],
    "answer": 1,
-   "exp": "Réduit la taille du contexte et évite d'inclure des secrets."
+   "exp": "Réduit ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​​​‌⁠la taille du contexte et évite d'inclure des secrets."
   },
   {
    "id": "dca-j1-18",
@@ -364,7 +364,7 @@ window.QDATA = {
     "D. Pour chiffrer les couches"
    ],
    "answer": 2,
-   "exp": "Placer les instructions rarement modifiées en premier."
+   "exp": "Placer ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​​‌​⁠les instructions rarement modifiées en premier."
   },
   {
    "id": "dca-j1-19",
@@ -376,7 +376,7 @@ window.QDATA = {
     "D. Un ensemble de modifications du système de fichiers en lecture seule"
    ],
    "answer": 3,
-   "exp": "Les couches sont immuables et partagées entre images."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​​‌‌⁠couches sont immuables et partagées entre images."
   },
   {
    "id": "dca-j1-20",
@@ -388,7 +388,7 @@ window.QDATA = {
     "D. docker layers image"
    ],
    "answer": 0,
-   "exp": "Montre chaque instruction et sa taille."
+   "exp": "Montre ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​‌​​⁠chaque instruction et sa taille."
   },
   {
    "id": "dca-j1-21",
@@ -400,7 +400,7 @@ window.QDATA = {
     "D. docker info image"
    ],
    "answer": 1,
-   "exp": "Le résultat est en JSON."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​‌​‌⁠résultat est en JSON."
   },
   {
    "id": "dca-j1-22",
@@ -412,7 +412,7 @@ window.QDATA = {
     "D. docker ps -i"
    ],
    "answer": 2,
-   "exp": "docker images est équivalent."
+   "exp": "docker ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​‌‌​⁠images est équivalent."
   },
   {
    "id": "dca-j1-23",
@@ -424,7 +424,7 @@ window.QDATA = {
     "D. docker image prune"
    ],
    "answer": 3,
-   "exp": "-a supprime toutes les images non utilisées par un conteneur."
+   "exp": "-a ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​‌‌‌⁠supprime toutes les images non utilisées par un conteneur."
   },
   {
    "id": "dca-j1-24",
@@ -436,7 +436,7 @@ window.QDATA = {
     "D. Une image multi-architecture"
    ],
    "answer": 0,
-   "exp": "Elles résultent souvent de builds successifs."
+   "exp": "Elles ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌​​​⁠résultent souvent de builds successifs."
   },
   {
    "id": "dca-j1-25",
@@ -448,7 +448,7 @@ window.QDATA = {
     "D. docker push --tag cible"
    ],
    "answer": 1,
-   "exp": "Le tag est un alias vers le même ID d'image."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌​​‌⁠tag est un alias vers le même ID d'image."
   },
   {
    "id": "dca-j1-26",
@@ -460,7 +460,7 @@ window.QDATA = {
     "D. docker publish"
    ],
    "answer": 2,
-   "exp": "Il faut être authentifié avec docker login."
+   "exp": "Il ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌​‌​⁠faut être authentifié avec docker login."
   },
   {
    "id": "dca-j1-27",
@@ -472,7 +472,7 @@ window.QDATA = {
     "D. docker pull"
    ],
    "answer": 3,
-   "exp": "docker run télécharge aussi automatiquement."
+   "exp": "docker ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌​‌‌⁠run télécharge aussi automatiquement."
   },
   {
    "id": "dca-j1-28",
@@ -484,7 +484,7 @@ window.QDATA = {
     "D. Amazon ECR"
    ],
    "answer": 0,
-   "exp": "docker.io est le registry par défaut."
+   "exp": "docker.io ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌‌​​⁠est le registry par défaut."
   },
   {
    "id": "dca-j1-29",
@@ -496,7 +496,7 @@ window.QDATA = {
     "D. private:image:tag"
    ],
    "answer": 1,
-   "exp": "Le nom contient l'hôte du registry."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌‌​‌⁠nom contient l'hôte du registry."
   },
   {
    "id": "dca-j1-30",
@@ -508,7 +508,7 @@ window.QDATA = {
     "D. docker signin registry.exemple.com"
    ],
    "answer": 2,
-   "exp": "Les identifiants sont stockés dans ~/.docker/config.json."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌‌‌​⁠identifiants sont stockés dans ~/.docker/config.json."
   },
   {
    "id": "dca-j1-31",
@@ -520,7 +520,7 @@ window.QDATA = {
     "D. Garantit l'immuabilité (même contenu à chaque pull)"
    ],
    "answer": 3,
-   "exp": "nom@sha256:... pointe vers un contenu précis."
+   "exp": "nom@sha256:... ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌‌‌‌⁠pointe vers un contenu précis."
   },
   {
    "id": "dca-j1-32",
@@ -532,7 +532,7 @@ window.QDATA = {
     "D. Créer un conteneur docker-registry:latest"
    ],
    "answer": 0,
-   "exp": "L'image officielle est registry (distribution)."
+   "exp": "L'image ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​​​​⁠officielle est registry (distribution)."
   },
   {
    "id": "dca-j1-33",
@@ -544,7 +544,7 @@ window.QDATA = {
     "D. docker image lookup"
    ],
    "answer": 1,
-   "exp": "Disponible depuis la CLI."
+   "exp": "Disponible ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​​​‌⁠depuis la CLI."
   },
   {
    "id": "dca-j1-34",
@@ -556,7 +556,7 @@ window.QDATA = {
     "D. Un tag réservé aux images officielles"
    ],
    "answer": 2,
-   "exp": "Il faut éviter latest en production."
+   "exp": "Il ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​​‌​⁠faut éviter latest en production."
   },
   {
    "id": "dca-j1-35",
@@ -568,7 +568,7 @@ window.QDATA = {
     "D. Un mécanisme de signature et vérification des images"
    ],
    "answer": 3,
-   "exp": "Activé via DOCKER_CONTENT_TRUST=1."
+   "exp": "Activé ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​​‌‌⁠via DOCKER_CONTENT_TRUST=1."
   },
   {
    "id": "dca-j1-36",
@@ -580,7 +580,7 @@ window.QDATA = {
     "D. docker tar image"
    ],
    "answer": 0,
-   "exp": "docker save conserve les couches et les tags."
+   "exp": "docker ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​‌​​⁠save conserve les couches et les tags."
   },
   {
    "id": "dca-j1-37",
@@ -592,7 +592,7 @@ window.QDATA = {
     "D. docker unpack image.tar"
    ],
    "answer": 1,
-   "exp": "docker import sert aux exports de conteneurs."
+   "exp": "docker ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​‌​‌⁠import sert aux exports de conteneurs."
   },
   {
    "id": "dca-j1-38",
@@ -604,7 +604,7 @@ window.QDATA = {
     "D. docker copy conteneur"
    ],
    "answer": 2,
-   "exp": "export n'inclut pas l'historique."
+   "exp": "export ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​‌‌​⁠n'inclut pas l'historique."
   },
   {
    "id": "dca-j1-39",
@@ -616,7 +616,7 @@ window.QDATA = {
     "D. docker commit"
    ],
    "answer": 3,
-   "exp": "Peu recommandé : préférer un Dockerfile."
+   "exp": "Peu ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​‌‌‌⁠recommandé : préférer un Dockerfile."
   },
   {
    "id": "dca-j1-40",
@@ -628,7 +628,7 @@ window.QDATA = {
     "D. fedora"
    ],
    "answer": 0,
-   "exp": "Alpine utilise musl libc et busybox."
+   "exp": "Alpine ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌​​​⁠utilise musl libc et busybox."
   },
   {
    "id": "dca-j1-41",
@@ -640,7 +640,7 @@ window.QDATA = {
     "D. Scanner de sécurité"
    ],
    "answer": 1,
-   "exp": "Activé par défaut dans les versions récentes."
+   "exp": "Activé ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌​​‌⁠par défaut dans les versions récentes."
   },
   {
    "id": "dca-j1-42",
@@ -652,7 +652,7 @@ window.QDATA = {
     "D. COPY du fichier secret"
    ],
    "answer": 2,
-   "exp": "Les secrets BuildKit ne sont pas écrits dans les couches."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌​‌​⁠secrets BuildKit ne sont pas écrits dans les couches."
   },
   {
    "id": "dca-j1-43",
@@ -664,7 +664,7 @@ window.QDATA = {
     "D. Ils restent visibles dans l'historique de l'image"
    ],
    "answer": 3,
-   "exp": "docker history peut révéler les ARG."
+   "exp": "docker ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌​‌‌⁠history peut révéler les ARG."
   },
   {
    "id": "dca-j1-44",
@@ -676,7 +676,7 @@ window.QDATA = {
     "D. docker cross-build arm64"
    ],
    "answer": 0,
-   "exp": "buildx supporte le multi-plateforme."
+   "exp": "buildx ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌‌​​⁠supporte le multi-plateforme."
   },
   {
    "id": "dca-j1-45",
@@ -688,7 +688,7 @@ window.QDATA = {
     "D. Réduit la taille"
    ],
    "answer": 1,
-   "exp": "Utile pour récupérer les dernières mises à jour."
+   "exp": "Utile ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌‌​‌⁠pour récupérer les dernières mises à jour."
   },
   {
    "id": "dca-j1-46",
@@ -700,7 +700,7 @@ window.QDATA = {
     "D. HOOK"
    ],
    "answer": 2,
-   "exp": "ONBUILD s'exécute lorsque l'image sert de base."
+   "exp": "ONBUILD ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌‌‌​⁠s'exécute lorsque l'image sert de base."
   },
   {
    "id": "dca-j1-47",
@@ -712,7 +712,7 @@ window.QDATA = {
     "D. docker system df"
    ],
    "answer": 3,
-   "exp": "Montre images, conteneurs, volumes et cache."
+   "exp": "Montre ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌‌‌‌⁠images, conteneurs, volumes et cache."
   },
   {
    "id": "dca-j1-48",
@@ -724,7 +724,7 @@ window.QDATA = {
     "D. docker gc"
    ],
    "answer": 0,
-   "exp": "Ajouter --volumes pour les volumes."
+   "exp": "Ajouter ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​​​​⁠--volumes pour les volumes."
   },
   {
    "id": "dca-j1-49",
@@ -736,7 +736,7 @@ window.QDATA = {
     "D. LXC"
    ],
    "answer": 1,
-   "exp": "La spécification OCI standardise images et runtimes."
+   "exp": "La ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​​​‌⁠spécification OCI standardise images et runtimes."
   },
   {
    "id": "dca-j1-50",
@@ -748,7 +748,7 @@ window.QDATA = {
     "D. Un horodatage"
    ],
    "answer": 2,
-   "exp": "Les couches sont adressées par contenu."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​​‌​⁠couches sont adressées par contenu."
   }
  ],
  "2": [
@@ -762,7 +762,7 @@ window.QDATA = {
     "D. macvlan"
    ],
    "answer": 2,
-   "exp": "Le réseau bridge par défaut s'appelle docker0."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​​‌‌⁠réseau bridge par défaut s'appelle docker0."
   },
   {
    "id": "dca-j2-2",
@@ -774,7 +774,7 @@ window.QDATA = {
     "D. host"
    ],
    "answer": 3,
-   "exp": "Le conteneur utilise directement la pile réseau de l'hôte."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​‌​​⁠conteneur utilise directement la pile réseau de l'hôte."
   },
   {
    "id": "dca-j2-3",
@@ -786,7 +786,7 @@ window.QDATA = {
     "D. null"
    ],
    "answer": 0,
-   "exp": "Seul le loopback est disponible."
+   "exp": "Seul ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​‌​‌⁠le loopback est disponible."
   },
   {
    "id": "dca-j2-4",
@@ -798,7 +798,7 @@ window.QDATA = {
     "D. host"
    ],
    "answer": 1,
-   "exp": "Overlay utilise VXLAN."
+   "exp": "Overlay ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​‌‌​⁠utilise VXLAN."
   },
   {
    "id": "dca-j2-5",
@@ -810,7 +810,7 @@ window.QDATA = {
     "D. ipvlan L2 uniquement"
    ],
    "answer": 2,
-   "exp": "macvlan fait apparaître le conteneur comme un périphérique physique."
+   "exp": "macvlan ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​‌‌‌⁠fait apparaître le conteneur comme un périphérique physique."
   },
   {
    "id": "dca-j2-6",
@@ -822,7 +822,7 @@ window.QDATA = {
     "D. docker network create mon-reseau"
    ],
    "answer": 3,
-   "exp": "Le driver par défaut est bridge."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌​​​⁠driver par défaut est bridge."
   },
   {
    "id": "dca-j2-7",
@@ -834,7 +834,7 @@ window.QDATA = {
     "D. Chiffrement par défaut"
    ],
    "answer": 0,
-   "exp": "Le bridge par défaut ne fournit pas de DNS par nom."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌​​‌⁠bridge par défaut ne fournit pas de DNS par nom."
   },
   {
    "id": "dca-j2-8",
@@ -846,7 +846,7 @@ window.QDATA = {
     "D. docker run --join reseau"
    ],
    "answer": 1,
-   "exp": "On peut aussi déconnecter avec disconnect."
+   "exp": "On ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌​‌​⁠peut aussi déconnecter avec disconnect."
   },
   {
    "id": "dca-j2-9",
@@ -858,7 +858,7 @@ window.QDATA = {
     "D. --expose 8080:80"
    ],
    "answer": 2,
-   "exp": "Format hôte:conteneur."
+   "exp": "Format ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌​‌‌⁠hôte:conteneur."
   },
   {
    "id": "dca-j2-10",
@@ -870,7 +870,7 @@ window.QDATA = {
     "D. -P publie tous les ports exposés sur des ports aléatoires de l'hôte ; -p définit des mappings explicites"
    ],
    "answer": 3,
-   "exp": "-P utilise les ports EXPOSE."
+   "exp": "-P ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌‌​​⁠utilise les ports EXPOSE."
   },
   {
    "id": "dca-j2-11",
@@ -882,7 +882,7 @@ window.QDATA = {
     "D. -p 8080:80/local"
    ],
    "answer": 0,
-   "exp": "On précise l'adresse IP de liaison."
+   "exp": "On ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌‌​‌⁠précise l'adresse IP de liaison."
   },
   {
    "id": "dca-j2-12",
@@ -894,7 +894,7 @@ window.QDATA = {
     "D. -p udp:53:53"
    ],
    "answer": 1,
-   "exp": "Le suffixe /udp précise le protocole."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌‌‌​⁠suffixe /udp précise le protocole."
   },
   {
    "id": "dca-j2-13",
@@ -906,7 +906,7 @@ window.QDATA = {
     "D. docker ls network"
    ],
    "answer": 2,
-   "exp": "Montre bridge, host et none par défaut."
+   "exp": "Montre ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌‌‌‌⁠bridge, host et none par défaut."
   },
   {
    "id": "dca-j2-14",
@@ -918,7 +918,7 @@ window.QDATA = {
     "D. docker network inspect"
    ],
    "answer": 3,
-   "exp": "Le résultat inclut le sous-réseau et la passerelle."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​​​​⁠résultat inclut le sous-réseau et la passerelle."
   },
   {
    "id": "dca-j2-15",
@@ -930,7 +930,7 @@ window.QDATA = {
     "D. --addr"
    ],
    "answer": 0,
-   "exp": "Nécessite un réseau avec --subnet."
+   "exp": "Nécessite ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​​​‌⁠un réseau avec --subnet."
   },
   {
    "id": "dca-j2-16",
@@ -942,7 +942,7 @@ window.QDATA = {
     "D. Remplacer le DNS de l'hôte"
    ],
    "answer": 1,
-   "exp": "Disponible à l'adresse 127.0.0.11 dans le conteneur."
+   "exp": "Disponible ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​​‌​⁠à l'adresse 127.0.0.11 dans le conteneur."
   },
   {
    "id": "dca-j2-17",
@@ -954,7 +954,7 @@ window.QDATA = {
     "D. --dns-ip 8.8.8.8"
    ],
    "answer": 2,
-   "exp": "Peut aussi se définir dans daemon.json."
+   "exp": "Peut ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​​‌‌⁠aussi se définir dans daemon.json."
   },
   {
    "id": "dca-j2-18",
@@ -966,7 +966,7 @@ window.QDATA = {
     "D. --network-alias"
    ],
    "answer": 3,
-   "exp": "Permet plusieurs noms résolubles."
+   "exp": "Permet ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​‌​​⁠plusieurs noms résolubles."
   },
   {
    "id": "dca-j2-19",
@@ -978,7 +978,7 @@ window.QDATA = {
     "D. Utiliser --pair"
    ],
    "answer": 0,
-   "exp": "--link est déprécié."
+   "exp": "--link ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​‌​‌⁠est déprécié."
   },
   {
    "id": "dca-j2-20",
@@ -990,7 +990,7 @@ window.QDATA = {
     "D. --network-from nom"
    ],
    "answer": 1,
-   "exp": "Utile pour les sidecars."
+   "exp": "Utile ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​‌‌​⁠pour les sidecars."
   },
   {
    "id": "dca-j2-21",
@@ -1002,7 +1002,7 @@ window.QDATA = {
     "D. Ajoute un réseau"
    ],
    "answer": 2,
-   "exp": "Format --add-host nom:ip."
+   "exp": "Format ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​‌‌‌⁠--add-host nom:ip."
   },
   {
    "id": "dca-j2-22",
@@ -1014,7 +1014,7 @@ window.QDATA = {
     "D. Définit le nom d'hôte interne du conteneur"
    ],
    "answer": 3,
-   "exp": "--name définit le nom du conteneur."
+   "exp": "--name ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌​​​⁠définit le nom du conteneur."
   },
   {
    "id": "dca-j2-23",
@@ -1026,7 +1026,7 @@ window.QDATA = {
     "D. overlay-default"
    ],
    "answer": 0,
-   "exp": "Il gère le routing mesh ; docker_gwbridge sert à la sortie."
+   "exp": "Il ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌​​‌⁠gère le routing mesh ; docker_gwbridge sert à la sortie."
   },
   {
    "id": "dca-j2-24",
@@ -1038,7 +1038,7 @@ window.QDATA = {
     "D. Un équilibreur externe"
    ],
    "answer": 1,
-   "exp": "Le trafic est redirigé vers un conteneur du service."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌​‌​⁠trafic est redirigé vers un conteneur du service."
   },
   {
    "id": "dca-j2-25",
@@ -1050,7 +1050,7 @@ window.QDATA = {
     "D. mode=bridge"
    ],
    "answer": 2,
-   "exp": "Le port n'est ouvert que sur les nœuds exécutant la tâche."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌​‌‌⁠port n'est ouvert que sur les nœuds exécutant la tâche."
   },
   {
    "id": "dca-j2-26",
@@ -1062,7 +1062,7 @@ window.QDATA = {
     "D. docker network create --opt encrypted -d overlay"
    ],
    "answer": 3,
-   "exp": "Utilise IPsec."
+   "exp": "Utilise ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌‌​​⁠IPsec."
   },
   {
    "id": "dca-j2-27",
@@ -1074,7 +1074,7 @@ window.QDATA = {
     "D. 5000 et 8080"
    ],
    "answer": 0,
-   "exp": "2377 gestion, 7946 découverte, 4789 VXLAN."
+   "exp": "2377 ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌‌​‌⁠gestion, 7946 découverte, 4789 VXLAN."
   },
   {
    "id": "dca-j2-28",
@@ -1086,7 +1086,7 @@ window.QDATA = {
     "D. Supprime les volumes"
    ],
    "answer": 1,
-   "exp": "Les réseaux par défaut ne sont pas supprimés."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌‌‌​⁠réseaux par défaut ne sont pas supprimés."
   },
   {
    "id": "dca-j2-29",
@@ -1098,7 +1098,7 @@ window.QDATA = {
     "D. Il change le protocole"
    ],
    "answer": 2,
-   "exp": "Le conteneur utilise directement les ports de l'hôte."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌‌‌‌⁠conteneur utilise directement les ports de l'hôte."
   },
   {
    "id": "dca-j2-30",
@@ -1110,7 +1110,7 @@ window.QDATA = {
     "D. docker port conteneur"
    ],
    "answer": 3,
-   "exp": "Peut aussi se lire avec docker ps."
+   "exp": "Peut ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​​​​⁠aussi se lire avec docker ps."
   },
   {
    "id": "dca-j2-31",
@@ -1122,7 +1122,7 @@ window.QDATA = {
     "D. docker link c1 c2"
    ],
    "answer": 0,
-   "exp": "Le nom est résolu par le DNS embarqué."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​​​‌⁠nom est résolu par le DNS embarqué."
   },
   {
    "id": "dca-j2-32",
@@ -1134,7 +1134,7 @@ window.QDATA = {
     "D. Docker remplace iptables par nftables obligatoirement"
    ],
    "answer": 1,
-   "exp": "Docker gère les chaînes DOCKER et DOCKER-USER."
+   "exp": "Docker ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​​‌​⁠gère les chaînes DOCKER et DOCKER-USER."
   },
   {
    "id": "dca-j2-33",
@@ -1146,7 +1146,7 @@ window.QDATA = {
     "D. INPUT-DOCKER"
    ],
    "answer": 2,
-   "exp": "Docker n'écrase pas cette chaîne."
+   "exp": "Docker ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​​‌‌⁠n'écrase pas cette chaîne."
   },
   {
    "id": "dca-j2-34",
@@ -1158,7 +1158,7 @@ window.QDATA = {
     "D. --iptables=false"
    ],
    "answer": 3,
-   "exp": "À utiliser avec précaution."
+   "exp": "À ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​‌​​⁠utiliser avec précaution."
   },
   {
    "id": "dca-j2-35",
@@ -1170,7 +1170,7 @@ window.QDATA = {
     "D. --net-cidr"
    ],
    "answer": 0,
-   "exp": "bip = bridge IP."
+   "exp": "bip ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​‌​‌⁠= bridge IP."
   },
   {
    "id": "dca-j2-36",
@@ -1182,7 +1182,7 @@ window.QDATA = {
     "D. Partager la mémoire"
    ],
    "answer": 1,
-   "exp": "--icc=false les isole."
+   "exp": "--icc=false ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​‌‌​⁠les isole."
   },
   {
    "id": "dca-j2-37",
@@ -1194,7 +1194,7 @@ window.QDATA = {
     "D. Remplacer le DNS"
    ],
    "answer": 2,
-   "exp": "Mode d'endpoint par défaut : vip."
+   "exp": "Mode ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​‌‌‌⁠d'endpoint par défaut : vip."
   },
   {
    "id": "dca-j2-38",
@@ -1206,7 +1206,7 @@ window.QDATA = {
     "D. dnsrr"
    ],
    "answer": 3,
-   "exp": "dnsrr = DNS round-robin."
+   "exp": "dnsrr ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌​​​⁠= DNS round-robin."
   },
   {
    "id": "dca-j2-39",
@@ -1218,7 +1218,7 @@ window.QDATA = {
     "D. Utiliser --network host"
    ],
    "answer": 0,
-   "exp": "Sans attachable, seuls les services peuvent l'utiliser."
+   "exp": "Sans ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌​​‌⁠attachable, seuls les services peuvent l'utiliser."
   },
   {
    "id": "dca-j2-40",
@@ -1230,7 +1230,7 @@ window.QDATA = {
     "D. --link-net"
    ],
    "answer": 1,
-   "exp": "docker service create --network mon-overlay."
+   "exp": "docker ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌​‌​⁠service create --network mon-overlay."
   },
   {
    "id": "dca-j2-41",
@@ -1242,7 +1242,7 @@ window.QDATA = {
     "D. docker ps --ip"
    ],
    "answer": 2,
-   "exp": "Utilise un template Go."
+   "exp": "Utilise ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌​‌‌⁠un template Go."
   },
   {
    "id": "dca-j2-42",
@@ -1254,7 +1254,7 @@ window.QDATA = {
     "D. Documente un port sans le publier"
    ],
    "answer": 3,
-   "exp": "Équivalent à EXPOSE."
+   "exp": "Équivalent ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌‌​​⁠à EXPOSE."
   },
   {
    "id": "dca-j2-43",
@@ -1266,7 +1266,7 @@ window.QDATA = {
     "D. SSH"
    ],
    "answer": 0,
-   "exp": "Port UDP 4789."
+   "exp": "Port ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌‌​‌⁠UDP 4789."
   },
   {
    "id": "dca-j2-44",
@@ -1278,7 +1278,7 @@ window.QDATA = {
     "D. Le conteneur n'a pas de nom"
    ],
    "answer": 1,
-   "exp": "Utile pour des traitements isolés."
+   "exp": "Utile ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌‌‌​⁠pour des traitements isolés."
   },
   {
    "id": "dca-j2-45",
@@ -1290,7 +1290,7 @@ window.QDATA = {
     "D. Désactiver DNS"
    ],
    "answer": 2,
-   "exp": "Réduit la surface d'attaque."
+   "exp": "Réduit ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌‌‌‌⁠la surface d'attaque."
   },
   {
    "id": "dca-j2-46",
@@ -1302,7 +1302,7 @@ window.QDATA = {
     "D. docker network connect (après docker run)"
    ],
    "answer": 3,
-   "exp": "Un conteneur peut appartenir à plusieurs réseaux."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​​​​⁠conteneur peut appartenir à plusieurs réseaux."
   },
   {
    "id": "dca-j2-47",
@@ -1314,7 +1314,7 @@ window.QDATA = {
     "D. uts"
    ],
    "answer": 0,
-   "exp": "Chaque namespace isole une ressource."
+   "exp": "Chaque ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​​​‌⁠namespace isole une ressource."
   },
   {
    "id": "dca-j2-48",
@@ -1326,7 +1326,7 @@ window.QDATA = {
     "D. docker events"
    ],
    "answer": 1,
-   "exp": "stats affiche CPU, mémoire et I/O réseau."
+   "exp": "stats ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​​‌​⁠affiche CPU, mémoire et I/O réseau."
   },
   {
    "id": "dca-j2-49",
@@ -1338,7 +1338,7 @@ window.QDATA = {
     "D. /etc/docker/dns"
    ],
    "answer": 2,
-   "exp": "Géré par Docker."
+   "exp": "Géré ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​​‌‌⁠par Docker."
   },
   {
    "id": "dca-j2-50",
@@ -1350,7 +1350,7 @@ window.QDATA = {
     "D. --ip-range"
    ],
    "answer": 3,
-   "exp": "Doit rester dans le --subnet."
+   "exp": "Doit ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​‌​​⁠rester dans le --subnet."
   }
  ],
  "3": [
@@ -1364,7 +1364,7 @@ window.QDATA = {
     "D. Un volume est géré par Docker ; un bind mount lie un chemin précis de l'hôte"
    ],
    "answer": 3,
-   "exp": "Les volumes sont recommandés pour la persistance."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​‌​‌⁠volumes sont recommandés pour la persistance."
   },
   {
    "id": "dca-j3-2",
@@ -1376,7 +1376,7 @@ window.QDATA = {
     "D. /usr/share/docker"
    ],
    "answer": 0,
-   "exp": "Le chemin dépend du data-root."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​‌‌​⁠chemin dépend du data-root."
   },
   {
    "id": "dca-j3-3",
@@ -1388,7 +1388,7 @@ window.QDATA = {
     "D. docker storage add nom"
    ],
    "answer": 1,
-   "exp": "Le volume peut ensuite être monté avec -v nom:/chemin."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​‌‌‌⁠volume peut ensuite être monté avec -v nom:/chemin."
   },
   {
    "id": "dca-j3-4",
@@ -1400,7 +1400,7 @@ window.QDATA = {
     "D. -m data:/app/data"
    ],
    "answer": 2,
-   "exp": "On peut aussi utiliser --mount type=volume,src=data,dst=/app/data."
+   "exp": "On ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌​​​⁠peut aussi utiliser --mount type=volume,src=data,dst=/app/data."
   },
   {
    "id": "dca-j3-5",
@@ -1412,7 +1412,7 @@ window.QDATA = {
     "D. --mount"
    ],
    "answer": 3,
-   "exp": "--mount est explicite et échoue si le chemin n'existe pas pour un bind."
+   "exp": "--mount ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌​​‌⁠est explicite et échoue si le chemin n'existe pas pour un bind."
   },
   {
    "id": "dca-j3-6",
@@ -1424,7 +1424,7 @@ window.QDATA = {
     "D. Docker utilise un volume anonyme"
    ],
    "answer": 0,
-   "exp": "Avec --mount, une erreur est renvoyée."
+   "exp": "Avec ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌​‌​⁠--mount, une erreur est renvoyée."
   },
   {
    "id": "dca-j3-7",
@@ -1436,7 +1436,7 @@ window.QDATA = {
     "D. overlay"
    ],
    "answer": 1,
-   "exp": "Les données disparaissent à l'arrêt."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌​‌‌⁠données disparaissent à l'arrêt."
   },
   {
    "id": "dca-j3-8",
@@ -1448,7 +1448,7 @@ window.QDATA = {
     "D. Réduit la taille des volumes"
    ],
    "answer": 2,
-   "exp": "Attention aux pertes de données."
+   "exp": "Attention ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌‌​​⁠aux pertes de données."
   },
   {
    "id": "dca-j3-9",
@@ -1460,7 +1460,7 @@ window.QDATA = {
     "D. docker volume inspect"
    ],
    "answer": 3,
-   "exp": "Indique le point de montage."
+   "exp": "Indique ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌‌​‌⁠le point de montage."
   },
   {
    "id": "dca-j3-10",
@@ -1472,7 +1472,7 @@ window.QDATA = {
     "D. Liste les volumes"
    ],
    "answer": 0,
-   "exp": "Utile pour des sauvegardes."
+   "exp": "Utile ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌‌‌​⁠pour des sauvegardes."
   },
   {
    "id": "dca-j3-11",
@@ -1484,7 +1484,7 @@ window.QDATA = {
     "D. -v ro:data:/app"
    ],
    "answer": 1,
-   "exp": "Le suffixe :ro."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌‌‌‌⁠suffixe :ro."
   },
   {
    "id": "dca-j3-12",
@@ -1496,7 +1496,7 @@ window.QDATA = {
     "D. Il devient nommé"
    ],
    "answer": 2,
-   "exp": "--rm supprime aussi les volumes anonymes associés."
+   "exp": "--rm ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​​​​⁠supprime aussi les volumes anonymes associés."
   },
   {
    "id": "dca-j3-13",
@@ -1508,7 +1508,7 @@ window.QDATA = {
     "D. overlay2"
    ],
    "answer": 3,
-   "exp": "overlay2 est le défaut."
+   "exp": "overlay2 ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​​​‌⁠est le défaut."
   },
   {
    "id": "dca-j3-14",
@@ -1520,7 +1520,7 @@ window.QDATA = {
     "D. Compresser les fichiers"
    ],
    "answer": 0,
-   "exp": "Optimise l'espace disque."
+   "exp": "Optimise ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​​‌​⁠l'espace disque."
   },
   {
    "id": "dca-j3-15",
@@ -1532,7 +1532,7 @@ window.QDATA = {
     "D. Dans le daemon.json"
    ],
    "answer": 1,
-   "exp": "Perdues à la suppression du conteneur."
+   "exp": "Perdues ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​​‌‌⁠à la suppression du conteneur."
   },
   {
    "id": "dca-j3-16",
@@ -1544,7 +1544,7 @@ window.QDATA = {
     "D. Un plugin de logs"
    ],
    "answer": 2,
-   "exp": "Par exemple NFS, cloud storage."
+   "exp": "Par ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​‌​​⁠exemple NFS, cloud storage."
   },
   {
    "id": "dca-j3-17",
@@ -1556,7 +1556,7 @@ window.QDATA = {
     "D. docker volume create --driver local --opt type=nfs --opt o=addr=...,rw --opt device=:/export nom"
    ],
    "answer": 3,
-   "exp": "Le driver local accepte les options de mount."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​‌​‌⁠driver local accepte les options de mount."
   },
   {
    "id": "dca-j3-18",
@@ -1568,7 +1568,7 @@ window.QDATA = {
     "D. docker export volume"
    ],
    "answer": 0,
-   "exp": "Il n'existe pas de commande native de sauvegarde."
+   "exp": "Il ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​‌‌​⁠n'existe pas de commande native de sauvegarde."
   },
   {
    "id": "dca-j3-19",
@@ -1580,7 +1580,7 @@ window.QDATA = {
     "D. Une image sans root"
    ],
    "answer": 1,
-   "exp": "Réduit les risques en cas de compromission du daemon."
+   "exp": "Réduit ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​‌‌‌⁠les risques en cas de compromission du daemon."
   },
   {
    "id": "dca-j3-20",
@@ -1592,7 +1592,7 @@ window.QDATA = {
     "D. --no-root"
    ],
    "answer": 2,
-   "exp": "Peut aussi se définir par USER."
+   "exp": "Peut ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌​​​⁠aussi se définir par USER."
   },
   {
    "id": "dca-j3-21",
@@ -1604,7 +1604,7 @@ window.QDATA = {
     "D. --cap-drop ALL"
    ],
    "answer": 3,
-   "exp": "On peut ensuite ajouter avec --cap-add."
+   "exp": "On ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌​​‌⁠peut ensuite ajouter avec --cap-add."
   },
   {
    "id": "dca-j3-22",
@@ -1616,7 +1616,7 @@ window.QDATA = {
     "D. Chiffre le conteneur"
    ],
    "answer": 0,
-   "exp": "À éviter."
+   "exp": "À ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌​‌​⁠éviter."
   },
   {
    "id": "dca-j3-23",
@@ -1628,7 +1628,7 @@ window.QDATA = {
     "D. --immutable"
    ],
    "answer": 1,
-   "exp": "On peut combiner avec --tmpfs."
+   "exp": "On ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌​‌‌⁠peut combiner avec --tmpfs."
   },
   {
    "id": "dca-j3-24",
@@ -1640,7 +1640,7 @@ window.QDATA = {
     "D. --drop-priv"
    ],
    "answer": 2,
-   "exp": "Empêche setuid."
+   "exp": "Empêche ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌‌​​⁠setuid."
   },
   {
    "id": "dca-j3-25",
@@ -1652,7 +1652,7 @@ window.QDATA = {
     "D. Un filtre d'appels système appliqué aux conteneurs"
    ],
    "answer": 3,
-   "exp": "Un profil par défaut est appliqué."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌‌​‌⁠profil par défaut est appliqué."
   },
   {
    "id": "dca-j3-26",
@@ -1664,7 +1664,7 @@ window.QDATA = {
     "D. Des registries"
    ],
    "answer": 0,
-   "exp": "Ajoutent un contrôle d'accès obligatoire."
+   "exp": "Ajoutent ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌‌‌​⁠un contrôle d'accès obligatoire."
   },
   {
    "id": "dca-j3-27",
@@ -1676,7 +1676,7 @@ window.QDATA = {
     "D. docker audit image"
    ],
    "answer": 1,
-   "exp": "Docker Scout remplace docker scan."
+   "exp": "Docker ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌‌‌‌⁠Scout remplace docker scan."
   },
   {
    "id": "dca-j3-28",
@@ -1700,7 +1700,7 @@ window.QDATA = {
     "D. --memory 512m"
    ],
    "answer": 3,
-   "exp": "Un dépassement entraîne un arrêt OOM."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​​​​⁠dépassement entraîne un arrêt OOM."
   },
   {
    "id": "dca-j3-30",
@@ -1712,7 +1712,7 @@ window.QDATA = {
     "D. --cpu-max 150"
    ],
    "answer": 0,
-   "exp": "Alternative : --cpu-shares (poids relatif)."
+   "exp": "Alternative ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​​​‌⁠: --cpu-shares (poids relatif)."
   },
   {
    "id": "dca-j3-31",
@@ -1724,7 +1724,7 @@ window.QDATA = {
     "D. Seul cpus fonctionne"
    ],
    "answer": 1,
-   "exp": "Les shares ne s'appliquent qu'en cas de contention."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​​‌​⁠shares ne s'appliquent qu'en cas de contention."
   },
   {
    "id": "dca-j3-32",
@@ -1736,7 +1736,7 @@ window.QDATA = {
     "D. docker resize"
    ],
    "answer": 2,
-   "exp": "Peut modifier CPU, mémoire, restart."
+   "exp": "Peut ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​​‌‌⁠modifier CPU, mémoire, restart."
   },
   {
    "id": "dca-j3-33",
@@ -1748,7 +1748,7 @@ window.QDATA = {
     "D. Limite le nombre de processus dans le conteneur"
    ],
    "answer": 3,
-   "exp": "Protège contre les fork bombs."
+   "exp": "Protège ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​‌​​⁠contre les fork bombs."
   },
   {
    "id": "dca-j3-34",
@@ -1760,7 +1760,7 @@ window.QDATA = {
     "D. --keepalive"
    ],
    "answer": 0,
-   "exp": "Valeurs : no, on-failure, always, unless-stopped."
+   "exp": "Valeurs ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​‌​‌⁠: no, on-failure, always, unless-stopped."
   },
   {
    "id": "dca-j3-35",
@@ -1772,7 +1772,7 @@ window.QDATA = {
     "D. no"
    ],
    "answer": 1,
-   "exp": "unless-stopped respecte un arrêt manuel."
+   "exp": "unless-stopped ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​‌‌​⁠respecte un arrêt manuel."
   },
   {
    "id": "dca-j3-36",
@@ -1784,7 +1784,7 @@ window.QDATA = {
     "D. Remplacer les volumes"
    ],
    "answer": 2,
-   "exp": "Les secrets sont montés dans /run/secrets/."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​‌‌‌⁠secrets sont montés dans /run/secrets/."
   },
   {
    "id": "dca-j3-37",
@@ -1796,7 +1796,7 @@ window.QDATA = {
     "D. echo mdp | docker secret create nom -"
    ],
    "answer": 3,
-   "exp": "On peut lire depuis un fichier ou stdin."
+   "exp": "On ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌​​​⁠peut lire depuis un fichier ou stdin."
   },
   {
    "id": "dca-j3-38",
@@ -1808,7 +1808,7 @@ window.QDATA = {
     "D. /secrets/<nom>"
    ],
    "answer": 0,
-   "exp": "Stocké en mémoire (tmpfs)."
+   "exp": "Stocké ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌​​‌⁠en mémoire (tmpfs)."
   },
   {
    "id": "dca-j3-39",
@@ -1820,7 +1820,7 @@ window.QDATA = {
     "D. Seulement avec un plugin"
    ],
    "answer": 1,
-   "exp": "Les données Raft sont chiffrées."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌​‌​⁠données Raft sont chiffrées."
   },
   {
    "id": "dca-j3-40",
@@ -1832,7 +1832,7 @@ window.QDATA = {
     "D. IPsec uniquement"
    ],
    "answer": 2,
-   "exp": "Les certificats sont renouvelés automatiquement."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌​‌‌⁠certificats sont renouvelés automatiquement."
   },
   {
    "id": "dca-j3-41",
@@ -1844,7 +1844,7 @@ window.QDATA = {
     "D. Exige une clé de déverrouillage au redémarrage d'un manager"
    ],
    "answer": 3,
-   "exp": "Protège les clés Raft."
+   "exp": "Protège ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌‌​​⁠les clés Raft."
   },
   {
    "id": "dca-j3-42",
@@ -1856,7 +1856,7 @@ window.QDATA = {
     "D. docker tail"
    ],
    "answer": 0,
-   "exp": "Utilise le logging driver."
+   "exp": "Utilise ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌‌​‌⁠le logging driver."
   },
   {
    "id": "dca-j3-43",
@@ -1868,7 +1868,7 @@ window.QDATA = {
     "D. none"
    ],
    "answer": 1,
-   "exp": "Les logs sont stockés dans des fichiers JSON."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌‌‌​⁠logs sont stockés dans des fichiers JSON."
   },
   {
    "id": "dca-j3-44",
@@ -1880,7 +1880,7 @@ window.QDATA = {
     "D. Utiliser latest"
    ],
    "answer": 2,
-   "exp": "Options log-opt dans daemon.json."
+   "exp": "Options ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌‌‌‌⁠log-opt dans daemon.json."
   },
   {
    "id": "dca-j3-45",
@@ -1892,7 +1892,7 @@ window.QDATA = {
     "D. /etc/docker/daemon.json"
    ],
    "answer": 3,
-   "exp": "Redémarrer le daemon après modification."
+   "exp": "Redémarrer ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​​​​⁠le daemon après modification."
   },
   {
    "id": "dca-j3-46",
@@ -1904,7 +1904,7 @@ window.QDATA = {
     "D. Redémarre les réseaux"
    ],
    "answer": 0,
-   "exp": "Option dans daemon.json."
+   "exp": "Option ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​​​‌⁠dans daemon.json."
   },
   {
    "id": "dca-j3-47",
@@ -1916,7 +1916,7 @@ window.QDATA = {
     "D. root-docker"
    ],
    "answer": 1,
-   "exp": "Équivaut quasiment à un accès root."
+   "exp": "Équivaut ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​​‌​⁠quasiment à un accès root."
   },
   {
    "id": "dca-j3-48",
@@ -1928,7 +1928,7 @@ window.QDATA = {
     "D. Cela désactive les volumes"
    ],
    "answer": 2,
-   "exp": "Utiliser TLS mutuel (port 2376)."
+   "exp": "Utiliser ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​​‌‌⁠TLS mutuel (port 2376)."
   },
   {
    "id": "dca-j3-49",
@@ -1952,7 +1952,7 @@ window.QDATA = {
     "D. docker lint"
    ],
    "answer": 0,
-   "exp": "Il applique le CIS Docker Benchmark."
+   "exp": "Il ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​‌​​⁠applique le CIS Docker Benchmark."
   }
  ],
  "4": [
@@ -1966,7 +1966,7 @@ window.QDATA = {
     "D. docker swarm start"
    ],
    "answer": 0,
-   "exp": "Le nœud devient manager."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​‌​‌⁠nœud devient manager."
   },
   {
    "id": "dca-j4-2",
@@ -1978,7 +1978,7 @@ window.QDATA = {
     "D. docker swarm show worker"
    ],
    "answer": 1,
-   "exp": "Idem avec manager."
+   "exp": "Idem ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​‌‌​⁠avec manager."
   },
   {
    "id": "dca-j4-3",
@@ -1990,7 +1990,7 @@ window.QDATA = {
     "D. Gérer le DNS externe"
    ],
    "answer": 2,
-   "exp": "Les managers forment un quorum Raft."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​‌‌‌⁠managers forment un quorum Raft."
   },
   {
    "id": "dca-j4-4",
@@ -2002,7 +2002,7 @@ window.QDATA = {
     "D. 3"
    ],
    "answer": 3,
-   "exp": "Quorum = (N/2)+1 ; 3 managers tolèrent 1 panne."
+   "exp": "Quorum ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌​​​⁠= (N/2)+1 ; 3 managers tolèrent 1 panne."
   },
   {
    "id": "dca-j4-5",
@@ -2014,7 +2014,7 @@ window.QDATA = {
     "D. 4"
    ],
    "answer": 0,
-   "exp": "Quorum de 3 sur 5."
+   "exp": "Quorum ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌​​‌⁠de 3 sur 5."
   },
   {
    "id": "dca-j4-6",
@@ -2026,7 +2026,7 @@ window.QDATA = {
     "D. Two-phase commit"
    ],
    "answer": 1,
-   "exp": "Raft élit un leader."
+   "exp": "Raft ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌​‌​⁠élit un leader."
   },
   {
    "id": "dca-j4-7",
@@ -2038,7 +2038,7 @@ window.QDATA = {
     "D. docker service start nginx --count 3"
    ],
    "answer": 2,
-   "exp": "Mode par défaut : replicated."
+   "exp": "Mode ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌​‌‌⁠par défaut : replicated."
   },
   {
    "id": "dca-j4-8",
@@ -2050,7 +2050,7 @@ window.QDATA = {
     "D. global"
    ],
    "answer": 3,
-   "exp": "--mode global."
+   "exp": "--mode ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌‌​​⁠global."
   },
   {
    "id": "dca-j4-9",
@@ -2062,7 +2062,7 @@ window.QDATA = {
     "D. docker service replicas web 5"
    ],
    "answer": 0,
-   "exp": "Peut aussi se faire avec update --replicas."
+   "exp": "Peut ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌‌​‌⁠aussi se faire avec update --replicas."
   },
   {
    "id": "dca-j4-10",
@@ -2074,7 +2074,7 @@ window.QDATA = {
     "D. docker update service web"
    ],
    "answer": 1,
-   "exp": "La mise à jour est progressive."
+   "exp": "La ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌‌‌​⁠mise à jour est progressive."
   },
   {
    "id": "dca-j4-11",
@@ -2086,7 +2086,7 @@ window.QDATA = {
     "D. --update-count"
    ],
    "answer": 2,
-   "exp": "Avec --update-delay."
+   "exp": "Avec ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌‌‌‌⁠--update-delay."
   },
   {
    "id": "dca-j4-12",
@@ -2098,7 +2098,7 @@ window.QDATA = {
     "D. docker service rollback web"
    ],
    "answer": 3,
-   "exp": "Revient à la spécification précédente."
+   "exp": "Revient ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​​​​⁠à la spécification précédente."
   },
   {
    "id": "dca-j4-13",
@@ -2110,7 +2110,7 @@ window.QDATA = {
     "D. docker service status web"
    ],
    "answer": 0,
-   "exp": "Montre le nœud et l'état."
+   "exp": "Montre ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​​​‌⁠le nœud et l'état."
   },
   {
    "id": "dca-j4-14",
@@ -2122,7 +2122,7 @@ window.QDATA = {
     "D. docker nodes"
    ],
    "answer": 1,
-   "exp": "À exécuter sur un manager."
+   "exp": "À ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​​‌​⁠exécuter sur un manager."
   },
   {
    "id": "dca-j4-15",
@@ -2134,7 +2134,7 @@ window.QDATA = {
     "D. docker node remove nœud"
    ],
    "answer": 2,
-   "exp": "Les tâches sont reprogrammées ailleurs."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​​‌‌⁠tâches sont reprogrammées ailleurs."
   },
   {
    "id": "dca-j4-16",
@@ -2146,7 +2146,7 @@ window.QDATA = {
     "D. docker node promote nœud"
    ],
    "answer": 3,
-   "exp": "Retour avec demote."
+   "exp": "Retour ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​‌​​⁠avec demote."
   },
   {
    "id": "dca-j4-17",
@@ -2158,7 +2158,7 @@ window.QDATA = {
     "D. --target"
    ],
    "answer": 0,
-   "exp": "Supporte labels, hostname, etc."
+   "exp": "Supporte ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​‌​‌⁠labels, hostname, etc."
   },
   {
    "id": "dca-j4-18",
@@ -2170,7 +2170,7 @@ window.QDATA = {
     "D. --distribute zone"
    ],
    "answer": 1,
-   "exp": "Évite d'avoir toutes les tâches dans une même zone."
+   "exp": "Évite ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​‌‌​⁠d'avoir toutes les tâches dans une même zone."
   },
   {
    "id": "dca-j4-19",
@@ -2182,7 +2182,7 @@ window.QDATA = {
     "D. Une stack est un conteneur seul"
    ],
    "answer": 2,
-   "exp": "docker stack deploy -c fichier.yml nom."
+   "exp": "docker ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​‌‌‌⁠stack deploy -c fichier.yml nom."
   },
   {
    "id": "dca-j4-20",
@@ -2194,7 +2194,7 @@ window.QDATA = {
     "D. docker stack deploy -c docker-compose.yml app"
    ],
    "answer": 3,
-   "exp": "Utilise la version de fichier compatible."
+   "exp": "Utilise ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌​​​⁠la version de fichier compatible."
   },
   {
    "id": "dca-j4-21",
@@ -2206,7 +2206,7 @@ window.QDATA = {
     "D. profiles"
    ],
    "answer": 0,
-   "exp": "deploy définit replicas, resources, placement."
+   "exp": "deploy ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌​​‌⁠définit replicas, resources, placement."
   },
   {
    "id": "dca-j4-22",
@@ -2218,7 +2218,7 @@ window.QDATA = {
     "D. volumes"
    ],
    "answer": 1,
-   "exp": "Il faut pousser l'image avant."
+   "exp": "Il ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌​‌​⁠faut pousser l'image avant."
   },
   {
    "id": "dca-j4-23",
@@ -2230,7 +2230,7 @@ window.QDATA = {
     "D. docker compose start --swarm"
    ],
    "answer": 2,
-   "exp": "-d pour l'arrière-plan."
+   "exp": "-d ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌​‌‌⁠pour l'arrière-plan."
   },
   {
    "id": "dca-j4-24",
@@ -2242,7 +2242,7 @@ window.QDATA = {
     "D. docker compose down"
    ],
    "answer": 3,
-   "exp": "--volumes supprime aussi les volumes."
+   "exp": "--volumes ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌‌​​⁠supprime aussi les volumes."
   },
   {
    "id": "dca-j4-25",
@@ -2254,7 +2254,7 @@ window.QDATA = {
     "D. docker.yml"
    ],
    "answer": 0,
-   "exp": "compose.yaml est préféré."
+   "exp": "compose.yaml ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌‌​‌⁠est préféré."
   },
   {
    "id": "dca-j4-26",
@@ -2266,7 +2266,7 @@ window.QDATA = {
     "D. needs"
    ],
    "answer": 1,
-   "exp": "Avec condition: service_healthy pour attendre la santé."
+   "exp": "Avec ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌‌‌​⁠condition: service_healthy pour attendre la santé."
   },
   {
    "id": "dca-j4-27",
@@ -2278,7 +2278,7 @@ window.QDATA = {
     "D. import_env"
    ],
    "answer": 2,
-   "exp": ".env est lu pour l'interpolation."
+   "exp": ".env ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌‌‌‌⁠est lu pour l'interpolation."
   },
   {
    "id": "dca-j4-28",
@@ -2290,7 +2290,7 @@ window.QDATA = {
     "D. docker compose config"
    ],
    "answer": 3,
-   "exp": "Utile pour déboguer."
+   "exp": "Utile ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​​​​⁠pour déboguer."
   },
   {
    "id": "dca-j4-29",
@@ -2302,7 +2302,7 @@ window.QDATA = {
     "D. modes"
    ],
    "answer": 0,
-   "exp": "--profile active un profil."
+   "exp": "--profile ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​​​‌⁠active un profil."
   },
   {
    "id": "dca-j4-30",
@@ -2314,7 +2314,7 @@ window.QDATA = {
     "D. --overlay"
    ],
    "answer": 1,
-   "exp": "Les fichiers suivants écrasent les précédents."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​​‌​⁠fichiers suivants écrasent les précédents."
   },
   {
    "id": "dca-j4-31",
@@ -2326,7 +2326,7 @@ window.QDATA = {
     "D. cpu_limit"
    ],
    "answer": 2,
-   "exp": "reservations garantit un minimum."
+   "exp": "reservations ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​​‌‌⁠garantit un minimum."
   },
   {
    "id": "dca-j4-32",
@@ -2350,7 +2350,7 @@ window.QDATA = {
     "D. check"
    ],
    "answer": 0,
-   "exp": "test, interval, timeout, retries."
+   "exp": "test, ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​‌​​⁠interval, timeout, retries."
   },
   {
    "id": "dca-j4-34",
@@ -2362,7 +2362,7 @@ window.QDATA = {
     "D. Supprime le swarm"
    ],
    "answer": 1,
-   "exp": "Les volumes ne sont pas supprimés."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​‌​‌⁠volumes ne sont pas supprimés."
   },
   {
    "id": "dca-j4-35",
@@ -2374,7 +2374,7 @@ window.QDATA = {
     "D. docker stack show nom"
    ],
    "answer": 2,
-   "exp": "stack ps pour les tâches."
+   "exp": "stack ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​‌‌​⁠ps pour les tâches."
   },
   {
    "id": "dca-j4-36",
@@ -2386,7 +2386,7 @@ window.QDATA = {
     "D. La majorité des managers est indisponible : pas de modifications possibles"
    ],
    "answer": 3,
-   "exp": "Les services existants continuent de tourner."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​‌‌‌⁠services existants continuent de tourner."
   },
   {
    "id": "dca-j4-37",
@@ -2398,7 +2398,7 @@ window.QDATA = {
     "D. Réinstaller Docker partout"
    ],
    "answer": 0,
-   "exp": "Crée un cluster à un seul manager à partir des données."
+   "exp": "Crée ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌​​​⁠un cluster à un seul manager à partir des données."
   },
   {
    "id": "dca-j4-38",
@@ -2410,7 +2410,7 @@ window.QDATA = {
     "D. docker node leave"
    ],
    "answer": 1,
-   "exp": "--force pour un manager."
+   "exp": "--force ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌​​‌⁠pour un manager."
   },
   {
    "id": "dca-j4-39",
@@ -2422,7 +2422,7 @@ window.QDATA = {
     "D. Redémarre le nœud"
    ],
    "answer": 2,
-   "exp": "Le nœud doit être down."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌​‌​⁠nœud doit être down."
   },
   {
    "id": "dca-j4-40",
@@ -2434,7 +2434,7 @@ window.QDATA = {
     "D. docker swarm update --autolock=true"
    ],
    "answer": 3,
-   "exp": "Fournit une clé de déverrouillage."
+   "exp": "Fournit ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌​‌‌⁠une clé de déverrouillage."
   },
   {
    "id": "dca-j4-41",
@@ -2446,7 +2446,7 @@ window.QDATA = {
     "D. docker swarm show-key"
    ],
    "answer": 0,
-   "exp": "Il faut la conserver en lieu sûr."
+   "exp": "Il ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌‌​​⁠faut la conserver en lieu sûr."
   },
   {
    "id": "dca-j4-42",
@@ -2458,7 +2458,7 @@ window.QDATA = {
     "D. docker swarm resume"
    ],
    "answer": 1,
-   "exp": "Demande la clé."
+   "exp": "Demande ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌‌​‌⁠la clé."
   },
   {
    "id": "dca-j4-43",
@@ -2470,7 +2470,7 @@ window.QDATA = {
     "D. Suppression du service"
    ],
    "answer": 2,
-   "exp": "--update-failure-action permet de changer."
+   "exp": "--update-failure-action ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌‌‌​⁠permet de changer."
   },
   {
    "id": "dca-j4-44",
@@ -2482,7 +2482,7 @@ window.QDATA = {
     "D. --update-delay"
    ],
    "answer": 3,
-   "exp": "Format 10s, 1m."
+   "exp": "Format ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌‌‌‌⁠10s, 1m."
   },
   {
    "id": "dca-j4-45",
@@ -2494,7 +2494,7 @@ window.QDATA = {
     "D. Moteur de build"
    ],
    "answer": 0,
-   "exp": "Composant de la plateforme Mirantis."
+   "exp": "Composant ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​​​​⁠de la plateforme Mirantis."
   },
   {
    "id": "dca-j4-46",
@@ -2506,7 +2506,7 @@ window.QDATA = {
     "D. Plugin de stockage"
    ],
    "answer": 1,
-   "exp": "Fait partie de Mirantis Kubernetes Engine."
+   "exp": "Fait ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​​​‌⁠partie de Mirantis Kubernetes Engine."
   },
   {
    "id": "dca-j4-47",
@@ -2518,7 +2518,7 @@ window.QDATA = {
     "D. docker watch"
    ],
    "answer": 2,
-   "exp": "Filtrable avec --filter."
+   "exp": "Filtrable ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​​‌​⁠avec --filter."
   },
   {
    "id": "dca-j4-48",
@@ -2530,7 +2530,7 @@ window.QDATA = {
     "D. docker inspect --format '{{.State.Health.Status}}' conteneur"
    ],
    "answer": 3,
-   "exp": "Valeurs : starting, healthy, unhealthy."
+   "exp": "Valeurs ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​​‌‌⁠: starting, healthy, unhealthy."
   },
   {
    "id": "dca-j4-49",
@@ -2542,7 +2542,7 @@ window.QDATA = {
     "D. docker shell"
    ],
    "answer": 0,
-   "exp": "exec ouvre un nouveau processus."
+   "exp": "exec ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​‌​​⁠ouvre un nouveau processus."
   },
   {
    "id": "dca-j4-50",
@@ -2554,7 +2554,7 @@ window.QDATA = {
     "D. docker ssh conteneur"
    ],
    "answer": 1,
-   "exp": "exec ajoute un processus dans le conteneur existant."
+   "exp": "exec ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​‌​‌⁠ajoute un processus dans le conteneur existant."
   }
  ],
  "5": [
@@ -2568,7 +2568,7 @@ window.QDATA = {
     "D. docker run -P 8080 nginx"
    ],
    "answer": 1,
-   "exp": "-d détache ; -p hôte:conteneur."
+   "exp": "-d ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​‌‌​⁠détache ; -p hôte:conteneur."
   },
   {
    "id": "dca-j5-2",
@@ -2580,7 +2580,7 @@ window.QDATA = {
     "D. docker ls -all"
    ],
    "answer": 2,
-   "exp": "-a inclut les conteneurs arrêtés."
+   "exp": "-a ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​‌‌‌⁠inclut les conteneurs arrêtés."
   },
   {
    "id": "dca-j5-3",
@@ -2592,7 +2592,7 @@ window.QDATA = {
     "D. docker stop"
    ],
    "answer": 3,
-   "exp": "stop envoie SIGTERM puis SIGKILL après le délai."
+   "exp": "stop ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌​​​⁠envoie SIGTERM puis SIGKILL après le délai."
   },
   {
    "id": "dca-j5-4",
@@ -2604,7 +2604,7 @@ window.QDATA = {
     "D. stop supprime le conteneur"
    ],
    "answer": 0,
-   "exp": "kill accepte -s pour choisir le signal."
+   "exp": "kill ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌​​‌⁠accepte -s pour choisir le signal."
   },
   {
    "id": "dca-j5-5",
@@ -2616,7 +2616,7 @@ window.QDATA = {
     "D. docker remove-all"
    ],
    "answer": 1,
-   "exp": "-f force la suppression d'un conteneur en cours."
+   "exp": "-f ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌​‌​⁠force la suppression d'un conteneur en cours."
   },
   {
    "id": "dca-j5-6",
@@ -2628,7 +2628,7 @@ window.QDATA = {
     "D. --ephemeral"
    ],
    "answer": 2,
-   "exp": "Utile pour les tâches ponctuelles."
+   "exp": "Utile ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌​‌‌⁠pour les tâches ponctuelles."
   },
   {
    "id": "dca-j5-7",
@@ -2640,7 +2640,7 @@ window.QDATA = {
     "D. -e CLE=valeur"
    ],
    "answer": 3,
-   "exp": "--env-file charge un fichier."
+   "exp": "--env-file ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌‌​​⁠charge un fichier."
   },
   {
    "id": "dca-j5-8",
@@ -2652,7 +2652,7 @@ window.QDATA = {
     "D. docker ps --stats"
    ],
    "answer": 0,
-   "exp": "CPU, mémoire, réseau et I/O."
+   "exp": "CPU, ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌‌​‌⁠mémoire, réseau et I/O."
   },
   {
    "id": "dca-j5-9",
@@ -2664,7 +2664,7 @@ window.QDATA = {
     "D. docker suspend"
    ],
    "answer": 1,
-   "exp": "Utilise les cgroups freezer."
+   "exp": "Utilise ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌‌‌​⁠les cgroups freezer."
   },
   {
    "id": "dca-j5-10",
@@ -2676,7 +2676,7 @@ window.QDATA = {
     "D. 143"
    ],
    "answer": 2,
-   "exp": "143 correspond à SIGTERM."
+   "exp": "143 ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌‌‌‌⁠correspond à SIGTERM."
   },
   {
    "id": "dca-j5-11",
@@ -2688,7 +2688,7 @@ window.QDATA = {
     "D. Exited"
    ],
    "answer": 3,
-   "exp": "Un conteneur vit tant que son processus principal tourne."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​​​​⁠conteneur vit tant que son processus principal tourne."
   },
   {
    "id": "dca-j5-12",
@@ -2700,7 +2700,7 @@ window.QDATA = {
     "D. Il active TLS"
    ],
    "answer": 0,
-   "exp": "Un conteneur s'arrête si le processus principal passe en arrière-plan."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​​​‌⁠conteneur s'arrête si le processus principal passe en arrière-plan."
   },
   {
    "id": "dca-j5-13",
@@ -2712,7 +2712,7 @@ window.QDATA = {
     "D. docker logs --stream-all"
    ],
    "answer": 1,
-   "exp": "--tail limite le nombre de lignes."
+   "exp": "--tail ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​​‌​⁠limite le nombre de lignes."
   },
   {
    "id": "dca-j5-14",
@@ -2724,7 +2724,7 @@ window.QDATA = {
     "D. docker ls --sha"
    ],
    "answer": 2,
-   "exp": "Affiche la colonne DIGEST."
+   "exp": "Affiche ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​​‌‌⁠la colonne DIGEST."
   },
   {
    "id": "dca-j5-15",
@@ -2736,7 +2736,7 @@ window.QDATA = {
     "D. docker rmi image"
    ],
    "answer": 3,
-   "exp": "L'image ne doit pas être utilisée."
+   "exp": "L'image ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​‌​​⁠ne doit pas être utilisée."
   },
   {
    "id": "dca-j5-16",
@@ -2748,7 +2748,7 @@ window.QDATA = {
     "D. Gérer les volumes"
    ],
    "answer": 0,
-   "exp": "docker context use change la cible."
+   "exp": "docker ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​‌​‌⁠context use change la cible."
   },
   {
    "id": "dca-j5-17",
@@ -2760,7 +2760,7 @@ window.QDATA = {
     "D. DOCKER_TARGET"
    ],
    "answer": 1,
-   "exp": "Ex. ssh://utilisateur@hôte."
+   "exp": "Ex. ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​‌‌​⁠ssh://utilisateur@hôte."
   },
   {
    "id": "dca-j5-18",
@@ -2772,7 +2772,7 @@ window.QDATA = {
     "D. docker version --all"
    ],
    "answer": 2,
-   "exp": "Inclut le storage driver, les plugins et Swarm."
+   "exp": "Inclut ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​‌‌‌⁠le storage driver, les plugins et Swarm."
   },
   {
    "id": "dca-j5-19",
@@ -2784,7 +2784,7 @@ window.QDATA = {
     "D. docker version"
    ],
    "answer": 3,
-   "exp": "Les deux sections client/serveur."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌​​​⁠deux sections client/serveur."
   },
   {
    "id": "dca-j5-20",
@@ -2796,7 +2796,7 @@ window.QDATA = {
     "D. Utiliser COPY"
    ],
    "answer": 0,
-   "exp": "Réduit le nombre de couches et leur taille."
+   "exp": "Réduit ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌​​‌⁠le nombre de couches et leur taille."
   },
   {
    "id": "dca-j5-21",
@@ -2808,7 +2808,7 @@ window.QDATA = {
     "D. Supprime les couches"
    ],
    "answer": 1,
-   "exp": "Le client choisit la variante adaptée."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌​‌​⁠client choisit la variante adaptée."
   },
   {
    "id": "dca-j5-22",
@@ -2820,7 +2820,7 @@ window.QDATA = {
     "D. docker inspect --remote"
    ],
    "answer": 2,
-   "exp": "Parfois nécessite le mode expérimental."
+   "exp": "Parfois ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌​‌‌⁠nécessite le mode expérimental."
   },
   {
    "id": "dca-j5-23",
@@ -2832,7 +2832,7 @@ window.QDATA = {
     "D. La forme shell lance via /bin/sh -c et ne transmet pas bien les signaux"
    ],
    "answer": 3,
-   "exp": "Utiliser la forme exec pour gérer SIGTERM."
+   "exp": "Utiliser ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌‌​​⁠la forme exec pour gérer SIGTERM."
   },
   {
    "id": "dca-j5-24",
@@ -2844,7 +2844,7 @@ window.QDATA = {
     "D. Initialise un volume"
    ],
    "answer": 0,
-   "exp": "Utile pour des applications qui ne gèrent pas PID 1."
+   "exp": "Utile ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌‌​‌⁠pour des applications qui ne gèrent pas PID 1."
   },
   {
    "id": "dca-j5-25",
@@ -2856,7 +2856,7 @@ window.QDATA = {
     "D. Il est réservé au daemon"
    ],
    "answer": 1,
-   "exp": "Les applications ne gèrent pas toujours ce rôle."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌‌‌​⁠applications ne gèrent pas toujours ce rôle."
   },
   {
    "id": "dca-j5-26",
@@ -2868,7 +2868,7 @@ window.QDATA = {
     "D. Les volumes"
    ],
    "answer": 2,
-   "exp": "Un contexte volumineux ralentit le build."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌‌‌‌⁠contexte volumineux ralentit le build."
   },
   {
    "id": "dca-j5-27",
@@ -2880,7 +2880,7 @@ window.QDATA = {
     "D. docker build -f MonDockerfile ."
    ],
    "answer": 3,
-   "exp": "-f précise le fichier."
+   "exp": "-f ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​​​​⁠précise le fichier."
   },
   {
    "id": "dca-j5-28",
@@ -2892,7 +2892,7 @@ window.QDATA = {
     "D. docker build --var VERSION=1.0 ."
    ],
    "answer": 0,
-   "exp": "Il faut déclarer ARG dans le Dockerfile."
+   "exp": "Il ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​​​‌⁠faut déclarer ARG dans le Dockerfile."
   },
   {
    "id": "dca-j5-29",
@@ -2904,7 +2904,7 @@ window.QDATA = {
     "D. Aucune"
    ],
    "answer": 1,
-   "exp": "docker start le démarre ensuite."
+   "exp": "docker ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​​‌​⁠start le démarre ensuite."
   },
   {
    "id": "dca-j5-30",
@@ -2916,7 +2916,7 @@ window.QDATA = {
     "D. docker tag"
    ],
    "answer": 2,
-   "exp": "Fonctionne même en cours d'exécution."
+   "exp": "Fonctionne ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​​‌‌⁠même en cours d'exécution."
   },
   {
    "id": "dca-j5-31",
@@ -2928,7 +2928,7 @@ window.QDATA = {
     "D. Interactif avec pseudo-TTY"
    ],
    "answer": 3,
-   "exp": "-i garde stdin ; -t alloue un TTY."
+   "exp": "-i ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​‌​​⁠garde stdin ; -t alloue un TTY."
   },
   {
    "id": "dca-j5-32",
@@ -2940,7 +2940,7 @@ window.QDATA = {
     "D. --retries 3"
    ],
    "answer": 0,
-   "exp": "Format on-failure:N."
+   "exp": "Format ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​‌​‌⁠on-failure:N."
   },
   {
    "id": "dca-j5-33",
@@ -2952,7 +2952,7 @@ window.QDATA = {
     "D. docker info --plugins"
    ],
    "answer": 1,
-   "exp": "Installer avec docker plugin install."
+   "exp": "Installer ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​‌‌​⁠avec docker plugin install."
   },
   {
    "id": "dca-j5-34",
@@ -2964,7 +2964,7 @@ window.QDATA = {
     "D. --select"
    ],
    "answer": 2,
-   "exp": "Ex. --format '{{.State.Status}}'."
+   "exp": "Ex. ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​‌‌‌⁠--format '{{.State.Status}}'."
   },
   {
    "id": "dca-j5-35",
@@ -2976,7 +2976,7 @@ window.QDATA = {
     "D. docker diff"
    ],
    "answer": 3,
-   "exp": "A = ajouté, C = modifié, D = supprimé."
+   "exp": "A ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌​​​⁠= ajouté, C = modifié, D = supprimé."
   },
   {
    "id": "dca-j5-36",
@@ -2988,7 +2988,7 @@ window.QDATA = {
     "D. Erreur"
    ],
    "answer": 0,
-   "exp": "Combiné avec --memory."
+   "exp": "Combiné ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌​​‌⁠avec --memory."
   },
   {
    "id": "dca-j5-37",
@@ -3000,7 +3000,7 @@ window.QDATA = {
     "D. docker verify"
    ],
    "answer": 1,
-   "exp": "Fournit un aperçu des vulnérabilités."
+   "exp": "Fournit ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌​‌​⁠un aperçu des vulnérabilités."
   },
   {
    "id": "dca-j5-38",
@@ -3012,7 +3012,7 @@ window.QDATA = {
     "D. Un orchestrateur"
    ],
    "answer": 2,
-   "exp": "Le CLI communique avec lui via l'API REST."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌​‌‌⁠CLI communique avec lui via l'API REST."
   },
   {
    "id": "dca-j5-39",
@@ -3024,7 +3024,7 @@ window.QDATA = {
     "D. containerd puis runc"
    ],
    "answer": 3,
-   "exp": "runc implémente la spécification OCI."
+   "exp": "runc ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌‌​​⁠implémente la spécification OCI."
   },
   {
    "id": "dca-j5-40",
@@ -3036,7 +3036,7 @@ window.QDATA = {
     "D. /run/containerd/docker.sock"
    ],
    "answer": 0,
-   "exp": "Peut être monté dans un conteneur, au risque de sécurité."
+   "exp": "Peut ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌‌​‌⁠être monté dans un conteneur, au risque de sécurité."
   },
   {
    "id": "dca-j5-41",
@@ -3048,7 +3048,7 @@ window.QDATA = {
     "D. Cela bloque le réseau"
    ],
    "answer": 1,
-   "exp": "Le conteneur peut piloter le daemon."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌‌‌​⁠conteneur peut piloter le daemon."
   },
   {
    "id": "dca-j5-42",
@@ -3060,7 +3060,7 @@ window.QDATA = {
     "D. Chiffrer"
    ],
    "answer": 2,
-   "exp": "Les namespaces fournissent l'isolation."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌‌‌‌⁠namespaces fournissent l'isolation."
   },
   {
    "id": "dca-j5-43",
@@ -3072,7 +3072,7 @@ window.QDATA = {
     "D. Isoler les processus, le réseau, les montages, etc."
    ],
    "answer": 3,
-   "exp": "pid, net, mnt, uts, ipc, user."
+   "exp": "pid, ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​​​​⁠net, mnt, uts, ipc, user."
   },
   {
    "id": "dca-j5-44",
@@ -3084,7 +3084,7 @@ window.QDATA = {
     "D. --no-root-ns"
    ],
    "answer": 0,
-   "exp": "Mappe root du conteneur vers un UID non privilégié de l'hôte."
+   "exp": "Mappe ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​​​‌⁠root du conteneur vers un UID non privilégié de l'hôte."
   },
   {
    "id": "dca-j5-45",
@@ -3096,7 +3096,7 @@ window.QDATA = {
     "D. Chiffrer les volumes"
    ],
    "answer": 1,
-   "exp": "Accélère le développement."
+   "exp": "Accélère ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​​‌​⁠le développement."
   },
   {
    "id": "dca-j5-46",
@@ -3108,7 +3108,7 @@ window.QDATA = {
     "D. Arrête les services"
    ],
    "answer": 2,
-   "exp": "Utile après modification du Dockerfile."
+   "exp": "Utile ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​​‌‌⁠après modification du Dockerfile."
   },
   {
    "id": "dca-j5-47",
@@ -3120,7 +3120,7 @@ window.QDATA = {
     "D. docker compose logs service"
    ],
    "answer": 3,
-   "exp": "-f pour suivre."
+   "exp": "-f ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​‌​​⁠pour suivre."
   },
   {
    "id": "dca-j5-48",
@@ -3132,7 +3132,7 @@ window.QDATA = {
     "D. Construit l'image"
    ],
    "answer": 0,
-   "exp": "Équivalent de docker exec ciblant un service."
+   "exp": "Équivalent ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​‌​‌⁠de docker exec ciblant un service."
   },
   {
    "id": "dca-j5-49",
@@ -3144,7 +3144,7 @@ window.QDATA = {
     "D. Supprime le fichier compose"
    ],
    "answer": 1,
-   "exp": "--volumes pour supprimer aussi les volumes."
+   "exp": "--volumes ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​‌‌​⁠pour supprimer aussi les volumes."
   },
   {
    "id": "dca-j5-50",
@@ -3156,7 +3156,7 @@ window.QDATA = {
     "D. Les stocker dans le README"
    ],
    "answer": 2,
-   "exp": "Les secrets sont montés comme fichiers."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​‌‌‌⁠secrets sont montés comme fichiers."
   }
  ]
 };

@@ -162,7 +162,7 @@ window.QDATA = {
     "D. On évite tout fichier d'état, car la déclaration suffit à retrouver les ressources déjà créées"
    ],
    "answer": 1,
-   "exp": "En déclaratif, on exprime le résultat voulu ; Terraform compare avec l'état réel et détermine le plan d'actions. L'impératif décrit les étapes."
+   "exp": "En ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​​​‌⁠déclaratif, on exprime le résultat voulu ; Terraform compare avec l'état réel et détermine le plan d'actions. L'impératif décrit les étapes."
   },
   {
    "id": "tf-assoc-j1-2",
@@ -174,7 +174,7 @@ window.QDATA = {
     "D. terraform providers install"
    ],
    "answer": 2,
-   "exp": "terraform init configure le backend, télécharge les providers et les modules référencés dans la configuration."
+   "exp": "terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​​‌​⁠init configure le backend, télécharge les providers et les modules référencés dans la configuration."
   },
   {
    "id": "tf-assoc-j1-3",
@@ -186,7 +186,7 @@ window.QDATA = {
     "D. Elle compare la configuration à l'état et affiche les modifications prévues sans les appliquer"
    ],
    "answer": 3,
-   "exp": "plan crée un plan d'exécution : ce qui sera créé, modifié ou détruit, sans modifier l'infrastructure."
+   "exp": "plan ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​​‌‌⁠crée un plan d'exécution : ce qui sera créé, modifié ou détruit, sans modifier l'infrastructure."
   },
   {
    "id": "tf-assoc-j1-4",
@@ -198,7 +198,7 @@ window.QDATA = {
     "D. terraform provision"
    ],
    "answer": 0,
-   "exp": "terraform apply exécute le plan (demande une confirmation sauf avec -auto-approve)."
+   "exp": "terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​‌​​⁠apply exécute le plan (demande une confirmation sauf avec -auto-approve)."
   },
   {
    "id": "tf-assoc-j1-5",
@@ -210,7 +210,7 @@ window.QDATA = {
     "D. -confirm=false"
    ],
    "answer": 1,
-   "exp": "-auto-approve saute l'approbation interactive ; à utiliser avec prudence."
+   "exp": "-auto-approve ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​‌​‌⁠saute l'approbation interactive ; à utiliser avec prudence."
   },
   {
    "id": "tf-assoc-j1-6",
@@ -222,7 +222,7 @@ window.QDATA = {
     "D. Il supprime les providers téléchargés dans le dossier .terraform sans toucher à l'infrastructure"
    ],
    "answer": 2,
-   "exp": "destroy supprime l'infrastructure gérée ; équivalent à apply -destroy."
+   "exp": "destroy ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​‌‌​⁠supprime l'infrastructure gérée ; équivalent à apply -destroy."
   },
   {
    "id": "tf-assoc-j1-7",
@@ -234,7 +234,7 @@ window.QDATA = {
     "D. terraform.tfstate"
    ],
    "answer": 3,
-   "exp": "Le fichier d'état (state) lie les ressources déclarées aux objets réels et stocke leurs attributs."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​​‌‌‌⁠fichier d'état (state) lie les ressources déclarées aux objets réels et stocke leurs attributs."
   },
   {
    "id": "tf-assoc-j1-8",
@@ -246,7 +246,7 @@ window.QDATA = {
     "D. Empêcher la modification des fichiers .tf par les membres de l'équipe sans autorisation"
    ],
    "answer": 0,
-   "exp": "Le lock file fixe les versions de providers (et leurs checksums) ; il se versionne dans Git."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌​​​⁠lock file fixe les versions de providers (et leurs checksums) ; il se versionne dans Git."
   },
   {
    "id": "tf-assoc-j1-9",
@@ -258,7 +258,7 @@ window.QDATA = {
     "D. terraform lint"
    ],
    "answer": 1,
-   "exp": "validate vérifie la cohérence interne de la configuration, sans consulter l'état distant ni les API."
+   "exp": "validate ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌​​‌⁠vérifie la cohérence interne de la configuration, sans consulter l'état distant ni les API."
   },
   {
    "id": "tf-assoc-j1-10",
@@ -270,7 +270,7 @@ window.QDATA = {
     "D. terraform lint -fix"
    ],
    "answer": 2,
-   "exp": "terraform fmt réécrit les fichiers .tf avec le style standard (indentation, alignement)."
+   "exp": "terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌​‌​⁠fmt réécrit les fichiers .tf avec le style standard (indentation, alignement)."
   },
   {
    "id": "tf-assoc-j1-11",
@@ -282,7 +282,7 @@ window.QDATA = {
     "D. HCL (HashiCorp Configuration Language)"
    ],
    "answer": 3,
-   "exp": "Terraform utilise HCL ; le JSON est aussi accepté (fichiers .tf.json) mais HCL est le format principal."
+   "exp": "Terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌​‌‌⁠utilise HCL ; le JSON est aussi accepté (fichiers .tf.json) mais HCL est le format principal."
   },
   {
    "id": "tf-assoc-j1-12",
@@ -294,7 +294,7 @@ window.QDATA = {
     "D. Remplacer les systèmes de supervision par des scripts de déploiement exécutés chaque nuit"
    ],
    "answer": 0,
-   "exp": "L'IaC décrit l'infrastructure dans du code versionnable, testable et réutilisable."
+   "exp": "L'IaC ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌‌​​⁠décrit l'infrastructure dans du code versionnable, testable et réutilisable."
   },
   {
    "id": "tf-assoc-j1-13",
@@ -306,7 +306,7 @@ window.QDATA = {
     "D. Elle impose un seul auteur par configuration afin d'éviter les conflits de fusion"
    ],
    "answer": 1,
-   "exp": "Le code d'infrastructure peut être géré dans Git (revues, historique, rollback)."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌‌​‌⁠code d'infrastructure peut être géré dans Git (revues, historique, rollback)."
   },
   {
    "id": "tf-assoc-j1-14",
@@ -318,7 +318,7 @@ window.QDATA = {
     "D. Un service hébergé qui exécute les plans à la place de la machine de l'utilisateur"
    ],
    "answer": 2,
-   "exp": "Les providers (AWS, Azure, Kubernetes, etc.) exposent les ressources et data sources d'une API."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌‌‌​⁠providers (AWS, Azure, Kubernetes, etc.) exposent les ressources et data sources d'une API."
   },
   {
    "id": "tf-assoc-j1-15",
@@ -330,7 +330,7 @@ window.QDATA = {
     "D. required_providers dans le bloc terraform"
    ],
    "answer": 3,
-   "exp": "terraform { required_providers { aws = { source = ..., version = ... } } } fixe source et contrainte de version."
+   "exp": "terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​​‌‌‌‌⁠{ required_providers { aws = { source = ..., version = ... } } } fixe source et contrainte de version."
   },
   {
    "id": "tf-assoc-j1-16",
@@ -342,7 +342,7 @@ window.QDATA = {
     "D. Toute version inférieure ou égale à 5.1"
    ],
    "answer": 0,
-   "exp": "L'opérateur ~> (pessimistic) autorise l'incrément du dernier chiffre indiqué : ~> 5.1 couvre >= 5.1, < 6.0."
+   "exp": "L'opérateur ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​​​​⁠~> (pessimistic) autorise l'incrément du dernier chiffre indiqué : ~> 5.1 couvre >= 5.1, < 6.0."
   },
   {
    "id": "tf-assoc-j1-17",
@@ -354,7 +354,7 @@ window.QDATA = {
     "D. terraform status"
    ],
    "answer": 1,
-   "exp": "terraform show affiche l'état (ou un plan sauvegardé) dans un format lisible."
+   "exp": "terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​​​‌⁠show affiche l'état (ou un plan sauvegardé) dans un format lisible."
   },
   {
    "id": "tf-assoc-j1-18",
@@ -366,7 +366,7 @@ window.QDATA = {
     "D. terraform state ls --all"
    ],
    "answer": 2,
-   "exp": "terraform state list énumère les adresses des ressources suivies dans l'état."
+   "exp": "terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​​‌​⁠state list énumère les adresses des ressources suivies dans l'état."
   },
   {
    "id": "tf-assoc-j1-19",
@@ -378,7 +378,7 @@ window.QDATA = {
     "D. Mettre à jour l'état avec l'infrastructure réelle sans modifier les ressources"
    ],
    "answer": 3,
-   "exp": "Le mode refresh-only synchronise l'état avec le monde réel sans proposer de changement d'infrastructure."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​​‌‌⁠mode refresh-only synchronise l'état avec le monde réel sans proposer de changement d'infrastructure."
   },
   {
    "id": "tf-assoc-j1-20",
@@ -390,7 +390,7 @@ window.QDATA = {
     "D. Le fichier d'état est supprimé et toutes les ressources sont recréées de zéro"
    ],
    "answer": 0,
-   "exp": "Terraform détecte la dérive (drift) au refresh et planifie la correction vers l'état déclaré."
+   "exp": "Terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​‌​​⁠détecte la dérive (drift) au refresh et planifie la correction vers l'état déclaré."
   },
   {
    "id": "tf-assoc-j1-21",
@@ -402,7 +402,7 @@ window.QDATA = {
     "D. terraform plan > plan.txt puis terraform apply plan.txt"
    ],
    "answer": 1,
-   "exp": "Un plan sauvegardé garantit que apply exécute exactement les actions revues."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​‌​‌⁠plan sauvegardé garantit que apply exécute exactement les actions revues."
   },
   {
    "id": "tf-assoc-j1-22",
@@ -414,7 +414,7 @@ window.QDATA = {
     "D. Appliquer les changements à tous les workspaces portant le même nom"
    ],
    "answer": 2,
-   "exp": "-target restreint l'opération aux ressources visées ; à réserver aux cas exceptionnels."
+   "exp": "-target ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​‌‌​⁠restreint l'opération aux ressources visées ; à réserver aux cas exceptionnels."
   },
   {
    "id": "tf-assoc-j1-23",
@@ -426,7 +426,7 @@ window.QDATA = {
     "D. Associer une ressource existante à une adresse de ressource dans l'état"
    ],
    "answer": 3,
-   "exp": "import rattache une ressource déjà existante à l'état ; la configuration correspondante doit être écrite (ou générée avec un bloc import)."
+   "exp": "import ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌​‌‌‌⁠rattache une ressource déjà existante à l'état ; la configuration correspondante doit être écrite (ou générée avec un bloc import)."
   },
   {
    "id": "tf-assoc-j1-24",
@@ -438,7 +438,7 @@ window.QDATA = {
     "D. adopt"
    ],
    "answer": 0,
-   "exp": "Le bloc import { to = ..., id = ... } déclare l'import, exécuté par plan/apply."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌​​​⁠bloc import { to = ..., id = ... } déclare l'import, exécuté par plan/apply."
   },
   {
    "id": "tf-assoc-j1-25",
@@ -450,7 +450,7 @@ window.QDATA = {
     "D. Une ressource qui sera ignorée"
    ],
    "answer": 1,
-   "exp": "+ = création, - = destruction, ~ = modification en place, -/+ = remplacement."
+   "exp": "+ ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌​​‌⁠= création, - = destruction, ~ = modification en place, -/+ = remplacement."
   },
   {
    "id": "tf-assoc-j1-26",
@@ -462,7 +462,7 @@ window.QDATA = {
     "D. Une ressource qui sera déplacée vers un autre module"
    ],
    "answer": 2,
-   "exp": "-/+ signifie remplacement : destruction puis création (ou l'inverse avec create_before_destroy)."
+   "exp": "-/+ ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌​‌​⁠signifie remplacement : destruction puis création (ou l'inverse avec create_before_destroy)."
   },
   {
    "id": "tf-assoc-j1-27",
@@ -474,7 +474,7 @@ window.QDATA = {
     "D. Une modification en place d'une ressource"
    ],
    "answer": 3,
-   "exp": "~ = update in-place."
+   "exp": "~ ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌​‌‌⁠= update in-place."
   },
   {
    "id": "tf-assoc-j1-28",
@@ -486,7 +486,7 @@ window.QDATA = {
     "D. Chiffrer les dépendances entre ressources dans le fichier d'état distant"
    ],
    "answer": 0,
-   "exp": "Terraform construit un graphe orienté acyclique pour ordonner et paralléliser les opérations."
+   "exp": "Terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌‌​​⁠construit un graphe orienté acyclique pour ordonner et paralléliser les opérations."
   },
   {
    "id": "tf-assoc-j1-29",
@@ -498,7 +498,7 @@ window.QDATA = {
     "D. terraform show -graph"
    ],
    "answer": 1,
-   "exp": "terraform graph sort un graphe au format DOT."
+   "exp": "terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌‌​‌⁠graph sort un graphe au format DOT."
   },
   {
    "id": "tf-assoc-j1-30",
@@ -510,7 +510,7 @@ window.QDATA = {
     "D. Par le tri alphabétique des noms de ressources"
    ],
    "answer": 2,
-   "exp": "Les références d'attributs créent des dépendances implicites ; depends_on sert aux dépendances cachées."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌‌‌​⁠références d'attributs créent des dépendances implicites ; depends_on sert aux dépendances cachées."
   },
   {
    "id": "tf-assoc-j1-31",
@@ -522,7 +522,7 @@ window.QDATA = {
     "D. Pour déclarer une dépendance explicite que Terraform ne peut pas déduire des références"
    ],
    "answer": 3,
-   "exp": "depends_on force un ordre quand la dépendance n'est pas visible dans les expressions."
+   "exp": "depends_on ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​​‌‌‌‌‌⁠force un ordre quand la dépendance n'est pas visible dans les expressions."
   },
   {
    "id": "tf-assoc-j1-32",
@@ -534,7 +534,7 @@ window.QDATA = {
     "D. Il remplace tous les outils de configuration de systèmes d'exploitation"
    ],
    "answer": 0,
-   "exp": "Terraform est multi-cloud/multi-service grâce aux providers."
+   "exp": "Terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​​​​⁠est multi-cloud/multi-service grâce aux providers."
   },
   {
    "id": "tf-assoc-j1-33",
@@ -546,7 +546,7 @@ window.QDATA = {
     "D. Non, il ne peut gérer que des ressources réseau et jamais de machines virtuelles"
    ],
    "answer": 1,
-   "exp": "Terraform provisionne l'infrastructure ; la configuration logicielle se fait avec Ansible, cloud-init, etc."
+   "exp": "Terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​​​‌⁠provisionne l'infrastructure ; la configuration logicielle se fait avec Ansible, cloud-init, etc."
   },
   {
    "id": "tf-assoc-j1-34",
@@ -558,7 +558,7 @@ window.QDATA = {
     "D. Terraform exige un nouveau fichier d'état pour chaque exécution"
    ],
    "answer": 2,
-   "exp": "Après convergence, un nouvel apply ne produit aucun changement."
+   "exp": "Après ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​​‌​⁠convergence, un nouvel apply ne produit aucun changement."
   },
   {
    "id": "tf-assoc-j1-35",
@@ -570,7 +570,7 @@ window.QDATA = {
     "D. TF_LOG"
    ],
    "answer": 3,
-   "exp": "TF_LOG (TRACE, DEBUG, INFO, WARN, ERROR) active les logs ; TF_LOG_PATH les écrit dans un fichier."
+   "exp": "TF_LOG ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​​‌‌⁠(TRACE, DEBUG, INFO, WARN, ERROR) active les logs ; TF_LOG_PATH les écrit dans un fichier."
   },
   {
    "id": "tf-assoc-j1-36",
@@ -582,7 +582,7 @@ window.QDATA = {
     "D. L'historique des plans exécutés précédemment"
    ],
    "answer": 0,
-   "exp": ".terraform est un cache local créé par init ; il ne se versionne pas."
+   "exp": ".terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​‌​​⁠est un cache local créé par init ; il ne se versionne pas."
   },
   {
    "id": "tf-assoc-j1-37",
@@ -594,7 +594,7 @@ window.QDATA = {
     "D. Le fichier .terraform.lock.hcl"
    ],
    "answer": 1,
-   "exp": "L'état peut contenir des secrets et le dossier .terraform est local ; le lock file, lui, se versionne."
+   "exp": "L'état ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​‌​‌⁠peut contenir des secrets et le dossier .terraform est local ; le lock file, lui, se versionne."
   },
   {
    "id": "tf-assoc-j1-38",
@@ -606,7 +606,7 @@ window.QDATA = {
     "D. data est réservé aux modules, resource au module racine"
    ],
    "answer": 2,
-   "exp": "data sources interrogent sans créer ; resources créent/modifient/détruisent."
+   "exp": "data ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​‌‌​⁠sources interrogent sans créer ; resources créent/modifient/détruisent."
   },
   {
    "id": "tf-assoc-j1-39",
@@ -618,7 +618,7 @@ window.QDATA = {
     "D. aws_instance.web.id"
    ],
    "answer": 3,
-   "exp": "Le format est <TYPE>.<NOM>.<ATTRIBUT>."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​​‌‌‌⁠format est <TYPE>.<NOM>.<ATTRIBUT>."
   },
   {
    "id": "tf-assoc-j1-40",
@@ -630,7 +630,7 @@ window.QDATA = {
     "D. Afficher uniquement les erreurs de la dernière exécution"
    ],
    "answer": 0,
-   "exp": "terraform output lit les valeurs des outputs depuis l'état."
+   "exp": "terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌​​​⁠output lit les valeurs des outputs depuis l'état."
   },
   {
    "id": "tf-assoc-j1-41",
@@ -642,7 +642,7 @@ window.QDATA = {
     "D. Supprime la ressource de l'état sans la détruire"
    ],
    "answer": 1,
-   "exp": "-replace remplace -taint, devenu obsolète."
+   "exp": "-replace ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌​​‌⁠remplace -taint, devenu obsolète."
   },
   {
    "id": "tf-assoc-j1-42",
@@ -654,7 +654,7 @@ window.QDATA = {
     "D. terraform fmt"
    ],
    "answer": 2,
-   "exp": "taint marque une ressource pour recréation ; la méthode moderne est -replace."
+   "exp": "taint ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌​‌​⁠marque une ressource pour recréation ; la méthode moderne est -replace."
   },
   {
    "id": "tf-assoc-j1-43",
@@ -666,7 +666,7 @@ window.QDATA = {
     "D. Write, Plan, Apply"
    ],
    "answer": 3,
-   "exp": "Le cœur du workflow HashiCorp : Write → Plan → Apply."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌​‌‌⁠cœur du workflow HashiCorp : Write → Plan → Apply."
   },
   {
    "id": "tf-assoc-j1-44",
@@ -678,7 +678,7 @@ window.QDATA = {
     "D. terraform shell"
    ],
    "answer": 0,
-   "exp": "terraform console ouvre une console pour évaluer des expressions avec l'état courant."
+   "exp": "terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌‌​​⁠console ouvre une console pour évaluer des expressions avec l'état courant."
   },
   {
    "id": "tf-assoc-j1-45",
@@ -690,7 +690,7 @@ window.QDATA = {
     "D. Désactiver le prochain plan pour la ressource"
    ],
    "answer": 1,
-   "exp": "plan -destroy prévisualise un destroy."
+   "exp": "plan ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌‌​‌⁠-destroy prévisualise un destroy."
   },
   {
    "id": "tf-assoc-j1-46",
@@ -702,7 +702,7 @@ window.QDATA = {
     "D. terraform get -update"
    ],
    "answer": 2,
-   "exp": "init -upgrade ignore le lock file existant et sélectionne les versions les plus récentes autorisées."
+   "exp": "init ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌‌‌​⁠-upgrade ignore le lock file existant et sélectionne les versions les plus récentes autorisées."
   },
   {
    "id": "tf-assoc-j1-47",
@@ -714,7 +714,7 @@ window.QDATA = {
     "D. -input=false"
    ],
    "answer": 3,
-   "exp": "-input=false désactive les invites ; souvent associé à -auto-approve en CI."
+   "exp": "-input=false ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌​‌‌‌‌⁠désactive les invites ; souvent associé à -auto-approve en CI."
   },
   {
    "id": "tf-assoc-j1-48",
@@ -726,7 +726,7 @@ window.QDATA = {
     "D. terraform fmt -diff-only"
    ],
    "answer": 0,
-   "exp": "-check retourne un code de sortie non nul si des fichiers ne sont pas formatés."
+   "exp": "-check ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​​​​⁠retourne un code de sortie non nul si des fichiers ne sont pas formatés."
   },
   {
    "id": "tf-assoc-j1-49",
@@ -738,7 +738,7 @@ window.QDATA = {
     "D. Un seul fichier terraform.tf obligatoire avec toutes les sections"
    ],
    "answer": 1,
-   "exp": "Les noms de fichiers sont conventionnels ; Terraform lit tous les .tf du répertoire."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​​​‌⁠noms de fichiers sont conventionnels ; Terraform lit tous les .tf du répertoire."
   },
   {
    "id": "tf-assoc-j1-50",
@@ -750,7 +750,7 @@ window.QDATA = {
     "D. Terraform exige de choisir le fichier à utiliser avec -file"
    ],
    "answer": 2,
-   "exp": "Tous les .tf (et .tf.json) du répertoire forment un module ; l'ordre n'a pas d'importance."
+   "exp": "Tous ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​​‌​⁠les .tf (et .tf.json) du répertoire forment un module ; l'ordre n'a pas d'importance."
   }
  ],
  "2": [
@@ -764,7 +764,7 @@ window.QDATA = {
     "D. locals \"region\" { default = \"eu-west-1\" }"
    ],
    "answer": 2,
-   "exp": "Les variables d'entrée se déclarent avec un bloc variable ; l'argument default fournit la valeur par défaut."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​​‌‌⁠variables d'entrée se déclarent avec un bloc variable ; l'argument default fournit la valeur par défaut."
   },
   {
    "id": "tf-assoc-j2-2",
@@ -776,7 +776,7 @@ window.QDATA = {
     "D. var.region"
    ],
    "answer": 3,
-   "exp": "Les variables d'entrée sont accessibles via var.<nom>."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​‌​​⁠variables d'entrée sont accessibles via var.<nom>."
   },
   {
    "id": "tf-assoc-j2-3",
@@ -788,7 +788,7 @@ window.QDATA = {
     "D. allowed"
    ],
    "answer": 0,
-   "exp": "Le bloc validation contient condition et error_message pour valider la valeur."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​‌​‌⁠bloc validation contient condition et error_message pour valider la valeur."
   },
   {
    "id": "tf-assoc-j2-4",
@@ -800,7 +800,7 @@ window.QDATA = {
     "D. mask = true"
    ],
    "answer": 1,
-   "exp": "sensitive empêche l'affichage de la valeur dans l'interface ; elle reste toutefois stockée en clair dans l'état."
+   "exp": "sensitive ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​‌‌​⁠empêche l'affichage de la valeur dans l'interface ; elle reste toutefois stockée en clair dans l'état."
   },
   {
    "id": "tf-assoc-j2-5",
@@ -812,7 +812,7 @@ window.QDATA = {
     "D. Non, et elle n'apparaît d'ailleurs jamais dans l'état"
    ],
    "answer": 2,
-   "exp": "sensitive n'affecte que l'affichage ; l'état doit donc être protégé (backend chiffré, accès restreint)."
+   "exp": "sensitive ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌​‌‌‌⁠n'affecte que l'affichage ; l'état doit donc être protégé (backend chiffré, accès restreint)."
   },
   {
    "id": "tf-assoc-j2-6",
@@ -824,7 +824,7 @@ window.QDATA = {
     "D. Option -var en ligne de commande"
    ],
    "answer": 3,
-   "exp": "Les options -var et -var-file ont la priorité la plus élevée, devant *.auto.tfvars, terraform.tfvars et les variables d'environnement."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌​​​⁠options -var et -var-file ont la priorité la plus élevée, devant *.auto.tfvars, terraform.tfvars et les variables d'environnement."
   },
   {
    "id": "tf-assoc-j2-7",
@@ -836,7 +836,7 @@ window.QDATA = {
     "D. VAR_TF_"
    ],
    "answer": 0,
-   "exp": "TF_VAR_region définit la variable region."
+   "exp": "TF_VAR_region ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌​​‌⁠définit la variable region."
   },
   {
    "id": "tf-assoc-j2-8",
@@ -848,7 +848,7 @@ window.QDATA = {
     "D. inputs.hcl"
    ],
    "answer": 1,
-   "exp": "terraform.tfvars, terraform.tfvars.json et *.auto.tfvars(.json) sont chargés automatiquement."
+   "exp": "terraform.tfvars, ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌​‌​⁠terraform.tfvars.json et *.auto.tfvars(.json) sont chargés automatiquement."
   },
   {
    "id": "tf-assoc-j2-9",
@@ -860,7 +860,7 @@ window.QDATA = {
     "D. terraform apply -config=dev.tfvars"
    ],
    "answer": 2,
-   "exp": "-var-file indique un fichier de valeurs supplémentaire."
+   "exp": "-var-file ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌​‌‌⁠indique un fichier de valeurs supplémentaire."
   },
   {
    "id": "tf-assoc-j2-10",
@@ -872,7 +872,7 @@ window.QDATA = {
     "D. list(string)"
    ],
    "answer": 3,
-   "exp": "Les types complexes s'écrivent list(string), set(string), map(string), object({...}), tuple([...])."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌‌​​⁠types complexes s'écrivent list(string), set(string), map(string), object({...}), tuple([...])."
   },
   {
    "id": "tf-assoc-j2-11",
@@ -884,7 +884,7 @@ window.QDATA = {
     "D. list contient des types différents ; set exige un type unique"
    ],
    "answer": 0,
-   "exp": "Une liste conserve l'ordre et les doublons ; un set est une collection unique sans ordre."
+   "exp": "Une ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌‌​‌⁠liste conserve l'ordre et les doublons ; un set est une collection unique sans ordre."
   },
   {
    "id": "tf-assoc-j2-12",
@@ -896,7 +896,7 @@ window.QDATA = {
     "D. Un bloc qui sélectionne les providers locaux installés sur la machine"
    ],
    "answer": 1,
-   "exp": "Les valeurs locales évitent de répéter une expression ; elles se référencent avec local.<nom> (au singulier)."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌‌‌​⁠valeurs locales évitent de répéter une expression ; elles se référencent avec local.<nom> (au singulier)."
   },
   {
    "id": "tf-assoc-j2-13",
@@ -908,7 +908,7 @@ window.QDATA = {
     "D. self.name_prefix"
    ],
    "answer": 2,
-   "exp": "Le bloc s'appelle locals mais la référence est local.<nom>."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​​‌‌‌‌‌‌⁠bloc s'appelle locals mais la référence est local.<nom>."
   },
   {
    "id": "tf-assoc-j2-14",
@@ -920,7 +920,7 @@ window.QDATA = {
     "D. Exposer des valeurs du module, affichées après apply ou lisibles par le module appelant"
    ],
    "answer": 3,
-   "exp": "Les outputs partagent des valeurs avec l'utilisateur ou avec le module parent."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​​​​⁠outputs partagent des valeurs avec l'utilisateur ou avec le module parent."
   },
   {
    "id": "tf-assoc-j2-15",
@@ -932,7 +932,7 @@ window.QDATA = {
     "D. redact = true"
    ],
    "answer": 0,
-   "exp": "Un output sensible affiche <sensitive> à l'écran mais reste lisible via terraform output -raw ou -json."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​​​‌⁠output sensible affiche <sensitive> à l'écran mais reste lisible via terraform output -raw ou -json."
   },
   {
    "id": "tf-assoc-j2-16",
@@ -944,7 +944,7 @@ window.QDATA = {
     "D. repeat"
    ],
    "answer": 1,
-   "exp": "count crée N instances, accessibles par index (aws_instance.web[0])."
+   "exp": "count ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​​‌​⁠crée N instances, accessibles par index (aws_instance.web[0])."
   },
   {
    "id": "tf-assoc-j2-17",
@@ -956,7 +956,7 @@ window.QDATA = {
     "D. iterator.index"
    ],
    "answer": 2,
-   "exp": "count.index vaut 0, 1, ... N-1."
+   "exp": "count.index ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​​‌‌⁠vaut 0, 1, ... N-1."
   },
   {
    "id": "tf-assoc-j2-18",
@@ -968,7 +968,7 @@ window.QDATA = {
     "D. Quand les instances sont identifiées par une clé stable (map ou set) et non par un index"
    ],
    "answer": 3,
-   "exp": "for_each évite le décalage d'index quand un élément est retiré de la collection."
+   "exp": "for_each ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​‌​​⁠évite le décalage d'index quand un élément est retiré de la collection."
   },
   {
    "id": "tf-assoc-j2-19",
@@ -980,7 +980,7 @@ window.QDATA = {
     "D. for.key et for.value"
    ],
    "answer": 0,
-   "exp": "each.key et each.value représentent l'élément courant de la map ou du set."
+   "exp": "each.key ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​‌​‌⁠et each.value représentent l'élément courant de la map ou du set."
   },
   {
    "id": "tf-assoc-j2-20",
@@ -992,7 +992,7 @@ window.QDATA = {
     "D. Uniquement une chaîne unique"
    ],
    "answer": 1,
-   "exp": "Une liste doit être convertie avec toset() pour être utilisée avec for_each."
+   "exp": "Une ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​‌‌​⁠liste doit être convertie avec toset() pour être utilisée avec for_each."
   },
   {
    "id": "tf-assoc-j2-21",
@@ -1004,7 +1004,7 @@ window.QDATA = {
     "D. when(condition, valeur_vrai, valeur_faux)"
    ],
    "answer": 2,
-   "exp": "L'opérateur ternaire est condition ? a : b."
+   "exp": "L'opérateur ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​​‌‌‌⁠ternaire est condition ? a : b."
   },
   {
    "id": "tf-assoc-j2-22",
@@ -1016,7 +1016,7 @@ window.QDATA = {
     "D. Une liste contenant chaque nom converti en majuscules"
    ],
    "answer": 3,
-   "exp": "Les crochets donnent un tuple/liste ; les accolades {for ...} donnent un objet/map."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌​​​⁠crochets donnent un tuple/liste ; les accolades {for ...} donnent un objet/map."
   },
   {
    "id": "tf-assoc-j2-23",
@@ -1028,7 +1028,7 @@ window.QDATA = {
     "D. map(for k, v in var.tags : upper(v))"
    ],
    "answer": 0,
-   "exp": "Les accolades avec k => v créent un objet."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌​​‌⁠accolades avec k => v créent un objet."
   },
   {
    "id": "tf-assoc-j2-24",
@@ -1040,7 +1040,7 @@ window.QDATA = {
     "D. Filtrer les éléments nuls d'une liste de chaînes"
    ],
    "answer": 1,
-   "exp": "aws_instance.web[*].id équivaut à [for i in aws_instance.web : i.id]."
+   "exp": "aws_instance.web[*].id ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌​‌​⁠équivaut à [for i in aws_instance.web : i.id]."
   },
   {
    "id": "tf-assoc-j2-25",
@@ -1052,7 +1052,7 @@ window.QDATA = {
     "D. generate"
    ],
    "answer": 2,
-   "exp": "dynamic \"nom\" { for_each = ... content { ... } } génère des blocs imbriqués."
+   "exp": "dynamic ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌​‌‌⁠\"nom\" { for_each = ... content { ... } } génère des blocs imbriqués."
   },
   {
    "id": "tf-assoc-j2-26",
@@ -1064,7 +1064,7 @@ window.QDATA = {
     "D. merge"
    ],
    "answer": 3,
-   "exp": "merge(map1, map2) combine les maps ; les clés suivantes écrasent les précédentes."
+   "exp": "merge(map1, ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌‌​​⁠map2) combine les maps ; les clés suivantes écrasent les précédentes."
   },
   {
    "id": "tf-assoc-j2-27",
@@ -1076,7 +1076,7 @@ window.QDATA = {
     "D. join"
    ],
    "answer": 0,
-   "exp": "concat(list1, list2) renvoie une liste unique ; flatten aplatit des listes imbriquées."
+   "exp": "concat(list1, ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌‌​‌⁠list2) renvoie une liste unique ; flatten aplatit des listes imbriquées."
   },
   {
    "id": "tf-assoc-j2-28",
@@ -1088,7 +1088,7 @@ window.QDATA = {
     "D. Retourne la liste de toutes les clés de la map"
    ],
    "answer": 1,
-   "exp": "lookup évite l'erreur grâce à la valeur par défaut."
+   "exp": "lookup ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌‌‌​⁠évite l'erreur grâce à la valeur par défaut."
   },
   {
    "id": "tf-assoc-j2-29",
@@ -1100,7 +1100,7 @@ window.QDATA = {
     "D. load"
    ],
    "answer": 2,
-   "exp": "file(\"${path.module}/script.sh\") renvoie le contenu du fichier en chaîne."
+   "exp": "file(\"${path.module}/script.sh\") ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​​‌‌‌‌⁠renvoie le contenu du fichier en chaîne."
   },
   {
    "id": "tf-assoc-j2-30",
@@ -1112,7 +1112,7 @@ window.QDATA = {
     "D. templatefile"
    ],
    "answer": 3,
-   "exp": "templatefile(path, vars) évalue le gabarit en remplaçant les variables."
+   "exp": "templatefile(path, ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​​​​⁠vars) évalue le gabarit en remplaçant les variables."
   },
   {
    "id": "tf-assoc-j2-31",
@@ -1124,7 +1124,7 @@ window.QDATA = {
     "D. Au chemin du fichier d'état local"
    ],
    "answer": 0,
-   "exp": "path.module est le chemin du module courant ; path.root celui du module racine ; path.cwd le répertoire courant."
+   "exp": "path.module ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​​​‌⁠est le chemin du module courant ; path.root celui du module racine ; path.cwd le répertoire courant."
   },
   {
    "id": "tf-assoc-j2-32",
@@ -1136,7 +1136,7 @@ window.QDATA = {
     "D. options"
    ],
    "answer": 1,
-   "exp": "Le méta-argument lifecycle regroupe create_before_destroy, prevent_destroy, ignore_changes, replace_triggered_by."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​​‌​⁠méta-argument lifecycle regroupe create_before_destroy, prevent_destroy, ignore_changes, replace_triggered_by."
   },
   {
    "id": "tf-assoc-j2-33",
@@ -1148,7 +1148,7 @@ window.QDATA = {
     "D. keep = true"
    ],
    "answer": 2,
-   "exp": "Terraform renvoie une erreur si un plan prévoit de détruire la ressource."
+   "exp": "Terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​​‌‌⁠renvoie une erreur si un plan prévoit de détruire la ressource."
   },
   {
    "id": "tf-assoc-j2-34",
@@ -1160,7 +1160,7 @@ window.QDATA = {
     "D. create_before_destroy = true"
    ],
    "answer": 3,
-   "exp": "Utile pour limiter l'interruption lors d'un remplacement."
+   "exp": "Utile ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​‌​​⁠pour limiter l'interruption lors d'un remplacement."
   },
   {
    "id": "tf-assoc-j2-35",
@@ -1172,7 +1172,7 @@ window.QDATA = {
     "D. Terraform masque ces attributs dans la sortie du plan uniquement"
    ],
    "answer": 0,
-   "exp": "ignore_changes évite que des changements hors Terraform déclenchent une mise à jour."
+   "exp": "ignore_changes ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​‌​‌⁠évite que des changements hors Terraform déclenchent une mise à jour."
   },
   {
    "id": "tf-assoc-j2-36",
@@ -1184,7 +1184,7 @@ window.QDATA = {
     "D. Désactive le provider pour la ressource concernée"
    ],
    "answer": 1,
-   "exp": "provider = aws.west utilise l'alias défini."
+   "exp": "provider ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​‌‌​⁠= aws.west utilise l'alias défini."
   },
   {
    "id": "tf-assoc-j2-37",
@@ -1196,7 +1196,7 @@ window.QDATA = {
     "D. Avec un second fichier .terraform.lock.hcl"
    ],
    "answer": 2,
-   "exp": "provider \"aws\" { alias = \"west\" region = \"us-west-2\" }."
+   "exp": "provider ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌​‌‌‌⁠\"aws\" { alias = \"west\" region = \"us-west-2\" }."
   },
   {
    "id": "tf-assoc-j2-38",
@@ -1208,7 +1208,7 @@ window.QDATA = {
     "D. Le provider par défaut déduit du préfixe du type de ressource"
    ],
    "answer": 3,
-   "exp": "aws_instance utilise le provider aws (configuration sans alias)."
+   "exp": "aws_instance ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌​​​⁠utilise le provider aws (configuration sans alias)."
   },
   {
    "id": "tf-assoc-j2-39",
@@ -1220,7 +1220,7 @@ window.QDATA = {
     "D. Dans les commentaires du fichier main.tf pour faciliter le partage"
    ],
    "answer": 0,
-   "exp": "Il faut éviter les secrets en dur ; privilégier les identités gérées, variables d'environnement ou coffres de secrets."
+   "exp": "Il ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌​​‌⁠faut éviter les secrets en dur ; privilégier les identités gérées, variables d'environnement ou coffres de secrets."
   },
   {
    "id": "tf-assoc-j2-40",
@@ -1232,7 +1232,7 @@ window.QDATA = {
     "D. query"
    ],
    "answer": 1,
-   "exp": "Un bloc data lit des informations (AMI, VPC, etc.) ; référence data.<type>.<nom>.<attr>."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌​‌​⁠bloc data lit des informations (AMI, VPC, etc.) ; référence data.<type>.<nom>.<attr>."
   },
   {
    "id": "tf-assoc-j2-41",
@@ -1244,7 +1244,7 @@ window.QDATA = {
     "D. datasource.aws_ami.ubuntu.id"
    ],
    "answer": 2,
-   "exp": "Les références de data sources commencent par data."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌​‌‌⁠références de data sources commencent par data."
   },
   {
    "id": "tf-assoc-j2-42",
@@ -1256,7 +1256,7 @@ window.QDATA = {
     "D. Exécuter une commande sur la machine qui lance Terraform"
    ],
    "answer": 3,
-   "exp": "local-exec s'exécute sur la machine locale ; remote-exec sur la ressource distante."
+   "exp": "local-exec ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌‌​​⁠s'exécute sur la machine locale ; remote-exec sur la ressource distante."
   },
   {
    "id": "tf-assoc-j2-43",
@@ -1268,7 +1268,7 @@ window.QDATA = {
     "D. Ils ne fonctionnent qu'avec un backend distant configuré"
    ],
    "answer": 0,
-   "exp": "Les provisioners agissent hors du modèle déclaratif ; préférer cloud-init, images préconfigurées ou outils de configuration."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌‌​‌⁠provisioners agissent hors du modèle déclaratif ; préférer cloud-init, images préconfigurées ou outils de configuration."
   },
   {
    "id": "tf-assoc-j2-44",
@@ -1280,7 +1280,7 @@ window.QDATA = {
     "D. fail_policy"
    ],
    "answer": 1,
-   "exp": "on_failure = continue ou fail (par défaut)."
+   "exp": "on_failure ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌‌‌​⁠= continue ou fail (par défaut)."
   },
   {
    "id": "tf-assoc-j2-45",
@@ -1292,7 +1292,7 @@ window.QDATA = {
     "D. Déclarer des variables d'environnement globales pour tous les modules"
    ],
    "answer": 2,
-   "exp": "terraform_data est la ressource intégrée qui remplace avantageusement null_resource."
+   "exp": "terraform_data ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌​‌‌‌‌‌⁠est la ressource intégrée qui remplace avantageusement null_resource."
   },
   {
    "id": "tf-assoc-j2-46",
@@ -1304,7 +1304,7 @@ window.QDATA = {
     "D. Calcule une plage CIDR de sous-réseau à partir d'un préfixe de base"
    ],
    "answer": 3,
-   "exp": "cidrsubnet(prefix, newbits, netnum) calcule des sous-réseaux."
+   "exp": "cidrsubnet(prefix, ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​​​​⁠newbits, netnum) calcule des sous-réseaux."
   },
   {
    "id": "tf-assoc-j2-47",
@@ -1316,7 +1316,7 @@ window.QDATA = {
     "D. Capturer les erreurs et les enregistrer dans un fichier journal"
    ],
    "answer": 0,
-   "exp": "try(expr1, expr2) renvoie la première expression valide."
+   "exp": "try(expr1, ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​​​‌⁠expr2) renvoie la première expression valide."
   },
   {
    "id": "tf-assoc-j2-48",
@@ -1328,7 +1328,7 @@ window.QDATA = {
     "D. ; commentaire"
    ],
    "answer": 1,
-   "exp": "HCL accepte # et //, et /* ... */ pour plusieurs lignes."
+   "exp": "HCL ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​​‌​⁠accepte # et //, et /* ... */ pour plusieurs lignes."
   },
   {
    "id": "tf-assoc-j2-49",
@@ -1340,7 +1340,7 @@ window.QDATA = {
     "D. Un argument n'existe qu'au niveau du module racine"
    ],
    "answer": 2,
-   "exp": "Ex. ami = \"x\" est un argument ; ebs_block_device { } est un bloc."
+   "exp": "Ex. ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​​‌‌⁠ami = \"x\" est un argument ; ebs_block_device { } est un bloc."
   },
   {
    "id": "tf-assoc-j2-50",
@@ -1352,7 +1352,7 @@ window.QDATA = {
     "D. \"${var.env}-app\""
    ],
    "answer": 3,
-   "exp": "L'interpolation s'écrit ${...} dans les chaînes ; %{...} sert aux directives (if/for)."
+   "exp": "L'interpolation ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​‌​​⁠s'écrit ${...} dans les chaînes ; %{...} sert aux directives (if/for)."
   }
  ],
  "3": [
@@ -1366,7 +1366,7 @@ window.QDATA = {
     "D. Pour associer la configuration aux ressources réelles et suivre leurs métadonnées et attributs"
    ],
    "answer": 3,
-   "exp": "L'état fait le lien entre les adresses de ressources et les objets réels, et accélère le calcul des plans."
+   "exp": "L'état ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​‌​‌⁠fait le lien entre les adresses de ressources et les objets réels, et accélère le calcul des plans."
   },
   {
    "id": "tf-assoc-j3-2",
@@ -1378,7 +1378,7 @@ window.QDATA = {
     "D. Un service hébergé géré par HashiCorp sans configuration"
    ],
    "answer": 0,
-   "exp": "Sans backend déclaré, Terraform utilise le backend local."
+   "exp": "Sans ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​‌‌​⁠backend déclaré, Terraform utilise le backend local."
   },
   {
    "id": "tf-assoc-j3-3",
@@ -1390,7 +1390,7 @@ window.QDATA = {
     "D. Supprimer la nécessité du fichier de verrouillage des providers"
    ],
    "answer": 1,
-   "exp": "Un backend distant centralise l'état, supporte le verrouillage, le chiffrement et la collaboration."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​​‌‌‌⁠backend distant centralise l'état, supporte le verrouillage, le chiffrement et la collaboration."
   },
   {
    "id": "tf-assoc-j3-4",
@@ -1402,7 +1402,7 @@ window.QDATA = {
     "D. state { type = \"s3\" }"
    ],
    "answer": 2,
-   "exp": "Le backend se déclare dans le bloc terraform."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌​​​⁠backend se déclare dans le bloc terraform."
   },
   {
    "id": "tf-assoc-j3-5",
@@ -1414,7 +1414,7 @@ window.QDATA = {
     "D. Il empêche deux opérations concurrentes de corrompre l'état"
    ],
    "answer": 3,
-   "exp": "Le lock évite les écritures simultanées ; certains backends le gèrent nativement."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌​​‌⁠lock évite les écritures simultanées ; certains backends le gèrent nativement."
   },
   {
    "id": "tf-assoc-j3-6",
@@ -1426,7 +1426,7 @@ window.QDATA = {
     "D. La distribution des providers aux membres de l'équipe"
    ],
    "answer": 0,
-   "exp": "Le backend S3 utilisait une table DynamoDB pour le lock ; les versions récentes supportent aussi un verrou natif S3 (use_lockfile)."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌​‌​⁠backend S3 utilisait une table DynamoDB pour le lock ; les versions récentes supportent aussi un verrou natif S3 (use_lockfile)."
   },
   {
    "id": "tf-assoc-j3-7",
@@ -1438,7 +1438,7 @@ window.QDATA = {
     "D. terraform apply -migrate"
    ],
    "answer": 1,
-   "exp": "init -migrate-state copie l'état de l'ancien backend vers le nouveau."
+   "exp": "init ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌​‌‌⁠-migrate-state copie l'état de l'ancien backend vers le nouveau."
   },
   {
    "id": "tf-assoc-j3-8",
@@ -1450,7 +1450,7 @@ window.QDATA = {
     "D. Recrée toutes les ressources gérées par la configuration"
    ],
    "answer": 2,
-   "exp": "-reconfigure ignore l'ancienne configuration de backend et ne migre pas l'état."
+   "exp": "-reconfigure ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌‌​​⁠ignore l'ancienne configuration de backend et ne migre pas l'état."
   },
   {
    "id": "tf-assoc-j3-9",
@@ -1462,7 +1462,7 @@ window.QDATA = {
     "D. terraform state rm"
    ],
    "answer": 3,
-   "exp": "state rm retire l'adresse de l'état ; l'objet réel subsiste."
+   "exp": "state ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌‌​‌⁠rm retire l'adresse de l'état ; l'objet réel subsiste."
   },
   {
    "id": "tf-assoc-j3-10",
@@ -1474,7 +1474,7 @@ window.QDATA = {
     "D. terraform state relocate"
    ],
    "answer": 0,
-   "exp": "state mv change l'adresse d'une ressource dans l'état."
+   "exp": "state ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌‌‌​⁠mv change l'adresse d'une ressource dans l'état."
   },
   {
    "id": "tf-assoc-j3-11",
@@ -1486,7 +1486,7 @@ window.QDATA = {
     "D. alias"
    ],
    "answer": 1,
-   "exp": "Le bloc moved { from = ... to = ... } documente le déplacement et l'applique lors du plan."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌​‌‌‌‌⁠bloc moved { from = ... to = ... } documente le déplacement et l'applique lors du plan."
   },
   {
    "id": "tf-assoc-j3-12",
@@ -1498,7 +1498,7 @@ window.QDATA = {
     "D. terraform inspect ADDRESS"
    ],
    "answer": 2,
-   "exp": "state show affiche les attributs d'une ressource de l'état."
+   "exp": "state ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​​​​⁠show affiche les attributs d'une ressource de l'état."
   },
   {
    "id": "tf-assoc-j3-13",
@@ -1510,7 +1510,7 @@ window.QDATA = {
     "D. Il peut contenir des données sensibles en clair et provoquer des conflits"
    ],
    "answer": 3,
-   "exp": "L'état contient des valeurs potentiellement secrètes ; il doit résider dans un backend sécurisé."
+   "exp": "L'état ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​​​‌⁠contient des valeurs potentiellement secrètes ; il doit résider dans un backend sécurisé."
   },
   {
    "id": "tf-assoc-j3-14",
@@ -1522,7 +1522,7 @@ window.QDATA = {
     "D. Terraform refuse d'exécuter la commande sans confirmation de l'équipe"
    ],
    "answer": 0,
-   "exp": "Sans état, Terraform ignore les ressources existantes ; il faut les réimporter."
+   "exp": "Sans ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​​‌​⁠état, Terraform ignore les ressources existantes ; il faut les réimporter."
   },
   {
    "id": "tf-assoc-j3-15",
@@ -1534,7 +1534,7 @@ window.QDATA = {
     "D. terraform lock release"
    ],
    "answer": 1,
-   "exp": "force-unlock libère un verrou orphelin ; à utiliser avec prudence."
+   "exp": "force-unlock ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​​‌‌⁠libère un verrou orphelin ; à utiliser avec prudence."
   },
   {
    "id": "tf-assoc-j3-16",
@@ -1546,7 +1546,7 @@ window.QDATA = {
     "D. -lock-timeout=-1"
    ],
    "answer": 2,
-   "exp": "-lock=false ignore le verrou ; déconseillé en travail collaboratif."
+   "exp": "-lock=false ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​‌​​⁠ignore le verrou ; déconseillé en travail collaboratif."
   },
   {
    "id": "tf-assoc-j3-17",
@@ -1558,7 +1558,7 @@ window.QDATA = {
     "D. Attendre un certain temps l'obtention du verrou avant d'échouer"
    ],
    "answer": 3,
-   "exp": "-lock-timeout=10s laisse Terraform réessayer d'obtenir le verrou."
+   "exp": "-lock-timeout=10s ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​‌​‌⁠laisse Terraform réessayer d'obtenir le verrou."
   },
   {
    "id": "tf-assoc-j3-18",
@@ -1570,7 +1570,7 @@ window.QDATA = {
     "D. Une copie complète de la configuration dans un autre dossier"
    ],
    "answer": 0,
-   "exp": "Les workspaces CLI permettent plusieurs états pour la même configuration (dev, prod, ...)."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​‌‌​⁠workspaces CLI permettent plusieurs états pour la même configuration (dev, prod, ...)."
   },
   {
    "id": "tf-assoc-j3-19",
@@ -1582,7 +1582,7 @@ window.QDATA = {
     "D. terraform new-workspace NAME"
    ],
    "answer": 1,
-   "exp": "terraform workspace new crée et sélectionne un workspace."
+   "exp": "terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌​‌‌‌⁠workspace new crée et sélectionne un workspace."
   },
   {
    "id": "tf-assoc-j3-20",
@@ -1594,7 +1594,7 @@ window.QDATA = {
     "D. production"
    ],
    "answer": 2,
-   "exp": "Le workspace par défaut s'appelle default et ne peut pas être supprimé."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌​​​⁠workspace par défaut s'appelle default et ne peut pas être supprimé."
   },
   {
    "id": "tf-assoc-j3-21",
@@ -1606,7 +1606,7 @@ window.QDATA = {
     "D. terraform.workspace"
    ],
    "answer": 3,
-   "exp": "terraform.workspace renvoie le nom du workspace sélectionné."
+   "exp": "terraform.workspace ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌​​‌⁠renvoie le nom du workspace sélectionné."
   },
   {
    "id": "tf-assoc-j3-22",
@@ -1618,7 +1618,7 @@ window.QDATA = {
     "D. Non, car ils ne peuvent contenir qu'une seule ressource"
    ],
    "answer": 0,
-   "exp": "Les workspaces ne séparent pas les droits d'accès ; une isolation forte passe par des projets/comptes distincts."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌​‌​⁠workspaces ne séparent pas les droits d'accès ; une isolation forte passe par des projets/comptes distincts."
   },
   {
    "id": "tf-assoc-j3-23",
@@ -1630,7 +1630,7 @@ window.QDATA = {
     "D. terraform workspace ls --state"
    ],
    "answer": 1,
-   "exp": "workspace list affiche tous les workspaces ; show affiche le courant."
+   "exp": "workspace ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌​‌‌⁠list affiche tous les workspaces ; show affiche le courant."
   },
   {
    "id": "tf-assoc-j3-24",
@@ -1642,7 +1642,7 @@ window.QDATA = {
     "D. Avec la commande terraform state pull dans la configuration"
    ],
    "answer": 2,
-   "exp": "terraform_remote_state lit les outputs d'un état distant ; l'accès doit être autorisé."
+   "exp": "terraform_remote_state ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌‌​​⁠lit les outputs d'un état distant ; l'accès doit être autorisé."
   },
   {
    "id": "tf-assoc-j3-25",
@@ -1654,7 +1654,7 @@ window.QDATA = {
     "D. Uniquement les outputs de niveau racine"
    ],
    "answer": 3,
-   "exp": "Seuls les outputs racine sont exposés."
+   "exp": "Seuls ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌‌​‌⁠les outputs racine sont exposés."
   },
   {
    "id": "tf-assoc-j3-26",
@@ -1666,7 +1666,7 @@ window.QDATA = {
     "D. terraform show --remote"
    ],
    "answer": 0,
-   "exp": "state pull écrit le contenu de l'état sur stdout ; state push envoie un état local."
+   "exp": "state ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌‌‌​⁠pull écrit le contenu de l'état sur stdout ; state push envoie un état local."
   },
   {
    "id": "tf-assoc-j3-27",
@@ -1678,7 +1678,7 @@ window.QDATA = {
     "D. terraform backend put"
    ],
    "answer": 1,
-   "exp": "state push est dangereux et ne doit servir qu'en dernier recours."
+   "exp": "state ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​​‌‌‌‌‌‌‌⁠push est dangereux et ne doit servir qu'en dernier recours."
   },
   {
    "id": "tf-assoc-j3-28",
@@ -1690,7 +1690,7 @@ window.QDATA = {
     "D. terraform plan -prune"
    ],
    "answer": 2,
-   "exp": "apply -refresh-only met l'état à jour (y compris la disparition d'objets) sans changer l'infrastructure."
+   "exp": "apply ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​​​​⁠-refresh-only met l'état à jour (y compris la disparition d'objets) sans changer l'infrastructure."
   },
   {
    "id": "tf-assoc-j3-29",
@@ -1702,7 +1702,7 @@ window.QDATA = {
     "D. Un écart entre l'infrastructure réelle et l'état/la configuration"
    ],
    "answer": 3,
-   "exp": "La dérive provient de modifications hors Terraform."
+   "exp": "La ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​​​‌⁠dérive provient de modifications hors Terraform."
   },
   {
    "id": "tf-assoc-j3-30",
@@ -1714,7 +1714,7 @@ window.QDATA = {
     "D. Désactiver tout journal d'accès pour réduire les coûts"
    ],
    "answer": 0,
-   "exp": "L'état est sensible : contrôle d'accès, chiffrement et versioning sont recommandés."
+   "exp": "L'état ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​​‌​⁠est sensible : contrôle d'accès, chiffrement et versioning sont recommandés."
   },
   {
    "id": "tf-assoc-j3-31",
@@ -1726,7 +1726,7 @@ window.QDATA = {
     "D. Chiffrer automatiquement les variables sensibles"
    ],
    "answer": 1,
-   "exp": "Le versioning permet de restaurer un état précédent."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​​‌‌⁠versioning permet de restaurer un état précédent."
   },
   {
    "id": "tf-assoc-j3-32",
@@ -1738,7 +1738,7 @@ window.QDATA = {
     "D. http"
    ],
    "answer": 2,
-   "exp": "Le backend local stocke terraform.tfstate sur disque."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​‌​​⁠backend local stocke terraform.tfstate sur disque."
   },
   {
    "id": "tf-assoc-j3-33",
@@ -1750,7 +1750,7 @@ window.QDATA = {
     "D. cloud"
    ],
    "answer": 3,
-   "exp": "Le bloc cloud { organization = ... workspaces { name = ... } } dans terraform."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​‌​‌⁠bloc cloud { organization = ... workspaces { name = ... } } dans terraform."
   },
   {
    "id": "tf-assoc-j3-34",
@@ -1762,7 +1762,7 @@ window.QDATA = {
     "D. Oui, via les locals uniquement"
    ],
    "answer": 0,
-   "exp": "Le backend est évalué avant les variables ; on utilise -backend-config ou un fichier."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​‌‌​⁠backend est évalué avant les variables ; on utilise -backend-config ou un fichier."
   },
   {
    "id": "tf-assoc-j3-35",
@@ -1774,7 +1774,7 @@ window.QDATA = {
     "D. terraform plan --backend-file=fichier"
    ],
    "answer": 1,
-   "exp": "-backend-config accepte des paires clé=valeur ou un fichier (partial configuration)."
+   "exp": "-backend-config ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​​‌‌‌⁠accepte des paires clé=valeur ou un fichier (partial configuration)."
   },
   {
    "id": "tf-assoc-j3-36",
@@ -1786,7 +1786,7 @@ window.QDATA = {
     "D. Uniquement les variables d'entrée utilisées pour la créer"
    ],
    "answer": 2,
-   "exp": "L'état contient les attributs renvoyés par le provider et les métadonnées."
+   "exp": "L'état ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌​​​⁠contient les attributs renvoyés par le provider et les métadonnées."
   },
   {
    "id": "tf-assoc-j3-37",
@@ -1798,7 +1798,7 @@ window.QDATA = {
     "D. Avec -refresh=false, Terraform ne relit pas l'état réel des ressources"
    ],
    "answer": 3,
-   "exp": "Désactiver le refresh accélère le plan mais peut masquer la dérive."
+   "exp": "Désactiver ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌​​‌⁠le refresh accélère le plan mais peut masquer la dérive."
   },
   {
    "id": "tf-assoc-j3-38",
@@ -1810,7 +1810,7 @@ window.QDATA = {
     "D. Installe une version plus récente du provider"
    ],
    "answer": 0,
-   "exp": "Utile lors du changement de source d'un provider."
+   "exp": "Utile ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌​‌​⁠lors du changement de source d'un provider."
   },
   {
    "id": "tf-assoc-j3-39",
@@ -1822,7 +1822,7 @@ window.QDATA = {
     "D. Binaire propriétaire"
    ],
    "answer": 1,
-   "exp": "Le tfstate est un JSON ; il ne doit pas être édité manuellement."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌​‌‌⁠tfstate est un JSON ; il ne doit pas être édité manuellement."
   },
   {
    "id": "tf-assoc-j3-40",
@@ -1834,7 +1834,7 @@ window.QDATA = {
     "D. Le fichier est toujours en lecture seule"
    ],
    "answer": 2,
-   "exp": "Utiliser state mv/rm ou les blocs moved/removed plutôt que l'édition manuelle."
+   "exp": "Utiliser ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌‌​​⁠state mv/rm ou les blocs moved/removed plutôt que l'édition manuelle."
   },
   {
    "id": "tf-assoc-j3-41",
@@ -1846,7 +1846,7 @@ window.QDATA = {
     "D. removed"
    ],
    "answer": 3,
-   "exp": "Le bloc removed { from = ... lifecycle { destroy = false } } retire du suivi sans destruction."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌‌​‌⁠bloc removed { from = ... lifecycle { destroy = false } } retire du suivi sans destruction."
   },
   {
    "id": "tf-assoc-j3-42",
@@ -1858,7 +1858,7 @@ window.QDATA = {
     "D. Terraform échoue systématiquement avec une erreur de syntaxe"
    ],
    "answer": 0,
-   "exp": "Terraform ne détruit que ce qui figure dans l'état."
+   "exp": "Terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌‌‌​⁠ne détruit que ce qui figure dans l'état."
   },
   {
    "id": "tf-assoc-j3-43",
@@ -1870,7 +1870,7 @@ window.QDATA = {
     "D. Protéger les identifiants du provider dans le code"
    ],
    "answer": 1,
-   "exp": "Le chiffrement au repos protège les données sensibles contenues dans l'état."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​​‌‌‌‌⁠chiffrement au repos protège les données sensibles contenues dans l'état."
   },
   {
    "id": "tf-assoc-j3-44",
@@ -1882,7 +1882,7 @@ window.QDATA = {
     "D. Pour télécharger les providers manquants"
    ],
    "answer": 2,
-   "exp": "import rattache l'objet réel à une adresse de l'état."
+   "exp": "import ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​​​​⁠rattache l'objet réel à une adresse de l'état."
   },
   {
    "id": "tf-assoc-j3-45",
@@ -1894,7 +1894,7 @@ window.QDATA = {
     "D. Le bloc resource correspondant dans la configuration"
    ],
    "answer": 3,
-   "exp": "L'import ajoute à l'état ; la configuration doit décrire la ressource."
+   "exp": "L'import ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​​​‌⁠ajoute à l'état ; la configuration doit décrire la ressource."
   },
   {
    "id": "tf-assoc-j3-46",
@@ -1906,7 +1906,7 @@ window.QDATA = {
     "D. terraform apply -discover"
    ],
    "answer": 0,
-   "exp": "-generate-config-out crée un brouillon de configuration pour les ressources importées."
+   "exp": "-generate-config-out ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​​‌​⁠crée un brouillon de configuration pour les ressources importées."
   },
   {
    "id": "tf-assoc-j3-47",
@@ -1918,7 +1918,7 @@ window.QDATA = {
     "D. terraform output | jq"
    ],
    "answer": 1,
-   "exp": "-json donne un résultat exploitable par des scripts ; -raw pour une valeur simple."
+   "exp": "-json ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​​‌‌⁠donne un résultat exploitable par des scripts ; -raw pour une valeur simple."
   },
   {
    "id": "tf-assoc-j3-48",
@@ -1930,7 +1930,7 @@ window.QDATA = {
     "D. Pour forcer la mise à jour d'un output depuis le cloud"
    ],
    "answer": 2,
-   "exp": "-raw imprime la valeur brute, pratique pour l'utiliser dans un script."
+   "exp": "-raw ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​‌​​⁠imprime la valeur brute, pratique pour l'utiliser dans un script."
   },
   {
    "id": "tf-assoc-j3-49",
@@ -1942,7 +1942,7 @@ window.QDATA = {
     "D. Elle est marquée pour être recréée lors du prochain apply"
    ],
    "answer": 3,
-   "exp": "Une ressource tainted (échec de création ou taint manuel) sera détruite puis recréée."
+   "exp": "Une ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​‌​‌⁠ressource tainted (échec de création ou taint manuel) sera détruite puis recréée."
   },
   {
    "id": "tf-assoc-j3-50",
@@ -1954,7 +1954,7 @@ window.QDATA = {
     "D. Supprime l'état et le reconstruit depuis la configuration"
    ],
    "answer": 0,
-   "exp": "Remplace la commande refresh dépréciée, avec revue et confirmation avant écriture de l'état."
+   "exp": "Remplace ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​‌‌​⁠la commande refresh dépréciée, avec revue et confirmation avant écriture de l'état."
   }
  ],
  "4": [
@@ -1968,7 +1968,7 @@ window.QDATA = {
     "D. Une commande du CLI qui regroupe plusieurs opérations"
    ],
    "answer": 0,
-   "exp": "Tout répertoire contenant des fichiers .tf est un module ; le module racine est celui où l'on exécute les commandes."
+   "exp": "Tout ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌​‌‌‌⁠répertoire contenant des fichiers .tf est un module ; le module racine est celui où l'on exécute les commandes."
   },
   {
    "id": "tf-assoc-j4-2",
@@ -1980,7 +1980,7 @@ window.QDATA = {
     "D. Avec la fonction module() dans un local"
    ],
    "answer": 1,
-   "exp": "module \"nom\" { source = \"./chemin\" ... }."
+   "exp": "module ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌​​​⁠\"nom\" { source = \"./chemin\" ... }."
   },
   {
    "id": "tf-assoc-j4-3",
@@ -1992,7 +1992,7 @@ window.QDATA = {
     "D. depends_on"
    ],
    "answer": 2,
-   "exp": "source indique l'emplacement du module ; version n'est valable que pour le registry."
+   "exp": "source ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌​​‌⁠indique l'emplacement du module ; version n'est valable que pour le registry."
   },
   {
    "id": "tf-assoc-j4-4",
@@ -2004,7 +2004,7 @@ window.QDATA = {
     "D. terraform init"
    ],
    "answer": 3,
-   "exp": "init (ou terraform get) installe les modules dans .terraform/modules."
+   "exp": "init ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌​‌​⁠(ou terraform get) installe les modules dans .terraform/modules."
   },
   {
    "id": "tf-assoc-j4-5",
@@ -2016,7 +2016,7 @@ window.QDATA = {
     "D. Via data.module.<nom>"
    ],
    "answer": 0,
-   "exp": "Seuls les outputs déclarés du module enfant sont accessibles."
+   "exp": "Seuls ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌​‌‌⁠les outputs déclarés du module enfant sont accessibles."
   },
   {
    "id": "tf-assoc-j4-6",
@@ -2028,7 +2028,7 @@ window.QDATA = {
     "D. Par un fichier d'état partagé"
    ],
    "answer": 1,
-   "exp": "Les arguments du bloc module alimentent les variables d'entrée du module."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌‌​​⁠arguments du bloc module alimentent les variables d'entrée du module."
   },
   {
    "id": "tf-assoc-j4-7",
@@ -2040,7 +2040,7 @@ window.QDATA = {
     "D. Oui, à condition d'utiliser le même nom de variable"
    ],
    "answer": 2,
-   "exp": "Chaque module a sa propre portée ; les échanges se font par variables et outputs."
+   "exp": "Chaque ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌‌​‌⁠module a sa propre portée ; les échanges se font par variables et outputs."
   },
   {
    "id": "tf-assoc-j4-8",
@@ -2052,7 +2052,7 @@ window.QDATA = {
     "D. Chemins locaux, registry, Git, HTTP, S3 et autres"
    ],
    "answer": 3,
-   "exp": "Terraform supporte de nombreux types de sources."
+   "exp": "Terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌‌‌​⁠supporte de nombreux types de sources."
   },
   {
    "id": "tf-assoc-j4-9",
@@ -2064,7 +2064,7 @@ window.QDATA = {
     "D. module_version = \"5.0\" dans locals"
    ],
    "answer": 0,
-   "exp": "L'argument version accepte les mêmes contraintes que les providers."
+   "exp": "L'argument ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​​‌‌‌‌‌⁠version accepte les mêmes contraintes que les providers."
   },
   {
    "id": "tf-assoc-j4-10",
@@ -2076,7 +2076,7 @@ window.QDATA = {
     "D. source = \"tag:v1.2.0\""
    ],
    "answer": 1,
-   "exp": "Pour Git, la version se précise avec ?ref=, version n'est pas supporté hors registry."
+   "exp": "Pour ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​​​​⁠Git, la version se précise avec ?ref=, version n'est pas supporté hors registry."
   },
   {
    "id": "tf-assoc-j4-11",
@@ -2088,7 +2088,7 @@ window.QDATA = {
     "D. Uniquement des politiques Sentinel"
    ],
    "answer": 2,
-   "exp": "registry.terraform.io publie providers, modules et politiques."
+   "exp": "registry.terraform.io ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​​​‌⁠publie providers, modules et politiques."
   },
   {
    "id": "tf-assoc-j4-12",
@@ -2100,7 +2100,7 @@ window.QDATA = {
     "D. <NAMESPACE>/<NOM>/<PROVIDER>"
    ],
    "answer": 3,
-   "exp": "Ex. terraform-aws-modules/vpc/aws."
+   "exp": "Ex. ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​​‌​⁠terraform-aws-modules/vpc/aws."
   },
   {
    "id": "tf-assoc-j4-13",
@@ -2112,7 +2112,7 @@ window.QDATA = {
     "D. Le module est signé par chaque utilisateur"
    ],
    "answer": 0,
-   "exp": "Le badge atteste l'origine ; il ne garantit pas l'absence de défauts."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​​‌‌⁠badge atteste l'origine ; il ne garantit pas l'absence de défauts."
   },
   {
    "id": "tf-assoc-j4-14",
@@ -2124,7 +2124,7 @@ window.QDATA = {
     "D. <PROVIDER>-terraform-<NOM>"
    ],
    "answer": 1,
-   "exp": "Ex. terraform-aws-vpc."
+   "exp": "Ex. ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​‌​​⁠terraform-aws-vpc."
   },
   {
    "id": "tf-assoc-j4-15",
@@ -2136,7 +2136,7 @@ window.QDATA = {
     "D. providers.tf et .terraform.lock.hcl uniquement"
    ],
    "answer": 2,
-   "exp": "La convention facilite la lecture et la publication."
+   "exp": "La ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​‌​‌⁠convention facilite la lecture et la publication."
   },
   {
    "id": "tf-assoc-j4-16",
@@ -2148,7 +2148,7 @@ window.QDATA = {
     "D. Il est conseillé de ne pas les définir : les providers se configurent dans le module racine"
    ],
    "answer": 3,
-   "exp": "Les modules réutilisables déclarent required_providers et laissent la configuration à l'appelant."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​‌‌​⁠modules réutilisables déclarent required_providers et laissent la configuration à l'appelant."
   },
   {
    "id": "tf-assoc-j4-17",
@@ -2160,7 +2160,7 @@ window.QDATA = {
     "D. Avec depends_on = [aws.west]"
    ],
    "answer": 0,
-   "exp": "L'argument providers du bloc module mappe les configurations."
+   "exp": "L'argument ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​​‌‌‌⁠providers du bloc module mappe les configurations."
   },
   {
    "id": "tf-assoc-j4-18",
@@ -2172,7 +2172,7 @@ window.QDATA = {
     "D. loop"
    ],
    "answer": 1,
-   "exp": "count et for_each sont supportés sur les modules depuis la version 0.13."
+   "exp": "count ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌​​​⁠et for_each sont supportés sur les modules depuis la version 0.13."
   },
   {
    "id": "tf-assoc-j4-19",
@@ -2184,7 +2184,7 @@ window.QDATA = {
     "D. Terraform ignore le changement jusqu'au prochain destroy"
    ],
    "answer": 2,
-   "exp": "init installe les modules modifiés."
+   "exp": "init ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌​​‌⁠installe les modules modifiés."
   },
   {
    "id": "tf-assoc-j4-20",
@@ -2196,7 +2196,7 @@ window.QDATA = {
     "D. Dans .terraform/modules"
    ],
    "answer": 3,
-   "exp": "Les modules sont mis en cache dans .terraform/modules."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌​‌​⁠modules sont mis en cache dans .terraform/modules."
   },
   {
    "id": "tf-assoc-j4-21",
@@ -2208,7 +2208,7 @@ window.QDATA = {
     "D. Les outputs d'enfants sont toujours exposés automatiquement"
    ],
    "answer": 0,
-   "exp": "Les outputs d'un enfant ne remontent pas automatiquement."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌​‌‌⁠outputs d'un enfant ne remontent pas automatiquement."
   },
   {
    "id": "tf-assoc-j4-22",
@@ -2220,7 +2220,7 @@ window.QDATA = {
     "D. Exécution plus rapide de terraform init uniquement"
    ],
    "answer": 1,
-   "exp": "Les modules permettent de factoriser et standardiser."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌‌​​⁠modules permettent de factoriser et standardiser."
   },
   {
    "id": "tf-assoc-j4-23",
@@ -2232,7 +2232,7 @@ window.QDATA = {
     "D. Un module du registry pour déployer HashiCorp Vault"
    ],
    "answer": 2,
-   "exp": "HCP Terraform (anciennement Terraform Cloud) fournit état distant, runs, politiques et gestion d'équipe."
+   "exp": "HCP ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌‌​‌⁠Terraform (anciennement Terraform Cloud) fournit état distant, runs, politiques et gestion d'équipe."
   },
   {
    "id": "tf-assoc-j4-24",
@@ -2244,7 +2244,7 @@ window.QDATA = {
     "D. Le workspace"
    ],
    "answer": 3,
-   "exp": "Un workspace HCP contient configuration, variables, état et historique des runs."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌‌‌​⁠workspace HCP contient configuration, variables, état et historique des runs."
   },
   {
    "id": "tf-assoc-j4-25",
@@ -2256,7 +2256,7 @@ window.QDATA = {
     "D. Un workspace HCP ne peut contenir aucun état"
    ],
    "answer": 0,
-   "exp": "HCP workspace = environnement de gestion complet."
+   "exp": "HCP ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌​‌‌‌‌⁠workspace = environnement de gestion complet."
   },
   {
    "id": "tf-assoc-j4-26",
@@ -2268,7 +2268,7 @@ window.QDATA = {
     "D. Uniquement via des webhooks externes"
    ],
    "answer": 1,
-   "exp": "Ces trois workflows couvrent la plupart des usages."
+   "exp": "Ces ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​​​​⁠trois workflows couvrent la plupart des usages."
   },
   {
    "id": "tf-assoc-j4-27",
@@ -2280,7 +2280,7 @@ window.QDATA = {
     "D. Ansible"
    ],
    "answer": 2,
-   "exp": "HCP Terraform supporte Sentinel et Open Policy Agent pour la politique as code."
+   "exp": "HCP ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​​​‌⁠Terraform supporte Sentinel et Open Policy Agent pour la politique as code."
   },
   {
    "id": "tf-assoc-j4-28",
@@ -2292,7 +2292,7 @@ window.QDATA = {
     "D. Après le plan et avant l'apply"
    ],
    "answer": 3,
-   "exp": "Les vérifications de politique se placent entre plan et apply."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​​‌​⁠vérifications de politique se placent entre plan et apply."
   },
   {
    "id": "tf-assoc-j4-29",
@@ -2304,7 +2304,7 @@ window.QDATA = {
     "D. Convertir les ressources vers un fournisseur moins cher"
    ],
    "answer": 0,
-   "exp": "L'estimation intervient après le plan."
+   "exp": "L'estimation ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​​‌‌⁠intervient après le plan."
   },
   {
    "id": "tf-assoc-j4-30",
@@ -2316,7 +2316,7 @@ window.QDATA = {
     "D. Des modules contenant uniquement des variables"
    ],
    "answer": 1,
-   "exp": "Les variable sets évitent de répéter les mêmes variables."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​‌​​⁠variable sets évitent de répéter les mêmes variables."
   },
   {
    "id": "tf-assoc-j4-31",
@@ -2328,7 +2328,7 @@ window.QDATA = {
     "D. Utiliser un output nommé secret"
    ],
    "answer": 2,
-   "exp": "Les variables sensibles ne sont plus visibles après sauvegarde."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​‌​‌⁠variables sensibles ne sont plus visibles après sauvegarde."
   },
   {
    "id": "tf-assoc-j4-32",
@@ -2340,7 +2340,7 @@ window.QDATA = {
     "D. Un registry d'organisation pour publier modules et providers internes"
    ],
    "answer": 3,
-   "exp": "Le registre privé facilite le partage interne."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​‌‌​⁠registre privé facilite le partage interne."
   },
   {
    "id": "tf-assoc-j4-33",
@@ -2352,7 +2352,7 @@ window.QDATA = {
     "D. Sentinel mocks"
    ],
    "answer": 0,
-   "exp": "Les évaluations de santé comparent périodiquement l'infrastructure à l'état."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌​‌‌‌⁠évaluations de santé comparent périodiquement l'infrastructure à l'état."
   },
   {
    "id": "tf-assoc-j4-34",
@@ -2364,7 +2364,7 @@ window.QDATA = {
     "D. Installer le provider tfe"
    ],
    "answer": 1,
-   "exp": "login enregistre un jeton ; le bloc cloud sélectionne organisation et workspace."
+   "exp": "login ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌​​​⁠enregistre un jeton ; le bloc cloud sélectionne organisation et workspace."
   },
   {
    "id": "tf-assoc-j4-35",
@@ -2376,7 +2376,7 @@ window.QDATA = {
     "D. Dans le dépôt Git du projet"
    ],
    "answer": 2,
-   "exp": "Le fichier credentials.tfrc.json est local à l'utilisateur."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌​​‌⁠fichier credentials.tfrc.json est local à l'utilisateur."
   },
   {
    "id": "tf-assoc-j4-36",
@@ -2388,7 +2388,7 @@ window.QDATA = {
     "D. tfe"
    ],
    "answer": 3,
-   "exp": "Le provider tfe gère organisations, workspaces, variables, équipes."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌​‌​⁠provider tfe gère organisations, workspaces, variables, équipes."
   },
   {
    "id": "tf-assoc-j4-37",
@@ -2400,7 +2400,7 @@ window.QDATA = {
     "D. terraform module test"
    ],
    "answer": 0,
-   "exp": "terraform test exécute les tests natifs (Terraform 1.6+)."
+   "exp": "terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌​‌‌⁠test exécute les tests natifs (Terraform 1.6+)."
   },
   {
    "id": "tf-assoc-j4-38",
@@ -2412,7 +2412,7 @@ window.QDATA = {
     "D. Un équivalent de provisioner"
    ],
    "answer": 1,
-   "exp": "check évalue des conditions sans bloquer l'apply (avertissement)."
+   "exp": "check ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌‌​​⁠évalue des conditions sans bloquer l'apply (avertissement)."
   },
   {
    "id": "tf-assoc-j4-39",
@@ -2424,7 +2424,7 @@ window.QDATA = {
     "D. Remplacer le bloc variable"
    ],
    "answer": 2,
-   "exp": "Elles sont déclarées dans lifecycle et bloquent en cas d'échec."
+   "exp": "Elles ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌‌​‌⁠sont déclarées dans lifecycle et bloquent en cas d'échec."
   },
   {
    "id": "tf-assoc-j4-40",
@@ -2436,7 +2436,7 @@ window.QDATA = {
     "D. terraform validate"
    ],
    "answer": 3,
-   "exp": "validate échoue si un module n'est pas initialisé."
+   "exp": "validate ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌‌‌​⁠échoue si un module n'est pas initialisé."
   },
   {
    "id": "tf-assoc-j4-41",
@@ -2448,7 +2448,7 @@ window.QDATA = {
     "D. Dans une variable provider_list"
    ],
    "answer": 0,
-   "exp": "required_providers déclare source et contrainte de version."
+   "exp": "required_providers ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌​‌‌‌‌‌‌⁠déclare source et contrainte de version."
   },
   {
    "id": "tf-assoc-j4-42",
@@ -2460,7 +2460,7 @@ window.QDATA = {
     "D. Met à jour l'état distant"
    ],
    "answer": 1,
-   "exp": "get -update force le re-téléchargement des modules."
+   "exp": "get ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​​​​⁠-update force le re-téléchargement des modules."
   },
   {
    "id": "tf-assoc-j4-43",
@@ -2472,7 +2472,7 @@ window.QDATA = {
     "D. Désactiver terraform init"
    ],
    "answer": 2,
-   "exp": "L'épinglage garantit des mises à jour contrôlées."
+   "exp": "L'épinglage ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​​​‌⁠garantit des mises à jour contrôlées."
   },
   {
    "id": "tf-assoc-j4-44",
@@ -2484,7 +2484,7 @@ window.QDATA = {
     "D. Toute version entre 1.2 incluse et 2.0 exclue"
    ],
    "answer": 3,
-   "exp": "Les contraintes se combinent avec des virgules (ET logique)."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​​‌​⁠contraintes se combinent avec des virgules (ET logique)."
   },
   {
    "id": "tf-assoc-j4-45",
@@ -2496,7 +2496,7 @@ window.QDATA = {
     "D. Le dépôt est supprimé après le run"
    ],
    "answer": 0,
-   "exp": "Les runs spéculatifs sur les pull requests ne s'appliquent pas."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​​‌‌⁠runs spéculatifs sur les pull requests ne s'appliquent pas."
   },
   {
    "id": "tf-assoc-j4-46",
@@ -2508,7 +2508,7 @@ window.QDATA = {
     "D. Un plan exécuté uniquement sur le workspace default"
    ],
    "answer": 1,
-   "exp": "Typiquement utilisé sur les pull requests pour relecture."
+   "exp": "Typiquement ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​‌​​⁠utilisé sur les pull requests pour relecture."
   },
   {
    "id": "tf-assoc-j4-47",
@@ -2520,7 +2520,7 @@ window.QDATA = {
     "D. Mode sandbox"
    ],
    "answer": 2,
-   "exp": "Les agents s'exécutent dans le réseau privé de l'organisation."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​‌​‌⁠agents s'exécutent dans le réseau privé de l'organisation."
   },
   {
    "id": "tf-assoc-j4-48",
@@ -2532,7 +2532,7 @@ window.QDATA = {
     "D. Intégrer des outils tiers (sécurité, conformité) dans le cycle de run"
    ],
    "answer": 3,
-   "exp": "Elles appellent des services externes à des étapes précises."
+   "exp": "Elles ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​‌‌​⁠appellent des services externes à des étapes précises."
   },
   {
    "id": "tf-assoc-j4-49",
@@ -2544,7 +2544,7 @@ window.QDATA = {
     "D. Un seul compte partagé par organisation"
    ],
    "answer": 0,
-   "exp": "Les équipes reçoivent des niveaux d'accès (lecture, plan, écriture, admin)."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​​‌‌‌⁠équipes reçoivent des niveaux d'accès (lecture, plan, écriture, admin)."
   },
   {
    "id": "tf-assoc-j4-50",
@@ -2556,7 +2556,7 @@ window.QDATA = {
     "D. Avec terraform state push depuis chaque poste"
    ],
    "answer": 1,
-   "exp": "Le partage se fait via les outputs ; l'accès est contrôlé."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌​​​⁠partage se fait via les outputs ; l'accès est contrôlé."
   }
  ],
  "5": [
@@ -2570,7 +2570,7 @@ window.QDATA = {
     "D. Désactiver terraform init sur les postes des développeurs"
    ],
    "answer": 1,
-   "exp": "Le lock file fige les versions exactes ; les contraintes bornent les versions acceptables."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌​​‌⁠lock file fige les versions exactes ; les contraintes bornent les versions acceptables."
   },
   {
    "id": "tf-assoc-j5-2",
@@ -2582,7 +2582,7 @@ window.QDATA = {
     "D. La ressource sera ignorée lors de l'apply"
    ],
    "answer": 2,
-   "exp": "Certains arguments sont immuables et imposent un remplacement (forces replacement)."
+   "exp": "Certains ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌​‌​⁠arguments sont immuables et imposent un remplacement (forces replacement)."
   },
   {
    "id": "tf-assoc-j5-3",
@@ -2594,7 +2594,7 @@ window.QDATA = {
     "D. init, plan, apply"
    ],
    "answer": 3,
-   "exp": "On initialise, on prévisualise avec plan, puis on applique."
+   "exp": "On ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌​‌‌⁠initialise, on prévisualise avec plan, puis on applique."
   },
   {
    "id": "tf-assoc-j5-4",
@@ -2606,7 +2606,7 @@ window.QDATA = {
     "D. Terraform supprime le groupe de sécurité"
    ],
    "answer": 0,
-   "exp": "Le refresh détecte la dérive ; le plan la corrige sauf si ignore_changes est défini."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌‌​​⁠refresh détecte la dérive ; le plan la corrige sauf si ignore_changes est défini."
   },
   {
    "id": "tf-assoc-j5-5",
@@ -2618,7 +2618,7 @@ window.QDATA = {
     "D. provider = var.subnets"
    ],
    "answer": 1,
-   "exp": "for_each accepte une map et crée une instance par clé."
+   "exp": "for_each ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌‌​‌⁠accepte une map et crée une instance par clé."
   },
   {
    "id": "tf-assoc-j5-6",
@@ -2630,7 +2630,7 @@ window.QDATA = {
     "D. Utiliser depends_on"
    ],
    "answer": 2,
-   "exp": "Avec count, les index se décalent ; for_each identifie par clé."
+   "exp": "Avec ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌‌‌​⁠count, les index se décalent ; for_each identifie par clé."
   },
   {
    "id": "tf-assoc-j5-7",
@@ -2642,7 +2642,7 @@ window.QDATA = {
     "D. terraform console"
    ],
    "answer": 3,
-   "exp": "La console évalue des expressions HCL en utilisant l'état."
+   "exp": "La ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​​‌‌‌‌⁠console évalue des expressions HCL en utilisant l'état."
   },
   {
    "id": "tf-assoc-j5-8",
@@ -2654,7 +2654,7 @@ window.QDATA = {
     "D. Il lit la valeur dans l'état"
    ],
    "answer": 0,
-   "exp": "En l'absence de default, Terraform invite à saisir la valeur (sauf -input=false)."
+   "exp": "En ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​​​​⁠l'absence de default, Terraform invite à saisir la valeur (sauf -input=false)."
   },
   {
    "id": "tf-assoc-j5-9",
@@ -2666,7 +2666,7 @@ window.QDATA = {
     "D. Il détruit les ressources non référencées"
    ],
    "answer": 1,
-   "exp": "Utile en automatisation, mais il faut un plan revu en amont."
+   "exp": "Utile ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​​​‌⁠en automatisation, mais il faut un plan revu en amont."
   },
   {
    "id": "tf-assoc-j5-10",
@@ -2678,7 +2678,7 @@ window.QDATA = {
     "D. Modifier l'état à la main entre les deux"
    ],
    "answer": 2,
-   "exp": "Un plan sauvegardé évite toute dérive entre revue et exécution."
+   "exp": "Un ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​​‌​⁠plan sauvegardé évite toute dérive entre revue et exécution."
   },
   {
    "id": "tf-assoc-j5-11",
@@ -2690,7 +2690,7 @@ window.QDATA = {
     "D. Marquer les variables et outputs comme sensitive"
    ],
    "answer": 3,
-   "exp": "sensitive masque les valeurs dans la sortie CLI."
+   "exp": "sensitive ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​​‌‌⁠masque les valeurs dans la sortie CLI."
   },
   {
    "id": "tf-assoc-j5-12",
@@ -2702,7 +2702,7 @@ window.QDATA = {
     "D. Contraindre la version du provider local"
    ],
    "answer": 0,
-   "exp": "Elle empêche d'utiliser une CLI incompatible."
+   "exp": "Elle ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​‌​​⁠empêche d'utiliser une CLI incompatible."
   },
   {
    "id": "tf-assoc-j5-13",
@@ -2714,7 +2714,7 @@ window.QDATA = {
     "D. terraform plugins"
    ],
    "answer": 1,
-   "exp": "providers affiche l'arborescence des providers requis."
+   "exp": "providers ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​‌​‌⁠affiche l'arborescence des providers requis."
   },
   {
    "id": "tf-assoc-j5-14",
@@ -2726,7 +2726,7 @@ window.QDATA = {
     "D. outputs.tf"
    ],
    "answer": 2,
-   "exp": "L'état doit résider dans un backend sécurisé."
+   "exp": "L'état ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​‌‌​⁠doit résider dans un backend sécurisé."
   },
   {
    "id": "tf-assoc-j5-15",
@@ -2738,7 +2738,7 @@ window.QDATA = {
     "D. terraform destroy"
    ],
    "answer": 3,
-   "exp": "destroy détruit l'infrastructure ; les fichiers de configuration restent."
+   "exp": "destroy ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌​‌‌‌⁠détruit l'infrastructure ; les fichiers de configuration restent."
   },
   {
    "id": "tf-assoc-j5-16",
@@ -2750,7 +2750,7 @@ window.QDATA = {
     "D. Via terraform validate"
    ],
    "answer": 0,
-   "exp": "sensitive masque l'affichage mais la valeur reste accessible explicitement."
+   "exp": "sensitive ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌​​​⁠masque l'affichage mais la valeur reste accessible explicitement."
   },
   {
    "id": "tf-assoc-j5-17",
@@ -2762,7 +2762,7 @@ window.QDATA = {
     "D. Il met à jour les providers"
    ],
    "answer": 1,
-   "exp": "validate ne contacte pas les API des fournisseurs."
+   "exp": "validate ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌​​‌⁠ne contacte pas les API des fournisseurs."
   },
   {
    "id": "tf-assoc-j5-18",
@@ -2774,7 +2774,7 @@ window.QDATA = {
     "D. count"
    ],
    "answer": 2,
-   "exp": "depends_on force l'ordre."
+   "exp": "depends_on ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌​‌​⁠force l'ordre."
   },
   {
    "id": "tf-assoc-j5-19",
@@ -2786,7 +2786,7 @@ window.QDATA = {
     "D. data"
    ],
    "answer": 3,
-   "exp": "Les data sources permettent des lectures."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌​‌‌⁠data sources permettent des lectures."
   },
   {
    "id": "tf-assoc-j5-20",
@@ -2798,7 +2798,7 @@ window.QDATA = {
     "D. export TF_ENV_nom=valeur"
    ],
    "answer": 0,
-   "exp": "Le préfixe est TF_VAR_."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌‌​​⁠préfixe est TF_VAR_."
   },
   {
    "id": "tf-assoc-j5-21",
@@ -2810,7 +2810,7 @@ window.QDATA = {
     "D. Il supprime uniquement les modules"
    ],
    "answer": 1,
-   "exp": "Comme apply, destroy demande confirmation sauf -auto-approve."
+   "exp": "Comme ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌‌​‌⁠apply, destroy demande confirmation sauf -auto-approve."
   },
   {
    "id": "tf-assoc-j5-22",
@@ -2822,7 +2822,7 @@ window.QDATA = {
     "D. tomap(var.liste)"
    ],
    "answer": 2,
-   "exp": "toset supprime les doublons et retourne un set."
+   "exp": "toset ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌‌‌​⁠supprime les doublons et retourne un set."
   },
   {
    "id": "tf-assoc-j5-23",
@@ -2834,7 +2834,7 @@ window.QDATA = {
     "D. join"
    ],
    "answer": 3,
-   "exp": "join(\",\", liste) concatène avec un séparateur."
+   "exp": "join(\",\", ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌​‌‌‌‌‌⁠liste) concatène avec un séparateur."
   },
   {
    "id": "tf-assoc-j5-24",
@@ -2846,7 +2846,7 @@ window.QDATA = {
     "D. chunklist"
    ],
    "answer": 0,
-   "exp": "split(\",\", \"a,b\") renvoie [\"a\", \"b\"]."
+   "exp": "split(\",\", ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​​​​⁠\"a,b\") renvoie [\"a\", \"b\"]."
   },
   {
    "id": "tf-assoc-j5-25",
@@ -2858,7 +2858,7 @@ window.QDATA = {
     "D. element"
    ],
    "answer": 1,
-   "exp": "coalesce renvoie le premier argument non nul ni vide."
+   "exp": "coalesce ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​​​‌⁠renvoie le premier argument non nul ni vide."
   },
   {
    "id": "tf-assoc-j5-26",
@@ -2870,7 +2870,7 @@ window.QDATA = {
     "D. terraform style"
    ],
    "answer": 2,
-   "exp": "fmt applique la mise en forme standard."
+   "exp": "fmt ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​​‌​⁠applique la mise en forme standard."
   },
   {
    "id": "tf-assoc-j5-27",
@@ -2882,7 +2882,7 @@ window.QDATA = {
     "D. Définir deux blocs provider avec des alias et les référencer dans les ressources"
    ],
    "answer": 3,
-   "exp": "Les alias permettent plusieurs configurations d'un même provider."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​​‌‌⁠alias permettent plusieurs configurations d'un même provider."
   },
   {
    "id": "tf-assoc-j5-28",
@@ -2894,7 +2894,7 @@ window.QDATA = {
     "D. terraform deps -graph"
    ],
    "answer": 0,
-   "exp": "graph produit le format Graphviz."
+   "exp": "graph ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​‌​​⁠produit le format Graphviz."
   },
   {
    "id": "tf-assoc-j5-29",
@@ -2906,7 +2906,7 @@ window.QDATA = {
     "D. resource \"import\" \"b\" {}"
    ],
    "answer": 1,
-   "exp": "Le bloc import fait partie de la configuration depuis Terraform 1.5."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​‌​‌⁠bloc import fait partie de la configuration depuis Terraform 1.5."
   },
   {
    "id": "tf-assoc-j5-30",
@@ -2918,7 +2918,7 @@ window.QDATA = {
     "D. L'état est supprimé après apply"
    ],
    "answer": 2,
-   "exp": "Après convergence, plan renvoie « No changes »."
+   "exp": "Après ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​‌‌​⁠convergence, plan renvoie « No changes »."
   },
   {
    "id": "tf-assoc-j5-31",
@@ -2930,7 +2930,7 @@ window.QDATA = {
     "D. Un provider maintenu par HashiCorp"
    ],
    "answer": 3,
-   "exp": "Les niveaux du registry : official, partner, community."
+   "exp": "Les ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​​‌‌‌⁠niveaux du registry : official, partner, community."
   },
   {
    "id": "tf-assoc-j5-32",
@@ -2942,7 +2942,7 @@ window.QDATA = {
     "D. En supprimant .terraform"
    ],
    "answer": 0,
-   "exp": "Le lock file stocke des hachages des binaires."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌​​​⁠lock file stocke des hachages des binaires."
   },
   {
    "id": "tf-assoc-j5-33",
@@ -2954,7 +2954,7 @@ window.QDATA = {
     "D. Module introuvable"
    ],
    "answer": 1,
-   "exp": "Terraform demande de relancer init (éventuellement avec -migrate-state)."
+   "exp": "Terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌​​‌⁠demande de relancer init (éventuellement avec -migrate-state)."
   },
   {
    "id": "tf-assoc-j5-34",
@@ -2966,7 +2966,7 @@ window.QDATA = {
     "D. replace_triggered_by = []"
    ],
    "answer": 2,
-   "exp": "prevent_destroy bloque tout plan de destruction."
+   "exp": "prevent_destroy ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌​‌​⁠bloque tout plan de destruction."
   },
   {
    "id": "tf-assoc-j5-35",
@@ -2978,7 +2978,7 @@ window.QDATA = {
     "D. Ajouter un bloc moved avec from et to"
    ],
    "answer": 3,
-   "exp": "moved déclare le changement d'adresse."
+   "exp": "moved ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌​‌‌⁠déclare le changement d'adresse."
   },
   {
    "id": "tf-assoc-j5-36",
@@ -2990,7 +2990,7 @@ window.QDATA = {
     "D. L'état distant"
    ],
    "answer": 0,
-   "exp": "Il fournit des valeurs sans modifier le code."
+   "exp": "Il ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌‌​​⁠fournit des valeurs sans modifier le code."
   },
   {
    "id": "tf-assoc-j5-37",
@@ -3002,7 +3002,7 @@ window.QDATA = {
     "D. Un set de chaînes"
    ],
    "answer": 1,
-   "exp": "Avec count, aws_instance.web est une liste ; avec for_each, une map."
+   "exp": "Avec ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌‌​‌⁠count, aws_instance.web est une liste ; avec for_each, une map."
   },
   {
    "id": "tf-assoc-j5-38",
@@ -3014,7 +3014,7 @@ window.QDATA = {
     "D. Il est toujours un module distant"
    ],
    "answer": 2,
-   "exp": "Le root module est le point d'entrée de la configuration."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌‌‌​⁠root module est le point d'entrée de la configuration."
   },
   {
    "id": "tf-assoc-j5-39",
@@ -3026,7 +3026,7 @@ window.QDATA = {
     "D. terraform show -json tfplan"
    ],
    "answer": 3,
-   "exp": "show -json sur un plan sauvegardé sert à l'analyse automatisée."
+   "exp": "show ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌​‌‌‌‌⁠-json sur un plan sauvegardé sert à l'analyse automatisée."
   },
   {
    "id": "tf-assoc-j5-40",
@@ -3038,7 +3038,7 @@ window.QDATA = {
     "D. Les mettre dans un module public"
    ],
    "answer": 0,
-   "exp": "Éviter les secrets en dur dans le code."
+   "exp": "Éviter ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​​​​⁠les secrets en dur dans le code."
   },
   {
    "id": "tf-assoc-j5-41",
@@ -3050,7 +3050,7 @@ window.QDATA = {
     "D. Pour supprimer les verrous"
    ],
    "answer": 1,
-   "exp": "Le plan est la revue du changement."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​​​‌⁠plan est la revue du changement."
   },
   {
    "id": "tf-assoc-j5-42",
@@ -3062,7 +3062,7 @@ window.QDATA = {
     "D. Les ressources sont détruites"
    ],
    "answer": 2,
-   "exp": "Le verrou protège l'état contre les écritures concurrentes."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​​‌​⁠verrou protège l'état contre les écritures concurrentes."
   },
   {
    "id": "tf-assoc-j5-43",
@@ -3074,7 +3074,7 @@ window.QDATA = {
     "D. L'argument region du bloc provider"
    ],
    "answer": 3,
-   "exp": "provider \"aws\" { region = ... }."
+   "exp": "provider ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​​‌‌⁠\"aws\" { region = ... }."
   },
   {
    "id": "tf-assoc-j5-44",
@@ -3086,7 +3086,7 @@ window.QDATA = {
     "D. main.tf.json"
    ],
    "answer": 0,
-   "exp": "Le manifeste de modules est stocké dans .terraform."
+   "exp": "Le ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​‌​​⁠manifeste de modules est stocké dans .terraform."
   },
   {
    "id": "tf-assoc-j5-45",
@@ -3098,7 +3098,7 @@ window.QDATA = {
     "D. terraform show -version"
    ],
    "answer": 1,
-   "exp": "terraform version liste CLI et providers du répertoire initialisé."
+   "exp": "terraform ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​‌​‌⁠version liste CLI et providers du répertoire initialisé."
   },
   {
    "id": "tf-assoc-j5-46",
@@ -3110,7 +3110,7 @@ window.QDATA = {
     "D. Un bloc locals"
    ],
    "answer": 2,
-   "exp": "data.aws_ami avec filter permet de sélectionner."
+   "exp": "data.aws_ami ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​‌‌​⁠avec filter permet de sélectionner."
   },
   {
    "id": "tf-assoc-j5-47",
@@ -3122,7 +3122,7 @@ window.QDATA = {
     "D. Il peut laisser l'état et la configuration dans une situation incohérente"
    ],
    "answer": 3,
-   "exp": "-target contourne le graphe complet ; à éviter hors cas exceptionnels."
+   "exp": "-target ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌​‌‌‌⁠contourne le graphe complet ; à éviter hors cas exceptionnels."
   },
   {
    "id": "tf-assoc-j5-48",
@@ -3134,7 +3134,7 @@ window.QDATA = {
     "D. Une variable doit être sensible"
    ],
    "answer": 0,
-   "exp": "Sans default, une valeur doit être fournie."
+   "exp": "Sans ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌‌​​​⁠default, une valeur doit être fournie."
   },
   {
    "id": "tf-assoc-j5-49",
@@ -3146,7 +3146,7 @@ window.QDATA = {
     "D. terraform workspace show"
    ],
    "answer": 1,
-   "exp": "TF_LOG active les journaux détaillés."
+   "exp": "TF_LOG ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌‌​​‌⁠active les journaux détaillés."
   },
   {
    "id": "tf-assoc-j5-50",
@@ -3158,7 +3158,7 @@ window.QDATA = {
     "D. Un fichier tfstate copié à la main"
    ],
    "answer": 2,
-   "exp": "Une vraie isolation passe par des états et des identifiants séparés."
+   "exp": "Une ⁠‌‌​​​​​​‌‌​‌‌‌‌​​​​​​​​​‌‌‌‌‌​‌​⁠vraie isolation passe par des états et des identifiants séparés."
   }
  ]
 };
