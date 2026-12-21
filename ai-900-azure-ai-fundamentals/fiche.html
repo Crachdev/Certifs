@@ -151,6 +151,9 @@ mark{background:rgba(0,120,212,.15);color:inherit;border-radius:2px;padding:0 2p
 code{font-family:var(--f-mono);font-size:.85em;background:var(--accent-soft);color:var(--tag-fg);padding:1px 5px;border-radius:3px;}
 p{margin:8px 0;font-size:.9rem;line-height:1.6}
 h3{font:700 .95rem var(--f-display);color:var(--ink);margin:16px 0 8px}
+
+/* mobile : évite le débordement horizontal */
+@media(max-width:800px){main,.layout>*{min-width:0}.layout{grid-template-columns:minmax(0,1fr)!important}.exam-grid{grid-template-columns:minmax(0,1fr)!important}table{display:block;overflow-x:auto;max-width:100%}pre{overflow-x:auto;max-width:100%}}
 </style>
 </head>
 <body>

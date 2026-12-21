@@ -86,6 +86,9 @@ footer{border-top:1px solid var(--line);padding:24px 40px;font-size:.8rem;color:
 footer a{color:var(--accent);text-decoration:none}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{display:none}main{padding:20px 16px 60px}.compare{grid-template-columns:1fr}.domain-bar{grid-template-columns:1fr}.kv-row{grid-template-columns:1fr}}
 @media(max-width:480px){.hero{padding:24px}.hero h1{font-size:1.5rem}}
+
+/* mobile : évite le débordement horizontal */
+@media(max-width:800px){main,.layout>*{min-width:0}.layout{grid-template-columns:minmax(0,1fr)!important}.exam-grid{grid-template-columns:minmax(0,1fr)!important}table{display:block;overflow-x:auto;max-width:100%}pre{overflow-x:auto;max-width:100%}}
 </style>
 </head>
 <body>
