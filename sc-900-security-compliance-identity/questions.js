@@ -15,7 +15,7 @@ window.QUIZ_META={
     ["60 q · 60 min","format QCM et cas pratiques"],
     ["700 / 1000","score de réussite"],
     ["0 pénalité","ne jamais laisser vide"],
-    ["D1 › D2 › D3 › D4","30 · 35 · 25 · 10 %"]
+    ["D3 › D2 › D4 › D1","35–40 · 25–30 · 20–25 · 10–15 %"]
   ]
 ,
   totalQ: 350

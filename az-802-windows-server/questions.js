@@ -1,9 +1,9 @@
 window.QKEY = "az-802";
 window.QUIZ_META = {
   cartes: "cartes.html",
-  title: "Windows Server Hybrid Administrator Associate",
+  title: "Windows Server Administrator Associate",
   code: "AZ-802",
-  exam: "Microsoft Certified: Windows Server Hybrid Administrator Associate AZ-802",
+  exam: "Microsoft Certified: Windows Server Administrator Associate AZ-802",
   passScore:70,
   examMins:120,
   fiche:"fiche.html",
