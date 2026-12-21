@@ -16,7 +16,7 @@ window.QUIZ_META = {
     ["75 q · 180 min", "QCM/réponses multiples"],
     ["750 / 1000", "score de réussite"],
     ["0 pénalité", "ne jamais laisser vide"],
-    ["D1 › D2=D6 › D3=D4=D5", "22 · 17 · 15 · 15 · 14 %"]
+    ["D1 › D2=D6 › D3=D4 › D5", "22 · 17 · 17 · 15 · 15 · 14 %"]
   ],
   totalQ: 327
 };

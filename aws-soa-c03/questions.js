@@ -14,9 +14,9 @@ window.QUIZ_META={
   examMins:130,
   fiche:"fiche.html",
   rules:[
-    ["50 q · 130 min","dont 15 non notées"],
+    ["65 q · 130 min","dont 15 non notées"],
     ["score minimum","720 / 1000"],
-    ["5 domaines · 16-22% chacun",""]
+    ["5 domaines","22 · 22 · 22 · 18 · 16 %"]
   ],
   totalQ: 750
 };

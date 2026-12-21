@@ -12,7 +12,7 @@ window.QUIZ_META = {
     ["65 q · 90 min", "dont 15 non notées"],
     ["700 / 1000", "score de réussite"],
     ["0 pénalité", "ne jamais laisser vide"],
-    ["D1 › D3 › D2", "36 · 28 · 20 %"]
+    ["D3 › D2 › D1 › D4=D5", "28 · 24 · 20 · 14 · 14 %"]
   ]
 };
 
