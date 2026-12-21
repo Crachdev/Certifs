@@ -7,7 +7,7 @@ window.QKEY = "terraform-assoc-004";
 window.QUIZ_META = {
   cartes: "cartes.html",
   title: "Terraform Associate",
-  code: "003/004",
+  code: "004",
   exam: "HashiCorp Certified: Terraform Associate",
   passScore: 70,
   examMins: 60,
@@ -136,8 +136,8 @@ window.QUIZ_PLAN = [
       "Révision : workflow state"
     ],
     links: [
-      ["Exam review guide", "https://developer.hashicorp.com/certifications/infrastructure-automation/terraform-associate-003"],
-      ["Study guide", "https://developer.hashicorp.com/terraform/tutorials/certification-003/associate-study-003"]
+      ["Exam review guide", "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004"],
+      ["Study guide", "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004"]
     ],
     focus: [
       "terraform fmt / validate / taint / import",

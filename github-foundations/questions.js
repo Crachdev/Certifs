@@ -12,7 +12,7 @@ window.QUIZ_META = {
     ["75–95 q · 120 min", ""],
     ["650 / 1000", "score de réussite"],
     ["0 pénalité", "ne jamais laisser vide"],
-    ["D1 › D2 › D3", "32 · 24 · 20 %"]
+    ["7 domaines", "Git/GitHub 25–30 · les autres 5–15 %"]
   ]
 };
 

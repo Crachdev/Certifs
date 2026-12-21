@@ -12,7 +12,7 @@ window.QUIZ_META = {
     ["60 q · 90 min", ""],
     ["700 / 1000", "score de réussite"],
     ["0 pénalité", "ne jamais laisser vide"],
-    ["D2 › D1 › D3", "27 · 22 · 17 %"]
+    ["6 sections", "≈ 16–17 % chacune"]
   ]
 };
 
