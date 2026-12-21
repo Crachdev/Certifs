@@ -5,7 +5,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Ctext%20y=%2228%22%20font-size=%2228%22%3E🔐%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="../engine/cursor-aws.css">
-<title>Fiche SCS-C02 — AWS Security Specialty</title>
+<title>Fiche SCS-C03 — AWS Security Specialty</title>
 <style>
 :root {
   --bg: #ffffff;
@@ -209,7 +209,7 @@ code {
 <nav class="top-nav">
   <a href="index.html" class="back">← Quiz</a>
   <a href="cartes.html" class="back">🧠 Cartes</a>
-  <span class="nav-title">Fiche SCS-C02 — AWS Security Specialty</span>
+  <span class="nav-title">Fiche SCS-C03 — AWS Security Specialty</span>
   <div class="nav-links">
     <a href="#iam">IAM</a>
     <a href="#detection">Détection</a>
@@ -224,7 +224,7 @@ code {
 
 <div class="hero">
   <h1>AWS Security Specialty</h1>
-  <p>Fiche de révision complète pour la certification SCS-C02</p>
+  <p>Fiche de révision pour la certification SCS-C03 (base C02 + nouveautés signalées)</p>
   <div class="badges">
     <span class="badge">65 questions</span>
     <span class="badge">170 minutes</span>
@@ -234,7 +234,7 @@ code {
 </div>
 
 <div class="wrapper">
-<div role="note" style="margin:16px auto;max-width:960px;padding:12px 16px;border-left:4px solid #d97706;background:rgba(245,158,11,.14);border-radius:0 8px 8px 0;font-size:.9rem;line-height:1.5"><strong>Version de l’examen.</strong> Le guide officiel AWS actuellement publié est celui du SCS-C03 (50 questions notées + 15 non notées, 6 domaines : Détection 16 %, Réponse aux incidents 14 %, Sécurité de l’infrastructure 18 %, Identités et accès 20 %, Protection des données 18 %, Fondations et gouvernance 14 %). Ce module est basé sur le SCS-C02, dont les domaines sont différents : les questions restent de bons exercices, mais ne couvrent pas tout le SCS-C03.</div>
+<div role="note" style="margin:16px auto;max-width:960px;padding:12px 16px;border-left:4px solid #d97706;background:rgba(245,158,11,.14);border-radius:0 8px 8px 0;font-size:.9rem;line-height:1.5"><strong>Version de l’examen.</strong> Le guide officiel AWS actuellement publié est celui du SCS-C03 (50 questions notées + 15 non notées, 6 domaines : Détection 16 %, Réponse aux incidents 14 %, Sécurité de l’infrastructure 18 %, Identités et accès 20 %, Protection des données 18 %, Fondations et gouvernance 14 %). Les 750 questions viennent du SCS-C02 et restent en grande partie valables ; le jour 16 « Nouveautés SCS-C03 » couvre ce qui a été ajouté.</div>
 
 
   <div class="toc">
@@ -1048,16 +1048,16 @@ code {
       </ul>
     </div>
 
-    <h3>Domaines de l'examen SCS-C02</h3>
+    <h3>Domaines de l'examen SCS-C03</h3>
     <div class="tbl-wrap">
       <table>
         <tr><th>Domaine</th><th>Poids</th><th>Sujets clés</th></tr>
-        <tr><td>Domaine 1 : Threat Detection & Incident Response</td><td>14%</td><td>GuardDuty, Security Hub, réponse aux incidents</td></tr>
-        <tr><td>Domaine 2 : Security Logging & Monitoring</td><td>18%</td><td>CloudTrail, Config, Macie, Inspector, VPC Flow Logs</td></tr>
-        <tr><td>Domaine 3 : Infrastructure Security</td><td>20%</td><td>VPC, WAF, Shield, Network Firewall, SSM</td></tr>
-        <tr><td>Domaine 4 : Identity & Access Management</td><td>16%</td><td>IAM, Organizations, SCP, IAM Identity Center</td></tr>
-        <tr><td>Domaine 5 : Data Protection</td><td>18%</td><td>KMS, CloudHSM, ACM, S3 security, Secrets Manager</td></tr>
-        <tr><td>Domaine 6 : Management & Security Governance</td><td>14%</td><td>Config, Control Tower, Audit Manager, Artifact</td></tr>
+        <tr><td>Domaine 1 : Détection</td><td>16%</td><td>GuardDuty, Security Hub, CloudTrail, Config, Security Lake, journaux</td></tr>
+        <tr><td>Domaine 2 : Réponse aux incidents</td><td>14%</td><td>Isolement, forensique, playbooks, validation des findings</td></tr>
+        <tr><td>Domaine 3 : Sécurité de l'infrastructure</td><td>18%</td><td>VPC, WAF, Shield, Network Firewall, protection des applications d'IA générative</td></tr>
+        <tr><td>Domaine 4 : Gestion des identités et des accès</td><td>20%</td><td>IAM, Organizations, SCP, RCP, Identity Center, Verified Permissions</td></tr>
+        <tr><td>Domaine 5 : Protection des données</td><td>18%</td><td>KMS, clés importées, ACM / Private CA, chiffrement en transit, masquage</td></tr>
+        <tr><td>Domaine 6 : Fondations et gouvernance de la sécurité</td><td>14%</td><td>Control Tower, Audit Manager, Artifact, politiques déclaratives</td></tr>
       </table>
     </div>
   </div>
