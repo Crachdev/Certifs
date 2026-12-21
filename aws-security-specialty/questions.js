@@ -13,7 +13,7 @@ window.QUIZ_META = {
     { name: "Protection des données", weight: 18 },
     { name: "Fondations et gouvernance de la sécurité", weight: 14 }
   ]
-;
+};
 
 window.QUIZ_PLAN = [
  {
