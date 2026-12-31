@@ -2,7 +2,7 @@
 
 Quiz de révision et fiche illustrée pour l'examen ITIL 5 Foundation (PeopleCert).
 
-- `index.html` : quiz sur 10 jours triés par thème (519 questions originales), sessions libres, suivi des erreurs
+- `index.html` : quiz sur 11 jours triés par thème (567 questions originales), sessions libres, suivi des erreurs
 - `fiche.html` : fiche de révision avec 17 schémas
 - `cartes.html` : 23 cartes mentales par thème (examen, définitions, dimensions, cycle de vie, système de valeur, flux, IA, pièges), avec suivi « revue »
 - `plan14.html` : plan de révision sur 14 jours avec suivi
